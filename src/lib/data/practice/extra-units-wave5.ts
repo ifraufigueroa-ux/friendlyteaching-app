@@ -88,11 +88,16 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       { id: 'a0-vfp-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'My ___ is my mother\'s mother.', answers: ['grandmother'], alts: [['grandma']] },
       { id: 'a0-vfp-05', type: 'multiple-choice', prompt: 'A woman\'s male partner (married) is her…', options: ['brother', 'son', 'husband', 'father'], correctIndex: 2 },
       { id: 'a0-vfp-06', type: 'fill-blank', prompt: 'Complete.', sentence: 'They have two ___: a boy and a girl. (plural of "child")', answers: ['children'] },
-      { id: 'a0-vfp-07', type: 'match-pairs', prompt: 'Match the person with the age group.', pairs: [
-        { left: 'grandfather', right: 'old man' },
-        { left: 'father',      right: 'adult man' },
-        { left: 'son',         right: 'young boy' },
-        { left: 'friend',      right: 'anyone close to you' },
+      // Audit 2026-11-30 — original match used descriptors ("old man",
+      // "adult man", "young boy", "anyone close to you") that an A0
+      // student hasn't been taught. Rewritten as a formal ↔ informal
+      // family-name match — every word on both sides is in the quick
+      // lesson above.
+      { id: 'a0-vfp-07', type: 'match-pairs', prompt: 'Match the formal name with its informal one.', pairs: [
+        { left: 'mother',      right: 'mom' },
+        { left: 'father',      right: 'dad' },
+        { left: 'grandfather', right: 'grandpa' },
+        { left: 'grandmother', right: 'grandma' },
       ] },
       { id: 'a0-vfp-08', type: 'multiple-choice', prompt: 'You are her child. She is your…', options: ['sister', 'mother', 'friend', 'daughter'], correctIndex: 1 },
     ],
@@ -128,10 +133,10 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
           ],
         },
         {
-          heading: 'Describing prices',
-          headingEs: 'Describir precios',
-          body: 'cheap ↔ expensive, price, change (= the money you get back), cash (= paper money), receipt (= the paper ticket from the shop).',
-          bodyEs: 'cheap ↔ expensive (barato ↔ caro), price (precio), change (el vuelto que recibes), cash (dinero en efectivo), receipt (la boleta o recibo).',
+          heading: 'Describing prices + saving',
+          headingEs: 'Describir precios + ahorrar',
+          body: 'cheap ↔ expensive, price, change (= the money you get back), cash (= paper money), receipt (= the paper ticket from the shop). The opposite of spend is **save** — to keep money instead of using it.',
+          bodyEs: 'cheap ↔ expensive (barato ↔ caro), price (precio), change (el vuelto que recibes), cash (dinero en efectivo), receipt (la boleta o recibo). El opuesto de "spend" (gastar) es **save** — guardar el dinero en vez de usarlo.',
           examples: [
             'This t-shirt is too **expensive**.',
             'Here is your **change**: two dollars.',
@@ -185,8 +190,8 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
         {
           heading: 'How I feel',
           headingEs: 'Cómo me siento',
-          body: '"I feel + adjective." Common adjectives: tired, hungry, thirsty, cold, hot, better, worse.',
-          bodyEs: '"I feel + adjetivo." Adjetivos comunes: tired (cansado/a), hungry (con hambre), thirsty (con sed), cold (con frío), hot (con calor), better (mejor), worse (peor).',
+          body: '"I feel + adjective." Common adjectives: tired, hungry ↔ full, thirsty, cold ↔ hot, better ↔ worse. "Full" is the opposite of "hungry" — your stomach is satisfied after a meal.',
+          bodyEs: '"I feel + adjetivo." Adjetivos comunes: tired (cansado/a), hungry ↔ full (con hambre ↔ lleno/a), thirsty (con sed), cold ↔ hot (con frío ↔ con calor), better ↔ worse (mejor ↔ peor). "Full" es lo opuesto de "hungry" — tu estómago está satisfecho después de comer.',
           examples: [
             'I feel **tired** today.',
             'After the walk I felt **thirsty**.',

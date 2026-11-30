@@ -114,8 +114,8 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
         {
           heading: 'Lunch & dinner',
           headingEs: 'Almuerzo y cena',
-          body: 'rice, chicken, fish, meat, salad, soup, fruit, vegetables. Fruit is usually uncountable in English — "I eat fruit", not "fruits".',
-          bodyEs: 'rice (arroz), chicken (pollo), fish (pescado), meat (carne), salad (ensalada), soup (sopa), fruit (fruta), vegetables (verduras). Fruit normalmente es incontable en inglés — "I eat fruit", no "fruits".',
+          body: 'rice, chicken, fish, meat, salad, soup, fruit, vegetables, dairy. Examples of each: an apple is a fruit; a carrot is a vegetable; cheese and milk are dairy. Fruit is usually uncountable in English — "I eat fruit", not "fruits".',
+          bodyEs: 'rice (arroz), chicken (pollo), fish (pescado), meat (carne), salad (ensalada), soup (sopa), fruit (fruta), vegetables (verduras), dairy (lácteos). Ejemplos: an apple es una fruit; a carrot es un vegetable; cheese y milk son dairy. Fruit normalmente es incontable en inglés — "I eat fruit", no "fruits".',
           examples: [
             'I eat **rice** with **chicken** for lunch.',
             'She orders a **salad** and a **soup**.',
@@ -366,8 +366,8 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
         {
           heading: 'Means of transport',
           headingEs: 'Medios de transporte',
-          body: 'plane, train, bus, taxi, car, bike, subway (US) / underground (UK), ship. Use "by" + transport for how you travel: "by plane", "by car". No article here.',
-          bodyEs: 'plane (avión), train (tren), bus (bus), taxi (taxi), car (auto), bike (bicicleta), subway (US) / underground (UK) (metro), ship (barco). Usa "by" + transporte para decir cómo viajas: "by plane", "by car". Sin artículo.',
+          body: 'plane, train, bus, taxi, car, bike, subway (US) / underground (UK), ship. Use "by" + transport for how you travel: "by plane", "by car". No article here. A taxi driver is the person who drives the taxi — same word for a bus driver, a truck driver.',
+          bodyEs: 'plane (avión), train (tren), bus (bus), taxi (taxi), car (auto), bike (bicicleta), subway (US) / underground (UK) (metro), ship (barco). Usa "by" + transporte para decir cómo viajas: "by plane", "by car". Sin artículo. A taxi driver es la persona que maneja el taxi — mismo patrón: bus driver, truck driver.',
           examples: [
             'We\'re travelling **by train** tomorrow.',
             'She takes the **bus** to work.',
@@ -441,13 +441,15 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
         },
         {
           heading: 'Temperature & conditions',
-          body: 'mild, chilly, freezing, boiling, muggy (hot + humid), humid, dry, overcast (cloudy), foggy, misty, breezy, windy, heatwave (several very hot days in a row).',
+          body: 'mild, chilly (= slightly cold), freezing, boiling, muggy (hot + humid), humid, dry, overcast (cloudy), foggy, misty, breezy, windy, heatwave (several very hot days in a row). "Bright sunshine" is strong direct sun; a "breeze" is a short, light wind.',
           examples: [
             'It\'s **chilly** this morning — put on a sweater.',
             'The summer **heatwave** lasted a week.',
             'It feels **muggy** before a storm.',
+            'We walked in **bright sunshine** all afternoon.',
+            'A cool **breeze** came off the lake at sunset.',
           ],
-          tip: 'Collocations to remember: heavy rain, light rain, strong wind, thick fog, scattered showers.',
+          tip: 'Collocations to remember: heavy rain, light rain, strong wind, thick fog, scattered showers, bright sunshine.',
         },
       ],
     },
@@ -534,11 +536,12 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
       sections: [
         {
           heading: 'Jobs & career progression',
-          body: 'full-time, part-time, permanent, temporary, freelance, self-employed, employee, employer, colleague, boss, supervisor, promotion, raise, resignation, redundancy.',
+          body: 'full-time, part-time, permanent, temporary, freelance, self-employed, employee, employer, colleague, boss, supervisor, promotion, raise, resignation, redundancy. The adjective form is **redundant** — "she was made redundant" means she lost her job because the company no longer needed her role.',
           examples: [
             'She got a **promotion** and a **raise**.',
             'He\'s a **freelance** designer.',
             'My **colleague** is on a **temporary** contract.',
+            'Two hundred staff were made **redundant** when the plant closed.',
           ],
         },
         {
