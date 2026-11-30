@@ -30,7 +30,6 @@ import { useClassHistory, recordClassSession, saveClassNotes } from '@/hooks/use
 import { ClassNotesModal } from '@/components/schedule/ClassNotesModal';
 import HistoryModal from '@/components/schedule/HistoryModal';
 import { auth } from '@/lib/firebase/config';
-import TopBar from '@/components/layout/TopBar';
 import SchedulingGrid from '@/components/schedule/SchedulingGrid';
 import { detectMaterialType, dedupeBookingsForWeek } from '@/components/planner/bookingUtils';
 import type { Booking } from '@/types/firebase';
@@ -502,11 +501,27 @@ export default function TeacherDashboardPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <TopBar
-        title="Dashboard"
-        subtitle={`Hi, ${firstName} — ${today.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' })}`}
-      />
-      <div className="flex-1 p-6 overflow-auto space-y-6 bg-mesh">
+      <div className="flex-1 overflow-auto bg-mesh">
+        {/* Inline editorial hero. The old corporate TopBar ("Dashboard" +
+            "Hi, Ignacio — Monday, November 30") competed with the warm
+            typography set elsewhere; replaced with a Fraunces greeting
+            + a serif-italic date in the platform's voice. No duplicate
+            page-title row above the workspace. */}
+        <header className="px-6 pt-6 pb-2">
+          <h1
+            className="font-serif text-3xl sm:text-4xl font-semibold text-[#3D1F6B] leading-none tracking-tight"
+            style={{ fontVariationSettings: '"SOFT" 60' }}
+          >
+            Hi, {firstName}
+          </h1>
+          <p
+            className="font-serif italic text-sm sm:text-base text-[#9B7CB8] mt-1"
+            style={{ fontVariationSettings: '"SOFT" 70' }}
+          >
+            {today.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' })}
+          </p>
+        </header>
+      <div className="p-6 space-y-6">
 
         {/* ── Alert: class registration failure ────────────────── */}
         {recordError && (
@@ -967,6 +982,7 @@ export default function TeacherDashboardPage() {
         />
       )}
 
+      </div>
     </div>
   );
 }

@@ -15,6 +15,7 @@ import { EXTRA_UNITS_WAVE_1 } from './extra-units-wave1';
 import { EXTRA_UNITS_WAVE_2 } from './extra-units-wave2';
 import { EXTRA_UNITS_WAVE_3 } from './extra-units-wave3';
 import { EXTRA_UNITS_WAVE_4 } from './extra-units-wave4';
+import { EXTRA_UNITS_WAVE_5 } from './extra-units-wave5';
 import { EXTRA_UNITS_PRONUNCIATION_EXTRAS } from './extra-units-pronunciation-extras';
 import { EXTRA_UNITS_PRONUNCIATION_WAVE_3 } from './extra-units-pronunciation-wave3';
 import { EXTRA_UNITS_VOCABULARY } from './extra-units-vocabulary';
@@ -1172,6 +1173,7 @@ export const PRACTICE_UNITS: PracticeUnit[] = [
   ...EXTRA_UNITS_WAVE_2.map(withQuickLesson),
   ...EXTRA_UNITS_WAVE_3.map(withQuickLesson),
   ...EXTRA_UNITS_WAVE_4.map(withQuickLesson),
+  ...EXTRA_UNITS_WAVE_5.map(withQuickLesson),
   ...EXTRA_UNITS_PRONUNCIATION_EXTRAS.map(withQuickLesson),
   ...EXTRA_UNITS_PRONUNCIATION_WAVE_3.map(withQuickLesson),
   ...EXTRA_UNITS_VOCABULARY.map(withQuickLesson),
