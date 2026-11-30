@@ -17,6 +17,8 @@ import { EXTRA_UNITS_WAVE_3 } from './extra-units-wave3';
 import { EXTRA_UNITS_WAVE_4 } from './extra-units-wave4';
 import { EXTRA_UNITS_PRONUNCIATION_EXTRAS } from './extra-units-pronunciation-extras';
 import { EXTRA_UNITS_PRONUNCIATION_WAVE_3 } from './extra-units-pronunciation-wave3';
+import { EXTRA_UNITS_VOCABULARY } from './extra-units-vocabulary';
+import { EXTRA_UNITS_LISTENING } from './extra-units-listening';
 
 // Base A0..B2+ units authored inline. The exported PRACTICE_UNITS at the
 // bottom of this file merges in the Quick Lesson explainers from
@@ -1172,6 +1174,8 @@ export const PRACTICE_UNITS: PracticeUnit[] = [
   ...EXTRA_UNITS_WAVE_4.map(withQuickLesson),
   ...EXTRA_UNITS_PRONUNCIATION_EXTRAS.map(withQuickLesson),
   ...EXTRA_UNITS_PRONUNCIATION_WAVE_3.map(withQuickLesson),
+  ...EXTRA_UNITS_VOCABULARY.map(withQuickLesson),
+  ...EXTRA_UNITS_LISTENING.map(withQuickLesson),
   ...C1_UNITS.map(withQuickLesson),
 ];
 
