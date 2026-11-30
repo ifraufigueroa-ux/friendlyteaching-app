@@ -421,9 +421,18 @@ service cloud.firestore {
     }
 
     // TOEFL Academic Simulator — same public-create / teacher-owns pattern.
+    // Linked students (autonomous TOEFL hub) can also read their own sessions
+    // so the history panel at /dashboard/student/toefl can list them.
     match /toeflSessions/{sessionId} {
       allow create: if true;
-      allow read:   if isTeacher() && resource.data.teacherId == request.auth.uid;
+      allow read:   if (
+        (isTeacher() && resource.data.teacherId == request.auth.uid)
+        ||
+        // Autonomous student practice: the student owns any session where
+        // linkedStudentId matches their uid.
+        (request.auth != null
+          && resource.data.linkedStudentId == request.auth.uid)
+      );
       allow update: if (
         (isTeacher() && resource.data.teacherId == request.auth.uid)
         ||

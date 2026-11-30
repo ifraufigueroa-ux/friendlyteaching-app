@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Clock, Mail, Tv, ClipboardList, BookOpen, Calendar, Video, Play, Lock, ArrowRight,
+  FlaskConical,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useStudentProgress } from '@/hooks/useProgress';
@@ -180,6 +181,26 @@ export default function StudentDashboardPage() {
             </Link>
           );
         })}
+
+        {/* ── TOEFL Practice banner — gated on toeflAccess ── */}
+        {profile?.studentData?.toeflAccess && (
+          <Link
+            href="/dashboard/student/toefl"
+            className="flex items-center gap-3 mb-4 px-4 py-3.5 rounded-2xl text-white shadow-lg hover:opacity-90 transition-opacity group"
+            style={{ background: 'linear-gradient(135deg, #2D1B4E 0%, #4b2d78 55%, #7A4A00 100%)' }}
+          >
+            <span className="flex-shrink-0"><FlaskConical className="w-6 h-6" strokeWidth={2.25} /></span>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-bold">TOEFL Practice is open</p>
+              <p className="text-xs opacity-75">
+                Full mocks, section practice and sub-task reviews — at your own pace.
+              </p>
+            </div>
+            <span className="text-xs font-bold bg-white/20 px-3 py-1.5 rounded-lg group-hover:bg-white/30 transition-colors flex-shrink-0 whitespace-nowrap">
+              Open →
+            </span>
+          </Link>
+        )}
 
         <StudentGamifiedBoard
           firstName={firstName}

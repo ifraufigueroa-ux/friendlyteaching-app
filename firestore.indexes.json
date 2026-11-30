@@ -39,6 +39,14 @@
       ]
     },
     {
+      "collectionGroup": "toeflSessions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "linkedStudentId", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "bookingRequests",
       "queryScope": "COLLECTION",
       "fields": [

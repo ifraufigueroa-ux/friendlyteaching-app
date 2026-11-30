@@ -18,6 +18,7 @@ import {
   collection, doc, setDoc, updateDoc, getDoc, serverTimestamp, Timestamp,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
+import { useAuthStore } from '@/store/authStore';
 import { getMock } from '@/lib/data/toefl/mock-1';
 import type {
   TOEFLMock, TOEFLReadingPassage, TOEFLListeningAudio, TOEFLSpeakingPrompt, TOEFLSpeakingSection,
@@ -911,6 +912,12 @@ export default function TOEFLMockPage() {
   // Practice mode: no hard timers, no auto-submit, no visible scores at
   // the end for the student. Enable via ?mode=practice.
   const practiceMode = searchParams.get('mode') === 'practice';
+  // Autonomous student run — the authenticated student launched this from
+  // /dashboard/student/toefl. Skip the landing (name/email form) and use
+  // their profile. Forces practice mode and stamps linkedStudentId so the
+  // session lives under their uid in the teacher dashboard.
+  const selfStudent = searchParams.get('selfStudent') === '1';
+  const { profile } = useAuthStore();
 
   // Selected sections come from ?sections=reading,writing (defaults to all
   // four for backwards-compat when the query param is absent).
@@ -932,7 +939,19 @@ export default function TOEFLMockPage() {
   const [phase, setPhase] = useState<Phase>('landing');
   const [name, setName] = useState(nameParam);
   const [email, setEmail] = useState(emailParam);
-  const [teacherId] = useState(teacherIdParam);
+  const [teacherId, setTeacherId] = useState(teacherIdParam);
+
+  // Autonomous student run — hydrate name / email / teacherId from the
+  // authenticated profile and jump straight to the intro screen, skipping
+  // the manual landing form. Practice mode is forced ON by the URL.
+  useEffect(() => {
+    if (!selfStudent || !profile) return;
+    const studentTeacherId = profile.studentData?.approvedByTeacherId ?? '';
+    setName(prev => prev || profile.fullName || '');
+    setEmail(prev => prev || profile.email || '');
+    setTeacherId(prev => prev || studentTeacherId);
+    setPhase(p => (p === 'landing' ? 'intro' : p));
+  }, [selfStudent, profile]);
   const [formError, setFormError] = useState('');
   const [gradingMsg, setGradingMsg] = useState('Calificando…');
   const [speakingProgress, setSpeakingProgress] = useState<Array<{
@@ -1042,7 +1061,11 @@ export default function TOEFLMockPage() {
     if (sessionIdRef.current) return sessionIdRef.current;
     const ref = doc(collection(db, 'toeflSessions'));
     sessionIdRef.current = ref.id;
-    await setDoc(ref, {
+    // Autonomous student runs stamp linkedStudentId so the session shows
+    // up in BOTH the teacher dashboard (filtered by teacherId) and the
+    // student's own history list (filtered by linkedStudentId).
+    const linkedStudentId = selfStudent ? profile?.uid : undefined;
+    const payload: Record<string, unknown> = {
       teacherId,
       studentName:  name.trim(),
       studentEmail: email.trim() || null,
@@ -1054,7 +1077,9 @@ export default function TOEFLMockPage() {
       status:       'in_progress',
       startedAt:    Timestamp.now(),
       createdAt:    serverTimestamp(),
-    }).catch((err: unknown) => {
+    };
+    if (linkedStudentId) payload.linkedStudentId = linkedStudentId;
+    await setDoc(ref, payload).catch((err: unknown) => {
       console.error('[toefl-mock] create session:', err);
     });
     return ref.id;

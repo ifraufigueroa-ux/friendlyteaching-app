@@ -33,6 +33,7 @@ import { useLevelHistory } from '@/hooks/useLevelHistory';
 import { useExportReport } from '@/hooks/useExportReport';
 import { useStudentAssignments } from '@/hooks/useStudentAssignments';
 import { usePronunciationAttempts, type PronunciationAttemptDoc } from '@/hooks/usePronunciationAttempts';
+import { setStudentToeflAccess } from '@/hooks/useStudents';
 import { SkillRadarChart } from './SkillRadarChart';
 import { LevelTimeline } from './LevelTimeline';
 import type { FTUser, SkillScores, StudentAssignment } from '@/types/firebase';
@@ -91,6 +92,66 @@ function StarRating({
 }
 
 const STAR_COLORS = ['', 'text-red-400', 'text-orange-400', 'text-amber-400', 'text-lime-500', 'text-green-500'];
+
+// ─── Track access toggles ───────────────────────────────────────────────────
+// One switch per optional learner track the student can be gated into (TOEFL
+// today — IELTS / corporate can plug in the same way). Writes directly to the
+// student user doc so the gate updates everywhere the hook reads `profile`.
+
+function TrackAccessPanel({ student }: { student: FTUser }) {
+  const toeflOn = student.studentData?.toeflAccess === true;
+  const [busy, setBusy]           = useState(false);
+  const [optimistic, setOptimistic] = useState<boolean | null>(null);
+  const active = optimistic ?? toeflOn;
+
+  async function handleToggle() {
+    if (busy) return;
+    const next = !active;
+    setBusy(true);
+    setOptimistic(next);
+    try {
+      await setStudentToeflAccess(student.uid, next);
+    } catch (err) {
+      setOptimistic(toeflOn);
+      console.error('setStudentToeflAccess failed', err);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="rounded-2xl border border-gray-100 bg-white/70 p-4">
+      <p className="text-xs font-bold text-[#5A3D7A] uppercase tracking-wider mb-3">
+        Programs &amp; tracks
+      </p>
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-bold text-gray-800">TOEFL Mocks</p>
+          <p className="text-[11px] text-gray-500 mt-0.5 leading-snug">
+            Unlocks the autonomous TOEFL practice hub in the student&apos;s
+            dashboard — full mocks, individual components, and optional
+            quick-reviews before each test.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleToggle}
+          disabled={busy}
+          aria-pressed={active}
+          className={`relative shrink-0 w-11 h-6 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#9B7CB8]/40 ${
+            active ? 'bg-[#9B7CB8]' : 'bg-gray-200'
+          } ${busy ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
+        >
+          <span
+            className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
+              active ? 'translate-x-5' : 'translate-x-0'
+            }`}
+          />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function ScoreBar({ score }: { score: number }) {
   return (
@@ -504,11 +565,14 @@ export function StudentDetailModal({ student, teacherId, onClose }: Props) {
 
           {/* ── Level timeline view ── */}
           {view === 'level' && (
-            <LevelTimeline
-              history={levelHistory}
-              currentLevel={student.studentData?.level ?? null}
-              loading={levelLoading}
-            />
+            <div className="space-y-5">
+              <LevelTimeline
+                history={levelHistory}
+                currentLevel={student.studentData?.level ?? null}
+                loading={levelLoading}
+              />
+              <TrackAccessPanel student={student} />
+            </div>
           )}
 
           {/* ── Assigned material view ── */}

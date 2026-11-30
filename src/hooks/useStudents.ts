@@ -269,6 +269,18 @@ export async function rejectStudent(uid: string) {
   });
 }
 
+/**
+ * Toggle the student's access to the autonomous TOEFL practice hub
+ * at /dashboard/student/toefl. Writes studentData.toeflAccess.
+ * Missing / false = no access (hub is gated + tile hidden).
+ */
+export async function setStudentToeflAccess(uid: string, hasAccess: boolean) {
+  await updateDoc(doc(db, 'users', uid), {
+    'studentData.toeflAccess': hasAccess,
+    updatedAt: serverTimestamp(),
+  });
+}
+
 export async function archiveStudent(uid: string) {
   await updateDoc(doc(db, 'users', uid), {
     status: 'archived',

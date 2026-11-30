@@ -47,6 +47,9 @@ export interface FTUser {
       ellii?: string;
       sounter?: string;
     };
+    // Gates the autonomous TOEFL practice hub at /dashboard/student/toefl.
+    // Flip from the teacher's StudentDetailModal. Missing = false (no access).
+    toeflAccess?: boolean;
   };
   // Only set on users with role === 'corporate'. The organizationId is
   // the Firestore id in the `organizations/{id}` collection, and the
