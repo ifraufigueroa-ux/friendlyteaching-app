@@ -334,10 +334,15 @@ export const DPP_QUESTIONS: DPPQuestion[] = [
 
   // ── B2+ · mixed conditionals / hedging / cleft intro ──────
   {
+    // Audit 2026-11-30 — previously `correct: 2` ("had studied / would
+    // have had"), which is the 3rd-conditional form for a PAST result,
+    // not a mixed conditional. Mixed conditional for a past condition
+    // with a PRESENT result uses "would + base verb" on the main clause.
+    // Correct answer is index 1 ("had studied / would have").
     id: 'dpp-b2p-01', level: 'B2+', topic: 'mixed conditional',
     prompt: 'If I ___ harder then, I ___ a better job now.',
     options: ['studied / would have', 'had studied / would have', 'had studied / would have had', 'would study / had'],
-    correct: 2, explain: 'Past condition + present result = 3rd (had + pp) → would have + pp of "have".',
+    correct: 1, explain: 'Mixed conditional: past condition "had + past participle" + present result "would + base verb".',
   },
   {
     id: 'dpp-b2p-02', level: 'B2+', topic: 'reported speech (back-shift)',
@@ -485,7 +490,12 @@ export const DPP_QUESTIONS: DPPQuestion[] = [
   { id: 'dpp-a1-17', level: 'A1', topic: 'shouldn\'t (advice)', prompt: 'You ___ eat so much sugar.', options: ['no should', 'shouldn\'t', 'don\'t should', 'aren\'t should'], correct: 1, explain: 'Negative of "should" is "shouldn\'t".' },
   { id: 'dpp-a1-18', level: 'A1', topic: 'countable / uncountable (basic)', prompt: 'I don\'t have ___ time.', options: ['many', 'much', 'a lot', 'few'], correct: 1, explain: '"Time" is uncountable → "much".' },
   { id: 'dpp-a1-19', level: 'A1', topic: 'possessive \'s', prompt: 'This is ___ book.', options: ['Anna\'s', 'Annas', 'of Anna', 'Anna'], correct: 0, explain: '\'s after a singular name shows possession.' },
-  { id: 'dpp-a1-20', level: 'A1', topic: 'prepositions of place (deeper)', prompt: 'The cat is ___ the box.', options: ['on', 'in', 'under', 'to'], correct: 2, explain: '"Under" = below a surface.' },
+  // Audit 2026-11-30 — original had no disambiguating context, so "on",
+  // "in", and "under" were all grammatically defensible (a cat can be
+  // any of those relative to a box). Rewritten with a context clue
+  // that only "in" fits: a phone you can feel vibrate is inside the
+  // pocket, not on top of it.
+  { id: 'dpp-a1-20', level: 'A1', topic: 'prepositions of place (deeper)', prompt: 'My phone is ___ my pocket — I can feel it vibrate.', options: ['on', 'in', 'under', 'at'], correct: 1, explain: '"In" for inside something enclosed (a pocket, a bag, a drawer).' },
 
   // ── A2 · 10 more ───────────────────────────────────────────
   { id: 'dpp-a2-11', level: 'A2', topic: 'present continuous (future)', prompt: 'I ___ Anna tomorrow at 7.', options: ['meet', 'am meeting', 'will meet', 'have met'], correct: 1, explain: 'Scheduled personal arrangement → present continuous.' },
@@ -502,7 +512,12 @@ export const DPP_QUESTIONS: DPPQuestion[] = [
   // ── B1 · 10 more ───────────────────────────────────────────
   { id: 'dpp-b1-11', level: 'B1', topic: 'reported statements', prompt: 'He said he ___ tired.', options: ['is', 'was', 'has been', 'be'], correct: 1, explain: 'Back-shift from present to past in reported speech.' },
   { id: 'dpp-b1-12', level: 'B1', topic: 'relative clauses (non-defining)', prompt: 'My brother, ___ lives in Rome, is a chef.', options: ['who', 'which', 'what', 'where'], correct: 0, explain: 'Non-defining clause about a person → "who".' },
-  { id: 'dpp-b1-13', level: 'B1', topic: 'phrasal verbs (inseparable)', prompt: 'We really ___ him since he moved away.', options: ['look up to', 'look after', 'look into', 'look up'], correct: 1, explain: '"Look after" (inseparable) = take care of. (Context fits as missing.)' },
+  // Audit 2026-11-30 — original had no semantically-fitting answer
+  // ("look after him since he moved away" doesn't make sense in
+  // English; the author even noted "Context fits as missing"). Replaced
+  // with a classic alarm-"go off" phrasal verb item — unambiguous
+  // context, one defensible answer.
+  { id: 'dpp-b1-13', level: 'B1', topic: 'phrasal verbs (meaning)', prompt: 'My alarm didn\'t ___ this morning, so I overslept.', options: ['go off', 'go away', 'get off', 'put off'], correct: 0, explain: '"Go off" = (of an alarm, a bomb, a timer) to make a sudden loud sound.' },
   { id: 'dpp-b1-14', level: 'B1', topic: 'verb patterns (gerund vs infinitive)', prompt: 'I enjoy ___ to music.', options: ['listen', 'to listen', 'listening', 'listened'], correct: 2, explain: '"Enjoy" is always followed by -ing.' },
   { id: 'dpp-b1-15', level: 'B1', topic: 'wish (present)', prompt: 'I wish I ___ more time to travel.', options: ['have', 'had', 'will have', 'am having'], correct: 1, explain: 'Wish + past simple = unreal present.' },
   { id: 'dpp-b1-16', level: 'B1', topic: 'as soon as', prompt: 'I\'ll call you as soon as I ___ home.', options: ['get', 'will get', 'am getting', 'got'], correct: 0, explain: 'After "as soon as" (future time), use the present simple.' },
@@ -536,7 +551,12 @@ export const DPP_QUESTIONS: DPPQuestion[] = [
   { id: 'dpp-b2p-20', level: 'B2+', topic: 'subjunctive (mandative intro)', prompt: 'It is essential that he ___ on time.', options: ['is', 'be', 'to be', 'being'], correct: 1, explain: 'Mandative subjunctive uses the base form.' },
 
   // ── C1 · 10 more ───────────────────────────────────────────
-  { id: 'dpp-c1-11', level: 'C1', topic: 'fronting', prompt: '___ I expected to see at the door than my old roommate.', options: ['The last person', 'Not anyone', 'Nobody more', 'Hardly anyone did'], correct: 0, explain: 'Fronting for stylistic emphasis: subject phrase + verb.' },
+  // Audit 2026-11-30 — original prompt didn't parse ("___ I expected
+  // to see at the door than my old roommate" leaves an unresolved
+  // "than"). Replaced with a clean "such + be + subject + that + clause"
+  // fronting pattern — the same C1 structural intent, grammatical as
+  // written, one unambiguous answer.
+  { id: 'dpp-c1-11', level: 'C1', topic: 'fronting (such)', prompt: '___ his talent that he was offered three jobs on the same day.', options: ['So was', 'Such was', 'Great was', 'Much was'], correct: 1, explain: '"Such + be + subject + that + clause" — formal fronting for emphasis.' },
   { id: 'dpp-c1-12', level: 'C1', topic: 'inversion (negative adverbials)', prompt: 'Hardly ___ the house when the phone rang.', options: ['I had left', 'had I left', 'I left', 'did I leave'], correct: 1, explain: '"Hardly" fronted → subject-aux inversion with past perfect.' },
   { id: 'dpp-c1-13', level: 'C1', topic: 'subjunctive (unreal)', prompt: 'If I ___ in your shoes, I\'d accept the offer.', options: ['was', 'were', 'am', 'would be'], correct: 1, explain: 'Hypothetical "were" in all persons is formal/standard.' },
   { id: 'dpp-c1-14', level: 'C1', topic: 'participle clauses (advanced)', prompt: '___ by critics, the film still flopped.', options: ['Having praised', 'Praised', 'Praising', 'Being praised'], correct: 1, explain: 'Past participle for a passive / completed reason.' },
@@ -573,13 +593,24 @@ export const DPP_QUESTIONS: DPPQuestion[] = [
   { id: 'dpp-a1-26', level: 'A1', topic: 'articles (definite)', prompt: 'Have you been to ___ United States?', options: ['-', 'a', 'an', 'the'], correct: 3, explain: 'Countries with "United" always take "the".' },
   { id: 'dpp-a1-27', level: 'A1', topic: 'possessive pronouns', prompt: 'This book isn\'t mine — it\'s ___.', options: ['your', 'yours', 'you\'re', 'of you'], correct: 1, explain: 'Possessive pronoun (no noun after) = "yours".' },
   { id: 'dpp-a1-28', level: 'A1', topic: 'present simple (routines)', prompt: 'My parents ___ dinner at 8 every night.', options: ['has', 'have', 'having', 'is having'], correct: 1, explain: 'Plural subject + routine → present simple "have".' },
-  { id: 'dpp-a1-29', level: 'A1', topic: 'some / any', prompt: 'There aren\'t ___ milk in the fridge.', options: ['some', 'any', 'a', 'much'], correct: 1, explain: 'Negative → "any" with uncountable.' },
+  // Audit 2026-11-30 — original stem was broken ("There aren't ___ milk"
+  // mixes a plural auxiliary with an uncountable noun), and even with
+  // the stem fixed, "much" was a defensible answer ("there isn't much
+  // milk" is perfectly natural English). Rewritten so that only "any"
+  // is correct: countable plural ("eggs") in a negative sentence rules
+  // out "much" (uncountable) and "a" (plural rejects the indefinite
+  // article). "Some" in a plain negative is the textbook wrong answer.
+  { id: 'dpp-a1-29', level: 'A1', topic: 'some / any', prompt: 'We don\'t have ___ eggs left — I\'ll buy more.', options: ['some', 'any', 'much', 'a'], correct: 1, explain: 'Negative sentence + plural countable noun → "any".' },
   { id: 'dpp-a1-30', level: 'A1', topic: 'would you like', prompt: '___ a cup of tea?', options: ['Do you like', 'Are you like', 'Would you like', 'Will you like'], correct: 2, explain: 'Polite offer: "Would you like …?".' },
 
   // ── A2 · 10 more ───────────────────────────────────────────
   { id: 'dpp-a2-21', level: 'A2', topic: 'past simple (questions)', prompt: '___ to the cinema last weekend?', options: ['Did you go', 'You went', 'Have you gone', 'Did you went'], correct: 0, explain: 'Past simple question: "Did + subject + base verb".' },
   { id: 'dpp-a2-22', level: 'A2', topic: 'adjective + preposition', prompt: 'She\'s very good ___ math.', options: ['in', 'on', 'at', 'for'], correct: 2, explain: '"Good at" + skill is the fixed collocation.' },
-  { id: 'dpp-a2-23', level: 'A2', topic: 'be going to (plans)', prompt: 'Look at those clouds! It ___ rain.', options: ['goes to', 'will', 'is going to', 'is'], correct: 2, explain: '"Be going to" for predictions based on evidence.' },
+  // Audit 2026-11-30 — original was a near-exact duplicate of a2-04
+  // (same "clouds → going to rain" scenario, same correct answer).
+  // Replaced with a will-vs-going-to distinction item: spontaneous
+  // decision ("OK, I'll help …") → "will", not "going to".
+  { id: 'dpp-a2-23', level: 'A2', topic: 'will vs going to', prompt: '"The phone is ringing!" — "OK, I ___ answer it."', options: ['am going to', 'will', 'am answering', 'answer'], correct: 1, explain: 'Spontaneous decision at the moment of speaking → "will".' },
   { id: 'dpp-a2-24', level: 'A2', topic: 'first conditional (basic)', prompt: 'If it rains, we ___ at home.', options: ['stay', 'will stay', 'are staying', 'would stay'], correct: 1, explain: 'First conditional: "if + present, will + base".' },
   { id: 'dpp-a2-25', level: 'A2', topic: 'comparative (less)', prompt: 'This movie is ___ interesting than the first one.', options: ['least', 'lesser', 'less', 'little'], correct: 2, explain: '"Less + adjective + than".' },
   { id: 'dpp-a2-26', level: 'A2', topic: 'have to / don\'t have to', prompt: 'You ___ pay — it\'s free today.', options: ['mustn\'t', 'don\'t have to', 'haven\'t to', 'no need to'], correct: 1, explain: '"Don\'t have to" = no obligation.' },
@@ -603,7 +634,12 @@ export const DPP_QUESTIONS: DPPQuestion[] = [
   // ── B2 · 10 more ───────────────────────────────────────────
   { id: 'dpp-b2-21', level: 'B2', topic: 'inversion (basic)', prompt: 'Rarely ___ such an elegant solution.', options: ['I have seen', 'have I seen', 'I had seen', 'did I saw'], correct: 1, explain: 'Negative adverb fronted → aux-subject inversion.' },
   { id: 'dpp-b2-22', level: 'B2', topic: 'passive (present perfect)', prompt: 'The documents ___ by the lawyers.', options: ['have already reviewed', 'have been already reviewed', 'have already been reviewed', 'already have reviewed'], correct: 2, explain: 'Present perfect passive: "have + been + past participle".' },
-  { id: 'dpp-b2-23', level: 'B2', topic: 'causative (have)', prompt: 'I need to ___ my hair cut before the wedding.', options: ['do', 'have', 'make', 'get'], correct: 1, explain: '"Have + object + past participle" = arrange a service.' },
+  // Audit 2026-11-30 — original had both "have" and "get" as
+  // grammatically correct causatives ("have my hair cut" and "get my
+  // hair cut" are both standard English), so a student picking "get"
+  // was being penalised unfairly. Replaced with a "be supposed to"
+  // item — a clean B2 collocation not covered elsewhere in the pool.
+  { id: 'dpp-b2-23', level: 'B2', topic: 'be supposed to', prompt: 'You ___ be here at 9, not at 10.', options: ['are supposed to', 'suppose to', 'are supposing to', 'should supposed'], correct: 0, explain: '"Be supposed to + base verb" = an expectation someone failed to meet.' },
   { id: 'dpp-b2-24', level: 'B2', topic: 'mixed conditional (intro)', prompt: 'If I ___ harder in school, I\'d have a better job now.', options: ['studied', 'had studied', 'would study', 'will study'], correct: 1, explain: 'Mixed conditional: past condition → present result.' },
   { id: 'dpp-b2-25', level: 'B2', topic: 'subjunctive (suggestion)', prompt: 'The manager suggested that she ___ a report.', options: ['writes', 'wrote', 'write', 'to write'], correct: 2, explain: 'Mandative subjunctive after "suggest".' },
   { id: 'dpp-b2-26', level: 'B2', topic: 'conditionals (unless)', prompt: 'I won\'t speak to him ___ he apologises first.', options: ['if', 'unless', 'in case', 'provided'], correct: 1, explain: '"Unless" = "if not".' },

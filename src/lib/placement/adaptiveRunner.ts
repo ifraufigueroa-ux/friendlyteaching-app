@@ -162,6 +162,40 @@ export function isPlacementConfirmed(answers: DPPAnswer[]): boolean {
 // and resumes don't swap the current question out from under the
 // student) but different students, and the same student on a retake
 // with a fresh startedAt, see a different trail.
+//
+// Audit 2026-11-30 — "everyone lands at A1" fix. Four behavioural
+// changes make the placement actually converge on the right level:
+//   R1 · Up-probe uses UP_PROBE_THRESHOLD (0.35) not PARTIAL (0.5).
+//        A level above the estimate stays probed as long as the student
+//        is doing more than random chance there. Breaks the floor-lock
+//        where 40% at A2 killed all B1+ probing forever.
+//   R2 · Forgiveness probe. If the estimate has been stuck for
+//        STAGNATION_WINDOW answers, we force one up-probe regardless
+//        of its pct (capped at MIN × 2 answers so we stop churning).
+//   R3 · Q1 is at STARTING_LEVEL, not one above it. Starting the test
+//        with a B1 question is a fair introduction; starting with B2
+//        (the old behaviour) was a brutal filter that collapsed the
+//        estimate for the entire rest of the test.
+//   R5 · Fallback-level order is by distance to `current`, not the
+//        A0→C1 enum order. Matches the comment that always promised
+//        this but never delivered it.
+
+/** How many consecutive answers has the estimate been unchanged?
+ *  Used by the forgiveness-probe rule — a long stagnation window
+ *  means the engine thinks the student has plateaued, so we push one
+ *  up-probe even if the normal UP_PROBE gate is closed. */
+function answersSinceEstimateChange(answers: DPPAnswer[]): number {
+  if (answers.length === 0) return 0;
+  let lastEstimate: PracticeLevel | null = null;
+  let stagnation = 0;
+  for (let i = 1; i <= answers.length; i++) {
+    const est = estimateLevel(answers.slice(0, i));
+    if (lastEstimate !== null && est === lastEstimate) stagnation++;
+    else stagnation = 0;
+    lastEstimate = est;
+  }
+  return stagnation;
+}
 
 export function pickNextQuestion(
   answers: DPPAnswer[],
@@ -181,23 +215,44 @@ export function pickNextQuestion(
   const up = levelUp(current);
   const down = levelDown(current);
 
-  // Primary probe — one level up. Keep probing UP unconditionally
-  // until we've seen MIN_QUESTIONS_PER_LEVEL answers there, so a
-  // small streak of bad topic luck can't close the ceiling too early
-  // (Francisco incident 2026-11-23). After MIN we switch to: keep
-  // probing up if the student is at least at the PARTIAL threshold
-  // there — anything above random chance earns another look at the
-  // next band up.
-  if (stats[up].answered < DPP_CONFIG.MIN_QUESTIONS_PER_LEVEL ||
-      stats[up].pct >= DPP_CONFIG.PARTIAL_THRESHOLD) {
+  // R3 — never probe above `current` on Q1. The old behaviour pushed
+  // `up` first (because stats[up].answered < MIN was always true at
+  // zero answers), so Q1 was always STARTING_LEVEL + 1 = B2. That
+  // one question was blowing up the rest of the placement for
+  // students who didn't know B2 yet.
+  const canProbeUp = answers.length > 0;
+
+  // R2 — forgiveness probe. Capped at MIN × 2 so a genuinely-failed
+  // ceiling eventually stays closed.
+  const forgivenessActive =
+    canProbeUp &&
+    up !== current &&
+    stats[up].answered < DPP_CONFIG.MIN_QUESTIONS_PER_LEVEL * 2 &&
+    answersSinceEstimateChange(answers) >= DPP_CONFIG.STAGNATION_WINDOW;
+
+  // R1 — primary probe up. Keep probing until we've seen MIN answers
+  // there, or while pct is above random chance on 4-MCQ
+  // (UP_PROBE_THRESHOLD 0.35). Forgiveness overrides a closed gate.
+  if (canProbeUp && (
+    stats[up].answered < DPP_CONFIG.MIN_QUESTIONS_PER_LEVEL ||
+    stats[up].pct >= DPP_CONFIG.UP_PROBE_THRESHOLD ||
+    forgivenessActive
+  )) {
     tryOrder.push(up);
   }
   // Re-probe the current level to tighten the signal.
   tryOrder.push(current);
   // Fallback: confirm the level below (catches brittle "passes").
-  tryOrder.push(down);
-  // Fallback over all remaining levels, closest to current first.
-  for (const lvl of LEVEL_SEQUENCE) {
+  if (down !== current) tryOrder.push(down);
+  // R5 — fallback over all remaining levels, closest to `current`
+  // first (so A2 is preferred over C1 when we're estimate=A1 and up/
+  // current/down are all picked over).
+  const currentIdx = LEVEL_SEQUENCE.indexOf(current);
+  const byDistance = LEVEL_SEQUENCE.slice().sort((a, b) =>
+    Math.abs(LEVEL_SEQUENCE.indexOf(a) - currentIdx) -
+    Math.abs(LEVEL_SEQUENCE.indexOf(b) - currentIdx)
+  );
+  for (const lvl of byDistance) {
     if (!tryOrder.includes(lvl)) tryOrder.push(lvl);
   }
 

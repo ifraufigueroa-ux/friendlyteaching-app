@@ -91,21 +91,35 @@ export const DPP_CONFIG = {
    *  (MASTERED + PARTIAL) for both in-session probing and final
    *  placement. */
   PASS_THRESHOLD: 0.6,
-  /** Two-threshold placement model (introduced 2026-11-25).
+  /** Two-threshold placement model (introduced 2026-11-25, re-tuned
+   *  2026-11-30 after the "everyone lands at A1" audit).
    *  - MASTERED: student clearly commands this level. The placed level
-   *    floor is the highest level with pct ≥ MASTERED.
+   *    floor is the highest level with pct ≥ MASTERED. Lowered from
+   *    0.7 → 0.65 so a strong-but-imperfect run at a band (e.g. 65% B1)
+   *    counts as the floor instead of falling through to the level
+   *    below.
    *  - PARTIAL: student shows meaningful knowledge above random chance
    *    (25% on 4-option MCQ). Used to "bridge up" — if the level above
    *    the highest mastered level is at PARTIAL, we place the student
    *    there rather than at the safe floor.
-   *
-   *  Rationale (audit 2026-11-25): placing a student at A2 when they
-   *  scored 80% in A1/A2 AND 50% in B1/B2 felt punitive because 50%
-   *  on 4-choice MCQ is 2× random chance — real partial command of
-   *  the structures, not noise. Bridge-up matches teacher intuition
-   *  and the CEFR "emerging at" rubric. */
-  MASTERED_THRESHOLD: 0.7,
+   *  - UP_PROBE: how high the next-level pct needs to be before the
+   *    engine will keep probing UP mid-test after MIN answers. Lowered
+   *    from the implicit 0.5 (PARTIAL) to 0.35 — just above random
+   *    chance on 4-MCQ — so a shaky-but-emerging up-level signal
+   *    doesn't close the ceiling permanently. Fixes the floor-lock
+   *    trap that was placing B1 learners at A1. */
+  MASTERED_THRESHOLD: 0.65,
   PARTIAL_THRESHOLD:  0.5,
+  UP_PROBE_THRESHOLD: 0.35,
+  /** "Forgiveness probe" window. If the engine's estimate has been
+   *  stuck at the same level for this many answers in a row, the picker
+   *  forces one extra probe at the level ABOVE regardless of UP_PROBE.
+   *  Catches the case where the student has a bad streak at their
+   *  ceiling early (micro-topics they don't know) but learns during the
+   *  test — gives them a real chance to show the skipped grade later.
+   *  Capped by stats[up].answered < MIN_QUESTIONS_PER_LEVEL * 2 so the
+   *  engine stops churning after a genuinely-failed ceiling. */
+  STAGNATION_WINDOW: 8,
   /** Questions per level considered meaningful when measuring pass. */
   // Raised from 3 to 5 (audit incident 2026-11-23 · Francisco).
   // Three attempts at a level was too tight — a student who failed 2
