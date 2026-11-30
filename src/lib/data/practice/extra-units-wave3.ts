@@ -21,16 +21,25 @@ export const EXTRA_UNITS_WAVE_3: PracticeUnit[] = [
     icon: '🎤',
     quickLesson: {
       summary: 'This unit is special: the app listens to you. Press LISTEN to hear the model, RECORD to say it yourself, and the system compares word-by-word.',
+      summaryEs: 'Esta unidad es especial: la app te escucha. Toca LISTEN para oír el modelo, RECORD para grabarte y el sistema compara palabra por palabra.',
       sections: [
         {
           heading: 'How it works',
+          headingEs: 'Cómo funciona',
           body: 'Listen to a native model, then record your own voice. The app transcribes what you said and tells you which words matched.',
+          bodyEs: 'Escucha a un nativo, luego graba tu propia voz. La app transcribe lo que dijiste y te muestra qué palabras coincidieron.',
           examples: [
             'Correct words → green.',
             'Missed words → red, underlined.',
             'Score above 75% = pass.',
           ],
+          examplesEs: [
+            'Palabras correctas → verde.',
+            'Palabras falladas → rojo, subrayado.',
+            'Puntaje sobre 75% = aprobado.',
+          ],
           tip: 'Speak slowly and clearly the first time. You can retry as many times as you want.',
+          tipEs: 'Habla lento y claro la primera vez. Puedes reintentar las veces que quieras.',
         },
       ],
     },
@@ -59,11 +68,15 @@ export const EXTRA_UNITS_WAVE_3: PracticeUnit[] = [
     icon: '🎙️',
     quickLesson: {
       summary: 'Short daily-use sentences with natural stress and connected speech. Record yourself and the app grades per word.',
+      summaryEs: 'Frases cortas de uso diario con acento natural y habla conectada. Grábate y la app te califica palabra por palabra.',
       sections: [
         {
           heading: 'Natural rhythm',
+          headingEs: 'Ritmo natural',
           body: 'English has strong and weak syllables. Hit the content words (nouns, main verbs, adjectives) harder than the function words (do, have, to, a).',
+          bodyEs: 'El inglés tiene sílabas fuertes y débiles. Marca más fuerte las palabras de contenido (sustantivos, verbos principales, adjetivos) que las palabras funcionales (do, have, to, a).',
           tip: 'Imitate the model\'s rhythm, not just the words.',
+          tipEs: 'Imita el ritmo del modelo, no solo las palabras.',
         },
       ],
     },
@@ -92,16 +105,25 @@ export const EXTRA_UNITS_WAVE_3: PracticeUnit[] = [
     icon: '🔗',
     quickLesson: {
       summary: 'Natives rarely pause between words. Learn to link consonant-to-vowel ("an_apple") and squeeze auxiliary verbs into contractions.',
+      summaryEs: 'Los nativos casi no pausan entre palabras. Aprende a unir consonante con vocal ("an_apple") y a comprimir los auxiliares en contracciones.',
       sections: [
         {
           heading: 'Linking',
+          headingEs: 'Enlace (linking)',
           body: 'When a word ends in a consonant and the next starts with a vowel, join them: "an apple" → "an_apple". Don\'t stop between.',
+          bodyEs: 'Cuando una palabra termina en consonante y la siguiente empieza con vocal, júntalas: "an apple" → "an_apple". No pauses entre ellas.',
           examples: [
             'an **apple** → "a-napple"',
             'look **up** → "loo-kup"',
             'come **in** → "co-min"',
           ],
+          examplesEs: [
+            'an **apple** (una manzana) → "a-napple"',
+            'look **up** (mira arriba) → "loo-kup"',
+            'come **in** (entra) → "co-min"',
+          ],
           tip: 'Spanish does the same thing ("tengo un hermano" → "tenguon-ermano"). Transfer the habit.',
+          tipEs: 'En español haces lo mismo ("tengo un hermano" → "tenguon-ermano"). Transfiere el hábito.',
         },
       ],
     },

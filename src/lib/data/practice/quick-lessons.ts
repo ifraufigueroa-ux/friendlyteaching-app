@@ -31,35 +31,60 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a0-greetings': {
     summary: 'Hello, goodbye, "What is your name?" and "Nice to meet you" — the basic opening moves of every English conversation.',
+    summaryEs: 'Hello, goodbye, "What is your name?" y "Nice to meet you" — los movimientos básicos para abrir cualquier conversación en inglés.',
     sections: [
       {
         heading: 'Hellos and goodbyes',
+        headingEs: 'Saludos y despedidas',
         body: 'Use "Hello" or "Hi" when you meet someone. Use "Goodbye" or "Bye" when you leave. Time-of-day greetings are "Good morning", "Good afternoon", "Good evening".',
+        bodyEs: 'Usa "Hello" o "Hi" cuando encuentras a alguien. Usa "Goodbye" o "Bye" cuando te vas. Según la hora del día: "Good morning", "Good afternoon", "Good evening".',
         examples: [
           '**Hello**! How are you?',
           '**Good morning**, Mr. Lopez.',
           '**Bye**! See you tomorrow.',
         ],
+        examplesEs: [
+          '**Hello**! How are you? (¡Hola! ¿Cómo estás?)',
+          '**Good morning**, Mr. Lopez. (Buenos días, señor Lopez.)',
+          '**Bye**! See you tomorrow. (¡Chao! Nos vemos mañana.)',
+        ],
       },
       {
         heading: 'Introducing yourself',
+        headingEs: 'Presentarte',
         body: 'Give your name with "My name is …" or "I am …". Ask for a name with "What is your name?". Say where you are from with "I am from …". Reply to a new introduction with "Nice to meet you".',
+        bodyEs: 'Da tu nombre con "My name is …" o "I am …". Pregunta el nombre con "What is your name?". Di de dónde eres con "I am from …". Responde a una presentación con "Nice to meet you".',
         examples: [
           '**My name is** Anna.',
           '**I am from** Chile.',
           '**What is your name?** → My name is Pedro.',
           '**Nice to meet you** too.',
         ],
+        examplesEs: [
+          '**My name is** Anna. (Me llamo Anna.)',
+          '**I am from** Chile. (Soy de Chile.)',
+          '**What is your name?** (¿Cuál es tu nombre?) → My name is Pedro.',
+          '**Nice to meet you** too. (Mucho gusto también.)',
+        ],
         tip: '"Nice to meet you" is only used the FIRST time you meet someone. After that, use "Nice to see you again".',
+        tipEs: '"Nice to meet you" se usa SOLO la primera vez que conoces a alguien. Después, usa "Nice to see you again".',
       },
       {
         heading: '"How are you?" and polite words',
+        headingEs: '"How are you?" y palabras de cortesía',
         body: 'The standard small-talk exchange: ask "How are you?" and reply with "I\'m fine, thanks" or "I\'m good, and you?". For politeness, learn "please", "thank you", "sorry".',
+        bodyEs: 'El intercambio estándar: pregunta "How are you?" y responde "I\'m fine, thanks" o "I\'m good, and you?". Para la cortesía, aprende "please", "thank you", "sorry".',
         examples: [
           '**How are you?** → **I\'m fine, thanks.**',
           'The teacher helps you → "**Thank you!**"',
           'You bump into someone → "**Sorry!**"',
           'You ask for something → "Can I have water, **please**?"',
+        ],
+        examplesEs: [
+          '**How are you?** → **I\'m fine, thanks.** (¿Cómo estás? → Bien, gracias.)',
+          'La profesora te ayuda → "**Thank you!**" (¡Gracias!)',
+          'Chocas con alguien → "**Sorry!**" (¡Perdón!)',
+          'Pides algo → "Can I have water, **please**?" (¿Me da agua, por favor?)',
         ],
       },
     ],
@@ -67,33 +92,56 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a0-numbers': {
     summary: 'Numbers 1–20 — reading them, writing them, and using them to say how old you are or how many you have.',
+    summaryEs: 'Los números del 1 al 20 — cómo leerlos, escribirlos y usarlos para decir tu edad o cuántos tienes de algo.',
     sections: [
       {
         heading: 'Numbers 1 to 12',
+        headingEs: 'Números del 1 al 12',
         body: 'The first twelve numbers have their own name. Memorise them as a block — they do not follow a pattern.',
+        bodyEs: 'Los primeros doce números tienen su propio nombre. Memorízalos como un bloque — no siguen un patrón.',
         examples: [
           'one, two, three, four, five',
           'six, seven, eight, nine, ten',
           'eleven, twelve',
         ],
+        examplesEs: [
+          'one (1), two (2), three (3), four (4), five (5)',
+          'six (6), seven (7), eight (8), nine (9), ten (10)',
+          'eleven (11), twelve (12)',
+        ],
       },
       {
         heading: 'Numbers 13 to 20 — the "-teen" family',
+        headingEs: 'Números del 13 al 20 — la familia "-teen"',
         body: 'From 13 to 19 we take the small number and add "-teen". Stress is on the "-teen" ending. 20 ("twenty") drops the "-teen" and has a different ending.',
+        bodyEs: 'Del 13 al 19 tomamos el número pequeño y agregamos "-teen". El acento va en "-teen". El 20 ("twenty") deja "-teen" y tiene otra terminación.',
         examples: [
           '**thir**teen, **four**teen, **fif**teen',
           '**six**teen, **seven**teen',
           '**eigh**teen, **nine**teen, **twen**ty',
         ],
+        examplesEs: [
+          '**thir**teen (13), **four**teen (14), **fif**teen (15)',
+          '**six**teen (16), **seven**teen (17)',
+          '**eigh**teen (18), **nine**teen (19), **twen**ty (20)',
+        ],
         tip: 'Watch the spelling: thirteen, fifteen and eighteen are the irregular ones. Also careful: fifteen (15) and fifty (50) sound similar — the stress is different.',
+        tipEs: 'Ojo con la ortografía: thirteen, fifteen y eighteen son los irregulares. También cuidado: fifteen (15) y fifty (50) suenan parecido — el acento es diferente.',
       },
       {
         heading: 'Using numbers in sentences',
+        headingEs: 'Usar números en oraciones',
         body: 'Age takes "to be": "I am 15" (not "I have 15"). For "how many" questions answer with the number alone.',
+        bodyEs: 'La edad usa "to be": "I am 15" (no "I have 15"). Para preguntas con "how many" responde con el número solo.',
         examples: [
           '**How old are you?** → **I am 15.** (= I\'m fifteen.)',
           'I have **two** sisters.',
           'My address is number **seven**.',
+        ],
+        examplesEs: [
+          '**How old are you?** → **I am 15.** (¿Qué edad tienes? → Tengo 15.)',
+          'I have **two** sisters. (Tengo dos hermanas.)',
+          'My address is number **seven**. (Mi dirección es número siete.)',
         ],
       },
     ],
@@ -101,32 +149,54 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a0-colors': {
     summary: 'Basic colors and how to say "what color is it?" — plus the standard color adjective order (color goes before the noun).',
+    summaryEs: 'Los colores básicos y cómo preguntar "what color is it?" — más el orden estándar del adjetivo de color (el color va antes del sustantivo).',
     sections: [
       {
         heading: 'Core colors',
+        headingEs: 'Colores básicos',
         body: 'Colors are adjectives. They do not change for singular / plural.',
+        bodyEs: 'Los colores son adjetivos. No cambian para singular / plural.',
         examples: [
           'red, blue, green, yellow',
           'black, white, grey, brown',
           'orange, pink, purple',
         ],
+        examplesEs: [
+          'red (rojo), blue (azul), green (verde), yellow (amarillo)',
+          'black (negro), white (blanco), grey (gris), brown (marrón)',
+          'orange (naranja), pink (rosado), purple (morado)',
+        ],
       },
       {
         heading: 'Color + noun order',
+        headingEs: 'Orden color + sustantivo',
         body: 'In English the color goes BEFORE the noun, never after. Say "a red car", NOT "a car red".',
+        bodyEs: 'En inglés el color va ANTES del sustantivo, nunca después. Di "a red car" (un auto rojo), NO "a car red".',
         examples: [
           'A **red** car.',
           'Two **blue** books.',
           'My **green** t-shirt.',
         ],
+        examplesEs: [
+          'A **red** car. (Un auto rojo.)',
+          'Two **blue** books. (Dos libros azules.)',
+          'My **green** t-shirt. (Mi polera verde.)',
+        ],
         tip: 'Asking the color? "What color is it?" — notice there is no "the" before "color" in this question.',
+        tipEs: '¿Preguntas el color? "What color is it?" — fíjate que no va "the" antes de "color" en esta pregunta.',
       },
       {
         heading: 'Primary vs. secondary colors',
+        headingEs: 'Colores primarios vs secundarios',
         body: 'The three primary colors are **red, blue, yellow**. Every other color (green, orange, purple…) is made by mixing primaries.',
+        bodyEs: 'Los tres colores primarios son **red, blue, yellow** (rojo, azul, amarillo). Cualquier otro color (verde, naranja, morado…) se forma mezclando primarios.',
         examples: [
           'primary: **red**, **blue**, **yellow**',
           'secondary: **green** (blue + yellow), **orange** (red + yellow), **purple** (red + blue)',
+        ],
+        examplesEs: [
+          'primarios: **red** (rojo), **blue** (azul), **yellow** (amarillo)',
+          'secundarios: **green** (azul + amarillo), **orange** (rojo + amarillo), **purple** (rojo + azul)',
         ],
       },
     ],
@@ -136,34 +206,58 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a1-verb-to-be': {
     summary: 'The verb "to be" in the present — the single most important verb to master before everything else.',
+    summaryEs: 'El verbo "to be" en presente — el verbo más importante a dominar antes que cualquier otro.',
     sections: [
       {
         heading: 'Positive forms',
+        headingEs: 'Formas positivas',
         body: 'The verb "to be" has three forms in the present: am (I), is (he/she/it), are (you/we/they). Use contractions in speech.',
+        bodyEs: 'El verbo "to be" tiene tres formas en presente: am (I), is (he/she/it), are (you/we/they). Usa contracciones al hablar.',
         examples: [
           'I **am** a student. → I **\'m** a student.',
           'She **is** happy. → She **\'s** happy.',
           'They **are** from Spain. → They **\'re** from Spain.',
         ],
+        examplesEs: [
+          'I **am** a student. → I **\'m** a student. (Soy estudiante.)',
+          'She **is** happy. → She **\'s** happy. (Ella está feliz.)',
+          'They **are** from Spain. → They **\'re** from Spain. (Son de España.)',
+        ],
       },
       {
         heading: 'Negatives and questions',
+        headingEs: 'Negativos y preguntas',
         body: 'To make a negative, add "not" after the verb. To make a question, put the verb BEFORE the subject.',
+        bodyEs: 'Para el negativo, agrega "not" después del verbo. Para la pregunta, pon el verbo ANTES del sujeto.',
         examples: [
           'I **am not** tired. → I **\'m not** tired.',
           'She **is not** here. → She **isn\'t** here.',
           '**Are** you ready?',
           '**Is** she your teacher?',
         ],
+        examplesEs: [
+          'I **am not** tired. → I **\'m not** tired. (No estoy cansado.)',
+          'She **is not** here. → She **isn\'t** here. (Ella no está aquí.)',
+          '**Are** you ready? (¿Estás listo?)',
+          '**Is** she your teacher? (¿Es ella tu profesora?)',
+        ],
         tip: 'Spanish speakers often skip "to be" — "I tired" instead of "I am tired". Always keep the verb in English.',
+        tipEs: 'Los hispanohablantes muchas veces saltan el "to be" — "I tired" en vez de "I am tired". Nunca omitas el verbo en inglés.',
       },
       {
         heading: 'Short answers',
+        headingEs: 'Respuestas cortas',
         body: 'Don\'t say just "Yes" or "No". Repeat the verb: "Yes, I am" / "No, she isn\'t". The verb stays in its FULL form in a positive short answer (not "Yes, she\'s").',
+        bodyEs: 'No respondas solo "Yes" o "No". Repite el verbo: "Yes, I am" / "No, she isn\'t". El verbo queda en su forma COMPLETA en una respuesta positiva (no "Yes, she\'s").',
         examples: [
           '"Is she your teacher?" → **Yes, she is.** / **No, she isn\'t.**',
           '"Are you from Mexico?" → **Yes, I am.** / **No, I\'m not.**',
           '"Are they ready?" → **Yes, they are.** / **No, they aren\'t.**',
+        ],
+        examplesEs: [
+          '"Is she your teacher?" → **Yes, she is.** / **No, she isn\'t.** (¿Es tu profesora? → Sí / No.)',
+          '"Are you from Mexico?" → **Yes, I am.** / **No, I\'m not.** (¿Eres de México? → Sí / No.)',
+          '"Are they ready?" → **Yes, they are.** / **No, they aren\'t.** (¿Están listos? → Sí / No.)',
         ],
       },
     ],
@@ -171,76 +265,129 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a1-family': {
     summary: 'Every family word the drill asks about — close family, extended family, in-laws, grandchildren — plus the possessives that go with them.',
+    summaryEs: 'Todas las palabras de familia que pide la práctica — familia cercana, extendida, políticos, nietos — más los posesivos que las acompañan.',
     sections: [
       {
         heading: 'Close family — parents, siblings, kids, spouse',
+        headingEs: 'Familia cercana — padres, hermanos, hijos, pareja',
         body: 'These are the words the drill opens with. Learn them as pairs.',
+        bodyEs: 'Estas son las palabras con que abre la práctica. Apréndelas en pares.',
         examples: [
           '**mother** (mamá) / **father** (papá) → together: **parents**',
           '**sister** (hermana) / **brother** (hermano) → together: **siblings**',
           '**daughter** (hija) / **son** (hijo)',
           '**husband** (esposo) / **wife** (esposa)',
         ],
+        examplesEs: [
+          '**mother** (mamá) / **father** (papá) → juntos: **parents** (padres)',
+          '**sister** (hermana) / **brother** (hermano) → juntos: **siblings** (hermanos)',
+          '**daughter** (hija) / **son** (hijo)',
+          '**husband** (esposo) / **wife** (esposa)',
+        ],
       },
       {
         heading: 'Grandparents, aunts, uncles, cousins',
+        headingEs: 'Abuelos, tíos, primos',
         body: 'One step further out in the family tree. Note "cousin" is gender-neutral in English (same word for male and female).',
+        bodyEs: 'Un paso más afuera en el árbol familiar. Ojo: "cousin" es neutro en inglés (misma palabra para hombre y mujer).',
         examples: [
           '**grandmother** (abuela) / **grandfather** (abuelo) → together: **grandparents**',
           '**aunt** (tía) / **uncle** (tío)',
           '**cousin** (primo/prima) — same word for male and female',
         ],
+        examplesEs: [
+          '**grandmother** (abuela) / **grandfather** (abuelo) → juntos: **grandparents** (abuelos)',
+          '**aunt** (tía) / **uncle** (tío)',
+          '**cousin** (primo/prima) — misma palabra para ambos géneros',
+        ],
       },
       {
         heading: 'Nephews and nieces (your siblings\' kids)',
+        headingEs: 'Sobrinos y sobrinas (los hijos de tus hermanos)',
         body: 'Your brother\'s or sister\'s children are your nephew (boy) or niece (girl).',
+        bodyEs: 'Los hijos de tu hermano o hermana son tu nephew (hombre) o niece (mujer).',
         examples: [
           '**nephew** (sobrino) = your brother/sister\'s son',
           '**niece** (sobrina) = your brother/sister\'s daughter',
         ],
+        examplesEs: [
+          '**nephew** (sobrino) = el hijo de tu hermano/a',
+          '**niece** (sobrina) = la hija de tu hermano/a',
+        ],
       },
       {
         heading: 'Possessives: my, your, his, her, our, their',
+        headingEs: 'Posesivos: my, your, his, her, our, their',
         body: 'Possessives go BEFORE the noun, and do NOT change for singular/plural. "My brother" and "my sisters" both use "my".',
+        bodyEs: 'Los posesivos van ANTES del sustantivo y NO cambian para singular/plural. "My brother" y "my sisters" usan "my".',
         examples: [
           '**My** mother is a teacher.',
           '**His** sister is 10.',
           '**Their** parents live in Lima.',
         ],
+        examplesEs: [
+          '**My** mother is a teacher. (Mi mamá es profesora.)',
+          '**His** sister is 10. (Su hermana [de él] tiene 10.)',
+          '**Their** parents live in Lima. (Sus padres [de ellos] viven en Lima.)',
+        ],
         tip: 'His vs. her depends on the OWNER, not the thing owned. "John and his sister" (owner = John) vs. "Mary and her brother" (owner = Mary).',
+        tipEs: 'His vs. her depende de QUIÉN POSEE, no de lo poseído. "John and his sister" (dueño = John) vs. "Mary and her brother" (dueña = Mary).',
       },
     ],
   },
 
   'a1-have-got': {
     summary: 'Using "have got" to talk about possession, family, and features — the everyday British alternative to "have".',
+    summaryEs: 'Usar "have got" para hablar de posesión, familia y características — la alternativa cotidiana británica a "have".',
     sections: [
       {
         heading: 'Have got vs. have',
+        headingEs: 'Have got vs. have',
         body: '"I have got a car" and "I have a car" mean the same thing. "Have got" is a bit more informal; "have" is more common in US English.',
+        bodyEs: '"I have got a car" y "I have a car" significan lo mismo. "Have got" es un poco más informal; "have" es más común en inglés de EE.UU.',
         examples: [
           'I **have got** two sisters. = I **have** two sisters.',
           'She **has got** blue eyes.',
           'We **have got** a big dog.',
         ],
+        examplesEs: [
+          'I **have got** two sisters. = I **have** two sisters. (Tengo dos hermanas.)',
+          'She **has got** blue eyes. (Ella tiene ojos azules.)',
+          'We **have got** a big dog. (Tenemos un perro grande.)',
+        ],
       },
       {
         heading: 'Negatives and questions',
+        headingEs: 'Negativos y preguntas',
         body: 'With "have got" the auxiliary is "have / has". Negatives: "haven\'t got / hasn\'t got". Questions: "Have you got…?".',
+        bodyEs: 'Con "have got" el auxiliar es "have / has". Negativos: "haven\'t got / hasn\'t got". Preguntas: "Have you got…?".',
         examples: [
           'I **haven\'t got** a phone.',
           'She **hasn\'t got** a car.',
           '**Have you got** a minute?',
         ],
+        examplesEs: [
+          'I **haven\'t got** a phone. (No tengo teléfono.)',
+          'She **hasn\'t got** a car. (Ella no tiene auto.)',
+          '**Have you got** a minute? (¿Tienes un minuto?)',
+        ],
         tip: 'In US English the question is "Do you have a minute?" — same meaning.',
+        tipEs: 'En inglés de EE.UU. la pregunta es "Do you have a minute?" — mismo significado.',
       },
       {
         heading: 'Short answers with "have got"',
+        headingEs: 'Respuestas cortas con "have got"',
         body: 'Short answers reuse ONLY "have / has", NOT "do / does". Never "Yes, I do got" or "Yes, she does".',
+        bodyEs: 'Las respuestas cortas reusan SOLO "have / has", NO "do / does". Nunca "Yes, I do got" ni "Yes, she does".',
         examples: [
           '"**Have** you got a pen?" → **Yes, I have.** / **No, I haven\'t.**',
           '"**Has** she got a dog?" → **Yes, she has.** / **No, she hasn\'t.**',
           '"**Have** they got kids?" → **Yes, they have.** / **No, they haven\'t.**',
+        ],
+        examplesEs: [
+          '"**Have** you got a pen?" → **Yes, I have.** / **No, I haven\'t.** (¿Tienes lápiz? → Sí / No.)',
+          '"**Has** she got a dog?" → **Yes, she has.** / **No, she hasn\'t.** (¿Tiene ella perro? → Sí / No.)',
+          '"**Have** they got kids?" → **Yes, they have.** / **No, they haven\'t.** (¿Tienen hijos? → Sí / No.)',
         ],
       },
     ],
@@ -250,34 +397,58 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a2-present-simple': {
     summary: 'Present simple for habits and facts — plus the famous "-s" for he / she / it in the third person.',
+    summaryEs: 'Present simple para hábitos y hechos — más la famosa "-s" para he / she / it en la tercera persona.',
     sections: [
       {
         heading: 'When to use it',
+        headingEs: 'Cuándo usarlo',
         body: 'Use present simple for things that are always true, routines, and permanent states. Not for things happening right now (that is present continuous).',
+        bodyEs: 'Usa present simple para cosas siempre ciertas, rutinas y estados permanentes. No para cosas que pasan ahora mismo (eso es present continuous).',
         examples: [
           'I **work** in a bank.',
           'She **lives** in Mendoza.',
           'Water **boils** at 100 degrees.',
         ],
+        examplesEs: [
+          'I **work** in a bank. (Trabajo en un banco.)',
+          'She **lives** in Mendoza. (Ella vive en Mendoza.)',
+          'Water **boils** at 100 degrees. (El agua hierve a 100 grados.)',
+        ],
       },
       {
         heading: 'Third person "-s"',
+        headingEs: 'La "-s" de tercera persona',
         body: 'For he / she / it, add "-s" (or "-es" after -s, -sh, -ch, -x, -o). Verbs ending in consonant + "y" turn the y into "ies".',
+        bodyEs: 'Para he / she / it, agrega "-s" (o "-es" después de -s, -sh, -ch, -x, -o). Los verbos que terminan en consonante + "y" cambian la y por "ies".',
         examples: [
           'he **works**, she **studies**, it **goes**',
           'My dad **watches** TV every night.',
           'She **tries** to call me every Sunday.',
         ],
+        examplesEs: [
+          'he **works**, she **studies**, it **goes**',
+          'My dad **watches** TV every night. (Mi papá ve TV todas las noches.)',
+          'She **tries** to call me every Sunday. (Ella trata de llamarme cada domingo.)',
+        ],
         tip: 'Negatives and questions use "do / does" — and the main verb LOSES the -s: "She **doesn\'t work** here", NOT "doesn\'t works".',
+        tipEs: 'Los negativos y preguntas usan "do / does" — y el verbo principal PIERDE la -s: "She **doesn\'t work** here", NO "doesn\'t works".',
       },
       {
         heading: 'Questions — yes/no and WH-',
+        headingEs: 'Preguntas — sí/no y WH-',
         body: 'Yes/no questions: do/does + subject + base verb. WH-questions: WH-word + do/does + subject + base verb. The main verb has NO -s because "does" already carries it.',
+        bodyEs: 'Preguntas sí/no: do/does + sujeto + verbo base. Preguntas WH-: palabra WH- + do/does + sujeto + verbo base. El verbo principal NO lleva -s porque "does" ya la carga.',
         examples: [
           '**Does** he **work** on Saturdays? → Yes, he does. / No, he doesn\'t.',
           '**What time do** you **wake up**? (not "do you wake up" — base form after does/do)',
           '**Where does** she **live**?',
           '**Why do** they **always complain**?',
+        ],
+        examplesEs: [
+          '**Does** he **work** on Saturdays? → Yes, he does. / No, he doesn\'t. (¿Trabaja los sábados? → Sí / No.)',
+          '**What time do** you **wake up**? (¿A qué hora te levantas?) (no "do you wake up" — base después de does/do)',
+          '**Where does** she **live**? (¿Dónde vive ella?)',
+          '**Why do** they **always complain**? (¿Por qué siempre se quejan?)',
         ],
       },
     ],
@@ -285,45 +456,78 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a2-daily-routines': {
     summary: 'Two things at once: adverbs of frequency for routines, and the minimal pairs (ship/sheep, lives/leaves, man/men) your ear has to separate when listening.',
+    summaryEs: 'Dos cosas a la vez: adverbios de frecuencia para rutinas, y los pares mínimos (ship/sheep, lives/leaves, man/men) que tu oído debe separar al escuchar.',
     sections: [
       {
         heading: 'Frequency adverb position',
+        headingEs: 'Posición del adverbio de frecuencia',
         body: 'Frequency adverbs go BEFORE a main verb, but AFTER the verb "to be".',
+        bodyEs: 'Los adverbios de frecuencia van ANTES del verbo principal, pero DESPUÉS del verbo "to be".',
         examples: [
           'I **always** have coffee in the morning.',
           'She is **usually** late.',
           'We **sometimes** go to the beach.',
         ],
+        examplesEs: [
+          'I **always** have coffee in the morning. (Siempre tomo café en la mañana.)',
+          'She is **usually** late. (Ella usualmente llega tarde.)',
+          'We **sometimes** go to the beach. (A veces vamos a la playa.)',
+        ],
       },
       {
         heading: 'The frequency scale',
+        headingEs: 'La escala de frecuencia',
         body: 'Rough percentages: always ≈100%, usually ≈90%, often ≈70%, sometimes ≈50%, rarely ≈10%, never ≈0%.',
+        bodyEs: 'Porcentajes aproximados: always ≈100%, usually ≈90%, often ≈70%, sometimes ≈50%, rarely ≈10%, never ≈0%.',
         examples: [
           'I **always** brush my teeth before bed.',
           'I **rarely** eat fast food.',
           'I **never** drink coffee at night.',
         ],
+        examplesEs: [
+          'I **always** brush my teeth before bed. (Siempre me cepillo los dientes antes de dormir.)',
+          'I **rarely** eat fast food. (Rara vez como comida rápida.)',
+          'I **never** drink coffee at night. (Nunca tomo café en la noche.)',
+        ],
         tip: 'Expressions like "every day", "twice a week", "on Mondays" go at the START or END of the sentence, not in the middle.',
+        tipEs: 'Expresiones como "every day", "twice a week", "on Mondays" van al INICIO o FINAL de la oración, no en el medio.',
       },
       {
         heading: 'Minimal pairs — the Spanish-speaker traps',
+        headingEs: 'Pares mínimos — las trampas para hispanohablantes',
         body: 'Spanish has one "i" sound. English has two: short /ɪ/ (relaxed, mouth slightly open) and long /iː/ (tense, smile wide). Confusing them changes the word.',
+        bodyEs: 'El español tiene un solo sonido "i". El inglés tiene dos: /ɪ/ corta (relajada, boca algo abierta) y /iː/ larga (tensa, sonrisa amplia). Confundirlas cambia la palabra.',
         examples: [
           '**ship** /ɪ/ (boat) vs. **sheep** /iː/ (animal)',
           '**lives** /ɪ/ (he lives here) vs. **leaves** /iː/ (autumn leaves)',
           '**fit** /ɪ/ vs. **feet** /iː/, **sit** /ɪ/ vs. **seat** /iː/',
           '**man** /æ/ (singular) vs. **men** /e/ (plural) — short vowel, but different mouth shape.',
         ],
+        examplesEs: [
+          '**ship** /ɪ/ (barco) vs. **sheep** /iː/ (oveja)',
+          '**lives** /ɪ/ (él vive aquí) vs. **leaves** /iː/ (hojas de otoño)',
+          '**fit** /ɪ/ vs. **feet** /iː/, **sit** /ɪ/ vs. **seat** /iː/',
+          '**man** /æ/ (singular) vs. **men** /e/ (plural) — vocal corta pero con otra forma de boca.',
+        ],
         tip: 'Long /iː/ = push the corners of your mouth OUT, as if smiling for a photo. Short /ɪ/ = relaxed, neutral.',
+        tipEs: '/iː/ larga = empuja las comisuras HACIA FUERA, como si sonrieras para una foto. /ɪ/ corta = relajada, neutra.',
       },
       {
         heading: 'Routine vocabulary you\'ll hear',
+        headingEs: 'Vocabulario de rutina que vas a escuchar',
         body: 'Useful chunks that appear in the listening tasks.',
+        bodyEs: 'Frases útiles que aparecen en las tareas de listening.',
         examples: [
           '**wake up** at seven fifteen',
           'have **toast and coffee** for breakfast',
           '**go to work / to the gym / to school**',
           'The man is **waiting outside**.',
+        ],
+        examplesEs: [
+          '**wake up** at seven fifteen (despertar a las siete quince)',
+          'have **toast and coffee** for breakfast (tostada y café en el desayuno)',
+          '**go to work / to the gym / to school** (ir al trabajo / al gimnasio / a la escuela)',
+          'The man is **waiting outside**. (El hombre está esperando afuera.)',
         ],
       },
     ],
@@ -331,19 +535,29 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
 
   'a2-past-simple': {
     summary: 'Past simple for finished actions — regular "-ed" verbs plus the ten irregulars this drill tests. Learn them here so no past form takes you by surprise in the practice.',
+    summaryEs: 'Past simple para acciones terminadas — verbos regulares con "-ed" más los diez irregulares que mide esta práctica. Apréndelos aquí para que ninguna forma pasada te pille desprevenido.',
     sections: [
       {
         heading: 'Regular verbs — just add "-ed"',
+        headingEs: 'Verbos regulares — solo agrega "-ed"',
         body: 'Most verbs add "-ed" for the past. "Arrive" is the regular verb this drill tests: he arrived at eight thirty.',
+        bodyEs: 'La mayoría de los verbos agrega "-ed" para el pasado. "Arrive" es el verbo regular que mide la práctica: he arrived at eight thirty.',
         examples: [
           'work → **worked**, play → **played**, study → **studied**',
           'arrive → **arrived**, finish → **finished**, start → **started**',
         ],
+        examplesEs: [
+          'work → **worked**, play → **played**, study → **studied** (trabajar / jugar / estudiar)',
+          'arrive → **arrived**, finish → **finished**, start → **started** (llegar / terminar / empezar)',
+        ],
         tip: 'Final -y after a consonant turns to -ied: study → studied, try → tried.',
+        tipEs: 'La -y final después de consonante cambia a -ied: study → studied, try → tried.',
       },
       {
         heading: 'The 10 irregulars in this drill',
+        headingEs: 'Los 10 irregulares de esta práctica',
         body: 'Read these once before you start. Every past-form exercise below tests one of these — no surprises.',
+        bodyEs: 'Léelos una vez antes de empezar. Cada ejercicio de forma pasada más abajo mide uno de estos — sin sorpresas.',
         examples: [
           'go → **went** ("I went to the gym yesterday.")',
           'eat → **ate** ("She ate pizza for dinner.")',
@@ -356,17 +570,38 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
           'have → **had** ("We had a good weekend.")',
           'be → **was / were** ("I was tired, they were happy.")',
         ],
+        examplesEs: [
+          'go → **went** (ir → fue): "I went to the gym yesterday."',
+          'eat → **ate** (comer → comió): "She ate pizza for dinner."',
+          'see → **saw** (ver → vio): "We saw a great movie."',
+          'take → **took** (tomar → tomó): "He took the bus."',
+          'buy → **bought** (comprar → compró): "I bought a new phone."',
+          'drive → **drove** (manejar → manejó): "She drove to work."',
+          'write → **wrote** (escribir → escribió): "He wrote an email."',
+          'drink → **drank** (beber → bebió): "I drank too much coffee."',
+          'have → **had** (tener → tuvo): "We had a good weekend."',
+          'be → **was / were** (ser/estar → fue/estuvo): "I was tired, they were happy."',
+        ],
         tip: 'Also appears: **did** — the past of "do", used in negatives and questions below.',
+        tipEs: 'También aparece: **did** — el pasado de "do", usado en negativos y preguntas más abajo.',
       },
       {
         heading: 'Negatives and questions use "did"',
+        headingEs: 'Negativos y preguntas usan "did"',
         body: 'For negatives and questions we use "did / didn\'t", and the main verb goes back to the base form (no -ed, no irregular past).',
+        bodyEs: 'Para negativos y preguntas usamos "did / didn\'t", y el verbo principal vuelve a la forma base (sin -ed, sin pasado irregular).',
         examples: [
           'I **didn\'t go** to the party. (not "didn\'t went")',
           '**Did** you **have** a good weekend? (not "had")',
           'What **did** he **say**?',
         ],
+        examplesEs: [
+          'I **didn\'t go** to the party. (No fui a la fiesta — no "didn\'t went")',
+          '**Did** you **have** a good weekend? (¿Tuviste un buen fin de semana? — no "had")',
+          'What **did** he **say**? (¿Qué dijo?)',
+        ],
         tip: 'Time markers signal past simple: yesterday, last week, in 2020, two days ago. If you see one, past simple is usually right.',
+        tipEs: 'Marcadores de tiempo señalan past simple: yesterday, last week, in 2020, two days ago. Si ves uno, past simple suele ser lo correcto.',
       },
     ],
   },

@@ -132,19 +132,33 @@ export interface QuickLessonSection {
   /** Short heading shown above the body. Optional — use when the lesson
    *  has multiple logical blocks. */
   heading?: string;
+  /** Spanish version of the heading. Rendered as a muted subhead under
+   *  the English one on A0–A2 units. */
+  headingEs?: string;
   /** Prose explaining the point. Plain text with line breaks; renderer
    *  splits paragraphs on blank lines. Short — 2-5 sentences is typical. */
   body:     string;
+  /** Spanish translation of the body. Rendered as a muted paragraph under
+   *  the English one. Used on A0–A2 so beginners can confirm understanding. */
+  bodyEs?:  string;
   /** Concrete example sentences. Rendered as a bullet list. */
   examples?: string[];
+  /** Spanish annotations for each example (same length as examples). If
+   *  omitted, examples render English-only. */
+  examplesEs?: string[];
   /** One-line gotcha / mnemonic / tip. Rendered as a callout. */
   tip?:      string;
+  /** Spanish version of the tip. */
+  tipEs?:   string;
 }
 
 export interface QuickLesson {
   /** One-sentence summary for the card preview + hero of the quick page. */
-  summary:  string;
-  sections: QuickLessonSection[];
+  summary:   string;
+  /** Spanish translation of the summary. Shown muted under the English
+   *  one on the quick-lesson page for A0–A2 units. */
+  summaryEs?: string;
+  sections:  QuickLessonSection[];
 }
 
 // ── Progress docs (Firestore) ─────────────────────────────────

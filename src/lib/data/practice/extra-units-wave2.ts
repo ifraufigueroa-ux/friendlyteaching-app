@@ -20,25 +20,41 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '📍',
     quickLesson: {
       summary: '"There is" for one thing (singular / uncountable); "there are" for more than one. Negative: there isn\'t / there aren\'t. Questions: Is there…? / Are there…?',
+      summaryEs: '"There is" para una cosa (singular / incontable); "there are" para más de una. Negativo: there isn\'t / there aren\'t. Preguntas: Is there…? / Are there…?',
       sections: [
         {
           heading: 'Positive + negative',
+          headingEs: 'Positivo + negativo',
           body: 'Use "there is" (there\'s) before a singular or uncountable noun. Use "there are" before plural nouns.',
+          bodyEs: 'Usa "there is" (there\'s) antes de un sustantivo singular o incontable. Usa "there are" antes de sustantivos plurales.',
           examples: [
             '**There is** a cat on the sofa.',
             '**There are** three cats on the sofa.',
             '**There\'s** some milk in the fridge.',
             '**There isn\'t** any milk.',
           ],
+          examplesEs: [
+            '**There is** a cat on the sofa. (Hay un gato en el sofá.)',
+            '**There are** three cats on the sofa. (Hay tres gatos en el sofá.)',
+            '**There\'s** some milk in the fridge. (Hay algo de leche en el refrigerador.)',
+            '**There isn\'t** any milk. (No hay leche.)',
+          ],
         },
         {
           heading: 'Questions',
+          headingEs: 'Preguntas',
           body: 'Put "is / are" first: "Is there a bank near here?" / "Are there any eggs?"',
+          bodyEs: 'Pon "is / are" primero: "Is there a bank near here?" / "Are there any eggs?"',
           examples: [
             '**Is there** a problem?',
             '**Are there** any seats left?',
           ],
+          examplesEs: [
+            '**Is there** a problem? (¿Hay un problema?)',
+            '**Are there** any seats left? (¿Quedan asientos?)',
+          ],
           tip: 'Don\'t confuse "there is" (existence) with "it is" (identification). "There is a book on the table" vs "It is a book".',
+          tipEs: 'No confundas "there is" (existencia) con "it is" (identificación). "There is a book on the table" vs "It is a book".',
         },
       ],
     },
@@ -65,10 +81,13 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '🗺️',
     quickLesson: {
       summary: 'in = inside. on = on top of a surface. under = below. in front of / behind. next to = beside. between = in the middle of two.',
+      summaryEs: 'in = dentro. on = sobre una superficie. under = debajo. in front of / behind = enfrente / detrás. next to = al lado. between = entre dos.',
       sections: [
         {
           heading: 'Core six',
+          headingEs: 'Las seis básicas',
           body: 'Picture the object and ask where it is.',
+          bodyEs: 'Imagínate el objeto y pregúntate dónde está.',
           examples: [
             'The cat is **in** the box.',
             'The book is **on** the table.',
@@ -76,6 +95,14 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
             'Anna is **next to** me.',
             'The tree is **behind** the house.',
             'The shop is **between** the bank and the café.',
+          ],
+          examplesEs: [
+            'The cat is **in** the box. (El gato está dentro de la caja.)',
+            'The book is **on** the table. (El libro está sobre la mesa.)',
+            'The ball is **under** the chair. (La pelota está debajo de la silla.)',
+            'Anna is **next to** me. (Anna está a mi lado.)',
+            'The tree is **behind** the house. (El árbol está detrás de la casa.)',
+            'The shop is **between** the bank and the café. (La tienda está entre el banco y el café.)',
           ],
         },
       ],
@@ -108,19 +135,29 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '💗',
     quickLesson: {
       summary: '"I like reading" and "I like to read" are both correct. -ing emphasises the ENJOYMENT; to + verb emphasises the HABIT or CHOICE. Hate, love, prefer behave the same.',
+      summaryEs: '"I like reading" y "I like to read" ambas son correctas. -ing enfatiza el DISFRUTE; to + verbo enfatiza el HÁBITO o ELECCIÓN. Hate, love y prefer funcionan igual.',
       sections: [
         {
           heading: 'Both work',
+          headingEs: 'Ambas funcionan',
           body: 'With like, love, hate, enjoy, prefer — most of the time both patterns are interchangeable in meaning.',
+          bodyEs: 'Con like, love, hate, enjoy, prefer — la mayoría de las veces ambos patrones son intercambiables en significado.',
           examples: [
             'I **love reading**. / I **love to read**.',
             'She **hates waiting**. / She **hates to wait**.',
           ],
+          examplesEs: [
+            'I **love reading**. / I **love to read**. (Me encanta leer.)',
+            'She **hates waiting**. / She **hates to wait**. (Ella odia esperar.)',
+          ],
         },
         {
           heading: 'Subtle nuance',
+          headingEs: 'Matiz sutil',
           body: 'Native speakers tend to use -ing when they mean "I enjoy this activity in general" and the infinitive when they mean "I choose this as a habit" or in formal contexts.',
+          bodyEs: 'Los nativos tienden a usar -ing cuando quieren decir "disfruto esta actividad en general" y el infinitivo cuando quieren decir "elijo esto como hábito" o en contextos formales.',
           tip: 'After "would like", only the infinitive works: "I would like to study more", NOT "I would like studying".',
+          tipEs: 'Después de "would like", solo funciona el infinitivo: "I would like to study more", NO "I would like studying".',
         },
       ],
     },
@@ -149,27 +186,45 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '❓',
     quickLesson: {
       summary: 'Each wh-word asks about a different piece of information. The question itself still needs a helping verb (do/does/is/are…) to form.',
+      summaryEs: 'Cada palabra wh- pregunta por un tipo de información distinto. La pregunta todavía necesita un verbo auxiliar (do/does/is/are…) para formarse.',
       sections: [
         {
           heading: 'Main ones',
+          headingEs: 'Las principales',
           body: 'What (thing / action) · Where (place) · When (time) · Who (person) · Why (reason) · Which (choice) · Whose (owner).',
+          bodyEs: 'What (qué cosa / acción) · Where (dónde) · When (cuándo) · Who (quién) · Why (por qué) · Which (cuál) · Whose (de quién).',
           examples: [
             '**What** do you want?',
             '**Where** do you live?',
             '**When** does the class start?',
             '**Who** is that girl?',
           ],
+          examplesEs: [
+            '**What** do you want? (¿Qué quieres?)',
+            '**Where** do you live? (¿Dónde vives?)',
+            '**When** does the class start? (¿Cuándo empieza la clase?)',
+            '**Who** is that girl? (¿Quién es esa chica?)',
+          ],
         },
         {
           heading: 'How + quantifier',
+          headingEs: 'How + cuantificador',
           body: 'How = in what way / to what extent. Common combinations: how much (uncountable), how many (countable), how old, how often.',
+          bodyEs: 'How = de qué manera / en qué medida. Combinaciones comunes: how much (incontable), how many (contable), how old, how often.',
           examples: [
             '**How much** sugar do you take?',
             '**How many** brothers do you have?',
             '**How old** are you?',
             '**How often** do you exercise?',
           ],
+          examplesEs: [
+            '**How much** sugar do you take? (¿Cuánta azúcar tomas?)',
+            '**How many** brothers do you have? (¿Cuántos hermanos tienes?)',
+            '**How old** are you? (¿Qué edad tienes?)',
+            '**How often** do you exercise? (¿Con qué frecuencia haces ejercicio?)',
+          ],
           tip: 'Subject vs object questions: "Who called you?" (asking for the subject → no do-support) vs "Who did you call?" (asking for the object → needs did).',
+          tipEs: 'Preguntas de sujeto vs objeto: "Who called you?" (preguntas por el sujeto → sin auxiliar do) vs "Who did you call?" (preguntas por el objeto → necesita did).',
         },
       ],
     },
@@ -196,20 +251,31 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '⏱️',
     quickLesson: {
       summary: '"at" for clock times and specific moments. "on" for days and dates. "in" for months, years, seasons, parts of the day.',
+      summaryEs: '"at" para horas de reloj y momentos específicos. "on" para días y fechas. "in" para meses, años, estaciones, partes del día.',
       sections: [
         {
           heading: 'at · on · in',
+          headingEs: 'at · on · in',
           body: 'From most precise to most general: at = point in time. on = full day. in = longer period.',
+          bodyEs: 'Del más preciso al más general: at = punto en el tiempo. on = día completo. in = período más largo.',
           examples: [
             '**at** 9 am · **at** noon · **at** midnight · **at** the weekend (UK)',
             '**on** Monday · **on** 5 July · **on** my birthday',
             '**in** 2026 · **in** July · **in** winter · **in** the morning',
           ],
+          examplesEs: [
+            '**at** 9 am · **at** noon (mediodía) · **at** midnight (medianoche) · **at** the weekend (UK)',
+            '**on** Monday · **on** 5 July · **on** my birthday (en mi cumpleaños)',
+            '**in** 2026 · **in** July · **in** winter · **in** the morning (en la mañana)',
+          ],
         },
         {
           heading: 'Fixed expressions',
+          headingEs: 'Expresiones fijas',
           body: '"at night" (not "in night"), "on weekends" (US), "at the weekend" (UK), "in the morning / afternoon / evening" but "at night".',
+          bodyEs: '"at night" (no "in night"), "on weekends" (US), "at the weekend" (UK), "in the morning / afternoon / evening" pero "at night".',
           tip: 'If you can replace the time with an exact clock reading, it\'s "at".',
+          tipEs: 'Si puedes reemplazar la hora con una lectura exacta del reloj, es "at".',
         },
       ],
     },
@@ -236,24 +302,39 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '➡️',
     quickLesson: {
       summary: '"be going to + verb" = plan already decided, OR prediction based on present evidence. Different from "will" (spontaneous decisions).',
+      summaryEs: '"be going to + verbo" = plan ya decidido, O predicción basada en evidencia presente. Diferente de "will" (decisiones espontáneas).',
       sections: [
         {
           heading: 'Planned future',
+          headingEs: 'Futuro planeado',
           body: 'I decided before speaking. "I\'m going to study tonight" = I already planned it.',
+          bodyEs: 'Lo decidí antes de hablar. "I\'m going to study tonight" = ya lo tenía planeado.',
           examples: [
             'I **\'m going to visit** my grandma on Sunday.',
             'She **\'s going to start** a new job next month.',
             'They **aren\'t going to come** to the party.',
           ],
+          examplesEs: [
+            'I **\'m going to visit** my grandma on Sunday. (Voy a visitar a mi abuela el domingo.)',
+            'She **\'s going to start** a new job next month. (Ella va a empezar un nuevo trabajo el próximo mes.)',
+            'They **aren\'t going to come** to the party. (No van a venir a la fiesta.)',
+          ],
         },
         {
           heading: 'Prediction from evidence',
+          headingEs: 'Predicción desde la evidencia',
           body: 'Something you can see / hear / feel right now tells you what will happen.',
+          bodyEs: 'Algo que puedes ver / oír / sentir ahora mismo te dice qué va a pasar.',
           examples: [
             'Look at those clouds — it **\'s going to rain**.',
             'Watch out! That glass **is going to fall**!',
           ],
+          examplesEs: [
+            'Look at those clouds — it **\'s going to rain**. (Mira esas nubes — va a llover.)',
+            'Watch out! That glass **is going to fall**! (¡Cuidado! ¡Ese vaso se va a caer!)',
+          ],
           tip: '"Will" = spontaneous decision at the moment of speaking. "Going to" = pre-planned.',
+          tipEs: '"Will" = decisión espontánea en el momento de hablar. "Going to" = ya planeado.',
         },
       ],
     },
@@ -282,23 +363,37 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '⏱',
     quickLesson: {
       summary: '"was / were + -ing" describes something IN PROGRESS at a past moment. Often paired with past simple to show interruption.',
+      summaryEs: '"was / were + -ing" describe algo EN PROGRESO en un momento del pasado. Se usa a menudo junto con past simple para mostrar una interrupción.',
       sections: [
         {
           heading: 'Background vs interruption',
+          headingEs: 'Fondo vs interrupción',
           body: 'Past continuous = the longer background action. Past simple = the shorter action that interrupts it.',
+          bodyEs: 'Past continuous = la acción de fondo más larga. Past simple = la acción corta que la interrumpe.',
           examples: [
             'I **was reading** when the phone **rang**.',
             'They **were playing** football when it **started** raining.',
             'What **were** you **doing** at 8 last night?',
           ],
+          examplesEs: [
+            'I **was reading** when the phone **rang**. (Estaba leyendo cuando sonó el teléfono.)',
+            'They **were playing** football when it **started** raining. (Jugaban fútbol cuando empezó a llover.)',
+            'What **were** you **doing** at 8 last night? (¿Qué estabas haciendo a las 8 anoche?)',
+          ],
         },
         {
           heading: 'Two parallel past actions',
+          headingEs: 'Dos acciones pasadas en paralelo',
           body: 'Use past continuous twice when two things were happening at the same time.',
+          bodyEs: 'Usa past continuous en ambas cláusulas cuando dos cosas ocurrían al mismo tiempo.',
           examples: [
             'While I **was cooking**, my sister **was setting** the table.',
           ],
+          examplesEs: [
+            'While I **was cooking**, my sister **was setting** the table. (Mientras yo cocinaba, mi hermana ponía la mesa.)',
+          ],
           tip: 'Stative verbs (know, love, believe) don\'t take continuous: "I was knowing" ✗ → "I knew".',
+          tipEs: 'Los verbos estativos (know, love, believe) no van en continuo: "I was knowing" ✗ → "I knew".',
         },
       ],
     },
@@ -325,24 +420,39 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '🤷',
     quickLesson: {
       summary: '"will" for decisions made RIGHT NOW, offers, promises, and neutral predictions. "going to" for plans already made and predictions based on EVIDENCE.',
+      summaryEs: '"will" para decisiones tomadas EN ESTE MOMENTO, ofertas, promesas y predicciones neutras. "going to" para planes ya hechos y predicciones basadas en EVIDENCIA.',
       sections: [
         {
           heading: 'will',
+          headingEs: 'will',
           body: 'Decisions you make AS you speak. Offers, promises, and future facts/predictions you have no special evidence for.',
+          bodyEs: 'Decisiones que tomas MIENTRAS hablas. Ofertas, promesas y predicciones de futuro sin evidencia especial.',
           examples: [
             'The phone is ringing. I **\'ll answer** it.',
             '**Don\'t worry**, I **\'ll help** you.',
             'She **will probably win** the match.',
           ],
+          examplesEs: [
+            'The phone is ringing. I **\'ll answer** it. (Suena el teléfono. Yo contesto.)',
+            '**Don\'t worry**, I **\'ll help** you. (Tranquilo, yo te ayudo.)',
+            'She **will probably win** the match. (Ella probablemente ganará el partido.)',
+          ],
         },
         {
           heading: 'going to',
+          headingEs: 'going to',
           body: 'Plans already decided before now, or predictions from what you can see.',
+          bodyEs: 'Planes decididos antes de este momento, o predicciones a partir de lo que puedes ver.',
           examples: [
             'We **\'re going to visit** Lima next month.',
             'Look! That boy **\'s going to fall**!',
           ],
+          examplesEs: [
+            'We **\'re going to visit** Lima next month. (Vamos a visitar Lima el próximo mes.)',
+            'Look! That boy **\'s going to fall**! (¡Mira! ¡Ese chico se va a caer!)',
+          ],
           tip: 'Both can be used for predictions, but "going to" feels more grounded in current evidence.',
+          tipEs: 'Ambos sirven para predicciones, pero "going to" se siente más anclado en evidencia actual.',
         },
       ],
     },
@@ -369,29 +479,47 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
     icon: '🌡️',
     quickLesson: {
       summary: '"too + adjective" = more than desirable. "adjective + enough" = the right amount. "enough + noun" = sufficient quantity. Both often take "to + verb" or "for someone".',
+      summaryEs: '"too + adjetivo" = más de lo deseable. "adjetivo + enough" = la cantidad justa. "enough + sustantivo" = cantidad suficiente. Ambos aceptan "to + verbo" o "for someone".',
       sections: [
         {
           heading: 'too + adj',
+          headingEs: 'too + adjetivo',
           body: 'Comes BEFORE the adjective. Negative connotation.',
+          bodyEs: 'Va ANTES del adjetivo. Tiene connotación negativa.',
           examples: [
             'This coffee is **too hot**.',
             'The music is **too loud for me**.',
             'He\'s **too tired to drive**.',
           ],
+          examplesEs: [
+            'This coffee is **too hot**. (Este café está demasiado caliente.)',
+            'The music is **too loud for me**. (La música está demasiado fuerte para mí.)',
+            'He\'s **too tired to drive**. (Está demasiado cansado para manejar.)',
+          ],
         },
         {
           heading: 'adjective + enough',
+          headingEs: 'adjetivo + enough',
           body: 'Comes AFTER the adjective. Means "sufficiently".',
+          bodyEs: 'Va DESPUÉS del adjetivo. Significa "lo suficientemente".',
           examples: [
             'Is the water **warm enough**?',
             'She\'s **old enough to vote**.',
             'He\'s not **tall enough to be** a pilot.',
           ],
+          examplesEs: [
+            'Is the water **warm enough**? (¿Está el agua lo suficientemente tibia?)',
+            'She\'s **old enough to vote**. (Tiene edad suficiente para votar.)',
+            'He\'s not **tall enough to be** a pilot. (No es lo suficientemente alto para ser piloto.)',
+          ],
         },
         {
           heading: 'enough + noun',
+          headingEs: 'enough + sustantivo',
           body: 'BEFORE a noun (any quantity). "enough money", "enough time", "enough chairs".',
+          bodyEs: 'ANTES del sustantivo (cualquier cantidad). "enough money" (suficiente dinero), "enough time" (suficiente tiempo), "enough chairs" (suficientes sillas).',
           tip: 'Common Spanish-speaker error: "I am too tired for sleep" → should be "to sleep" (infinitive).',
+          tipEs: 'Error común en hispanohablantes: "I am too tired for sleep" → debe ser "to sleep" (infinitivo).',
         },
       ],
     },

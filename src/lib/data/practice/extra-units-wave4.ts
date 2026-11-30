@@ -34,15 +34,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
     icon: '📖',
     quickLesson: {
       summary: 'Short sentences with high-frequency words. Read slowly and look for the one keyword that tells you the answer.',
+      summaryEs: 'Oraciones cortas con palabras de alta frecuencia. Lee despacio y busca la palabra clave que te da la respuesta.',
       sections: [
         {
           heading: 'Strategy',
+          headingEs: 'Estrategia',
           body: 'Read the whole sentence once. Find the subject (who/what) and the main word (verb or object). Ignore words you do not know yet — they are rarely the answer.',
+          bodyEs: 'Lee toda la oración una vez. Encuentra el sujeto (quién / qué) y la palabra principal (verbo u objeto). Ignora las palabras que aún no conoces — rara vez son la respuesta.',
           examples: [
             '«The cat is on the table.» → Where is the cat? → on the table.',
             '«I have two dogs.» → How many dogs? → two.',
           ],
+          examplesEs: [
+            '«The cat is on the table.» (El gato está sobre la mesa.) → Where is the cat? → on the table.',
+            '«I have two dogs.» (Tengo dos perros.) → How many dogs? → two.',
+          ],
           tip: 'If you understand the keyword, you understand the sentence.',
+          tipEs: 'Si entiendes la palabra clave, entiendes la oración.',
         },
       ],
     },
@@ -103,15 +111,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
     icon: '📖',
     quickLesson: {
       summary: 'Two or three sentences per text. Watch for time expressions (at 7, every day, in the evening) and verbs in the present simple.',
+      summaryEs: 'Dos o tres oraciones por texto. Fíjate en las expresiones de tiempo (at 7, every day, in the evening) y en los verbos en presente simple.',
       sections: [
         {
           heading: 'Strategy',
+          headingEs: 'Estrategia',
           body: 'Skim first for keywords: times, days, places. Then read again to get the detail. If a question asks "when" look for a number or day. If it asks "where" look for a place.',
+          bodyEs: 'Primero revisa rápido en busca de palabras clave: horas, días, lugares. Después lee de nuevo para captar el detalle. Si la pregunta es "when", busca un número o día. Si es "where", busca un lugar.',
           examples: [
             '«She has coffee at 7 a.m.» → When? → 7 a.m.',
             '«They play football on Sundays.» → When? → Sundays.',
           ],
+          examplesEs: [
+            '«She has coffee at 7 a.m.» (Ella toma café a las 7 a.m.) → When? → 7 a.m.',
+            '«They play football on Sundays.» (Juegan fútbol los domingos.) → When? → Sundays.',
+          ],
           tip: 'Match the question word (when / where / what / who) with the matching word in the text.',
+          tipEs: 'Empareja la palabra pregunta (when / where / what / who) con la palabra equivalente dentro del texto.',
         },
       ],
     },
@@ -172,15 +188,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
     icon: '📖',
     quickLesson: {
       summary: 'Everyday written English — chats, invites, short emails. Pay attention to who writes, who reads, and what the main request is.',
+      summaryEs: 'Inglés escrito cotidiano — chats, invitaciones, correos cortos. Fíjate en quién escribe, quién lee y cuál es la petición principal.',
       sections: [
         {
           heading: 'Strategy',
+          headingEs: 'Estrategia',
           body: 'Ask yourself: What does the writer want? (an answer, a favour, information, an apology). The main point is usually in the first or last sentence.',
+          bodyEs: 'Pregúntate: ¿qué quiere quien escribe? (una respuesta, un favor, información, una disculpa). El punto principal suele estar en la primera o última oración.',
           examples: [
             'Hi Sam, can you bring the laptop tomorrow? → wants Sam to bring the laptop.',
             'Sorry, I can\'t come to lunch today. → apology for not coming.',
           ],
+          examplesEs: [
+            'Hi Sam, can you bring the laptop tomorrow? → quiere que Sam lleve el laptop.',
+            'Sorry, I can\'t come to lunch today. → disculpa por no poder ir.',
+          ],
           tip: 'Greetings and sign-offs tell you how formal the message is.',
+          tipEs: 'Los saludos y las despedidas te dicen cuán formal es el mensaje.',
         },
       ],
     },

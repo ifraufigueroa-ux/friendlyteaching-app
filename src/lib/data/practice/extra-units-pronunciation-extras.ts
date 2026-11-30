@@ -23,25 +23,42 @@ export const EXTRA_UNITS_PRONUNCIATION_EXTRAS: PracticeUnit[] = [
     icon: '🔢',
     quickLesson: {
       summary: 'Numbers and letters are the first thing anyone spells out loud. Get them right and you will survive any customer-service call.',
+      summaryEs: 'Los números y las letras son lo primero que alguien deletrea en voz alta. Dominarlos te permite sobrevivir cualquier llamada de servicio al cliente.',
       sections: [
         {
           heading: 'Teen vs ty',
+          headingEs: 'Teen vs ty',
           body: 'Thir-TEEN has the stress on the SECOND syllable. THIR-ty has it on the FIRST. Students who stress both the same way get misheard constantly.',
+          bodyEs: 'Thir-TEEN lleva el acento en la SEGUNDA sílaba. THIR-ty lo lleva en la PRIMERA. Si pones el acento igual en las dos, te van a malinterpretar todo el tiempo.',
           examples: [
             'THIR-teen vs THIR-ty',
             'FIF-teen vs FIF-ty',
             'EIGH-teen vs EIGH-ty',
           ],
+          examplesEs: [
+            'THIR-teen (13) vs THIR-ty (30)',
+            'FIF-teen (15) vs FIF-ty (50)',
+            'EIGH-teen (18) vs EIGH-ty (80)',
+          ],
           tip: 'If the native asks "fifty or fifteen?", they did not mishear — you moved the stress.',
+          tipEs: 'Si un nativo te pregunta "¿fifty o fifteen?", no te escuchó mal — tú moviste el acento.',
         },
         {
           heading: 'Tricky letters',
+          headingEs: 'Letras con trampa',
           body: 'The letters E, I, A, J, G, R trip Spanish speakers because their names do not match Spanish letter names.',
+          bodyEs: 'Las letras E, I, A, J, G, R confunden a los hispanohablantes porque sus nombres no coinciden con los nombres españoles.',
           examples: [
             'E = /iː/ (not "e")',
             'I = /aɪ/ (not "i")',
             'A = /eɪ/ (not "a")',
             'J = /dʒeɪ/ (not "jota")',
+          ],
+          examplesEs: [
+            'E = /iː/ (no suena como "e" en español)',
+            'I = /aɪ/ (no suena como "i" en español)',
+            'A = /eɪ/ (no suena como "a" en español)',
+            'J = /dʒeɪ/ (no se dice "jota")',
           ],
         },
       ],
@@ -71,17 +88,27 @@ export const EXTRA_UNITS_PRONUNCIATION_EXTRAS: PracticeUnit[] = [
     icon: '❓',
     quickLesson: {
       summary: 'In English, the ending melody of a question changes its meaning. Flat intonation sounds rude or robotic.',
+      summaryEs: 'En inglés, la melodía final de una pregunta cambia su significado. Una entonación plana suena ruda o robótica.',
       sections: [
         {
           heading: 'The two patterns',
+          headingEs: 'Los dos patrones',
           body: 'Yes/No questions (do, is, can, have) → rise at the end ↗. Wh- questions (what, where, why, when, who, how) → fall at the end ↘.',
+          bodyEs: 'Preguntas de Sí/No (do, is, can, have) → suben al final ↗. Preguntas con Wh- (what, where, why, when, who, how) → bajan al final ↘.',
           examples: [
             '"Are you ready?" ↗',
             '"Where are you?" ↘',
             '"Do you speak English?" ↗',
             '"Why are you late?" ↘',
           ],
+          examplesEs: [
+            '"Are you ready?" ↗ (¿Estás listo?)',
+            '"Where are you?" ↘ (¿Dónde estás?)',
+            '"Do you speak English?" ↗ (¿Hablas inglés?)',
+            '"Why are you late?" ↘ (¿Por qué llegas tarde?)',
+          ],
           tip: 'A yes/no question with FALLING intonation sounds like a command. Avoid that.',
+          tipEs: 'Una pregunta de sí/no con entonación DESCENDENTE suena como una orden. Evita eso.',
         },
       ],
     },
@@ -110,16 +137,25 @@ export const EXTRA_UNITS_PRONUNCIATION_EXTRAS: PracticeUnit[] = [
     icon: '⏮️',
     quickLesson: {
       summary: 'Regular past verbs end in "-ed" but the "-ed" is pronounced three different ways depending on the sound before it.',
+      summaryEs: 'Los verbos regulares en pasado terminan en "-ed" pero esa "-ed" se pronuncia de tres maneras distintas según el sonido anterior.',
       sections: [
         {
           heading: 'The three rules',
+          headingEs: 'Las tres reglas',
           body: '/t/ after unvoiced sounds (p, k, f, s, sh, ch): "walked" = /wɔːkt/. /d/ after voiced sounds and vowels: "played" = /pleɪd/. /ɪd/ ONLY after /t/ or /d/: "wanted" = /ˈwɒn-tɪd/.',
+          bodyEs: '/t/ después de sonidos sordos (p, k, f, s, sh, ch): "walked" = /wɔːkt/. /d/ después de sonidos sonoros y vocales: "played" = /pleɪd/. /ɪd/ SOLO después de /t/ o /d/: "wanted" = /ˈwɒn-tɪd/.',
           examples: [
             '/t/: stopped, washed, kissed, worked',
             '/d/: lived, played, called, moved',
             '/ɪd/: wanted, needed, started, ended',
           ],
+          examplesEs: [
+            '/t/: stopped (detuvo), washed (lavó), kissed (besó), worked (trabajó)',
+            '/d/: lived (vivió), played (jugó), called (llamó), moved (movió)',
+            '/ɪd/: wanted (quiso), needed (necesitó), started (empezó), ended (terminó)',
+          ],
           tip: 'Say "wan-ted" (two syllables) but "walked" (one syllable). Only /t/ or /d/ before the "-ed" gets an extra syllable.',
+          tipEs: 'Di "wan-ted" (dos sílabas) pero "walked" (una sílaba). Solo /t/ o /d/ antes de "-ed" añade una sílaba extra.',
         },
       ],
     },

@@ -24,17 +24,27 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '👉',
     quickLesson: {
       summary: 'English has four pointing words. Pick by distance (near vs far) and number (one vs many).',
+      summaryEs: 'El inglés tiene cuatro palabras para señalar. Eliges según distancia (cerca vs lejos) y número (uno vs varios).',
       sections: [
         {
           heading: 'Near / Far',
+          headingEs: 'Cerca / Lejos',
           body: 'Near you: this (singular), these (plural). Far from you: that (singular), those (plural).',
+          bodyEs: 'Cerca de ti: this (singular), these (plural). Lejos de ti: that (singular), those (plural).',
           examples: [
             '**This** is my pen (in my hand).',
             '**That** is her car (over there).',
             '**These** books are new (in front of me).',
             '**Those** shoes are nice (across the room).',
           ],
+          examplesEs: [
+            '**This** is my pen (en mi mano).',
+            '**That** is her car (allá lejos).',
+            '**These** books are new (frente a mí).',
+            '**Those** shoes are nice (al otro lado de la sala).',
+          ],
           tip: 'If you can touch it → this / these. If you need to point → that / those.',
+          tipEs: 'Si lo puedes tocar → this / these. Si tienes que señalar → that / those.',
         },
       ],
     },
@@ -66,24 +76,39 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '🅰️',
     quickLesson: {
       summary: '"a / an" for one of many (unknown or new); "the" for something specific (already known).',
+      summaryEs: '"a / an" para uno entre muchos (desconocido o nuevo); "the" para algo específico (ya conocido).',
       sections: [
         {
           heading: 'a vs an',
+          headingEs: 'a vs an',
           body: '"a" before a consonant SOUND; "an" before a vowel SOUND. Listen to the first sound, not the first letter.',
+          bodyEs: '"a" antes de un SONIDO consonante; "an" antes de un SONIDO vocal. Guíate por el primer sonido, no por la primera letra.',
           examples: [
             '**a** cat, **a** university (sounds like "yoo-")',
             '**an** apple, **an** hour (silent h → vowel sound)',
           ],
+          examplesEs: [
+            '**a** cat (un gato), **a** university (suena como "yoo-")',
+            '**an** apple (una manzana), **an** hour (la h es muda → sonido vocal)',
+          ],
         },
         {
           heading: 'When to use "the"',
+          headingEs: 'Cuándo usar "the"',
           body: 'Use "the" when the listener knows exactly which one — because we mentioned it already, or because it is unique (the sun, the moon).',
+          bodyEs: 'Usa "the" cuando quien escucha sabe exactamente cuál — porque ya lo mencionamos, o porque es único (the sun, the moon).',
           examples: [
             'I saw **a** dog. **The** dog was brown.',
             'Open **the** door, please.',
             '**The** sun is hot today.',
           ],
+          examplesEs: [
+            'Vi un perro (**a** dog). **The** dog (ese perro) era marrón.',
+            'Open **the** door, please. (esa puerta específica)',
+            '**The** sun is hot today. (el sol, único)',
+          ],
           tip: 'No article with general plural / uncountable nouns: "I love music", NOT "I love the music".',
+          tipEs: 'Sin artículo con plurales generales / incontables: "I love music", NO "I love the music".',
         },
       ],
     },
@@ -110,20 +135,31 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '👥',
     quickLesson: {
       summary: 'Most nouns add -s. After s / sh / ch / x / o you add -es. Nouns ending in consonant + y change to -ies. A few plurals are irregular.',
+      summaryEs: 'La mayoría de sustantivos agrega -s. Después de s / sh / ch / x / o se agrega -es. Si termina en consonante + y, cambia a -ies. Algunos plurales son irregulares.',
       sections: [
         {
           heading: 'Regular patterns',
+          headingEs: 'Patrones regulares',
           body: 'book → books · dish → dishes · city → cities · potato → potatoes.',
+          bodyEs: 'book → books (libros) · dish → dishes (platos) · city → cities (ciudades) · potato → potatoes (papas).',
           examples: [
             'cat → **cats**',
             'box → **boxes** (x/ch/sh/s/o → add -es)',
             'baby → **babies** (consonant + y → ies)',
           ],
+          examplesEs: [
+            'cat → **cats** (gatos)',
+            'box → **boxes** (x/ch/sh/s/o → agrega -es)',
+            'baby → **babies** (consonante + y → ies)',
+          ],
         },
         {
           heading: 'Common irregulars',
+          headingEs: 'Irregulares comunes',
           body: 'Memorise these: man → men · woman → women · child → children · foot → feet · tooth → teeth · person → people · mouse → mice.',
+          bodyEs: 'Memoriza estos: man → men (hombres) · woman → women (mujeres) · child → children (niños) · foot → feet (pies) · tooth → teeth (dientes) · person → people (personas) · mouse → mice (ratones).',
           tip: 'Remember: "the people are" (plural, verb in plural).',
+          tipEs: 'Recuerda: "the people are" (plural, verbo en plural).',
         },
       ],
     },
@@ -157,24 +193,39 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '🏃',
     quickLesson: {
       summary: 'For things happening at the moment of speaking. Form: am / is / are + verb + -ing.',
+      summaryEs: 'Para cosas que están pasando en el momento de hablar. Forma: am / is / are + verbo + -ing.',
       sections: [
         {
           heading: 'Structure',
+          headingEs: 'Estructura',
           body: '"I am running" · "She is reading" · "They are talking". The -ing form marks the action is in progress now.',
+          bodyEs: '"I am running" (estoy corriendo) · "She is reading" (ella está leyendo) · "They are talking" (ellos están hablando). La forma -ing marca que la acción ocurre ahora.',
           examples: [
             'I **am studying** right now.',
             'She **is cooking** dinner.',
             'They **are playing** football.',
           ],
+          examplesEs: [
+            'I **am studying** right now. (Estoy estudiando ahora.)',
+            'She **is cooking** dinner. (Ella está cocinando la cena.)',
+            'They **are playing** football. (Están jugando fútbol.)',
+          ],
         },
         {
           heading: 'Negative + questions',
+          headingEs: 'Negativo + preguntas',
           body: 'Negative: not after be → "I am not working". Question: be goes first → "Are you working?"',
+          bodyEs: 'Negativo: not después de be → "I am not working". Pregunta: be va primero → "Are you working?"',
           examples: [
             'He **isn\'t sleeping**.',
             '**Are** they **coming** today?',
           ],
+          examplesEs: [
+            'He **isn\'t sleeping**. (Él no está durmiendo.)',
+            '**Are** they **coming** today? (¿Están viniendo hoy?)',
+          ],
           tip: 'Spelling: "run → running" (double consonant), "write → writing" (drop -e), "lie → lying" (ie → y).',
+          tipEs: 'Ortografía: "run → running" (consonante doble), "write → writing" (se cae la -e muda), "lie → lying" (ie → y).',
         },
       ],
     },
@@ -201,25 +252,41 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '🫵',
     quickLesson: {
       summary: 'Subject pronouns (I, he, she…) do the action. Object pronouns (me, him, her…) receive it.',
+      summaryEs: 'Los pronombres sujeto (I, he, she…) hacen la acción. Los pronombres objeto (me, him, her…) la reciben.',
       sections: [
         {
           heading: 'The pair table',
+          headingEs: 'La tabla de pares',
           body: 'I ↔ me · you ↔ you · he ↔ him · she ↔ her · it ↔ it · we ↔ us · they ↔ them.',
+          bodyEs: 'I ↔ me · you ↔ you · he ↔ him · she ↔ her · it ↔ it · we ↔ us · they ↔ them.',
           examples: [
             '**I** love **her**.',
             '**She** calls **me** every Sunday.',
             '**They** teach **us** English.',
           ],
+          examplesEs: [
+            '**I** love **her**. (Yo la amo.)',
+            '**She** calls **me** every Sunday. (Ella me llama todos los domingos.)',
+            '**They** teach **us** English. (Ellos nos enseñan inglés.)',
+          ],
         },
         {
           heading: 'After verbs + prepositions',
+          headingEs: 'Después de verbos + preposiciones',
           body: 'Both after a verb (love, see, call, know) and after prepositions (with, for, to, about) use the OBJECT form.',
+          bodyEs: 'Después de un verbo (love, see, call, know) Y después de preposiciones (with, for, to, about), usa la forma OBJETO.',
           examples: [
             'Come **with me**, not "with I".',
             'This gift is **for you**.',
             'I was talking **about him**.',
           ],
+          examplesEs: [
+            'Come **with me** (ven conmigo), no "with I".',
+            'This gift is **for you**. (Este regalo es para ti.)',
+            'I was talking **about him**. (Yo hablaba de él.)',
+          ],
           tip: 'Spanish "le / la / lo" all collapse into HIM / HER / IT depending on gender + role.',
+          tipEs: 'El "le / la / lo" del español se reduce a HIM / HER / IT según género y función.',
         },
       ],
     },
@@ -251,25 +318,41 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '🔑',
     quickLesson: {
       summary: "Add 's to a person or animal to show ownership. For plural nouns ending in -s, just add the apostrophe after the s.",
+      summaryEs: "Agrega 's a una persona o animal para mostrar posesión. Si el plural ya termina en -s, solo agrega el apóstrofo después de la s.",
       sections: [
         {
           heading: "Singular: 's",
+          headingEs: "Singular: 's",
           body: "Name / singular noun + apostrophe + s = that person owns it.",
+          bodyEs: "Nombre / sustantivo singular + apóstrofo + s = esa persona lo posee.",
           examples: [
             "**Anna's** phone (= the phone of Anna)",
             "my **brother's** car",
             "the **dog's** toy",
           ],
+          examplesEs: [
+            "**Anna's** phone (= el teléfono de Anna)",
+            "my **brother's** car (el auto de mi hermano)",
+            "the **dog's** toy (el juguete del perro)",
+          ],
         },
         {
           heading: "Plural ending in -s: s'",
+          headingEs: "Plural que termina en -s: s'",
           body: "If the noun is plural AND ends in -s already, just add the apostrophe after it (no second s).",
+          bodyEs: "Si el sustantivo es plural Y ya termina en -s, solo agrega el apóstrofo después (sin segunda s).",
           examples: [
             "my **parents'** house (two parents)",
             "the **boys'** school",
             "the **students'** marks",
           ],
+          examplesEs: [
+            "my **parents'** house (la casa de mis padres — dos)",
+            "the **boys'** school (la escuela de los chicos)",
+            "the **students'** marks (las notas de los estudiantes)",
+          ],
           tip: "Irregular plurals keep the 's: children's, women's, people's.",
+          tipEs: "Los plurales irregulares conservan el 's: children's, women's, people's.",
         },
       ],
     },
@@ -298,25 +381,41 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '✅',
     quickLesson: {
       summary: '"have / has + past participle" for things you have done in your life (ever, never) or just now (just, already, yet).',
+      summaryEs: '"have / has + participio pasado" para cosas que has hecho en tu vida (ever, never) o recién ahora (just, already, yet).',
       sections: [
         {
           heading: 'Life experience',
+          headingEs: 'Experiencia de vida',
           body: '"ever" (in questions) and "never" are the classic markers. No specific time — only whether it happened at all.',
+          bodyEs: '"ever" (en preguntas) y "never" son los marcadores clásicos. Sin tiempo específico — solo si pasó o no.',
           examples: [
             'Have you **ever eaten** sushi?',
             'I **have never been** to Japan.',
             'She **has visited** Peru three times.',
           ],
+          examplesEs: [
+            'Have you **ever eaten** sushi? (¿Has comido sushi alguna vez?)',
+            'I **have never been** to Japan. (Nunca he estado en Japón.)',
+            'She **has visited** Peru three times. (Ha visitado Perú tres veces.)',
+          ],
         },
         {
           heading: 'Just / already / yet',
+          headingEs: 'Just / already / yet',
           body: 'just = a moment ago. already = earlier than expected. yet = up until now (questions / negatives).',
+          bodyEs: 'just = hace un momento. already = antes de lo esperado. yet = hasta ahora (preguntas / negativos).',
           examples: [
             'I\'ve **just finished** my homework.',
             'She **has already left**.',
             'I **haven\'t eaten yet**.',
           ],
+          examplesEs: [
+            'I\'ve **just finished** my homework. (Acabo de terminar la tarea.)',
+            'She **has already left**. (Ella ya se fue.)',
+            'I **haven\'t eaten yet**. (Aún no he comido.)',
+          ],
           tip: 'DON\'T use present perfect with "yesterday / last / ago" — those need past simple.',
+          tipEs: 'NO uses present perfect con "yesterday / last / ago" — esos necesitan past simple.',
         },
       ],
     },
@@ -343,23 +442,38 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '🤔',
     quickLesson: {
       summary: 'Talk about possible future situations: "If it rains, we will stay home." Use present simple after IF, and will + base verb in the main clause.',
+      summaryEs: 'Habla de situaciones futuras posibles: "If it rains, we will stay home". Usa presente simple después de IF, y will + verbo base en la cláusula principal.',
       sections: [
         {
           heading: 'Structure',
+          headingEs: 'Estructura',
           body: 'If + present simple, will + base verb. The clauses can swap: "We will stay home if it rains" works too. Comma only when "if" is first.',
+          bodyEs: 'If + presente simple, will + verbo base. Las cláusulas se pueden invertir: "We will stay home if it rains" también funciona. Coma solo cuando "if" va primero.',
           examples: [
             '**If I study**, I **will pass**.',
             'She **will call** you **if she has time**.',
             '**If you don\'t hurry**, we **\'ll miss** the train.',
           ],
+          examplesEs: [
+            '**If I study**, I **will pass**. (Si estudio, aprobaré.)',
+            'She **will call** you **if she has time**. (Ella te llamará si tiene tiempo.)',
+            '**If you don\'t hurry**, we **\'ll miss** the train. (Si no te apuras, perderemos el tren.)',
+          ],
           tip: 'Never put WILL in the "if" clause: "If it will rain" → ✗',
+          tipEs: 'Nunca pongas WILL en la cláusula con "if": "If it will rain" → ✗',
         },
         {
           heading: 'Alternatives to "will"',
+          headingEs: 'Alternativas a "will"',
           body: 'You can use other modals in the result clause for nuance: may / might / could (less certain), can (ability), should (advice).',
+          bodyEs: 'Puedes usar otros modales en la cláusula resultado según el matiz: may / might / could (menos seguro), can (habilidad), should (consejo).',
           examples: [
             'If you ask her, she **might** say yes.',
             'If you need help, you **can** call me.',
+          ],
+          examplesEs: [
+            'If you ask her, she **might** say yes. (Si le preguntas, quizás diga que sí.)',
+            'If you need help, you **can** call me. (Si necesitas ayuda, me puedes llamar.)',
           ],
         },
       ],
@@ -387,25 +501,41 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     icon: '🏆',
     quickLesson: {
       summary: 'Short adjectives add -er / -est. Long adjectives use more / most. A few classics are irregular: good → better → best.',
+      summaryEs: 'Los adjetivos cortos agregan -er / -est. Los largos usan more / most. Algunos clásicos son irregulares: good → better → best.',
       sections: [
         {
           heading: 'Short adjectives (1 syllable)',
+          headingEs: 'Adjetivos cortos (1 sílaba)',
           body: 'Add -er (compare) / -est (top). Double the final consonant after short vowel: big → bigger → biggest.',
+          bodyEs: 'Agrega -er (comparar) / -est (superlativo). Dobla la consonante final después de vocal corta: big → bigger → biggest.',
           examples: [
             'fast → **faster → fastest**',
             'big → **bigger → biggest**',
             'nice → **nicer → nicest** (drop silent -e)',
           ],
+          examplesEs: [
+            'fast (rápido) → **faster → fastest**',
+            'big (grande) → **bigger → biggest**',
+            'nice (lindo) → **nicer → nicest** (se cae la -e muda)',
+          ],
         },
         {
           heading: 'Long adjectives + irregulars',
+          headingEs: 'Adjetivos largos + irregulares',
           body: '3+ syllables → "more" / "most" + adjective. 2-syllable adjectives ending in -y → -ier / -iest.',
+          bodyEs: '3+ sílabas → "more" / "most" + adjetivo. Adjetivos de 2 sílabas que terminan en -y → -ier / -iest.',
           examples: [
             'expensive → **more expensive → the most expensive**',
             'happy → **happier → happiest**',
             'good → **better → best** · bad → **worse → worst** · far → **farther/further → farthest/furthest**',
           ],
+          examplesEs: [
+            'expensive (caro) → **more expensive → the most expensive**',
+            'happy (feliz) → **happier → happiest**',
+            'good (bueno) → **better → best** · bad (malo) → **worse → worst** · far (lejos) → **farther/further → farthest/furthest**',
+          ],
           tip: 'Use THAN after a comparative, THE before a superlative.',
+          tipEs: 'Usa THAN después de un comparativo, THE antes de un superlativo.',
         },
       ],
     },
