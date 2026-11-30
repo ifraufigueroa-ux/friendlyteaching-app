@@ -378,118 +378,120 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
     },
 
     // ─── Step 6 · Language Awareness ─────────────────────────
+    //
+    // Narrowed 2026-11-30 to the three faces of the present perfect
+    // with REGULAR verbs only: positive, negative, question. The
+    // superlative and "higher than ever" chunks moved out so the
+    // B1 first-exposure student meets exactly one structure, from
+    // three angles. Steps 7 and 8 now target these three chunks
+    // directly.
     {
       kind:  'language-awareness',
-      title: 'Notice these expressions',
-      intro: 'Five B1 moves that keep this conversation grounded — four of them around the present perfect you just met. Notice them, then borrow them.',
+      title: 'Present perfect — three forms, regular verbs only',
+      intro: 'The grammar we just met lives in three shapes: a positive statement, a negative statement, and a question. Every example here uses a REGULAR verb (one that adds -ed in the past). The irregulars come in a later lesson — for now, three clean shapes with one rule.',
       chunks: [
         {
           id:       'c1',
-          chunk:    'has / have + regular -ed (present perfect)',
+          chunk:    'Positive — has / have + regular -ed',
           category: 'grammar-pattern',
-          gloss:    '"Has" o "have" + verbo regular con -ed — presente perfecto para una acción del pasado cuyo resultado sigue importando ahora',
-          example:  '"The García family have changed their well pump twice." / "People have waited long enough."',
-          notice:   'The pattern is "has/have + verb-ed". ALL the examples in this lesson use regular verbs (-ed): changed, waited, promised, talked, called, emailed, started, answered. Use it when the action is finished but the result is still in the room with you right now.',
+          gloss:    'Afirmativo del presente perfecto con verbos regulares — una acción del pasado cuyo resultado sigue vivo en el presente',
+          example:  '"The García family have changed their well pump twice." / "I have called. I have emailed." / "People have waited long enough."',
+          notice:   'Formula: subject + has / have + regular verb + -ed. Use "has" with he / she / it and singular names (the company HAS). Use "have" with I / you / we / they (the neighbours HAVE). The verb just adds -ed — nothing else moves. Classic regular list for this lesson: called, emailed, talked, asked, waited, looked, answered, changed, promised, needed, finished, started, arrived, opened.',
         },
         {
           id:       'c2',
-          chunk:    'since + past simple + present perfect',
+          chunk:    'Negative — hasn\'t / haven\'t + regular -ed',
           category: 'grammar-pattern',
-          gloss:    'Desde + pasado + presente perfecto — algo arrancó en un momento concreto del pasado y sigue afectando el presente',
-          example:  '"Since the campus opened, the García family have changed their well pump twice."',
-          notice:   '"Since + past simple" marks the start. The present perfect tells the story from that start to now. In the whole script, EVERY "since" is followed by a past simple, and every present perfect built on it uses a regular -ed form. Steal the frame.',
+          gloss:    'Negativo del presente perfecto — hasta ahora, NO pasó (y esa ausencia importa)',
+          example:  '"The company hasn\'t answered a single email." / "The management team haven\'t talked to us." / "We haven\'t finished the water report yet."',
+          notice:   'Formula: subject + hasn\'t / haven\'t + regular verb + -ed. "hasn\'t" = "has not"; "haven\'t" = "have not". The -ed stays exactly the same as in the positive form — only the aux changes. Use it when something has NOT happened up to now, and the gap matters right now.',
         },
         {
           id:       'c3',
-          chunk:    'Have you + regular -ed …?',
+          chunk:    'Question — Have you / Has he + regular -ed …?',
           category: 'grammar-pattern',
-          gloss:    '"Have you + regular -ed …?" para preguntar si algo ya pasó (y sigue siendo relevante)',
-          example:  '"Have you talked to the García family this week?" / "Have you looked into the water table?"',
-          notice:   'Question form. Subject-aux swap: "You have talked" → "Have you talked…?" At B1 first exposure, stay with REGULAR verbs: talked, called, looked, asked, waited. Later you\'ll meet the irregulars; right now, the pattern is enough.',
-        },
-        {
-          id:       'c4',
-          chunk:    'the quietest valley in the county',
-          category: 'collocation',
-          gloss:    'Superlativo + "in" para el área donde aplica',
-          example:  '"When my grandmother lived here, this was the quietest valley in the county."',
-          notice:   'Pattern: "the + -est + noun + in + place". Short adjective + "-est"; "in" names the area (county, town, world). Not "of" at B1 — "in" is the natural partner.',
-        },
-        {
-          id:       'c5',
-          chunk:    'higher than ever',
-          category: 'collocation',
-          gloss:    '"Más alto que nunca" — una comparación honesta contra todo el pasado',
-          example:  '"Their power bill is higher than ever. Every month since January."',
-          notice:   'Comparative + "than ever" = compared to all the past, not just last year. The sentence doubles in weight the second you add "than ever". High-value at B1.',
+          gloss:    'Interrogativo del presente perfecto — ¿ya pasó, y sigue importando?',
+          example:  '"Have you talked to the García family this week?" / "Has the company answered the email?" / "Have the neighbours asked about the water?"',
+          notice:   'Formula: Have / Has + subject + regular verb + -ed + …? Subject-aux swap: "You have talked" → "Have you talked…?" "She has emailed" → "Has she emailed…?" Short answers reuse the aux: "Yes, I have." / "No, they haven\'t." Stay with regular verbs for now: talked, called, looked, asked, waited, emailed, promised, changed, answered.',
         },
       ],
     },
 
     // ─── Step 7 · Controlled Practice ────────────────────────
+    //
+    // Rebuilt 2026-11-30 to respond to the new Step 6: each activity
+    // targets one of the three present-perfect forms (positive /
+    // negative / question) with a regular verb. The phrasal verbs
+    // from Step 2 still carry the lexical content (call, wait,
+    // ask, look, answer — all regular).
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: 'Reuse the chunks and the phrasal verbs in short, realistic turns. All present-perfect gaps use regular verbs.',
+      intro: 'One activity per form. Every present-perfect verb in this step is regular (just add -ed).',
       activities: [
+        // ── Positive form ─────────────────────────────────────
         {
           kind:     'gap-fill',
           id:       'cp1',
-          sentence: '"Somebody has to ___ ___ at the meeting tonight."',
-          answers:  ['speak', 'up'],
-          hint:     'Phrasal verb from the vocab — say what you think when others are silent.',
+          sentence: '(positive) "Marco ___ ___ to three families this week."',
+          answers:  ['has', 'talked'],
+          hint:     '"He / Marco" takes "has". The verb "talk" is regular — add -ed.',
         },
+        // ── Negative form ─────────────────────────────────────
         {
-          kind: 'mcq',
-          id: 'cp2',
-          prompt: 'Which sentence uses the present perfect with "since" correctly?',
-          options: [
-            { id: 'a', text: 'Since the data centre open, the valley has changed a lot.' },
-            { id: 'b', text: 'Since the data centre opened, the valley has changed a lot.' },
-            { id: 'c', text: 'Since the data centre opens, the valley has changed a lot.' },
-            { id: 'd', text: 'Since the data centre opened, the valley changes a lot.' },
-          ],
-          correct: 'b',
-          explain: '"Since + past simple + present perfect": opened → has changed.',
+          kind:     'gap-fill',
+          id:       'cp2',
+          sentence: '(negative) "The company ___ ___ a single email from the council."',
+          answers:  ['hasn\'t', 'answered'],
+          alts:     [['has not'], ['answered']],
+          hint:     '"The company" (singular) + "has not" → "hasn\'t". "Answer" is regular — add -ed.',
         },
+        // ── Question form ─────────────────────────────────────
         {
           kind:     'gap-fill',
           id:       'cp3',
-          sentence: '"The council has ___ ___ our water, and has ___ to many neighbours." (two phrasal verbs, both regular past)',
-          answers:  ['looked', 'into', 'talked'],
-          hint:     'Investigate the water, then talk to the neighbours. Both regular (-ed).',
+          sentence: '(question) "___ you ___ for an answer from the company?"',
+          answers:  ['Have', 'waited'],
+          hint:     '"You" takes "Have". "Wait" is regular — add -ed.',
         },
+        // ── Identify the form ─────────────────────────────────
         {
           kind: 'mcq',
           id: 'cp4',
-          prompt: 'Which sentence uses the superlative correctly?',
+          prompt: 'Which sentence is the correct NEGATIVE present perfect?',
           options: [
-            { id: 'a', text: 'This is the biggest building in our county.' },
-            { id: 'b', text: 'This is the biggest building of our county.' },
-            { id: 'c', text: 'This is the most big building in our county.' },
-            { id: 'd', text: 'This is the building biggest in our county.' },
+            { id: 'a', text: 'The neighbours no have called the company.' },
+            { id: 'b', text: 'The neighbours hasn\'t called the company.' },
+            { id: 'c', text: 'The neighbours haven\'t called the company.' },
+            { id: 'd', text: 'The neighbours haven\'t call the company.' },
           ],
-          correct: 'a',
-          explain: '"The + -est + noun + in + place". Short adjective takes "-est", not "most".',
+          correct: 'c',
+          explain: '"The neighbours" (plural) → "haven\'t". The verb "call" still takes -ed → "called".',
         },
+        // ── Mix all three — mini-dialogue ─────────────────────
         {
           kind:     'gap-fill',
           id:       'cp5',
-          sentence: '"The neighbours have ___ for an answer for months, but tonight they ___ ___ out for the first time." (phrasal verb in present perfect, then future "will" + phrasal verb)',
-          answers:  ['waited', 'will', 'call'],
-          hint:     'First: "wait for" in present perfect. Then: "will call out" (future + phrasal).',
+          sentence: '(mini-dialogue) Laura: "I ___ ___ the García family." · Marco: "___ you ___ about the water yet?" · Laura: "Yes, but they ___ ___ an answer." (positive / question / negative — all regular)',
+          answers:  ['have', 'called', 'Have', 'asked', 'haven\'t', 'received'],
+          hint:     'Order: positive (I + have + called) → question (Have + you + asked) → negative (they + haven\'t + received). All six verbs are regular.',
         },
       ],
     },
 
     // ─── Step 8 · Production ─────────────────────────────────
+    //
+    // Rewired 2026-11-30 to require all three present-perfect forms
+    // from Step 6, using regular verbs only. Same town-meeting
+    // scenario — the student plays the neighbour calling a distant
+    // relative with an update.
     {
       kind:         'production',
       title:        'Now you',
-      intro:        'You live in a small town that just got a big new tech building. Tell your cousin — who lives far away — what\'s happening.',
+      intro:        'You live in a small town that just got a big new tech building. Tell your cousin — who lives far away — what\'s happening. Keep every present-perfect verb regular (one that adds -ed).',
       mode:         'speaking',
-      prompt:       'Record 60-90 seconds. Say: (1) one thing that has CHANGED since the company arrived, (2) one thing the town has NOT answered yet, (3) a question you would ask the company, (4) what you would share — and what you would not. Use at least 3 of: "since + past, has/have + -ed", "higher than ever", "the ___est ___ in the ___", "have you + -ed…?", "people have waited long enough".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 60-90 seconds. You MUST use all three forms of the present perfect, every time with a regular (-ed) verb:\n\n  1. ONE positive statement — something that HAS happened. Use "has / have + regular -ed". Examples: "The company has changed…", "I have talked to…", "The neighbours have waited…".\n\n  2. ONE negative statement — something that HAS NOT happened yet. Use "hasn\'t / haven\'t + regular -ed". Examples: "The company hasn\'t answered…", "The council haven\'t called us back…".\n\n  3. ONE question — something you want to know. Use "Have you / Has he + regular -ed …?". Examples: "Have you talked to the mayor?", "Has the company promised anything in writing?".\n\nStick to this verb list to stay on regulars: called, emailed, talked, asked, waited, looked, answered, changed, promised, needed, finished, started, arrived, opened.',
+      targetChunks: ['c1', 'c2', 'c3'],
       minSeconds:   60,
     },
   ],
