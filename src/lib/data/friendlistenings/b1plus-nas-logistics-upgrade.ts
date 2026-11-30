@@ -86,9 +86,9 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
       intro:     'NAS stands for Network Appointment Schedule — the system a 3PL uses to book delivery slots (or "appointments") at every retailer distribution centre it serves. Big retailers run their own portals: Target has one, Walmart has one, Home Depot has one. A NAS platform plugs into all of them at once, so dispatch doesn\'t have to tab between six websites, and a last-minute reschedule from a receiver lands on the dispatcher\'s screen in seconds — not when the driver arrives at the dock.',
       hookEmoji: '📋',
       openQuestions: [
-        { id: 'li1', prompt: 'If you ship or receive goods at work, how do appointments get booked? By phone, email, a portal, a WhatsApp group?' },
-        { id: 'li2', prompt: 'Have you ever shown up for a meeting or a delivery only to find it had been moved and nobody told you? What did it cost you — time, money, trust?' },
-        { id: 'li3', prompt: 'One dashboard that replaces six — do you trust an all-in-one, or do you prefer the specialist tool for each job?', hint: 'The answer usually changes once you count the hours lost to switching tabs.' },
+        { id: 'li1', prompt: 'Think of the last appointment you had to book — a doctor, a haircut, a repair, a visa interview. How did you do it, and was it easy or a hassle?' },
+        { id: 'li2', prompt: 'Have you ever shown up for something and found out it had been moved, and nobody told you in time? What happened — and what did it cost you (time, money, trust, a day off)?' },
+        { id: 'li3', prompt: 'How many different apps or websites do you check every week just to keep your schedule straight — calendar, email, WhatsApp, work tools? Does it feel like too many?', hint: 'In English, we often say "I\'m juggling five tools" — juggle = handle many things at once without dropping any.' },
       ],
     },
 
