@@ -13,11 +13,11 @@ import Link from 'next/link';
 import {
   CalendarDays, Crown, Flame, Headphones, PenTool, CheckCircle2,
   Play, Target, Timer, GraduationCap, Star, TrendingUp, Zap, ChevronDown, History,
+  Medal,
 } from 'lucide-react';
 import { xpForNextLevel, getTodayStr } from '@/lib/utils/gamification';
 import { LevelTimeline } from '@/components/students/LevelTimeline';
 import { SkillRadarChart } from '@/components/students/SkillRadarChart';
-import BadgeGrid from '@/components/gamification/BadgeGrid';
 import type {
   LessonLevel, Progress, SkillScores, LevelHistoryEntry, StudentGamification,
 } from '@/types/firebase';
@@ -100,18 +100,32 @@ export interface StudentGamifiedBoardProps {
   progress: Progress[];
   skillScores: SkillScores | null;
   levelHistory: LevelHistoryEntry[];
-  /** Optional block rendered right after the welcome hero. Perfect for
-   *  the student dashboard's Next Lesson card. */
+  /** Optional block rendered right after the welcome hero. Kept for
+   *  surfaces that still need a full-width block under the hero. */
   afterHeroSlot?: ReactNode;
+  /** Optional block rendered inside the hero, in the right-hand slot
+   *  that previously held the Level Progress card. The dashboard uses
+   *  this for a compact Next Lesson card — the single most actionable
+   *  piece of info a student has on entry. */
+  heroSideSlot?: ReactNode;
   /** Optional block rendered between the stats strip and the CEFR / Skills
    *  section. The dashboard uses it for the Word of the Day. */
   beforeSkillsSlot?: ReactNode;
+  /** Hides the "learning stats strip" + "My English progress" + badges
+   *  pill. Dashboard uses compact=true to stay action-focused; Profile
+   *  leaves it false so the full progress review renders there. */
+  compact?: boolean;
+  /** Content for the 3rd stat tile (replaces "Total time"). Profile
+   *  page injects a Billing / Class plan summary here so the tile does
+   *  double duty: billing state in the same row as XP + lessons. */
+  billingTileSlot?: ReactNode;
 }
 
 export default function StudentGamifiedBoard({
   firstName, email, level, memberSince, gamification,
   progress, skillScores, levelHistory,
-  afterHeroSlot, beforeSkillsSlot,
+  afterHeroSlot, heroSideSlot, beforeSkillsSlot,
+  compact = false, billingTileSlot,
 }: StudentGamifiedBoardProps) {
   const [resetLabel, setResetLabel] = useState(timeUntilMidnightLabel);
   useEffect(() => {
@@ -146,7 +160,7 @@ export default function StudentGamifiedBoard({
   }[] = [
     { key: 'login',  title: 'Open FriendlyTeaching today', icon: <CheckCircle2 className="w-5 h-5" strokeWidth={2.25} />, xp: 5,  done: loggedInToday,   pct: loggedInToday ? 100 : 0,   tone: 'emerald' },
     { key: 'word',   title: "Submit today's Word of the Day", icon: <PenTool className="w-5 h-5" strokeWidth={2.25} />,     xp: 15, done: wordDoneToday,   pct: wordDoneToday ? 100 : 0,   tone: 'ft' },
-    { key: 'lesson', title: 'Complete 1 lesson today',    icon: <Headphones className="w-5 h-5" strokeWidth={2.25} />,     xp: 25, done: lessonDoneToday, pct: lessonDoneToday ? 100 : 0, tone: 'amber' },
+    { key: 'lesson', title: "Complete today's Daily Practice", icon: <Headphones className="w-5 h-5" strokeWidth={2.25} />, xp: 25, done: lessonDoneToday, pct: lessonDoneToday ? 100 : 0, tone: 'amber' },
   ];
 
   const weekGrid = weekdayGrid(gamification);
@@ -158,17 +172,37 @@ export default function StudentGamifiedBoard({
       <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3 mb-4">
         <div className="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-2xl border border-amber-200 shadow-sm">
           <div className="w-6 h-6 rounded-lg bg-amber-500 text-white flex items-center justify-center">
-            <Flame className="w-3.5 h-3.5" strokeWidth={2.5} />
+            {/* Polish C — tiny flicker while the streak is alive. */}
+            <Flame className={`w-3.5 h-3.5 ${currentStreak > 0 ? 'animate-flame' : ''}`} strokeWidth={2.5} />
           </div>
           <span className="text-xs font-bold text-amber-700">
             {currentStreak} day{currentStreak === 1 ? '' : 's'} streak
           </span>
         </div>
-        <div className="flex items-center gap-1.5 bg-[#f3eefc] px-3 py-1.5 rounded-2xl border border-[#e5d9f2] shadow-sm">
-          <div className="w-6 h-6 rounded-lg bg-[#845ec2] text-white flex items-center justify-center">
+        {/* XP pill — upgraded to carry what the old hero progress card
+            used to say. Shows Level + XP + "N to next level" plus a
+            tiny inline progress bar, so the info lives in the running-
+            counter row instead of competing for hero real estate. */}
+        <div className="flex items-center gap-2 bg-[#f3eefc] pl-2 pr-3 py-1.5 rounded-2xl border border-[#e5d9f2] shadow-sm">
+          <div className="w-7 h-7 rounded-lg bg-[#845ec2] text-white flex items-center justify-center flex-shrink-0">
             <Zap className="w-3.5 h-3.5" strokeWidth={2.5} />
           </div>
-          <span className="text-xs font-bold text-[#6b4c9a]">{totalXp.toLocaleString()} XP total</span>
+          <div className="flex flex-col items-start leading-none">
+            <span className="text-xs font-bold text-[#6b4c9a] leading-none">
+              Level {playerLevel} · {totalXp.toLocaleString()} XP
+            </span>
+            <div className="flex items-center gap-1.5 mt-1">
+              <div className="w-14 h-1 bg-white rounded-full overflow-hidden border border-[#e5d9f2]">
+                <div
+                  className="h-full bg-gradient-to-r from-[#845ec2] to-[#a67dd4] rounded-full"
+                  style={{ width: `${Math.round(levelProgress * 100)}%` }}
+                />
+              </div>
+              <span className="text-[10px] font-semibold text-[#9474c4] leading-none">
+                {xpToNext > 0 ? `${xpToNext} to L${playerLevel + 1}` : 'MAX'}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -191,10 +225,18 @@ export default function StudentGamifiedBoard({
             <h1 className="font-fun text-2xl sm:text-3xl md:text-4xl font-bold text-[#4b3869] tracking-tight">
               Hi, {firstName}! <span>🚀</span>
             </h1>
-            <p className="text-sm text-slate-600 max-w-lg">
+            {/* Hero subtext in Fraunces italic — the warmer, voice-driven
+                face already loaded platform-wide. Inter reads too
+                geometric here; Fraunces with the SOFT axis gives the
+                line the editorial, hand-written feel the hero asks
+                for. */}
+            <p
+              className="font-serif italic text-base sm:text-lg text-[#5a4a6e] max-w-lg leading-relaxed"
+              style={{ fontVariationSettings: '"SOFT" 50' }}
+            >
               {currentStreak > 0
-                ? `Finish your daily missions to keep the streak alive and climb this week's league.`
-                : `Finish your daily missions to start your streak and climb this week's league.`}
+                ? `You're building a real habit. Finish today's missions to keep your streak — and your English — growing.`
+                : `Today's a good day to practice. Finish one mission to start your streak and get your progress rolling.`}
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 text-[11px] text-slate-400 pt-1 min-w-0">
               <span className="truncate max-w-full">{email}</span>
@@ -206,18 +248,16 @@ export default function StudentGamifiedBoard({
             </div>
           </div>
 
-          <div className="bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#e5d9f2] shadow-md flex items-center gap-3 sm:gap-4 w-full md:w-auto">
-            <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-[#f3eefc] rounded-2xl text-[#845ec2] font-extrabold text-lg sm:text-xl border-2 border-[#e5d9f2] flex-shrink-0">
-              {Math.round(levelProgress * 100)}%
+          {/* Right-hand slot in the hero. Previously held a redundant
+              Level Progress card; that info now lives in the XP pill
+              above. The dashboard fills this slot with a compact Next
+              Lesson card — the single most actionable piece of info
+              for a student on entry. */}
+          {heroSideSlot && (
+            <div className="w-full md:w-[22rem] lg:w-[24rem] md:flex-shrink-0">
+              {heroSideSlot}
             </div>
-            <div className="min-w-0">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Level progress</span>
-              <span className="text-sm font-extrabold text-[#4b3869]">{levelXp} / {levelNeeded} XP</span>
-              <span className="text-xs font-semibold text-[#9474c4] block mt-0.5">
-                {xpToNext > 0 ? `Only ${xpToNext} XP to Level ${playerLevel + 1}!` : 'Level up pending next activity'}
-              </span>
-            </div>
-          </div>
+          )}
         </div>
       </div>
 
@@ -243,7 +283,9 @@ export default function StudentGamifiedBoard({
             };
             const t = toneMap[m.tone];
             return (
-              <div key={m.key} className={`game-card rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 border-l-4 ${t.leftBar}`}>
+              /* Polish E — card tilt on hover. Opposite tilt per even
+                 row so a 3-card strip feels like a dealt hand. */
+              <div key={m.key} className={`game-card game-card--tilt rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 border-l-4 ${t.leftBar}`}>
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                   <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl ${t.iconBg} ${t.iconFg} flex items-center justify-center flex-shrink-0`}>
                     {m.icon}
@@ -260,7 +302,10 @@ export default function StudentGamifiedBoard({
                   </div>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <span className={`text-[11px] font-fun font-bold px-2.5 py-1 rounded-xl border ${t.chipBg} ${t.chipFg} whitespace-nowrap`}>
+                  {/* Polish D — the "Done!" chip lands with a rubber-stamp
+                      motion the first time it mounts. The animation runs
+                      once; subsequent renders keep the final rotated pose. */}
+                  <span className={`inline-block text-[11px] font-fun font-bold px-2.5 py-1 rounded-xl border ${t.chipBg} ${t.chipFg} whitespace-nowrap ${m.done ? 'animate-stamp' : ''}`}>
                     {m.done ? 'Done!' : `+${m.xp} XP`}
                   </span>
                 </div>
@@ -274,8 +319,10 @@ export default function StudentGamifiedBoard({
             className="game-card rounded-3xl p-6 text-center border-amber-300 shadow-md"
             style={{ background: 'linear-gradient(to bottom, rgba(254, 243, 199, 0.5), #ffffff)', boxShadow: '0 4px 0 0 #fcd34d' }}
           >
-            <div className={`w-16 h-16 rounded-3xl bg-amber-500 text-white flex items-center justify-center mx-auto mb-3 shadow-lg shadow-amber-500/30 ${currentStreak > 0 ? 'animate-bounce' : ''}`}>
-              <Flame className="w-8 h-8" strokeWidth={2.25} />
+            <div className="w-16 h-16 rounded-3xl bg-amber-500 text-white flex items-center justify-center mx-auto mb-3 shadow-lg shadow-amber-500/30">
+              {/* Polish C — flicker instead of bounce; reads as a candle,
+                  not a basketball. Static when the streak is 0. */}
+              <Flame className={`w-8 h-8 ${currentStreak > 0 ? 'animate-flame' : ''}`} strokeWidth={2.25} />
             </div>
             <h3 className="font-fun text-2xl font-bold text-amber-800 leading-tight">
               {currentStreak} day{currentStreak === 1 ? '' : 's'} streak
@@ -304,9 +351,12 @@ export default function StudentGamifiedBoard({
             )}
           </div>
 
+          {/* Polish A — ember variant. This is THE primary action of the
+              dashboard: today's practice. The ember separates it from
+              the lavender field so the student's eye lands on it first. */}
           <Link
             href="/dashboard/student/practice"
-            className="btn-game w-full py-4 font-fun font-bold rounded-2xl text-sm flex items-center justify-center gap-2 uppercase tracking-wider"
+            className="btn-game btn-game--ember w-full py-4 font-fun font-bold rounded-2xl text-sm flex items-center justify-center gap-2 uppercase tracking-wider"
           >
             <Play className="w-3.5 h-3.5 fill-current" strokeWidth={2.25} />
             Continue practice
@@ -315,20 +365,43 @@ export default function StudentGamifiedBoard({
       </div>
 
       {/* ── Learning stats strip ─────────────────────────────── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-        {[
-          { label: 'Total XP',          value: totalXp.toLocaleString(),      Icon: Zap,            color: 'text-[#845ec2]' },
-          { label: 'Completed lessons', value: uniqueLessons,                 Icon: GraduationCap,  color: 'text-emerald-600' },
-          { label: 'Total time',        value: formatDuration(totalMinutes),  Icon: Timer,          color: 'text-blue-600' },
-          { label: 'Avg. grade',        value: avgScore ?? '—',               Icon: Star,           color: 'text-amber-600' },
-        ].map((s) => (
-          <div key={s.label} className="game-card rounded-2xl p-4 text-center">
-            <div className={`mb-0.5 flex justify-center ${s.color}`}><s.Icon className="w-5 h-5" strokeWidth={2.25} /></div>
-            <p className={`font-fun text-xl font-bold ${s.color}`}>{s.value}</p>
-            <p className="text-[10px] text-slate-500 mt-0.5 leading-tight">{s.label}</p>
+      {/* Rendered only on surfaces that pass compact=false (today:
+          Profile). Dashboard stays action-focused. The 3rd tile is the
+          Billing / Class plan slot — the Profile page injects it; if
+          no slot is provided we fall back to Total time. The 4th tile
+          replaces the old numeric "Avg. grade" with a 1–3 star rating,
+          matching the platform's actual scoring convention. */}
+      {!compact && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+          <div className="game-card game-card--tilt rounded-2xl p-4 text-center">
+            <div className="mb-0.5 flex justify-center text-[#845ec2]"><Zap className="w-5 h-5" strokeWidth={2.25} /></div>
+            <p className="font-fun text-xl font-bold text-[#845ec2]">{totalXp.toLocaleString()}</p>
+            <p className="text-[10px] text-slate-500 mt-0.5 leading-tight">Total XP</p>
           </div>
-        ))}
-      </div>
+
+          <div className="game-card game-card--tilt rounded-2xl p-4 text-center">
+            <div className="mb-0.5 flex justify-center text-emerald-600"><GraduationCap className="w-5 h-5" strokeWidth={2.25} /></div>
+            <p className="font-fun text-xl font-bold text-emerald-600">{uniqueLessons}</p>
+            <p className="text-[10px] text-slate-500 mt-0.5 leading-tight">Completed lessons</p>
+          </div>
+
+          {billingTileSlot ?? (
+            <div className="game-card game-card--tilt rounded-2xl p-4 text-center">
+              <div className="mb-0.5 flex justify-center text-blue-600"><Timer className="w-5 h-5" strokeWidth={2.25} /></div>
+              <p className="font-fun text-xl font-bold text-blue-600">{formatDuration(totalMinutes)}</p>
+              <p className="text-[10px] text-slate-500 mt-0.5 leading-tight">Total time</p>
+            </div>
+          )}
+
+          <div className="game-card game-card--tilt rounded-2xl p-4 text-center">
+            <div className="mb-0.5 flex justify-center text-amber-600"><Star className="w-5 h-5" strokeWidth={2.25} /></div>
+            <div className="h-7 flex items-center justify-center">
+              <StarsRow value={scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null} />
+            </div>
+            <p className="text-[10px] text-slate-500 mt-0.5 leading-tight">Avg. stars</p>
+          </div>
+        </div>
+      )}
 
       {/* ── Dashboard-only block (e.g. Word of the Day) ─────── */}
       {beforeSkillsSlot && <div className="mb-5">{beforeSkillsSlot}</div>}
@@ -336,8 +409,9 @@ export default function StudentGamifiedBoard({
       {/* ── Skills radar + collapsible level history ────────
           Timeline is hidden by default — too noisy on the student's
           own dashboard — and lives behind a toggle inside the card
-          header so it's still one tap away. */}
-      {(skillScores || level) && (
+          header so it's still one tap away. Gated behind !compact so
+          the dashboard doesn't repeat what the Profile covers. */}
+      {!compact && (skillScores || level) && (
         <ProgressCard
           skillScores={skillScores}
           level={level ?? null}
@@ -345,13 +419,46 @@ export default function StudentGamifiedBoard({
         />
       )}
 
-      {/* ── Badges ───────────────────────────────────────────── */}
+      {/* Audit D.2 — badges moved to their own home at
+          /dashboard/student/badges (trophy case). The dashboard stays
+          focused on today's loop; the unlock toast still fires here
+          when a new badge is earned. */}
       {gamification && gamification.badges.length > 0 && (
-        <div className="mb-5">
-          <BadgeGrid earnedBadges={gamification.badges} />
-        </div>
+        <Link
+          href="/dashboard/student/badges"
+          className="group inline-flex items-center gap-2 mb-5 text-xs font-fun font-bold text-[#845ec2] hover:text-[#5A3D7A] bg-[#f3eefc] hover:bg-[#e5d9f2] border border-[#e5d9f2] rounded-full px-4 py-2 transition-colors"
+        >
+          <Medal className="w-3.5 h-3.5" strokeWidth={2.5} />
+          {gamification.badges.length} badge{gamification.badges.length === 1 ? '' : 's'} earned
+          <span className="opacity-60 group-hover:translate-x-0.5 transition-transform">→</span>
+        </Link>
       )}
     </>
+  );
+}
+
+// ── Stars row (1–3) ──────────────────────────────────────────
+//
+// The platform scores performance on a 1–3 star rubric, not a
+// decimal grade. This component renders an avg-score number (clamped
+// 0–3) as three star glyphs with the earned ones filled.
+
+function StarsRow({ value }: { value: number | null }) {
+  const rounded = value == null ? 0 : Math.max(0, Math.min(3, Math.round(value)));
+  return (
+    <div className="flex items-center justify-center gap-0.5" aria-label={`${rounded} of 3 stars`}>
+      {[1, 2, 3].map((i) => (
+        <Star
+          key={i}
+          className={`w-5 h-5 ${
+            i <= rounded
+              ? 'fill-amber-400 text-amber-500'
+              : 'fill-slate-100 text-slate-300'
+          }`}
+          strokeWidth={2}
+        />
+      ))}
+    </div>
   );
 }
 

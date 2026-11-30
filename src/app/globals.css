@@ -898,10 +898,75 @@ a.ff-glass-card:hover {
 /* Subtle 20px canvas grid. Used as the background for the gamified
    screens so the surface isn't flat. Pairs cleanly with game-card
    because the grid is 20% opacity and the cards are opaque. */
+/* Polish — Movida B: adds a high-frequency paper grain layer on top
+   of the grid so the surface reads as sketchbook paper instead of
+   flat mesh. Noise is a fractal-turbulence SVG at ~3.5% opacity — low
+   enough that the canvas keeps its airy feel but tactile up close. */
 .bg-grid {
   background-color: #f9f7fc;
   background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.48 0 0 0 0.035 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
     linear-gradient(to right,  rgba(229, 217, 242, 0.5) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(229, 217, 242, 0.5) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-size: 160px 160px, 20px 20px, 20px 20px;
+}
+
+/* ── Polish layer (post-audit, pre go-live) ──────────────────────
+   Five composable micro-moves that add character without touching
+   component logic. Each is opt-in via a modifier class or
+   conditional className; the base look stays untouched.
+   Movida A · ember CTA · Movida C · flame flicker · Movida D ·
+   mission stamp · Movida E · interactive card tilt. */
+
+/* Movida A — Ember CTA. One primary action per screen gets to wear
+   this. Pairs with .btn-game so it inherits the pressable mechanics;
+   just the colours change. */
+.btn-game--ember {
+  background-color: #F15A4A;
+  border-bottom-color: #B83E2E;
+}
+.btn-game--ember:hover { background-color: #E04734; }
+
+/* Movida C — Flame flicker. Micro-animation for the streak Flame
+   icons, applied only while the streak is alive. Small drift +
+   brightness swing — reads as a candle, not a seizure. Respects
+   prefers-reduced-motion. */
+@keyframes flame-flicker {
+  0%, 100% { transform: translateY(0)     rotate(-1deg);   filter: brightness(1); }
+  20%      { transform: translateY(-1px)  rotate(1deg);    filter: brightness(1.08); }
+  50%      { transform: translateY(0)     rotate(-2deg);   filter: brightness(0.96); }
+  70%      { transform: translateY(-1.5px) rotate(1.5deg); filter: brightness(1.1); }
+}
+.animate-flame {
+  animation: flame-flicker 2.2s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame { animation: none; }
+}
+
+/* Movida D — Mission stamp. The "Done!" chip lands with a rubber-stamp
+   motion the first time it mounts. Pure CSS one-shot (animation-fill:
+   both so it keeps the final transform). */
+@keyframes mission-stamp {
+  0%   { transform: scale(0.6)  rotate(-14deg); opacity: 0; }
+  60%  { transform: scale(1.14) rotate(3deg);   opacity: 1; }
+  100% { transform: scale(1)    rotate(-2deg);  opacity: 1; }
+}
+.animate-stamp { animation: mission-stamp 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp { animation: none; transform: rotate(-2deg); }
+}
+
+/* Movida E — Playful card tilt. Opt-in modifier for interactive cards
+   (dashboard missions, stat tiles). Keeps the .game-card base intact;
+   odd/even cards tilt in opposite directions so a row of them reads
+   like a dealt hand of cards. */
+.game-card--tilt { transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, border-color 0.12s ease; }
+.game-card--tilt:hover {
+  transform: translateY(-3px) rotate(-0.5deg);
+  box-shadow: 0 8px 0 0 #d0bdf4, 0 12px 22px -8px rgba(90, 61, 122, 0.14);
+}
+.game-card--tilt:nth-child(even):hover {
+  transform: translateY(-3px) rotate(0.5deg);
 }

@@ -31,6 +31,7 @@ import {
   ExternalLink,
   Smartphone,
   Activity,
+  Medal,
   type LucideIcon,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
@@ -121,6 +122,7 @@ const STUDENT_NAV: NavItem[] = [
   { type: 'group', label: 'Tracking' },
   { type: 'link', href: '/dashboard/student/homework',    icon: FileText,     label: 'My Homework',         iconBg: 'bg-amber-100',   iconColor: 'text-amber-600'  },
   { type: 'link', href: '/dashboard/student/progress',    icon: BarChart3,    label: 'My Progress',         iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600'},
+  { type: 'link', href: '/dashboard/student/badges',      icon: Medal,        label: 'My Badges',           iconBg: 'bg-amber-100',   iconColor: 'text-amber-600'  },
 ];
 
 // Weekly IELTS slots in under Daily Practice in the Learning group,
@@ -326,8 +328,15 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             <Image src="/logo-friendlyteaching.jpg" alt="FT" width={40} height={40} className="object-cover w-full h-full" />
           </div>
           <div>
-            <p className="text-sm font-extrabold text-[#3D1F6B] leading-tight tracking-tight">FriendlyTeaching</p>
-            <p className="text-[10px] font-medium text-[#C8A8DC] tracking-widest">.cl</p>
+            {/* Brand uses Fraunces (serif) with the SOFT axis for a warm,
+                editorial logotype feel — sans here read as generic. */}
+            <p
+              className="font-serif text-base font-semibold text-[#3D1F6B] leading-none tracking-tight"
+              style={{ fontVariationSettings: '"SOFT" 60' }}
+            >
+              FriendlyTeaching
+            </p>
+            <p className="text-[10px] font-medium text-[#C8A8DC] tracking-[0.2em] mt-0.5">.cl</p>
           </div>
         </div>
       </div>
@@ -339,7 +348,12 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             {firstName[0]?.toUpperCase() ?? '?'}
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#3D1F6B] leading-tight truncate">{firstName} {lastName}</p>
+            <p
+              className="font-serif text-[15px] font-semibold text-[#3D1F6B] leading-tight truncate"
+              style={{ fontVariationSettings: '"SOFT" 50' }}
+            >
+              {firstName} {lastName}
+            </p>
             <span className={`inline-block mt-0.5 text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full ${
               role === 'teacher'
                 ? 'bg-[#5A3D7A] text-white'
@@ -361,7 +375,14 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         {nav.map((item, i) => {
           if (item.type === 'group') {
             return (
-              <p key={`group-${i}`} className="pt-4 pb-1.5 px-3 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#C8A8DC] select-none">
+              /* Group labels styled as Fraunces italic chapter dividers —
+                 reads as an editorial section break rather than a CRM
+                 nav header. */
+              <p
+                key={`group-${i}`}
+                className="font-serif italic pt-4 pb-1.5 px-3 text-[13px] font-medium text-[#9B7CB8] select-none leading-none"
+                style={{ fontVariationSettings: '"SOFT" 70' }}
+              >
                 {item.label}
               </p>
             );
@@ -395,10 +416,12 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                         ? 'bg-white text-[#3D1F6B] shadow-[0_6px_18px_-6px_rgba(90,61,122,0.25)] ring-1 ring-[#E8D5F0]'
                         : 'text-[#5A3D7A]/80 hover:bg-white/55 hover:text-[#3D1F6B]'
                     }`
-                  : `gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${
+                  /* Nav labels use font-fun (Fredoka) so each row reads as
+                     a game-menu quest rather than a generic CRM link. */
+                  : `gap-3 px-3 py-2.5 rounded-xl font-fun text-[14px] tracking-tight ${
                       isActive
-                        ? 'bg-[#F0E5FF] text-[#3D1F6B] font-semibold'
-                        : 'text-gray-500 hover:bg-gray-50 hover:text-[#5A3D7A]'
+                        ? 'bg-[#F0E5FF] text-[#3D1F6B] font-bold'
+                        : 'text-[#6b5f7a] font-semibold hover:bg-[#f8f4fe] hover:text-[#5A3D7A]'
                     }`
               }`}
             >
@@ -457,10 +480,11 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     ? 'bg-white text-[#3D1F6B] shadow-[0_6px_18px_-6px_rgba(90,61,122,0.25)] ring-1 ring-[#E8D5F0]'
                     : 'text-[#5A3D7A]/80 hover:bg-white/55 hover:text-[#3D1F6B]'
                 }`
-              : `gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${
+              /* Match the nav rows above — Fredoka for quest-item feel. */
+              : `gap-3 px-3 py-2.5 rounded-xl font-fun text-[14px] tracking-tight ${
                   pathname === '/dashboard/profile'
-                    ? 'bg-[#F0E5FF] text-[#3D1F6B] font-semibold'
-                    : 'text-gray-400 hover:bg-gray-50 hover:text-[#5A3D7A]'
+                    ? 'bg-[#F0E5FF] text-[#3D1F6B] font-bold'
+                    : 'text-[#6b5f7a] font-semibold hover:bg-[#f8f4fe] hover:text-[#5A3D7A]'
                 }`
           }`}
         >
@@ -478,7 +502,8 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           className={`group w-full flex items-center transition-all ${
             role === 'corporate'
               ? 'gap-3 px-4 py-3 rounded-2xl text-[15px] font-semibold bg-[#F43F5E] text-white shadow-[0_10px_24px_-10px_rgba(244,63,94,0.6)] hover:bg-[#E11D48]'
-              : 'gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:bg-red-50 hover:text-red-500'
+              /* Sign Out matches the other nav rows typographically. */
+              : 'gap-3 px-3 py-2.5 rounded-xl font-fun text-[14px] font-semibold tracking-tight text-[#9b8fa8] hover:bg-red-50 hover:text-red-500'
           }`}
         >
           <span className={`${role === 'corporate' ? 'w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg' : 'w-8 h-8 rounded-lg overflow-hidden group-hover:scale-105 group-hover:ring-1 group-hover:ring-red-300'} flex-shrink-0 transition-all`}>
