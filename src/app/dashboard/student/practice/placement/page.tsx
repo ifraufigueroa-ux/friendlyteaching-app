@@ -21,6 +21,7 @@ import { useDailyPracticePlacement } from '@/hooks/useDailyPracticePlacement';
 import {
   pickNextQuestion, shouldStop, determineFinalLevel,
 } from '@/lib/placement/adaptiveRunner';
+import { maybeShuffleQuestion } from '@/lib/placement/shuffleOptions';
 import { DPP_CONFIG } from '@/types/daily-practice-placement';
 import type { DPPQuestion } from '@/types/daily-practice-placement';
 
@@ -315,7 +316,13 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
     const normalisedAnswers = session.answers.map((a) => ({
       ...a, level: a.level as 'A0'|'A1'|'A2'|'B1'|'B2'|'B2+'|'C1',
     }));
-    return pickNextQuestion(normalisedAnswers, pool, seed);
+    const raw = pickNextQuestion(normalisedAnswers, pool, seed);
+    // Option-order shuffle: breaks the pool's "~54% of correct answers
+    // sit at index 1" authoring bias so pattern-picking ("always B")
+    // can't over-place a student. Deterministic per (seed, question.id)
+    // so pause → resume shows the same permutation; items marked
+    // `fixedOrder: true` pass through untouched.
+    return raw ? maybeShuffleQuestion(raw, seed) : raw;
   }, [session.answers, pool, seed]);
 
   // Chip value — show the FINAL placement rule (bridge-up), not the

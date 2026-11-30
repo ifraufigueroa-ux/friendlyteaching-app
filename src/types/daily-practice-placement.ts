@@ -24,6 +24,16 @@ export interface DPPQuestion {
   options:  string[];        // 4 options; exactly one is right
   correct:  number;          // 0-based index into options[]
   explain?: string;          // one-liner shown in the result review
+  /** When true, the runtime option-shuffle is skipped. Use for items
+   *  where the option ORDER itself carries meaning — a sequence
+   *  ("1, 2, 3, 4"), a pedagogical progression (present → past → future),
+   *  or paired/composite options where re-ordering would read as
+   *  gibberish. Missing / false = shuffle normally.
+   *
+   *  Lives on the authoring side ONLY — the shuffle at serve time
+   *  (lib/placement/shuffleOptions.ts) consults this flag. Never set in
+   *  user data. */
+  fixedOrder?: boolean;
 }
 
 // ── Session ──────────────────────────────────────────────────
