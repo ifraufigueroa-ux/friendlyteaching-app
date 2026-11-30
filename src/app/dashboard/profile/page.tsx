@@ -8,6 +8,8 @@ import {
   AlertTriangle,
   GraduationCap,
   CalendarDays,
+  CalendarClock,
+  ArrowRight,
 } from 'lucide-react';
 import { db, auth } from '@/lib/firebase/config';
 import { useAuthStore } from '@/store/authStore';
@@ -16,8 +18,20 @@ import { useGamification } from '@/hooks/useGamification';
 import { useStudentProgress } from '@/hooks/useProgress';
 import { useSkillAssessments } from '@/hooks/useSkillAssessments';
 import { useLevelHistory } from '@/hooks/useLevelHistory';
+import { useStudentBookings } from '@/hooks/useStudentBookings';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import TopBar from '@/components/layout/TopBar';
+
+const DAY_NAMES_SHORT = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function getWeekStartForProfile() {
+  const d = new Date();
+  const day = d.getDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  d.setDate(d.getDate() + diff);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
 
 type Msg = { text: string; kind: 'ok' | 'err' } | null;
 
@@ -64,6 +78,13 @@ export default function ProfilePage() {
   const { history: levelHistory } = useLevelHistory(
     isStudent ? uid : '',
     isStudent ? teacherUid : '',
+  );
+  // Current week's bookings — used to compute the Class-plan billing
+  // tile. We only care about recurring confirmed/pending slots; the
+  // tile reports classes/week + projected classes/month (×4).
+  const { bookings: weekBookings } = useStudentBookings(
+    isStudent ? uid : undefined,
+    getWeekStartForProfile(),
   );
 
   useEffect(() => {
@@ -308,6 +329,7 @@ export default function ProfilePage() {
             progress={progress}
             skillScores={skillScores}
             levelHistory={levelHistory}
+            billingTileSlot={<ClassPlanTile weekBookings={weekBookings} />}
           />
         )}
         {/* ──────────── /STUDENT-ONLY ──────────── */}
@@ -459,6 +481,76 @@ export default function ProfilePage() {
       </div>
       </div>
     </div>
+  );
+}
+
+// ─── Class-plan tile ──────────────────────────────────────────
+//
+// 3rd stat tile injected into StudentGamifiedBoard via billingTileSlot.
+// Takes the current week's bookings (as returned by useStudentBookings)
+// and summarises the student's recurring class plan: how many classes
+// per week + the projected monthly volume (×4). We only count recurring
+// slots that are actually on the calendar (confirmed/pending), so a
+// cancelled week doesn't shrink the plan on the tile.
+//
+// When the student has no recurring classes yet, the tile reads "No
+// classes scheduled" and points at /dashboard/student/schedule. Even in
+// the empty state the tile stays interactive so the student has an
+// obvious place to go next.
+
+import type { Booking } from '@/types/firebase';
+
+function ClassPlanTile({ weekBookings }: { weekBookings: Booking[] }) {
+  const recurring = weekBookings.filter(
+    (b) =>
+      b.isRecurring &&
+      (b.status === 'confirmed' || b.status === 'pending') &&
+      (b.bookingType ?? 'class') === 'class',
+  );
+  const classesPerWeek = recurring.length;
+  const classesPerMonth = classesPerWeek * 4;
+
+  const dayLabels = Array.from(
+    new Set(
+      recurring
+        .slice()
+        .sort((a, b) => a.dayOfWeek - b.dayOfWeek || a.hour - b.hour)
+        .map((b) => DAY_NAMES_SHORT[b.dayOfWeek])
+        .filter(Boolean),
+    ),
+  );
+  const daySummary =
+    dayLabels.length === 0
+      ? 'No classes scheduled'
+      : dayLabels.length <= 3
+        ? dayLabels.join(' · ')
+        : `${dayLabels.slice(0, 2).join(' · ')} +${dayLabels.length - 2}`;
+
+  return (
+    <Link
+      href="/dashboard/student/schedule"
+      className="game-card game-card--tilt rounded-2xl p-4 text-center block group"
+    >
+      <div className="mb-0.5 flex justify-center text-blue-600">
+        <CalendarClock className="w-5 h-5" strokeWidth={2.25} />
+      </div>
+      <p className="font-fun text-xl font-bold text-blue-600 leading-tight">
+        {classesPerWeek > 0 ? (
+          <>
+            {classesPerWeek}
+            <span className="text-[13px] text-blue-500/80 font-semibold"> /wk</span>
+          </>
+        ) : (
+          '—'
+        )}
+      </p>
+      <p className="text-[10px] text-slate-500 mt-0.5 leading-tight truncate">
+        {classesPerWeek > 0 ? `${classesPerMonth} /month · ${daySummary}` : daySummary}
+      </p>
+      <span className="mt-1 inline-flex items-center gap-0.5 text-[10px] font-bold text-blue-500/70 group-hover:text-blue-600">
+        Schedule <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" strokeWidth={2.5} />
+      </span>
+    </Link>
   );
 }
 
