@@ -1,49 +1,51 @@
-// Friendlistenings® — B1+ · The storage is maxed out
+// Friendlistenings® — B1+ · We keep losing dock slots
 //
-// A ~3:30 vendor-sync call. Ryan, IT Operations Director at a US
-// third-party logistics (3PL) company in Atlanta, has a file server
-// from 2017 that can't keep up: 180 trucks pumping dashcam video,
-// three warehouses hitting it with barcode-scanner lookups, and seven
-// years of EDI documents pinned in place for customs retention. One
-// drive has already failed. Dev, a senior solutions architect at a
-// storage vendor, proposes a hybrid NAS — SSD-cached on-prem for the
-// hot stuff, object storage in the cloud for anything older than
-// 30 days, plus snapshotted backups to a second NAS off-site.
+// A ~2:30 vendor-sync call. Ryan, Dispatch Operations Director at a
+// US third-party logistics (3PL) company in Atlanta, is bleeding
+// money on missed delivery appointments. His dispatchers juggle six
+// retailer portals by hand (Target, Walmart, Home Depot, Lowe's,
+// Kroger, Costco) and nobody sees a reschedule until a driver
+// arrives at the dock and gets turned away. Dev, a senior solutions
+// consultant at a Network Appointment Schedule (NAS) platform
+// vendor, proposes integrating every retailer portal through one
+// NAS dashboard: book once, get reschedule alerts automatically,
+// and push the appointments straight into Ryan's TMS so dispatch
+// sees the live window on the load board.
 //
-// Register is B1+ with a soft IT/logistics bent — present perfect
-// ("we've already lost one drive"), mixed conditional ("if we'd done
-// this last year, we wouldn't be down to one spare now"), hedged
-// business framing ("we're hitting a bit of a wall on reads"),
-// phrasal verbs ("max out", "walk X back to Y"), and a clean
-// "I'm not loving the egress number" that mirrors the TMS lesson's
-// pragmatic-disagreement move.
+// Register is B1+ with a 3PL / dispatch bent — present perfect
+// ("we've already eaten thirty K in detention"), mixed conditional
+// ("if we'd rolled this out last quarter, we wouldn't be chasing
+// reschedules now"), hedged business framing ("I'm not loving the
+// per-appointment fee"), phrasal verbs ("push back a slot",
+// "walk X back to Y"), and a clean "that's covered" that mirrors
+// the TMS lesson's reassurance move.
 //
 // 8-step arc, ~55-minute slot:
-//   1. Lead-in     · 4 min — storage growing faster than budgets
-//   2. Vocab       · 8 min — 8 NAS/storage chunks + 3 checks
-//   3. Prediction  · 3 min — how will Dev frame the trade-off?
-//   4. Gist        · 6 min — the hybrid proposal
-//   5. Detail      · 12 min — specifics (feeds, tiers, retention)
+//   1. Lead-in     · 4 min — appointments slip, detention piles up
+//   2. Vocab       · 8 min — 8 appointment / dock chunks + 3 checks
+//   3. Prediction  · 3 min — how will Dev frame the integration?
+//   4. Gist        · 6 min — the single-dashboard proposal
+//   5. Detail      · 12 min — portals, alerts, TMS, cutover
 //   6. Awareness   · 8 min — 5 B1+ business chunks
 //   7. Controlled  · 7 min — reuse the chunks
-//   8. Production  · 7 min — 90-sec speaking: your own storage call
+//   8. Production  · 7 min — 90-sec speaking: your own scheduling call
 
 import type { FLLesson } from '@/types/friendlistenings';
 
 export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
   id:           'b1plus-nas-logistics-upgrade',
-  title:        'The storage is maxed out',
-  subtitle:     'A 3PL needs a NAS before the next drive fails',
+  title:        'We keep losing dock slots',
+  subtitle:     'A 3PL needs a single Network Appointment Schedule',
   level:        'B1+',
-  topic:        'NAS solution · logistics storage · hybrid on-prem + cloud archive',
-  scenario:     'Ryan runs IT ops at a US 3PL. Their 2017 file server is full — dashcam video from 180 trucks, scanner lookups from three warehouses, and seven years of EDI retention. One drive has already failed. Dev proposes a hybrid NAS: SSD-cached on-prem for hot data, object storage in the cloud for anything older than 30 days, snapshotted backups to a second NAS off-site.',
+  topic:        'Network Appointment Schedule (NAS) · dock scheduling · retailer portal integration',
+  scenario:     'Ryan runs dispatch ops at a US 3PL. His dispatchers juggle six retailer scheduling portals by hand — Target, Walmart, Home Depot, Lowe\'s, Kroger, Costco — and nobody sees a reschedule until a driver gets turned away at the dock. Detention fees are climbing. Dev proposes integrating every portal through one Network Appointment Schedule (NAS) dashboard: book once, get reschedule alerts automatically, and feed the live appointment windows straight into Ryan\'s TMS.',
   estimatedMin: 55,
-  tags:         ['business', 'logistics', 'IT', 'NAS', 'storage', 'mixed-conditional', 'hedging'],
+  tags:         ['business', 'logistics', 'dispatch', 'NAS', 'appointments', 'mixed-conditional', 'hedging'],
   createdAt:    '2026-11-30',
 
   cover: {
     accent: '#0369a1',
-    emoji:  '💾',
+    emoji:  '📋',
   },
 
   audio: {
@@ -51,7 +53,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     speakers: [
       {
         id: 'ryan', displayName: 'Ryan', accent: 'US', gender: 'm',
-        suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual conversational US male — easy pace, friendly curiosity. Reads as a mid-career ops director who\'s been on-call one too many times this quarter.' },
+        suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual conversational US male — easy pace, friendly curiosity. Reads as a mid-career dispatch director who\'s been fielding detention complaints one too many times this quarter.' },
       },
       {
         id: 'dev', displayName: 'Dev', accent: 'IN', gender: 'm',
@@ -59,19 +61,19 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
       },
     ],
     script: [
-      { speakerId: 'ryan', approxStartSec:   0, text: 'Dev, thanks. Quick summary: our file server is maxed out. Dashcam, scanner logs, seven years of EDI docs — all on one box. We\'ve already lost one drive this quarter.' },
-      { speakerId: 'dev',  approxStartSec:   9, text: 'Understood. Before I pitch — how often do you actually read the older dashcam video? Last 30 days versus anything older?' },
-      { speakerId: 'ryan', approxStartSec:  20, text: 'Last 30 days, every day. Anything older, only when insurance or legal asks — maybe four, five times a month.' },
-      { speakerId: 'dev',  approxStartSec:  31, text: 'Good. What I\'d propose is a hybrid. A new NAS on-site for your hot data — the last 30 days of dashcam, live scanner lookups, live EDI. SSD-cached, so the warehouse floor feels no lag. Anything older than 30 days tiers out to object storage in the cloud automatically.' },
-      { speakerId: 'ryan', approxStartSec:  49, text: 'I\'m following, but I\'m not loving the egress — if legal pulls six months of footage, what does that cost me?' },
-      { speakerId: 'dev',  approxStartSec:  59, text: 'Low three figures a month on average, given how rarely you read old data. A big insurance case? Maybe four figures once. We can cap it with a monthly alert.' },
-      { speakerId: 'ryan', approxStartSec:  75, text: 'And if ransomware hits the NAS — am I toast?' },
-      { speakerId: 'dev',  approxStartSec:  81, text: 'That\'s covered. We snapshot the primary NAS every four hours to a second NAS in a different building. The snapshots are immutable for 14 days. If the primary gets hit, we fail over to the secondary.' },
-      { speakerId: 'ryan', approxStartSec: 100, text: 'If we\'d done this last year, we wouldn\'t be down to one working drive right now.' },
-      { speakerId: 'dev',  approxStartSec: 110, text: 'Probably not. How much downtime can you absorb for the cutover?' },
-      { speakerId: 'ryan', approxStartSec: 116, text: 'Weekend is fine. Scanners don\'t run Sunday. Back live by five AM Monday.' },
-      { speakerId: 'dev',  approxStartSec: 125, text: 'Workable. Staged Saturday-Sunday cutover — we test scanners before you open.' },
-      { speakerId: 'ryan', approxStartSec: 135, text: 'Good. Put it in a one-pager I can walk back to my CFO. I need it by Wednesday.' },
+      { speakerId: 'ryan', approxStartSec:   0, text: 'Dev, thanks. Quick summary: my dispatchers are maxed out. Six retailer portals, every appointment booked by hand, and we only hear about a reschedule when the driver pulls up to the dock. We\'ve already eaten thirty K in detention this quarter.' },
+      { speakerId: 'dev',  approxStartSec:  11, text: 'Understood. Before I pitch — out of those six portals, how many push you a real-time alert when a receiver moves your slot?' },
+      { speakerId: 'ryan', approxStartSec:  22, text: 'Two of them email us, eventually. The other four, we find out when the driver\'s already on-site burning the clock.' },
+      { speakerId: 'dev',  approxStartSec:  32, text: 'Right. What I\'d propose is a single Network Appointment Schedule — one dashboard that talks to all six portals through their APIs. Your dispatchers book once, reschedules push to them in seconds, and the live window feeds straight into your TMS load board.' },
+      { speakerId: 'ryan', approxStartSec:  50, text: 'I\'m following, but I\'m not loving the per-appointment fee — if we do eight hundred appointments a week, what does that add up to?' },
+      { speakerId: 'dev',  approxStartSec:  61, text: 'Mid four figures a month at your volume. Weigh that against your thirty K per quarter in detention — the maths tends to make itself. We can also cap it with a monthly ceiling.' },
+      { speakerId: 'ryan', approxStartSec:  77, text: 'And if a retailer\'s portal goes down — are my dispatchers locked out?' },
+      { speakerId: 'dev',  approxStartSec:  83, text: 'That\'s covered. We keep the last known schedule cached in the NAS, and dispatchers can keep working from it. Writes queue until the portal\'s back, then sync automatically. No one is ever blocked.' },
+      { speakerId: 'ryan', approxStartSec: 101, text: 'If we\'d rolled this out last quarter, we wouldn\'t be chasing reschedules every single morning now.' },
+      { speakerId: 'dev',  approxStartSec: 110, text: 'Probably not. How much downtime can dispatch absorb for the cutover?' },
+      { speakerId: 'ryan', approxStartSec: 117, text: 'A weekend works. Dispatch is quiet from Saturday noon. Back live by five AM Monday.' },
+      { speakerId: 'dev',  approxStartSec: 126, text: 'Workable. Staged Saturday-Sunday cutover — we test the TMS sync before Monday\'s first load.' },
+      { speakerId: 'ryan', approxStartSec: 136, text: 'Good. Put it in a one-pager I can walk back to my CFO. I need it by Wednesday.' },
       { speakerId: 'dev',  approxStartSec: 145, text: 'You\'ll have it by end of Tuesday.' },
     ],
   },
@@ -81,12 +83,12 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      intro:     'NAS stands for Network-Attached Storage — a file server that sits on your network and lets every machine (laptops, scanners, servers, cameras) read and write the same files. In logistics, a NAS is where dashcam video, EDI documents, and warehouse scans quietly pile up until the day it runs out of room.',
-      hookEmoji: '💾',
+      intro:     'NAS stands for Network Appointment Schedule — the system a 3PL uses to book delivery slots (or "appointments") at every retailer distribution centre it serves. Big retailers run their own portals: Target has one, Walmart has one, Home Depot has one. A NAS platform plugs into all of them at once, so dispatch doesn\'t have to tab between six websites, and a last-minute reschedule from a receiver lands on the dispatcher\'s screen in seconds — not when the driver arrives at the dock.',
+      hookEmoji: '📋',
       openQuestions: [
-        { id: 'li1', prompt: 'How much data does your team create in a week? Think photos, video, logs, documents.' },
-        { id: 'li2', prompt: 'Have you ever lost a file because a drive failed? What changed in how you store things after that?' },
-        { id: 'li3', prompt: 'Cloud storage or your own server — which do you trust more, and why?', hint: 'The answer usually changes once you look at the egress bill or the recovery time.' },
+        { id: 'li1', prompt: 'If you ship or receive goods at work, how do appointments get booked? By phone, email, a portal, a WhatsApp group?' },
+        { id: 'li2', prompt: 'Have you ever shown up for a meeting or a delivery only to find it had been moved and nobody told you? What did it cost you — time, money, trust?' },
+        { id: 'li3', prompt: 'One dashboard that replaces six — do you trust an all-in-one, or do you prefer the specialist tool for each job?', hint: 'The answer usually changes once you count the hours lost to switching tabs.' },
       ],
     },
 
@@ -94,56 +96,56 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key chunks',
-      intro: 'Eight chunks that anyone running IT for a warehouse or fleet will hear in a storage conversation.',
+      intro: 'Eight chunks that anyone running dispatch or working the dock will hear in an appointment-scheduling conversation.',
       items: [
-        { id: 'v1', word: 'to be maxed out',           pos: 'phrase',        translation: 'Estar al límite / lleno a tope (capacidad, carga, uso).',                                           example: 'Our file server is maxed out.',                                   definition: 'to be at full capacity, with no room left' },
-        { id: 'v2', word: 'hot data vs cold data',     pos: 'noun',          translation: 'Datos "calientes" (muy usados) vs. "fríos" (archivo, rara vez leídos).',                             example: 'Keep hot data on the NAS, tier cold data to the cloud.',          definition: 'frequently-read data vs. rarely-read archive data' },
-        { id: 'v3', word: 'to tier (sth) out',         pos: 'phrasal-verb',  translation: 'Mover datos automáticamente a un storage más barato por edad / uso.',                              example: 'Anything older than 30 days tiers out to object storage.',        definition: 'to move older data to a cheaper storage class automatically' },
-        { id: 'v4', word: 'egress (vs ingress)',       pos: 'noun',          translation: 'Lo que se te cobra por SACAR datos del cloud (ingress = subir, suele ser gratis).',                 example: 'The egress number is what worries my CFO.',                       definition: 'the cost of reading data back OUT of cloud storage' },
-        { id: 'v5', word: 'a snapshot',                pos: 'noun',          translation: 'Una "foto" del estado de los datos en un momento — permite restaurar si algo se corrompe.',          example: 'We snapshot the primary NAS every four hours.',                   definition: 'a read-only copy of a filesystem at a point in time' },
-        { id: 'v6', word: 'to fail over (to sth)',     pos: 'phrasal-verb',  translation: 'Pasar automáticamente al sistema de respaldo cuando el principal cae.',                              example: 'We fail over to the secondary while we rebuild the primary.',     definition: 'to switch to a backup system when the main one fails' },
-        { id: 'v7', word: 'retention policy',          pos: 'noun',          translation: 'La regla "cuánto tiempo guardamos esto". Típicamente fijada por ley o contrato.',                   example: 'Customs asks for seven years of EDI retention.',                  definition: 'the rule for how long data must be kept before deletion' },
-        { id: 'v8', word: 'a cutover (window)',        pos: 'noun',          translation: 'La ventana de tiempo donde se hace el cambio del sistema viejo al nuevo.',                           example: 'We need a weekend cutover window, back live by Monday 5 AM.',     definition: 'the scheduled time to switch from an old system to a new one' },
+        { id: 'v1', word: 'to be maxed out',            pos: 'phrase',        translation: 'Estar al límite / a tope — sin margen (personas, sistemas, capacidad).',                                 example: 'My dispatchers are maxed out juggling six portals.',              definition: 'to be at full capacity, with no room left' },
+        { id: 'v2', word: 'a (delivery) appointment',   pos: 'noun',          translation: 'La cita reservada en un centro de distribución para dejar o retirar carga.',                             example: 'We book eight hundred appointments a week across six retailers.', definition: 'a booked time slot at a dock for a delivery or pickup' },
+        { id: 'v3', word: 'to reschedule / a reschedule', pos: 'verb/noun',   translation: 'Mover una cita a otro horario; "a reschedule" = la cita movida.',                                        example: 'We find out about a reschedule when the driver is already there.', definition: 'to move an appointment to a different time; the moved appointment itself' },
+        { id: 'v4', word: 'detention (fee)',            pos: 'noun',          translation: 'Lo que se le cobra al cliente cuando el camión espera más del tiempo gratis en el dock.',                example: 'We\'ve eaten thirty K in detention this quarter.',                definition: 'the fee charged when a truck waits too long at a dock' },
+        { id: 'v5', word: 'a dock door / dock slot',    pos: 'noun',          translation: 'Una de las puertas de descarga del almacén; el slot es su ventana de tiempo asignada.',                example: 'Each retailer gives us a specific dock door and a 30-minute slot.', definition: 'a specific loading bay at a warehouse, or its assigned time window' },
+        { id: 'v6', word: 'to push back (a slot)',      pos: 'phrasal-verb',  translation: 'Mover la cita a más tarde (no cancelar, solo retrasar).',                                               example: 'The receiver pushed our slot back by two hours — we had to tell the driver.', definition: 'to move a scheduled time later (without cancelling)' },
+        { id: 'v7', word: 'to feed into (something)',   pos: 'phrasal-verb',  translation: 'Que una información o datos entren automáticamente a otro sistema.',                                   example: 'The live window feeds straight into our TMS load board.',         definition: 'for data to flow automatically from one system into another' },
+        { id: 'v8', word: 'a cutover (window)',         pos: 'noun',          translation: 'La ventana de tiempo donde se hace el cambio del sistema viejo al nuevo.',                               example: 'We need a weekend cutover window, back live by Monday 5 AM.',     definition: 'the scheduled time to switch from an old system to a new one' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"Our file server is maxed out" means the server is…',
+          prompt: '"My dispatchers are maxed out" means the dispatchers are…',
           options: [
-            { id: 'a', text: 'brand new and fast' },
-            { id: 'b', text: 'at full capacity, with no room left' },
-            { id: 'c', text: 'offline because of a power cut' },
-            { id: 'd', text: 'about to be replaced with a cloud service' },
+            { id: 'a', text: 'fully trained and productive' },
+            { id: 'b', text: 'at full capacity, with no room left to take on more' },
+            { id: 'c', text: 'absent from work today' },
+            { id: 'd', text: 'about to be replaced by software' },
           ],
           correct: 'b',
-          explain: '"Maxed out" = at full capacity. It\'s not broken; it simply has no more room.',
+          explain: '"Maxed out" = at full capacity. Not broken, not absent — simply no room left to take on more.',
         },
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: 'Why does Ryan worry about "the egress number"?',
+          prompt: 'Why does Ryan care about "detention"?',
           options: [
-            { id: 'a', text: 'He gets charged every time his team READS data back from the cloud' },
-            { id: 'b', text: 'He gets charged every time his team WRITES data to the cloud' },
-            { id: 'c', text: 'The cloud deletes data after 30 days' },
-            { id: 'd', text: 'The warehouse scanners run too slowly' },
+            { id: 'a', text: 'It\'s the fee his customer charges HIM when a truck waits too long at the dock' },
+            { id: 'b', text: 'It\'s what the driver pays if they arrive early' },
+            { id: 'c', text: 'It\'s a government fine for late paperwork' },
+            { id: 'd', text: 'It\'s the cost of renting the dock door for the day' },
           ],
           correct: 'a',
-          explain: 'Egress = data leaving the cloud. Most cloud providers charge for egress; ingress (writing in) is usually free.',
+          explain: 'Detention is the per-hour fee a 3PL pays (and often passes to its customer) when a truck sits at a dock beyond the free window — usually because the appointment slipped.',
         },
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: '"Anything older than 30 days tiers out automatically" means…',
+          prompt: '"The live window feeds straight into our TMS" means the appointment data…',
           options: [
-            { id: 'a', text: 'old files get deleted' },
-            { id: 'b', text: 'old files get moved to a cheaper storage tier without someone doing it by hand' },
-            { id: 'c', text: 'old files get sent back to the original device' },
-            { id: 'd', text: 'old files get flagged for legal review' },
+            { id: 'a', text: 'is printed out and handed to the TMS team' },
+            { id: 'b', text: 'is entered into the TMS once a day by a dispatcher' },
+            { id: 'c', text: 'flows automatically from the NAS into the TMS with no manual re-entry' },
+            { id: 'd', text: 'is only visible to the carrier, not to dispatch' },
           ],
-          correct: 'b',
-          explain: 'Tiering is automatic age-based movement to cheaper storage. The file still exists — it just lives somewhere less expensive.',
+          correct: 'c',
+          explain: '"Feeds into" = automatic data flow between systems — no one types it twice.',
         },
       ],
     },
@@ -152,7 +154,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Ryan\'s server is dying. Guess how Dev will handle the sales call.',
+      intro: 'Ryan\'s dispatch is drowning in portals. Guess how Dev will handle the sales call.',
       questions: [
         {
           kind: 'mcq',
@@ -160,9 +162,9 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           prompt: 'How will Dev open the conversation?',
           options: [
             { id: 'a', text: 'Launch straight into his product pitch' },
-            { id: 'b', text: 'Ask Ryan how he actually uses his data' },
-            { id: 'c', text: 'Blame Ryan for not upgrading sooner' },
-            { id: 'd', text: 'Offer the most expensive option by default' },
+            { id: 'b', text: 'Ask Ryan how reschedules reach his dispatchers today' },
+            { id: 'c', text: 'Blame Ryan for not switching sooner' },
+            { id: 'd', text: 'Offer the most expensive tier by default' },
           ],
           correct: 'b',
         },
@@ -171,10 +173,10 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           id: 'p2',
           prompt: 'What will Ryan\'s main concern probably be?',
           options: [
-            { id: 'a', text: 'Running out of hard-drive brands' },
-            { id: 'b', text: 'Whether the cloud will be slower than on-prem' },
-            { id: 'c', text: 'The cost of reading old files back from the cloud' },
-            { id: 'd', text: 'Whether his team will like the new vendor' },
+            { id: 'a', text: 'Running out of retailers to ship to' },
+            { id: 'b', text: 'Whether the dashboard looks nice' },
+            { id: 'c', text: 'The per-appointment fee against his detention bill' },
+            { id: 'd', text: 'Whether his dispatchers will like the new logo' },
           ],
           correct: 'c',
         },
@@ -183,10 +185,10 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           id: 'p3',
           prompt: 'What shape will Dev\'s proposal probably take?',
           options: [
-            { id: 'a', text: 'Everything on-prem, no cloud at all' },
-            { id: 'b', text: 'Everything in the cloud, decommission the server' },
-            { id: 'c', text: 'A hybrid — hot data on-prem, cold data in the cloud' },
-            { id: 'd', text: 'Delay the whole upgrade by a year' },
+            { id: 'a', text: 'Hire more dispatchers and keep the six portals' },
+            { id: 'b', text: 'Drop the hardest two retailers from Ryan\'s book of business' },
+            { id: 'c', text: 'One dashboard that integrates every retailer portal through their APIs' },
+            { id: 'd', text: 'Delay the whole project by a year' },
           ],
           correct: 'c',
         },
@@ -199,7 +201,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
       title:     'Listen for the gist',
       intro:     'Listen to the whole call ONCE without pausing. Catch the big picture.',
       listenFor: [
-        'What exactly is the problem with Ryan\'s current setup',
+        'What exactly is going wrong in Ryan\'s dispatch today',
         'Dev\'s core proposal',
         'What Ryan commits to by the end',
       ],
@@ -210,10 +212,10 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           id: 'g1',
           prompt: 'What is Dev\'s core proposal?',
           options: [
-            { id: 'a', text: 'Move everything into the cloud and retire the on-site server' },
-            { id: 'b', text: 'A hybrid — a new on-prem NAS for hot data, cloud for anything older than 30 days' },
-            { id: 'c', text: 'Add a bigger single server with more hard drives' },
-            { id: 'd', text: 'Keep the old server and simply back it up more often' },
+            { id: 'a', text: 'Drop four of the six retailer portals and focus on the two biggest customers' },
+            { id: 'b', text: 'A single Network Appointment Schedule that talks to all six portals via API, with reschedules feeding the TMS' },
+            { id: 'c', text: 'Hire a dedicated dispatcher for each retailer portal' },
+            { id: 'd', text: 'Replace the TMS with the retailer portals themselves' },
           ],
           correct: 'b',
         },
@@ -224,8 +226,8 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           options: [
             { id: 'a', text: 'Signing the contract on the call' },
             { id: 'b', text: 'Walking a one-page summary to his CFO' },
-            { id: 'c', text: 'Replacing his whole IT team' },
-            { id: 'd', text: 'Writing the migration plan himself' },
+            { id: 'c', text: 'Firing the dispatch team' },
+            { id: 'd', text: 'Writing the API integrations himself' },
           ],
           correct: 'b',
         },
@@ -234,7 +236,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           id:      'g3',
           prompt:  'Ryan is happy with the current situation.',
           correct: 'F',
-          explain: 'He opens by saying the server is maxed out and they\'ve already lost a drive this quarter.',
+          explain: 'He opens by saying his dispatchers are maxed out and the company has already eaten thirty K in detention this quarter.',
         },
       ],
     },
@@ -249,59 +251,59 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
         {
           kind:     'gap-fill',
           id:       'd1',
-          sentence: 'Ryan reads the last ___ days of dashcam video every day.',
-          answers:  ['30'],
-          alts:     [['thirty']],
+          sentence: 'Ryan\'s dispatchers work across ___ different retailer portals.',
+          answers:  ['6'],
+          alts:     [['six']],
         },
         {
           kind: 'mcq',
           id: 'd2',
-          prompt: 'How often does Ryan actually need to read dashcam video that\'s MORE than 30 days old?',
+          prompt: 'Out of those portals, how many actually push Ryan\'s team a real-time reschedule alert today?',
           options: [
-            { id: 'a', text: 'Every day' },
-            { id: 'b', text: 'Never' },
-            { id: 'c', text: 'Only when insurance or legal asks — maybe four or five times a month' },
-            { id: 'd', text: 'Every weekend during audits' },
+            { id: 'a', text: 'All six, within seconds' },
+            { id: 'b', text: 'Two of them email the team — eventually' },
+            { id: 'c', text: 'None — the drivers always find out first' },
+            { id: 'd', text: 'Only Target and Walmart, via SMS' },
           ],
-          correct: 'c',
+          correct: 'b',
         },
         {
           kind:     'gap-fill',
           id:       'd3',
-          sentence: 'Dev\'s on-prem NAS will be ___-cached so the warehouse floor doesn\'t feel any lag.',
-          answers:  ['SSD'],
-          alts:     [['ssd']],
+          sentence: 'The live appointment window feeds straight into Ryan\'s ___ load board.',
+          answers:  ['TMS'],
+          alts:     [['tms']],
         },
         {
           kind: 'mcq',
           id: 'd4',
-          prompt: 'Why does Dev say the egress cost will stay low on average?',
+          prompt: 'How does Dev justify the per-appointment fee?',
           options: [
-            { id: 'a', text: 'The cloud provider has waived egress for Ryan\'s account' },
-            { id: 'b', text: 'Ryan rarely reads old data — mostly only when insurance or legal asks' },
-            { id: 'c', text: 'The hot data on-prem is free to access' },
-            { id: 'd', text: 'Egress is only charged after midnight' },
+            { id: 'a', text: 'He waives it for the first year' },
+            { id: 'b', text: 'The mid four-figure monthly cost is small compared to the thirty K per quarter Ryan loses to detention' },
+            { id: 'c', text: 'Retailers reimburse 3PLs for the fee automatically' },
+            { id: 'd', text: 'He charges only for Target and Walmart appointments' },
           ],
           correct: 'b',
         },
         {
           kind: 'mcq',
           id: 'd5',
-          prompt: 'How does Dev\'s plan protect against ransomware?',
+          prompt: 'What happens in Dev\'s plan if one of the retailer portals goes down?',
           options: [
-            { id: 'a', text: 'Snapshots every four hours to a second NAS in a different building, immutable for 14 days' },
-            { id: 'b', text: 'Antivirus software on every scanner' },
-            { id: 'c', text: 'A full re-install of the operating system every quarter' },
-            { id: 'd', text: 'Taking the NAS offline during the weekend' },
+            { id: 'a', text: 'Dispatchers keep working from the last cached schedule; writes queue until the portal is back, then sync automatically' },
+            { id: 'b', text: 'Dispatch is locked out until the portal is restored' },
+            { id: 'c', text: 'Appointments default to the next morning at 8 AM' },
+            { id: 'd', text: 'Dev\'s team phones each retailer manually' },
           ],
           correct: 'a',
         },
         {
           kind:     'gap-fill',
           id:       'd6',
-          sentence: 'If they had done the upgrade last year, they wouldn\'t be down to one ___ drive now.',
-          answers:  ['working'],
-          alts:     [['spare'], ['live']],
+          sentence: 'If they had rolled this out last quarter, they wouldn\'t be chasing ___ every morning now.',
+          answers:  ['reschedules'],
+          alts:     [['reschedule']],
         },
         {
           kind: 'mcq',
@@ -310,7 +312,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           options: [
             { id: 'a', text: 'A weeknight between 10 PM and 4 AM' },
             { id: 'b', text: 'A full Saturday-Sunday window, back live by Monday 5 AM' },
-            { id: 'c', text: 'Christmas week, when the warehouse is shut' },
+            { id: 'c', text: 'The week after Thanksgiving' },
             { id: 'd', text: 'There is no downtime allowed' },
           ],
           correct: 'b',
@@ -329,30 +331,30 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five B1+ chunks that make this sound like a real IT-vendor call, not a textbook.',
+      intro: 'Five B1+ chunks that make this sound like a real dispatch-vendor call, not a textbook.',
       chunks: [
         {
           id:       'c1',
           chunk:    'to be maxed out',
           category: 'phrasal-verb',
           gloss:    'Estar al límite / a tope — capacidad llena, sin margen',
-          example:  '"Our file server is maxed out."',
-          notice:   'Direct way to say "we\'ve hit the ceiling". Works for people too ("I\'m maxed out this week"). The passive form is the standard business usage — "the server is maxed out", not "the server maxes out".',
+          example:  '"My dispatchers are maxed out juggling six portals."',
+          notice:   'Direct way to say "we\'ve hit the ceiling". Works for people AND systems. The passive form is the standard business usage — "dispatchers are maxed out", "the dock is maxed out" — not "dispatchers max out".',
         },
         {
           id:       'c2',
           chunk:    'If X had been Y, we\'d already be Z',
           category: 'grammar-pattern',
           gloss:    'Condicional mixto: pasado irreal → presente irreal',
-          example:  '"If we\'d done this last year, we wouldn\'t be down to one working drive right now."',
-          notice:   'Past perfect in the if-clause + "would + base verb" in the main clause. Lets you say "a different past would have given us a different present" — classic post-mortem language in meetings.',
+          example:  '"If we\'d rolled this out last quarter, we wouldn\'t be chasing reschedules every morning now."',
+          notice:   'Past perfect in the if-clause + "would + base verb" in the main clause. Lets you say "a different past would have given us a different present" — classic post-mortem language in a dispatch review.',
         },
         {
           id:       'c3',
           chunk:    'I\'m not loving + noun',
           category: 'register',
           gloss:    'No me encanta — desacuerdo suavizado, maduro',
-          example:  '"I\'m not loving the egress number."',
+          example:  '"I\'m not loving the per-appointment fee."',
           notice:   'B1+ hedged disapproval. Softer than "I don\'t like" and more professional than "I hate". A senior stakeholder\'s way of saying "I disagree" without burning the room down.',
         },
         {
@@ -360,7 +362,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           chunk:    '(something) is covered',
           category: 'collocation',
           gloss:    'Eso ya está cubierto — "ya tenemos solución para eso"',
-          example:  '"That\'s covered. We snapshot the primary NAS every four hours."',
+          example:  '"That\'s covered. We keep the last known schedule cached in the NAS."',
           notice:   'Short, reassuring answer to a worry. Pairs with "we\'ve got X covered" when you want to be more active. Avoids the weaker "yes, we\'ve thought about it" — "that\'s covered" says the work is already done.',
         },
         {
@@ -383,7 +385,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
         {
           kind:     'gap-fill',
           id:       'cp1',
-          sentence: '"The dashcam folder is ___ ___ — we can\'t even write today\'s videos to it."',
+          sentence: '"My dispatchers are ___ ___ — I can\'t give them one more retailer portal to watch."',
           answers:  ['maxed', 'out'],
           hint:     'Capacity is full, no room left.',
         },
@@ -392,10 +394,10 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           id: 'cp2',
           prompt: 'Which sentence uses the mixed conditional correctly?',
           options: [
-            { id: 'a', text: 'If we had swapped the drives last year, we wouldn\'t have been in this mess now.' },
-            { id: 'b', text: 'If we swap the drives last year, we wouldn\'t be in this mess now.' },
-            { id: 'c', text: 'If we had swapped the drives last year, we wouldn\'t be in this mess now.' },
-            { id: 'd', text: 'If we would have swapped the drives last year, we wouldn\'t be in this mess now.' },
+            { id: 'a', text: 'If we had integrated the portals last year, we wouldn\'t have lost all those slots now.' },
+            { id: 'b', text: 'If we integrate the portals last year, we wouldn\'t be losing slots now.' },
+            { id: 'c', text: 'If we had integrated the portals last year, we wouldn\'t be losing slots now.' },
+            { id: 'd', text: 'If we would have integrated the portals last year, we wouldn\'t be losing slots now.' },
           ],
           correct: 'c',
           explain: '"If + past perfect, would + base verb" maps a past change to a present result.',
@@ -403,7 +405,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
         {
           kind:     'gap-fill',
           id:       'cp3',
-          sentence: '"I\'m ___ ___ the egress numbers, Dev. Can we cap them?"',
+          sentence: '"I\'m ___ ___ the per-appointment fee, Dev. Can we cap it?"',
           answers:  ['not', 'loving'],
           hint:     'Hedged professional disagreement.',
         },
@@ -414,7 +416,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           options: [
             { id: 'a', text: '"We\'ve thought about that."' },
             { id: 'b', text: '"That\'s on our radar."' },
-            { id: 'c', text: '"That\'s covered — we snapshot every four hours to a second NAS."' },
+            { id: 'c', text: '"That\'s covered — dispatchers keep working from the cached schedule and writes sync when the portal is back."' },
             { id: 'd', text: '"We can look into it."' },
           ],
           correct: 'c',
@@ -423,7 +425,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
         {
           kind:     'gap-fill',
           id:       'cp5',
-          sentence: '"Send me the costs in a one-pager so I can ___ it ___ to my CFO before Thursday."',
+          sentence: '"Send me the numbers in a one-pager so I can ___ it ___ to my CFO before Thursday."',
           answers:  ['walk', 'back'],
           hint:     'Present it in person to someone upstream.',
         },
@@ -434,9 +436,9 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
-      intro:        'You\'re the IT lead. A system you own (a file server, a database, a CRM, a camera archive — pick one you know) is running out of room or breaking under load. Record 90 seconds explaining the situation and the plan to a vendor you\'re on a call with.',
+      intro:        'You\'re the dispatch lead at a 3PL (or any operations role you know — pick one). A manual, high-volume process you own is eating people\'s time and costing real money. Record 90 seconds explaining the situation and the plan to a vendor you\'re on a call with.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) a one-line "we\'re maxed out on…" opener, (2) a mixed-conditional "if we\'d done X last year, we\'d already be Y" sentence, (3) what your hot data is vs cold data, (4) one concern you want them to address ("I\'m not loving…"), (5) what you need from them to walk it back to your CFO. Use at least 3 of: "to be maxed out", "If X had been Y, we\'d already be Z", "I\'m not loving…", "that\'s covered", "walk it back to".',
+      prompt:       'Record 90 seconds. Cover: (1) a one-line "we\'re maxed out on…" opener, (2) a mixed-conditional "if we\'d done X last quarter, we\'d already be Y" sentence, (3) what is slipping today and what it costs you, (4) one concern you want them to address ("I\'m not loving…"), (5) what you need from them to walk it back to your CFO. Use at least 3 of: "to be maxed out", "If X had been Y, we\'d already be Z", "I\'m not loving…", "that\'s covered", "walk it back to".',
       targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
       minSeconds:   90,
     },
