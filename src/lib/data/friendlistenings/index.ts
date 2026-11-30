@@ -17,6 +17,7 @@ import { lessonB1LogisticsConsultancySprintSlip } from './b1-logistics-consultan
 import { lessonB1WhichGymShouldIJoin } from './b1-which-gym-should-i-join';
 import { lessonB1PlusTmsCutoverSlip } from './b1plus-tms-cutover-slip';
 import { lessonB1PlusAirplaneCargoHotSalmon } from './b1plus-airplane-cargo-hot-salmon';
+import { lessonB1PlusNasLogisticsUpgrade } from './b1plus-nas-logistics-upgrade';
 import { lessonB1OgmpIntroClass01 } from './b1-ogmp-intro-class-01';
 import { lessonB1OgmpMitigationClass02 } from './b1-ogmp-mitigation-class-02';
 import { lessonB1DatacenterTownMeeting } from './b1-datacenter-town-meeting';
@@ -43,6 +44,7 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB1WhichGymShouldIJoin,
   lessonB1PlusTmsCutoverSlip,
   lessonB1PlusAirplaneCargoHotSalmon, // B1+: air-cargo duty manager works a tight turnaround
+  lessonB1PlusNasLogisticsUpgrade,    // B1+: NAS vendor call · hybrid on-prem + cloud storage for a 3PL
   lessonB2OffTheBeatenPath,
   lessonB2JobOfferDilemma,
   lessonB2AtcGoAround,      // B2: ATC debrief after an aborted landing
