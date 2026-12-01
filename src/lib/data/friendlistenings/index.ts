@@ -45,7 +45,7 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB1VetVaccineAdverseEffects, // B1: vet clinic · comparing vaccine side-effect rates in cats and dogs
   lessonB1WhichGymShouldIJoin,
   lessonB1PlusTmsCutoverSlip,
-  lessonB1PlusAirplaneCargoHotSalmon, // B1+: air-cargo duty manager works a tight turnaround
+  lessonB1PlusAirplaneCargoHotSalmon, // B2: air-cargo duty manager works a tight turnaround (legacy slug)
   lessonB1PlusNasLogisticsUpgrade,    // B1+: NAS vendor call · hybrid on-prem + cloud storage for a 3PL
   lessonB2OffTheBeatenPath,
   lessonB2JobOfferDilemma,

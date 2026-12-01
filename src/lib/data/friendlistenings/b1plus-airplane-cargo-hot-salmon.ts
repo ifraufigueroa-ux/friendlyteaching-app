@@ -1,6 +1,6 @@
-// Friendlistenings® — B1+ · Hot shipment (airplane cargo logistics)
+// Friendlistenings® — B2 · Hot shipment (airplane cargo logistics)
 //
-// A ~3:00 tight turnaround call at SCL airport cargo. Marcela, duty
+// A ~2:30 tight turnaround call at SCL airport cargo. Marcela, duty
 // manager at the ground handler, has a hot salmon export shipment for
 // Miami on the next widebody freighter. The reefer trucks from the
 // southern salmon processing plants are running 90 minutes late — the
@@ -9,10 +9,14 @@
 // Omar is the cargo manager at the airline station. They work the
 // problem together and decide what to roll.
 //
-// Business B1+ register for a student doing cargo / supply chain
+// Business B2 register for a student doing cargo / supply chain
 // English: airport-cargo chunks the industry actually uses, polite but
 // time-critical tone, modals + first conditional for scenario planning,
 // hedged bad news, light decision-making.
+//
+// NOTE on lesson id: the file / export / id still read `b1plus-` for
+// historical reasons (existing audio bakings, Firestore progress rows).
+// The lesson's CEFR level is B2; the slug is a legacy identifier only.
 //
 // 8-step arc, ~50-minute slot:
 //   1. Lead-in     · 4 min — air cargo + cold-chain schema
@@ -21,7 +25,7 @@
 //   4. Gist        · 6 min — the core compromise
 //   5. Detail      · 10 min — specifics (trucks, tonnes, times, flight)
 //   6. Awareness   · 7 min — 5 ops chunks
-//   7. Controlled  · 5 min — reuse the chunks
+//   7. Controlled  · 5 min — reuse the SAME 5 chunks (one-to-one)
 //   8. Production  · 7 min — 90-sec speaking: your own hot-shipment update
 
 import type { FLLesson } from '@/types/friendlistenings';
@@ -30,7 +34,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
   id:           'b1plus-airplane-cargo-hot-salmon',
   title:        'Hot shipment · Chile → Miami',
   subtitle:     'Air cargo duty manager works a tight turnaround',
-  level:        'B1+',
+  level:        'B2',
   topic:        'Airplane cargo logistics · cold chain · ULD build · uplift window',
   scenario:     'Marcela, duty manager at the SCL ground handler, calls Omar at the airline cargo station. The reefer trucks from the salmon plants are 90 minutes late, and the uplift window for the widebody freighter to Miami is closing. They decide what gets built, what rolls to the next flight, and how to protect the cold chain.',
   estimatedMin: 50,
@@ -43,7 +47,12 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
   },
 
   audio: {
-    durationSec: 185,
+    // ~2:30 at 0.85x delivery. Tighter than the original 3-minute cut —
+    // trims filler while preserving every pedagogical anchor and every
+    // vocab chunk (uplift window, roll / rolled cargo, reefer, build-up,
+    // cold chain, break out of, AWB).
+    durationSec: 150,
+    speed:       0.85,
     speakers: [
       {
         id: 'marcela', displayName: 'Marcela', accent: 'US', gender: 'f',
@@ -51,26 +60,28 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
       },
       {
         id: 'omar', displayName: 'Omar', accent: 'US', gender: 'm',
-        suggestedVoice: { voiceId: 'nPczCjzI2devNBz1zQrb', name: 'Brian', note: 'ElevenLabs · deep male US — airline cargo manager tone, matter-of-fact, decides quickly' },
+        // Switched 2026-12-01 from Brian (nPczCjzI2devNBz1zQrb) — teacher
+        // feedback that Brian read as synthetic in this specific script.
+        // Eric is a mature US male with a steadier, more advisor-like
+        // delivery that suits a cargo manager making quick decisions.
+        suggestedVoice: { voiceId: 'cjVigY5qzO86Huf0OWal', name: 'Eric', note: 'ElevenLabs · mature US male — steady, thoughtful advisor tone; reads as a cargo manager who decides fast without sounding theatrical' },
       },
     ],
     script: [
-      { speakerId: 'marcela', approxStartSec:   0, text: 'Omar, Marcela at SCL cargo. Quick one — we have a problem with tonight\'s Miami freighter. The reefers from Puerto Montt are ninety minutes behind. Customs cleared the plants on time, but the trucks hit traffic south of Chillán.' },
-      { speakerId: 'omar',    approxStartSec:  18, text: 'How bad? Are we still making the uplift window?' },
-      { speakerId: 'marcela', approxStartSec:  23, text: 'If we keep the full manifest — eighteen tonnes, six pallets — no. My build-up team can\'t turn that around and still get it cleared before the ramp cut-off. We\'d be about forty minutes short.' },
-      { speakerId: 'omar',    approxStartSec:  38, text: 'Walk me through the options. What can you actually get on that aircraft?' },
-      { speakerId: 'marcela', approxStartSec:  45, text: 'Four pallets, no problem. The last two are the issue — they\'re coming on the second truck. If we commit to four and roll the other two to the Thursday service, we protect the cold chain and we make the flight.' },
-      { speakerId: 'omar',    approxStartSec:  61, text: 'Which customer sits on those last two?' },
-      { speakerId: 'marcela', approxStartSec:  66, text: 'Both for AquaChile. They\'re on their own single AWB, so we can split it cleanly. I\'d rather roll AquaChile than break out of cold chain on all eighteen tonnes trying to force it.' },
-      { speakerId: 'omar',    approxStartSec:  80, text: 'Agreed. The last thing we need is a temperature excursion on a salmon shipment going into Miami. Can you hold those two pallets in your reefer cells until Thursday?' },
-      { speakerId: 'marcela', approxStartSec:  93, text: 'Yes — I have two slots in cold storage. Temperature logger stays on the whole time, so when Thursday\'s build-up starts we\'ve got the chain documented.' },
-      { speakerId: 'omar',    approxStartSec: 105, text: 'Good. I\'ll call AquaChile\'s forwarder myself and explain. Better they hear it from me than from the airport. What time does your truck two actually arrive?' },
-      { speakerId: 'marcela', approxStartSec: 118, text: 'ETA now is eleven forty. By the time we strip it and move to cold cells, that\'s twenty past midnight. The Miami freighter closes ramp at eleven thirty, so there was never any way.' },
-      { speakerId: 'omar',    approxStartSec: 134, text: 'Understood. Send me the split manifest and the new Thursday pallet plan by… let\'s say ten tonight, so I can brief the Miami station before their shift starts.' },
-      { speakerId: 'marcela', approxStartSec: 147, text: 'You\'ll have it. Anything you want me to flag to the customer besides the roll?' },
-      { speakerId: 'omar',    approxStartSec: 155, text: 'Yes — put the temperature logger IDs in the note, so AquaChile sees we\'re documenting the cold chain for the two rolled pallets. That\'s what will land this well.' },
-      { speakerId: 'marcela', approxStartSec: 169, text: 'Done. I\'ll start the build-up on the four now. Talk in an hour.' },
-      { speakerId: 'omar',    approxStartSec: 177, text: 'Thanks, Marcela. Good call flagging this early.' },
+      { speakerId: 'marcela', approxStartSec:   0, text: 'Omar, Marcela at SCL cargo. Quick one — problem on tonight\'s Miami freighter. The reefers from Puerto Montt are ninety minutes behind. Customs cleared the plants, but the trucks hit traffic south of Chillán.' },
+      { speakerId: 'omar',    approxStartSec:  17, text: 'How bad? Are we still making the uplift window?' },
+      { speakerId: 'marcela', approxStartSec:  22, text: 'If we keep the full manifest — eighteen tonnes, six pallets — no. My build-up team can\'t turn that around before the ramp closes. We\'d be forty minutes short.' },
+      { speakerId: 'omar',    approxStartSec:  36, text: 'Walk me through the options.' },
+      { speakerId: 'marcela', approxStartSec:  40, text: 'Four pallets clean. The last two come on the second truck — if we commit to four and roll the other two to Thursday, we protect the cold chain and we make the flight.' },
+      { speakerId: 'omar',    approxStartSec:  54, text: 'Which customer sits on the two?' },
+      { speakerId: 'marcela', approxStartSec:  58, text: 'AquaChile — on their own single AWB, so we split cleanly. I\'d rather roll AquaChile than break out of cold chain on all eighteen tonnes.' },
+      { speakerId: 'omar',    approxStartSec:  71, text: 'Agreed. No temperature excursion on a salmon shipment into Miami. Can you hold the rolled cargo in your reefer cells until Thursday?' },
+      { speakerId: 'marcela', approxStartSec:  83, text: 'Yes — two slots in cold storage, temperature logger on the whole time. Thursday\'s build-up starts with the chain documented.' },
+      { speakerId: 'omar',    approxStartSec:  95, text: 'Good. I\'ll call AquaChile\'s forwarder myself. Send me the split manifest and the Thursday pallet plan by ten tonight.' },
+      { speakerId: 'marcela', approxStartSec: 107, text: 'You\'ll have it. Anything else to flag the customer besides the roll?' },
+      { speakerId: 'omar',    approxStartSec: 115, text: 'Put the temperature logger IDs on the rolled cargo in the note. That\'s what will land this well.' },
+      { speakerId: 'marcela', approxStartSec: 125, text: 'Done. I\'ll start the build-up on the four now.' },
+      { speakerId: 'omar',    approxStartSec: 132, text: 'Thanks, Marcela. Good call flagging this early.' },
     ],
   },
 
@@ -101,7 +112,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
         { id: 'v5', word: 'the cold chain',              pos: 'noun',        translation: 'La cadena de frío — temperatura controlada de principio a fin para productos perecederos.',  example: 'We protect the cold chain by rolling the extra pallets.',            definition: 'the continuous temperature-controlled chain for perishables' },
         { id: 'v6', word: 'to break out of (sth)',       pos: 'phrasal-verb',translation: 'Romper / salirse de algo (una cadena, un plan). En cold chain = incidente de temperatura.',  example: '…rather than break out of cold chain on all eighteen tonnes.',       definition: 'to fall out of a controlled state (temperature, plan, process)' },
         { id: 'v7', word: 'an AWB (air waybill)',        pos: 'noun',        translation: 'El documento base del envío aéreo. Un AWB puede partirse (split) si son varios destinos / partes.', example: 'They\'re on their own single AWB, so we can split it cleanly.',    definition: 'the key shipping document that travels with air cargo' },
-        { id: 'v8', word: 'ramp cut-off',                pos: 'noun',        translation: 'La hora límite en la que la carga tiene que estar en pista para que suba al vuelo.',          example: '…before the ramp cut-off.',                                           definition: 'the deadline for cargo to be on the ramp before loading closes' },
+        { id: 'v8', word: 'rolled cargo',                pos: 'noun',        translation: 'Carga que quedó fuera del vuelo original y pasó al siguiente. Industry term — la dupla del verbo "to roll".', example: 'Can you hold the rolled cargo in your reefer cells until Thursday?', definition: 'cargo deferred to a later flight after missing this one' },
       ],
       quiz: [
         {
@@ -286,7 +297,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
         {
           kind: 'mcq',
           id: 'd6',
-          prompt: 'What does Marcela promise for the two rolled pallets while they wait?',
+          prompt: 'What does Marcela promise for the rolled cargo while it waits?',
           options: [
             { id: 'a', text: 'A ground-freight contingency to Miami' },
             { id: 'b', text: 'Storage in reefer cells with temperature logger on' },
@@ -304,9 +315,9 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
         {
           kind:    'true-false',
           id:      'd8',
-          prompt:  'Omar asks Marcela to include the temperature logger IDs in the customer note.',
+          prompt:  'Omar asks Marcela to include the temperature logger IDs for the rolled cargo in the customer note.',
           correct: 'T',
-          explain: '"Put the temperature logger IDs in the note" — documents the cold chain for the rolled pallets.',
+          explain: '"Put the temperature logger IDs on the rolled cargo in the note" — documents the cold chain for the deferred pallets.',
         },
       ],
     },
@@ -315,7 +326,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five chunks that make this sound like a real air-cargo control-room call, not a textbook roleplay.',
+      intro: 'Five chunks that make this sound like a real air-cargo control-room call, not a textbook roleplay. The next step practises these same five chunks one-to-one.',
       chunks: [
         {
           id:       'c1',
@@ -343,65 +354,37 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
         },
         {
           id:       'c4',
-          chunk:    'to walk (sb) through the options',
+          chunk:    'Walk (sb) through (sth)',
           category: 'collocation',
-          gloss:    'Explicarle paso a paso las opciones a alguien (típicamente a quien decide)',
-          example:  '"Walk me through the options. What can you actually get on that aircraft?"',
+          gloss:    'Explicarle paso a paso algo a alguien, como si lo guiaras caminando',
+          example:  '"Walk me through the options."',
           notice:   'Omar is asking for a structured breakdown. The verb "walk (sb) through" = give a guided tour of a plan. Compare: "explain" (too flat), "run me through" (close synonym).',
         },
         {
           id:       'c5',
-          chunk:    'Good call flagging this early',
+          chunk:    'Good call + verb-ing',
           category: 'register',
-          gloss:    '"Bien jugado avisar a tiempo" — reconocimiento profesional',
+          gloss:    '"Bien jugado haber hecho X" — reconocimiento profesional',
           example:  '"Thanks, Marcela. Good call flagging this early."',
-          notice:   '"Good call + verb-ing" closes a hard call on a positive professional note. Values proactivity over perfection. Learn it as a unit.',
+          notice:   '"Good call + verb-ing" (gerund, not infinitive) closes a hard call on a positive professional note. Values proactivity over perfection. Learn it as a unit — "good call TO flag" is wrong.',
         },
       ],
     },
 
     // ─── Step 7 · Controlled Practice ────────────────────────
+    // One item per language-awareness chunk, same order c1→c5. Previous
+    // version tested v6 (break out) and v2 (roll) here, which belong to
+    // the vocab step — misalignment that made this step feel like a
+    // recap of step 2 instead of step 6. Now every item lands on a
+    // chunk the student just saw in "Notice these expressions".
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: 'Reuse the chunks in short tasks.',
+      intro: 'Reuse the five chunks from "Notice these expressions" — one short task per chunk.',
       activities: [
         {
-          kind:     'gap-fill',
-          id:       'cp1',
-          sentence: '"The reefer temperature log ___ out of range for seven minutes — that\'s a documented excursion."',
-          answers:  ['broke'],
-          hint:     'Past of "break out" — cold-chain verb.',
-        },
-        {
           kind: 'mcq',
-          id: 'cp2',
-          prompt: 'Which sentence uses "roll (cargo)" correctly?',
-          options: [
-            { id: 'a', text: 'We rolled two pallets to the next flight.' },
-            { id: 'b', text: 'We rolled the customer invoice.' },
-            { id: 'c', text: 'We rolled the aircraft type.' },
-          ],
-          correct: 'a',
-          explain: '"Roll" applies to a shipment / pallet moving to the next scheduled flight. Not used for invoices or aircraft types.',
-        },
-        {
-          kind:     'gap-fill',
-          id:       'cp3',
-          sentence: '"If we ___ to force all six on, we ___ miss the ramp cut-off by forty minutes."',
-          answers:  ['try', 'would'],
-          hint:     'First-conditional scenario planning (if + present, would).',
-        },
-        {
-          kind:     'gap-fill',
-          id:       'cp4',
-          sentence: '"I\'d ___ roll two pallets ___ break out of cold chain on all eighteen tonnes."',
-          answers:  ['rather', 'than'],
-          hint:     'Trade-off structure.',
-        },
-        {
-          kind: 'mcq',
-          id: 'cp5',
+          id: 'cp1',
           prompt: 'The most professional open to a time-critical call to your airline is:',
           options: [
             { id: 'a', text: '"Quick one — flagging a problem on tonight\'s freighter."' },
@@ -409,6 +392,40 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
             { id: 'c', text: '"Sorry to bother you, this is probably nothing…"' },
           ],
           correct: 'a',
+          explain: '"Quick one — " opens a short, time-critical call without alarm or filler. The other two signal either drama or hedging; wrong register on an ops call.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp2',
+          sentence: '"If we ___ to force all six pallets on tonight, we ___ miss the ramp cut-off by forty minutes."',
+          answers:  ['try', 'would'],
+          hint:     'First-conditional scenario planning (if + present, would).',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp3',
+          sentence: '"I\'d ___ roll two pallets ___ break out of cold chain on all eighteen tonnes."',
+          answers:  ['rather', 'than'],
+          hint:     'Trade-off structure that states the priority.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp4',
+          sentence: '"Before I brief the Miami station, can you ___ me ___ the new pallet plan?"',
+          answers:  ['walk', 'through'],
+          hint:     'Ask for a guided, step-by-step explanation.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp5',
+          prompt: 'Which closes a hard ops call best?',
+          options: [
+            { id: 'a', text: 'Good call to flag this early.' },
+            { id: 'b', text: 'Good call flagging this early.' },
+            { id: 'c', text: 'It was good you flagged this early.' },
+          ],
+          correct: 'b',
+          explain: '"Good call + verb-ING" is the fixed collocation. "Good call to flag" (infinitive) is ungrammatical in this chunk; the third option is grammatical but flat — not the professional unit.',
         },
       ],
     },
@@ -419,7 +436,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
       title:        'Now you',
       intro:        'You\'re the duty manager. Pick a hot-shipment scenario you know (cherries at season peak, pharma with a dry-ice timer, an AOG part for a grounded aircraft). Record 90 seconds calling your airline with an update and a plan.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) a one-line "Quick one — flagging" opener, (2) what slipped and by how much, (3) your proposal for what makes this flight and what rolls, (4) how you\'re protecting the cold chain / cargo integrity for the rolled portion, (5) what you\'ll send to whom and by when. Use at least 3 of: "Quick one — ", "If we + verb, we\'d + verb", "I\'d rather X than Y", "walk me through…", "Good call + verb-ing".',
+      prompt:       'Record 90 seconds. Cover: (1) a one-line "Quick one — flagging" opener, (2) what slipped and by how much, (3) your proposal for what makes this flight and what rolls, (4) how you\'re protecting the cold chain / cargo integrity for the rolled cargo, (5) what you\'ll send to whom and by when. Use at least 3 of: "Quick one — ", "If we + verb, we\'d + verb", "I\'d rather X than Y", "walk me through…", "Good call + verb-ing".',
       targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
       minSeconds:   90,
     },

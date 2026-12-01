@@ -179,6 +179,10 @@ export interface FLAudio {
   script:      ListeningScriptLine[];
   audioUrl?:   string;                // Firebase Storage URL once generated
   durationSec: number;                // target duration (used during TTS gen)
+  // Optional ElevenLabs delivery speed (voice_settings.speed). ~0.8-0.9
+  // slows the audio for comprehension at B1+/B2, ~1.0 (default) is
+  // natural pace, >1.0 compresses. Omit for the ElevenLabs default.
+  speed?:      number;
 }
 
 export interface FLLesson {

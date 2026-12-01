@@ -235,7 +235,7 @@ function AudioPanel({ lesson, audioUrl, onGenerated }: {
       const res = await fetch('/api/tts/elevenlabs-dialogue', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ segments }),
+        body:    JSON.stringify({ segments, speed: lesson.audio.speed }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));

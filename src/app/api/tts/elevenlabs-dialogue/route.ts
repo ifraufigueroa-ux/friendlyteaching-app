@@ -37,9 +37,24 @@ interface Segment {
 interface DialogueRequest {
   segments: Segment[];
   modelId?: string;
+  // Optional ElevenLabs delivery speed. ElevenLabs honours 0.7–1.2;
+  // outside that range the API rejects the call. Omit for 1.0 default.
+  speed?: number;
 }
 
-async function generateOne(voiceId: string, text: string, modelId: string): Promise<ArrayBuffer> {
+async function generateOne(
+  voiceId: string, text: string, modelId: string, speed?: number,
+): Promise<ArrayBuffer> {
+  const voiceSettings: Record<string, number> = {
+    // Nudged up on 2026-11-27: the old 0.5/0.75 pair sounded flat and
+    // demo-robotic (teacher feedback on the IELTS Jessica re-bake).
+    // 0.55/0.8 keeps the cadence steady while giving voices like
+    // Jessica and Grace room to feel natural.
+    stability: 0.55,
+    similarity_boost: 0.8,
+  };
+  if (typeof speed === 'number' && speed > 0) voiceSettings.speed = speed;
+
   const res = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`,
     {
@@ -52,11 +67,7 @@ async function generateOne(voiceId: string, text: string, modelId: string): Prom
       body: JSON.stringify({
         text,
         model_id: modelId,
-        // Nudged up on 2026-11-27: the old 0.5/0.75 pair sounded flat
-        // and demo-robotic (teacher feedback on the IELTS Jessica
-        // re-bake). 0.55/0.8 keeps the cadence steady while giving
-        // voices like Jessica and Grace room to feel natural.
-        voice_settings: { stability: 0.55, similarity_boost: 0.8 },
+        voice_settings: voiceSettings,
       }),
     },
   );
@@ -107,6 +118,12 @@ export async function POST(req: NextRequest) {
   }
 
   const modelId = body.modelId ?? DEFAULT_MODEL;
+  // Validate speed against ElevenLabs' accepted window — out-of-range
+  // values fail the entire request at the API, so better to drop here
+  // than lose the whole bake.
+  const speed = (typeof body.speed === 'number' && body.speed >= 0.7 && body.speed <= 1.2)
+    ? body.speed
+    : undefined;
   const buffers: ArrayBuffer[] = [];
 
   try {
@@ -116,7 +133,7 @@ export async function POST(req: NextRequest) {
       const text = i === 0
         ? clean[i].text
         : `<break time="0.4s"/> ${clean[i].text}`;
-      buffers.push(await generateOne(clean[i].voiceId, text, modelId));
+      buffers.push(await generateOne(clean[i].voiceId, text, modelId, speed));
     }
   } catch (err) {
     console.error('[tts/dialogue] failed on a segment:', err);
