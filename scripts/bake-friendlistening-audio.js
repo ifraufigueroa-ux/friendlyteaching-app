@@ -37,8 +37,10 @@ if (!getApps().length) {
 }
 
 const MODEL_ID  = 'eleven_multilingual_v2';
-const STABILITY = parseFloat(process.env.ELEVEN_STABILITY  ?? '0.5');
-const SIMILARITY= parseFloat(process.env.ELEVEN_SIMILARITY ?? '0.75');
+const STABILITY = parseFloat(process.env.ELEVEN_STABILITY  ?? '0.55');
+const SIMILARITY= parseFloat(process.env.ELEVEN_SIMILARITY ?? '0.8');
+// ELEVEN_SPEED overrides the lesson's audio.speed. Range 0.7-1.2.
+const SPEED_OVERRIDE = process.env.ELEVEN_SPEED ? parseFloat(process.env.ELEVEN_SPEED) : undefined;
 
 const args = process.argv.slice(2);
 const LESSON_ID = args.find(a => !a.startsWith('--'));
@@ -81,11 +83,25 @@ function readLesson(id) {
   if (segs.length === 0) throw new Error('No script lines parsed');
   const missingVoice = segs.find(s => !s.voiceId);
   if (missingVoice) throw new Error(`Speaker ${missingVoice.speakerId} has no voiceId`);
-  return { speakers, segments: segs };
+  // Pull audio.speed from the FLAudio block. Matches "speed: 0.85"
+  // anywhere between `audio:` and `speakers:`. Returns undefined if
+  // the lesson doesn't declare a speed.
+  const audioIdx = src.indexOf('audio:');
+  const speakersIdx = src.indexOf('speakers:');
+  let lessonSpeed;
+  if (audioIdx >= 0 && speakersIdx > audioIdx) {
+    const speedM = src.slice(audioIdx, speakersIdx).match(/\bspeed\s*:\s*([0-9.]+)/);
+    if (speedM) lessonSpeed = parseFloat(speedM[1]);
+  }
+  return { speakers, segments: segs, lessonSpeed };
 }
 
 // ── ElevenLabs TTS per line ──────────────────────────────────
-async function ttsOne(voiceId, text) {
+async function ttsOne(voiceId, text, speed) {
+  const voiceSettings = { stability: STABILITY, similarity_boost: SIMILARITY };
+  if (typeof speed === 'number' && speed >= 0.7 && speed <= 1.2) {
+    voiceSettings.speed = speed;
+  }
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
     method:  'POST',
     headers: {
@@ -96,7 +112,7 @@ async function ttsOne(voiceId, text) {
     body: JSON.stringify({
       text,
       model_id: MODEL_ID,
-      voice_settings: { stability: STABILITY, similarity_boost: SIMILARITY },
+      voice_settings: voiceSettings,
     }),
   });
   if (!res.ok) {
@@ -109,8 +125,10 @@ async function ttsOne(voiceId, text) {
 // ── Main ─────────────────────────────────────────────────────
 (async () => {
   console.log(`\n▶ Baking Friendlistenings audio for ${LESSON_ID}`);
-  console.log(`  voice_settings: stability=${STABILITY} similarity=${SIMILARITY}`);
-  const { segments } = readLesson(LESSON_ID);
+  const { segments, lessonSpeed } = readLesson(LESSON_ID);
+  const effectiveSpeed = SPEED_OVERRIDE ?? lessonSpeed;
+  const speedLabel = typeof effectiveSpeed === 'number' ? effectiveSpeed.toFixed(2) : 'default (1.0)';
+  console.log(`  voice_settings: stability=${STABILITY} similarity=${SIMILARITY} speed=${speedLabel}`);
   console.log(`  ${segments.length} lines · voices: ${[...new Set(segments.map(s => s.voiceId))].map(v => v.slice(0, 8) + '…').join(', ')}`);
 
   const buffers = [];
@@ -121,7 +139,7 @@ async function ttsOne(voiceId, text) {
     const s = segments[i];
     const text = i === 0 ? s.text : `<break time="0.4s"/> ${s.text}`;
     console.log(`    turn ${i + 1}/${segments.length} · ${s.speakerId} · ${s.text.length} chars`);
-    buffers.push(await ttsOne(s.voiceId, text));
+    buffers.push(await ttsOne(s.voiceId, text, effectiveSpeed));
   }
 
   const combined = Buffer.concat(buffers);
