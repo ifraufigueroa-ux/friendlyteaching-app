@@ -42,6 +42,26 @@ interface DialogueRequest {
   speed?: number;
 }
 
+// Each ElevenLabs response is a complete MP3 with its own ID3v2 tag
+// at offset 0. Concatenating N of them leaves N tags embedded in the
+// file — browsers then read duration/seeking off the first tag only
+// (so the UI shows the wrong length and can't scrub past segment 1),
+// and strict players refuse the file outright. Strip the tag from
+// every segment after the first so the output has one ID3 header at
+// offset 0 followed by N × MP3-frame streams in sequence.
+function stripId3v2(buf: ArrayBuffer): ArrayBuffer {
+  const u = new Uint8Array(buf);
+  if (u.length < 10) return buf;
+  if (u[0] !== 0x49 || u[1] !== 0x44 || u[2] !== 0x33) return buf;
+  const size = (u[6] << 21) | (u[7] << 14) | (u[8] << 7) | u[9];
+  const hasFooter = (u[5] & 0x10) !== 0;
+  const total = 10 + size + (hasFooter ? 10 : 0);
+  return u.subarray(total).buffer.slice(
+    u.subarray(total).byteOffset,
+    u.subarray(total).byteOffset + u.subarray(total).byteLength,
+  );
+}
+
 async function generateOne(
   voiceId: string, text: string, modelId: string, speed?: number,
 ): Promise<ArrayBuffer> {
@@ -133,7 +153,10 @@ export async function POST(req: NextRequest) {
       const text = i === 0
         ? clean[i].text
         : `<break time="0.4s"/> ${clean[i].text}`;
-      buffers.push(await generateOne(clean[i].voiceId, text, modelId, speed));
+      const raw = await generateOne(clean[i].voiceId, text, modelId, speed);
+      // Keep the ID3v2 tag on segment 0 and strip from the rest to
+      // produce a single well-formed MP3 instead of 14 concatenated.
+      buffers.push(i === 0 ? raw : stripId3v2(raw));
     }
   } catch (err) {
     console.error('[tts/dialogue] failed on a segment:', err);

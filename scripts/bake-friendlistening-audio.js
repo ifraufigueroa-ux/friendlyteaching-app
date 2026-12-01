@@ -96,6 +96,23 @@ function readLesson(id) {
   return { speakers, segments: segs, lessonSpeed };
 }
 
+// ── Strip ID3v2 tag from a segment ───────────────────────────
+// Each ElevenLabs response is a complete MP3 file with its own ID3v2
+// tag at offset 0. A naive Buffer.concat produces a file with N ID3
+// tags embedded inside, which confuses players (duration/seeking read
+// off the first tag only; some strict players refuse to play). Strip
+// the tag from every segment after the first so the output has one
+// ID3 header + N × MP3-frame streams in sequence.
+function stripId3v2(buf) {
+  if (buf.length < 10) return buf;
+  if (buf[0] !== 0x49 || buf[1] !== 0x44 || buf[2] !== 0x33) return buf;
+  // Synchsafe size: 7 bits per byte, MSB cleared.
+  const size = (buf[6] << 21) | (buf[7] << 14) | (buf[8] << 7) | buf[9];
+  const hasFooter = (buf[5] & 0x10) !== 0;
+  const total = 10 + size + (hasFooter ? 10 : 0);
+  return buf.subarray(total);
+}
+
 // ── ElevenLabs TTS per line ──────────────────────────────────
 async function ttsOne(voiceId, text, speed) {
   const voiceSettings = { stability: STABILITY, similarity_boost: SIMILARITY };
@@ -139,7 +156,10 @@ async function ttsOne(voiceId, text, speed) {
     const s = segments[i];
     const text = i === 0 ? s.text : `<break time="0.4s"/> ${s.text}`;
     console.log(`    turn ${i + 1}/${segments.length} · ${s.speakerId} · ${s.text.length} chars`);
-    buffers.push(await ttsOne(s.voiceId, text, effectiveSpeed));
+    const raw = await ttsOne(s.voiceId, text, effectiveSpeed);
+    // Keep the ID3v2 tag on segment 0 (so the combined file has one at
+    // offset 0) and strip it from every subsequent segment.
+    buffers.push(i === 0 ? raw : stripId3v2(raw));
   }
 
   const combined = Buffer.concat(buffers);
