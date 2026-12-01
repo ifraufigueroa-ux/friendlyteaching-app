@@ -301,7 +301,7 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
     currentLevelEstimate: string;
     status: string;
   };
-  onAnswer: (a: { questionId: string; level: 'A0'|'A1'|'A2'|'B1'|'B2'|'B2+'|'C1'; topic: string; pickedIndex: number; correct: boolean; elapsedMs: number }) => Promise<void>;
+  onAnswer: (a: { questionId: string; level: 'A0'|'A1'|'A2'|'B1'|'B2'|'B2+'|'C1'; topic: string; pickedIndex: number; pickedText: string; correct: boolean; elapsedMs: number }) => Promise<void>;
   onPause: () => Promise<void>;
   // complete() returns the placed level + first unit; we don't read it
   // here (the hook also writes practiceProgress), so widen the prop.
@@ -406,6 +406,11 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
         level:       question.level,
         topic:       question.topic,
         pickedIndex,
+        // Snapshot the actual option text the student clicked from the
+        // SHUFFLED question — not the raw pool. This frees the teacher
+        // report from having to reconstruct the per-session shuffle to
+        // show what she picked.
+        pickedText:  question.options[pickedIndex] ?? '',
         correct,
         elapsedMs:   Date.now() - startedAt,
       });

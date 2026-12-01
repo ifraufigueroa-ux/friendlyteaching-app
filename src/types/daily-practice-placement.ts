@@ -43,8 +43,21 @@ export interface DPPAnswer {
   questionId:   string;
   level:        PracticeLevel;   // denormalised for cheap scoring
   topic:        string;          // denormalised for the per-topic view
+  /** Index in the SHUFFLED option order the student actually saw at
+   *  test time — NOT an index into the raw pool. Indexing the raw pool
+   *  with this value in the report shows the wrong text whenever the
+   *  per-question shuffle isn't the identity (which is ~23/24 of the
+   *  time). Use `pickedText` for display when present; otherwise
+   *  reconstruct the session seed (uid + clientStartedAt) and apply
+   *  maybeShuffleQuestion to recover the order. */
   pickedIndex:  number;
   correct:      boolean;
+  /** Text of the option the student actually clicked, captured at
+   *  submit time from the shuffled question's options. Added 2026-12-01
+   *  so the teacher-monitoring report can display the pick directly
+   *  without having to reconstruct the per-session shuffle. Optional
+   *  for backward compatibility with answers written before this date. */
+  pickedText?:  string;
   /** ms spent on the question (first show → submit). Captured for the
    *  future diagnostic view; the engine does not use it today. */
   elapsedMs?:   number;
