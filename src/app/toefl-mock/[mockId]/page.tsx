@@ -19,6 +19,11 @@ import {
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import { useAuthStore } from '@/store/authStore';
+import {
+  markToeflPracticeAssignmentStarted,
+  markToeflPracticeAssignmentCompleted,
+} from '@/hooks/useToeflPracticeAssignments';
+import type { TOEFLPracticeAssignment } from '@/types/toefl';
 import { getMock } from '@/lib/data/toefl/mock-1';
 import type {
   TOEFLMock, TOEFLReadingPassage, TOEFLListeningAudio, TOEFLSpeakingPrompt, TOEFLSpeakingSection,
@@ -917,15 +922,30 @@ export default function TOEFLMockPage() {
   // their profile. Forces practice mode and stamps linkedStudentId so the
   // session lives under their uid in the teacher dashboard.
   const selfStudent = searchParams.get('selfStudent') === '1';
+  // Teacher-assigned run — the student came in through a
+  // TOEFLPracticeAssignment card. When present, the runner pulls the
+  // assignment doc, forces its mockId + sections (ignoring any URL
+  // ?sections= hint), and stamps fromAssignmentId on the session.
+  // Completion writes overallScore back onto the assignment.
+  const assignmentIdParam = searchParams.get('assignmentId') ?? '';
   const { profile } = useAuthStore();
 
-  // Selected sections come from ?sections=reading,writing (defaults to all
-  // four for backwards-compat when the query param is absent).
+  // Teacher-assigned run: the assignment doc overrides both the URL
+  // ?sections= param and the default (all-sections). Loaded in an
+  // effect below; null until the fetch completes.
+  const [assignment, setAssignment] = useState<TOEFLPracticeAssignment | null>(null);
+
+  // Selected sections priority: assignment.sections (teacher-driven) >
+  // URL ?sections= param > all 4 sections (backwards-compat).
   const enabledSections: TOEFLSection[] = useMemo(() => {
+    if (assignment && Array.isArray(assignment.sections) && assignment.sections.length > 0) {
+      const set = new Set(assignment.sections);
+      return TOEFL_SECTIONS.filter(s => set.has(s));
+    }
     if (!sectionsParam) return [...TOEFL_SECTIONS];
     const set = new Set(sectionsParam.split(',').filter(Boolean) as TOEFLSection[]);
     return TOEFL_SECTIONS.filter(s => set.has(s));
-  }, [sectionsParam]);
+  }, [assignment, sectionsParam]);
   const enabledSet = useMemo(() => new Set(enabledSections), [enabledSections]);
 
   function nextEnabledAfter(current: TOEFLSection): TOEFLSection | null {
@@ -952,6 +972,40 @@ export default function TOEFLMockPage() {
     setTeacherId(prev => prev || studentTeacherId);
     setPhase(p => (p === 'landing' ? 'intro' : p));
   }, [selfStudent, profile]);
+
+  // Teacher-assigned run — fetch the assignment doc once the student is
+  // authenticated. The assignment's `sections` list then overrides the
+  // URL ?sections= hint via enabledSections (see useMemo above). Safe
+  // to run even when assignmentIdParam is absent — the guard returns
+  // immediately.
+  useEffect(() => {
+    if (!assignmentIdParam || !profile) return;
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, 'toeflPracticeAssignments', assignmentIdParam));
+        if (!snap.exists()) {
+          console.warn('[toefl-mock] assignment not found:', assignmentIdParam);
+          return;
+        }
+        const data = snap.data() as Omit<TOEFLPracticeAssignment, 'id'>;
+        // Safety gate — only the assigned student may open the runner
+        // with this id, and the mock in the URL has to match the
+        // assignment's mockId. Anything else is a stale link; we let
+        // the URL win and ignore the assignment rather than redirect.
+        if (data.studentId !== profile.uid) {
+          console.warn('[toefl-mock] assignment belongs to another student');
+          return;
+        }
+        if (data.mockId !== mockId) {
+          console.warn('[toefl-mock] assignment mockId mismatch', { urlMock: mockId, assignmentMock: data.mockId });
+          return;
+        }
+        setAssignment({ id: snap.id, ...data });
+      } catch (err) {
+        console.error('[toefl-mock] load assignment:', err);
+      }
+    })();
+  }, [assignmentIdParam, profile, mockId]);
   const [formError, setFormError] = useState('');
   const [gradingMsg, setGradingMsg] = useState('Calificando…');
   const [speakingProgress, setSpeakingProgress] = useState<Array<{
@@ -1079,9 +1133,18 @@ export default function TOEFLMockPage() {
       createdAt:    serverTimestamp(),
     };
     if (linkedStudentId) payload.linkedStudentId = linkedStudentId;
+    // Teacher-assigned run — ties this attempt to the assignment doc.
+    if (assignment?.id) payload.fromAssignmentId = assignment.id;
     await setDoc(ref, payload).catch((err: unknown) => {
       console.error('[toefl-mock] create session:', err);
     });
+    // Flip the assignment to in_progress + pin the session id so the
+    // teacher dashboard can jump to the live attempt. Fire-and-forget —
+    // a failure here is non-fatal for the student's run.
+    if (assignment?.id) {
+      markToeflPracticeAssignmentStarted(assignment.id, ref.id)
+        .catch(err => console.error('[toefl-mock] mark assignment started:', err));
+    }
     return ref.id;
   }
 
@@ -1127,6 +1190,14 @@ export default function TOEFLMockPage() {
       });
     } catch (err) {
       console.error('[toefl-mock] finalise err:', err);
+    }
+    // Teacher-assigned run — close the loop on the assignment doc so
+    // the teacher dashboard shows it as completed with the ETS band.
+    // Fire-and-forget; a failure here doesn't block the student's
+    // results screen.
+    if (assignment?.id) {
+      markToeflPracticeAssignmentCompleted(assignment.id, overall)
+        .catch(err => console.error('[toefl-mock] mark assignment completed:', err));
     }
     setPhase('results');
   }

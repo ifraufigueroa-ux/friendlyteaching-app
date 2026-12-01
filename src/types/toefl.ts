@@ -442,6 +442,54 @@ export interface TOEFLWritingAssignment {
   gradedAt?:       Timestamp;
 }
 
+// ── Unified Practice Assignment ─────────────────────────────────────────
+//
+// The teacher-assigned counterpart to the autonomous TOEFL hub at
+// /dashboard/student/toefl. Single model, any combination of sections,
+// points at a mock the student runs via the existing /toefl-mock/[mockId]
+// runner. Separate from TOEFLSpeakingAssignment / TOEFLWritingAssignment
+// (those keep their standalone runners + grading loops) — this one
+// chains into TOEFLSession and inherits the mock runner's end-to-end
+// grading for free.
+
+export type TOEFLPracticeAssignmentStatus =
+  | 'assigned'        // teacher created it, student hasn't opened it yet
+  | 'in_progress'     // the linked TOEFLSession is active
+  | 'completed'       // session finished, overallScore populated
+  | 'cancelled';      // teacher withdrew the assignment before completion
+
+export interface TOEFLPracticeAssignment {
+  id:               string;
+  teacherId:        string;
+  /** Required — this is always a one-to-one assignment to a known
+   *  student (no public-link flow for practice assignments; use the
+   *  student's authenticated identity instead). */
+  studentId:        string;
+  studentName:      string;
+  studentEmail?:    string;
+  mockId:           string;           // 'mock-1' | 'mock-2' | 'mock-3' | 'mock-4'
+  /** Subset of sections the student has to run. Any combination of the
+   *  4 sections; the runner scopes by ?sections=… matching this list. */
+  sections:         TOEFLSection[];
+  /** Short note from the teacher shown on the assignment card in the
+   *  student hub ("focus on your notes technique", "no reschedules"). */
+  note?:            string;
+  /** When true, the student card nudges them through a Quick Review
+   *  before the first "Start" tap — they can still skip, but the UI
+   *  highlights the review path. */
+  requireReview?:   boolean;
+  status:           TOEFLPracticeAssignmentStatus;
+  /** Set when the student opens the runner — ties the assignment to the
+   *  TOEFLSession the runner creates. On completion, the runner writes
+   *  overallScore back onto the assignment. */
+  fromSessionId?:   string;
+  overallScore?:    number;           // 1.0-6.0 ETS 2026 band
+  createdAt:        Timestamp;
+  startedAt?:       Timestamp;
+  completedAt?:     Timestamp;
+  cancelledAt?:     Timestamp;
+}
+
 export interface TOEFLSpeakingAssignment {
   id:              string;
   teacherId:       string;

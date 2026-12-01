@@ -25,11 +25,13 @@ import { db } from '@/lib/firebase/config';
 import TopBar from '@/components/layout/TopBar';
 import {
   BookOpen, Headphones, Mic, PenLine, FlaskConical, Sparkles, Lock,
-  ArrowRight, Clock, Trophy,
+  ArrowRight, Clock, Trophy, ClipboardCheck,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { TOEFL_MOCKS } from '@/lib/data/toefl/mock-1';
-import type { TOEFLSession } from '@/types/toefl';
+import { useStudentToeflPracticeAssignments } from '@/hooks/useToeflPracticeAssignments';
+import type { TOEFLSession, TOEFLPracticeAssignment, TOEFLSection } from '@/types/toefl';
+import { TOEFL_SECTION_META } from '@/types/toefl';
 
 // ─── Component roster ────────────────────────────────────────────────────
 // Each row = one thing the student can practise. The runner is the same
@@ -111,6 +113,14 @@ export default function StudentToeflHubPage() {
   const uid = firebaseUser?.uid ?? '';
   const hasAccess = profile?.studentData?.toeflAccess === true;
 
+  // Teacher-assigned practice. Pending + in_progress bubble to the top
+  // of the hub; completed assignments drop into the history list below.
+  const { assignments: practiceAssignments } = useStudentToeflPracticeAssignments(uid);
+  const pendingAssignments = useMemo(
+    () => practiceAssignments.filter(a => a.status === 'assigned' || a.status === 'in_progress'),
+    [practiceAssignments],
+  );
+
   const [history, setHistory] = useState<TOEFLSession[] | null>(null);
   useEffect(() => {
     if (!uid || !hasAccess) { setHistory([]); return; }
@@ -170,6 +180,22 @@ export default function StudentToeflHubPage() {
         </div>
       </section>
 
+      {/* ── 0. Teacher-assigned practice (only when any) ────── */}
+      {pendingAssignments.length > 0 && (
+        <>
+          <SectionHeading
+            icon={ClipboardCheck}
+            label="Assigned by your teacher"
+            caption={`You have ${pendingAssignments.length} practice ${pendingAssignments.length === 1 ? 'assignment' : 'assignments'} to complete.`}
+          />
+          <div className="grid gap-4 md:grid-cols-2 mb-10">
+            {pendingAssignments.map(a => (
+              <AssignmentCard key={a.id} assignment={a} />
+            ))}
+          </div>
+        </>
+      )}
+
       {/* ── 1. Full mock cards ──────────────────────────────── */}
       <SectionHeading icon={Trophy} label="Full mocks" caption="~90 min · all 4 sections end-to-end" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
@@ -222,6 +248,59 @@ export default function StudentToeflHubPage() {
       <SectionHeading icon={Clock} label="Your recent practice" caption="The last 10 autonomous sessions." />
       <HistoryList history={history} />
     </Shell>
+  );
+}
+
+// ─── Assignment card ─────────────────────────────────────────────────────
+
+function AssignmentCard({ assignment }: { assignment: TOEFLPracticeAssignment }) {
+  const mock = TOEFL_MOCKS.find(m => m.id === assignment.mockId);
+  const sections = assignment.sections ?? [];
+  const sectionLabels = sections.map(s => TOEFL_SECTION_META[s]?.label ?? s).join(' · ');
+  const minutesTotal = sections.reduce((sum, s) => sum + (TOEFL_SECTION_META[s]?.minutes ?? 0), 0);
+  const inProgress = assignment.status === 'in_progress';
+  const runHref =
+    `/toefl-mock/${assignment.mockId}` +
+    `?selfStudent=1&mode=practice&assignmentId=${assignment.id}`;
+
+  return (
+    <div className="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="min-w-0">
+          <p className="text-[10px] font-black uppercase tracking-widest text-amber-700 mb-0.5">
+            {inProgress ? 'In progress' : 'Assigned'}
+          </p>
+          <h3 className="font-extrabold text-[#4b3869] text-base leading-tight">
+            {mock?.title ?? assignment.mockId}
+          </h3>
+        </div>
+        {assignment.requireReview && (
+          <span className="text-[9px] font-black uppercase tracking-wider bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full shrink-0">
+            Review suggested
+          </span>
+        )}
+      </div>
+
+      <div className="text-xs text-slate-600 leading-snug mb-3">
+        <p>
+          <span className="font-bold text-[#4b3869]">Sections:</span>{' '}
+          {sectionLabels || '—'}
+          {minutesTotal > 0 && <span className="text-slate-400"> · ~{minutesTotal} min</span>}
+        </p>
+        {assignment.note && (
+          <p className="mt-2 italic text-slate-500 border-l-2 border-amber-300 pl-2">
+            &ldquo;{assignment.note}&rdquo;
+          </p>
+        )}
+      </div>
+
+      <Link
+        href={runHref}
+        className="inline-flex items-center justify-center gap-1 w-full text-[12px] font-bold py-2.5 rounded-xl bg-amber-500 text-white hover:bg-amber-600 transition"
+      >
+        {inProgress ? 'Resume assignment' : 'Start assignment'} <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+      </Link>
+    </div>
   );
 }
 

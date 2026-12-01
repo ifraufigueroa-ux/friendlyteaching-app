@@ -47,6 +47,14 @@
       ]
     },
     {
+      "collectionGroup": "toeflPracticeAssignments",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "teacherId", "order": "ASCENDING" },
+        { "fieldPath": "studentId", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "bookingRequests",
       "queryScope": "COLLECTION",
       "fields": [

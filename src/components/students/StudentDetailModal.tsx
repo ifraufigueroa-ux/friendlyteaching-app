@@ -34,6 +34,14 @@ import { useExportReport } from '@/hooks/useExportReport';
 import { useStudentAssignments } from '@/hooks/useStudentAssignments';
 import { usePronunciationAttempts, type PronunciationAttemptDoc } from '@/hooks/usePronunciationAttempts';
 import { setStudentToeflAccess } from '@/hooks/useStudents';
+import {
+  useToeflPracticeAssignmentsForStudent,
+  createToeflPracticeAssignment,
+  cancelToeflPracticeAssignment,
+  deleteToeflPracticeAssignment,
+} from '@/hooks/useToeflPracticeAssignments';
+import { TOEFL_MOCKS } from '@/lib/data/toefl/mock-1';
+import { TOEFL_SECTIONS, TOEFL_SECTION_META, type TOEFLSection, type TOEFLPracticeAssignment } from '@/types/toefl';
 import { SkillRadarChart } from './SkillRadarChart';
 import { LevelTimeline } from './LevelTimeline';
 import type { FTUser, SkillScores, StudentAssignment } from '@/types/firebase';
@@ -98,7 +106,7 @@ const STAR_COLORS = ['', 'text-red-400', 'text-orange-400', 'text-amber-400', 't
 // today — IELTS / corporate can plug in the same way). Writes directly to the
 // student user doc so the gate updates everywhere the hook reads `profile`.
 
-function TrackAccessPanel({ student }: { student: FTUser }) {
+function TrackAccessPanel({ student, teacherId }: { student: FTUser; teacherId: string }) {
   const toeflOn = student.studentData?.toeflAccess === true;
   const [busy, setBusy]           = useState(false);
   const [optimistic, setOptimistic] = useState<boolean | null>(null);
@@ -120,34 +128,288 @@ function TrackAccessPanel({ student }: { student: FTUser }) {
   }
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white/70 p-4">
-      <p className="text-xs font-bold text-[#5A3D7A] uppercase tracking-wider mb-3">
-        Programs &amp; tracks
-      </p>
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-sm font-bold text-gray-800">TOEFL Mocks</p>
-          <p className="text-[11px] text-gray-500 mt-0.5 leading-snug">
-            Unlocks the autonomous TOEFL practice hub in the student&apos;s
-            dashboard — full mocks, individual components, and optional
-            quick-reviews before each test.
-          </p>
+    <div className="space-y-4">
+      <div className="rounded-2xl border border-gray-100 bg-white/70 p-4">
+        <p className="text-xs font-bold text-[#5A3D7A] uppercase tracking-wider mb-3">
+          Programs &amp; tracks
+        </p>
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-gray-800">TOEFL Mocks</p>
+            <p className="text-[11px] text-gray-500 mt-0.5 leading-snug">
+              Unlocks the autonomous TOEFL practice hub in the student&apos;s
+              dashboard — full mocks, individual components, and optional
+              quick-reviews before each test.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleToggle}
+            disabled={busy}
+            aria-pressed={active}
+            className={`relative shrink-0 w-11 h-6 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#9B7CB8]/40 ${
+              active ? 'bg-[#9B7CB8]' : 'bg-gray-200'
+            } ${busy ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
+          >
+            <span
+              className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
+                active ? 'translate-x-5' : 'translate-x-0'
+              }`}
+            />
+          </button>
         </div>
+      </div>
+
+      {active && (
+        <ToeflAssignmentPanel student={student} teacherId={teacherId} />
+      )}
+    </div>
+  );
+}
+
+// ─── TOEFL Practice assignment panel ───────────────────────────────────────
+// Only mounted when the student has TOEFL access ON. Lists pending +
+// completed assignments and exposes a compact form to assign a new one.
+// Lives under the Nivel tab of the student detail modal.
+
+function ToeflAssignmentPanel({ student, teacherId }: { student: FTUser; teacherId: string }) {
+  const { assignments, loading } = useToeflPracticeAssignmentsForStudent(teacherId, student.uid);
+  const [showForm, setShowForm] = useState(false);
+
+  const pending   = assignments.filter(a => a.status === 'assigned' || a.status === 'in_progress');
+  const completed = assignments.filter(a => a.status === 'completed');
+  const cancelled = assignments.filter(a => a.status === 'cancelled');
+
+  return (
+    <div className="rounded-2xl border border-gray-100 bg-white/70 p-4">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <p className="text-xs font-bold text-[#5A3D7A] uppercase tracking-wider">
+          TOEFL Practice assignments
+        </p>
+        {!showForm && (
+          <button
+            type="button"
+            onClick={() => setShowForm(true)}
+            className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#5A3D7A] text-white hover:bg-[#4b3869] transition"
+          >
+            + Assign
+          </button>
+        )}
+      </div>
+
+      {showForm && (
+        <ToeflAssignmentForm
+          teacherId={teacherId}
+          student={student}
+          onDone={() => setShowForm(false)}
+        />
+      )}
+
+      {loading && !assignments.length ? (
+        <p className="text-xs text-gray-400 text-center py-4">Loading…</p>
+      ) : assignments.length === 0 ? (
+        <p className="text-xs text-gray-400 text-center py-3 italic">
+          No assignments yet for this student.
+        </p>
+      ) : (
+        <div className="mt-2 space-y-2">
+          {pending.length > 0 && (
+            <ToeflAssignmentList label="Pending" items={pending} />
+          )}
+          {completed.length > 0 && (
+            <ToeflAssignmentList label="Completed" items={completed} />
+          )}
+          {cancelled.length > 0 && (
+            <ToeflAssignmentList label="Cancelled" items={cancelled} />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ToeflAssignmentForm({
+  teacherId, student, onDone,
+}: {
+  teacherId: string;
+  student:   FTUser;
+  onDone:    () => void;
+}) {
+  const [mockId, setMockId]           = useState(TOEFL_MOCKS[0]?.id ?? 'mock-1');
+  const [sections, setSections]       = useState<TOEFLSection[]>([...TOEFL_SECTIONS]);
+  const [note, setNote]               = useState('');
+  const [requireReview, setRequire]   = useState(false);
+  const [saving, setSaving]           = useState(false);
+  const [err, setErr]                 = useState('');
+
+  function toggleSection(s: TOEFLSection) {
+    setSections(prev =>
+      prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s],
+    );
+  }
+
+  async function handleAssign() {
+    if (saving) return;
+    if (sections.length === 0) { setErr('Pick at least one section.'); return; }
+    setErr('');
+    setSaving(true);
+    try {
+      await createToeflPracticeAssignment({
+        teacherId,
+        studentId:    student.uid,
+        studentName:  student.fullName,
+        studentEmail: student.email,
+        mockId,
+        sections,
+        note:         note.trim() || undefined,
+        requireReview,
+      });
+      onDone();
+    } catch (e) {
+      console.error('createToeflPracticeAssignment:', e);
+      setErr('Could not create the assignment. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="rounded-xl border border-dashed border-[#C8A8DC] bg-[#F7EFFF]/50 p-3 mb-3 space-y-3">
+      <div>
+        <label className="block text-[10px] font-black text-[#5A3D7A] uppercase tracking-wider mb-1">
+          Mock
+        </label>
+        <select
+          value={mockId}
+          onChange={e => setMockId(e.target.value)}
+          className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 bg-white"
+        >
+          {TOEFL_MOCKS.map(m => (
+            <option key={m.id} value={m.id}>{m.title}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label className="block text-[10px] font-black text-[#5A3D7A] uppercase tracking-wider mb-1">
+          Sections
+        </label>
+        <div className="grid grid-cols-4 gap-1.5">
+          {TOEFL_SECTIONS.map(s => {
+            const on = sections.includes(s);
+            const meta = TOEFL_SECTION_META[s];
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => toggleSection(s)}
+                className={`text-[11px] font-bold py-2 rounded-lg border-2 transition ${
+                  on
+                    ? 'border-[#5A3D7A] bg-[#5A3D7A] text-white'
+                    : 'border-slate-200 text-slate-600 hover:border-[#C8A8DC]'
+                }`}
+              >
+                {meta.icon} {meta.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-[10px] font-black text-[#5A3D7A] uppercase tracking-wider mb-1">
+          Note (optional)
+        </label>
+        <textarea
+          value={note}
+          onChange={e => setNote(e.target.value)}
+          rows={2}
+          maxLength={200}
+          placeholder="e.g. Focus on your notes for the lecture."
+          className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 bg-white resize-none"
+        />
+      </div>
+
+      <label className="flex items-center gap-2 text-xs font-bold text-[#4b3869] cursor-pointer">
+        <input
+          type="checkbox"
+          checked={requireReview}
+          onChange={e => setRequire(e.target.checked)}
+          className="w-4 h-4 accent-[#5A3D7A]"
+        />
+        Suggest a Quick Review before the student starts
+      </label>
+
+      {err && <p className="text-[11px] text-rose-600 font-semibold">{err}</p>}
+
+      <div className="flex items-center justify-end gap-2 pt-1">
         <button
           type="button"
-          onClick={handleToggle}
-          disabled={busy}
-          aria-pressed={active}
-          className={`relative shrink-0 w-11 h-6 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#9B7CB8]/40 ${
-            active ? 'bg-[#9B7CB8]' : 'bg-gray-200'
-          } ${busy ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
+          onClick={onDone}
+          disabled={saving}
+          className="text-[11px] font-bold px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-700"
         >
-          <span
-            className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
-              active ? 'translate-x-5' : 'translate-x-0'
-            }`}
-          />
+          Cancel
         </button>
+        <button
+          type="button"
+          onClick={handleAssign}
+          disabled={saving}
+          className="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-[#5A3D7A] text-white hover:bg-[#4b3869] disabled:opacity-60 transition"
+        >
+          {saving ? 'Assigning…' : 'Assign'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ToeflAssignmentList({ label, items }: { label: string; items: TOEFLPracticeAssignment[] }) {
+  async function handleCancel(a: TOEFLPracticeAssignment) {
+    if (a.status === 'assigned') {
+      if (!confirm('Delete this un-started assignment?')) return;
+      try { await deleteToeflPracticeAssignment(a.id); } catch (e) { console.error(e); }
+    } else if (a.status === 'in_progress') {
+      if (!confirm('Cancel this in-progress assignment?')) return;
+      try { await cancelToeflPracticeAssignment(a.id); } catch (e) { console.error(e); }
+    }
+  }
+
+  return (
+    <div>
+      <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">{label}</p>
+      <div className="space-y-1.5">
+        {items.map(a => {
+          const mock = TOEFL_MOCKS.find(m => m.id === a.mockId);
+          const sectionLabel = (a.sections ?? []).map(s => (s === 'reading' ? 'R' : s === 'listening' ? 'L' : s === 'speaking' ? 'S' : 'W')).join(' ');
+          const removable = a.status === 'assigned' || a.status === 'in_progress';
+          return (
+            <div
+              key={a.id}
+              className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs"
+            >
+              <div className="min-w-0">
+                <p className="font-bold text-[#4b3869] truncate">
+                  {mock?.title ?? a.mockId} <span className="text-slate-400 font-semibold">· {sectionLabel}</span>
+                </p>
+                {a.overallScore != null && (
+                  <p className="text-[10px] text-emerald-700 font-black">
+                    Band {a.overallScore.toFixed(1)} / 6
+                  </p>
+                )}
+              </div>
+              {removable && (
+                <button
+                  type="button"
+                  onClick={() => handleCancel(a)}
+                  className="text-[10px] font-bold text-rose-600 hover:text-rose-800"
+                >
+                  {a.status === 'assigned' ? 'Delete' : 'Cancel'}
+                </button>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -571,7 +833,7 @@ export function StudentDetailModal({ student, teacherId, onClose }: Props) {
                 currentLevel={student.studentData?.level ?? null}
                 loading={levelLoading}
               />
-              <TrackAccessPanel student={student} />
+              <TrackAccessPanel student={student} teacherId={teacherId} />
             </div>
           )}
 

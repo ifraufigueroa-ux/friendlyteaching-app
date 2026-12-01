@@ -443,6 +443,34 @@ service cloud.firestore {
       allow delete: if isTeacher() && resource.data.teacherId == request.auth.uid;
     }
 
+    // TOEFL Practice assignments — teacher-driven homework that chains into
+    // the shared /toefl-mock runner (see TOEFLPracticeAssignment). Teacher
+    // owns; student can read + flip their own assignment through the status
+    // transitions the runner needs (assigned → in_progress → completed).
+    match /toeflPracticeAssignments/{assignmentId} {
+      allow create: if isTeacher()
+                    && request.resource.data.teacherId == request.auth.uid;
+      allow read:   if (
+        (isTeacher() && resource.data.teacherId == request.auth.uid)
+        ||
+        (request.auth != null && resource.data.studentId == request.auth.uid)
+      );
+      // Teacher can update freely. Student can only transition the
+      // status + stamp fromSessionId / overallScore on THEIR OWN doc,
+      // and may never reassign themselves or change the mock/sections.
+      allow update: if (
+        (isTeacher() && resource.data.teacherId == request.auth.uid)
+        ||
+        (request.auth != null
+          && resource.data.studentId == request.auth.uid
+          && request.resource.data.teacherId == resource.data.teacherId
+          && request.resource.data.studentId == resource.data.studentId
+          && request.resource.data.mockId    == resource.data.mockId
+          && request.resource.data.sections  == resource.data.sections)
+      );
+      allow delete: if isTeacher() && resource.data.teacherId == request.auth.uid;
+    }
+
     // TOEFL Speaking assignments — teacher creates; student runs from link.
     // Same public-write pattern as toeflSessions: single-doc GET is open (the
     // id is the token), LIST stays teacher-only, updates keep teacherId locked
