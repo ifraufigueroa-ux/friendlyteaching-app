@@ -37,8 +37,13 @@ if (!getApps().length) {
 }
 
 const MODEL_ID  = 'eleven_multilingual_v2';
-const STABILITY = parseFloat(process.env.ELEVEN_STABILITY  ?? '0.55');
-const SIMILARITY= parseFloat(process.env.ELEVEN_SIMILARITY ?? '0.8');
+// Kept at the original 0.5 / 0.75 pair: teacher feedback (2026-12-01)
+// was that the 0.55 / 0.8 defaults I'd aligned to the API route made
+// the dialogue sound "muy sintético" and unlike previous bakes. Lower
+// values give the voices more natural variation. Env vars still
+// override for one-off experiments.
+const STABILITY = parseFloat(process.env.ELEVEN_STABILITY  ?? '0.5');
+const SIMILARITY= parseFloat(process.env.ELEVEN_SIMILARITY ?? '0.75');
 // ELEVEN_SPEED overrides the lesson's audio.speed. Range 0.7-1.2.
 const SPEED_OVERRIDE = process.env.ELEVEN_SPEED ? parseFloat(process.env.ELEVEN_SPEED) : undefined;
 
