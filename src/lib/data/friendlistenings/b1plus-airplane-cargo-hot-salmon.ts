@@ -47,12 +47,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
   },
 
   audio: {
-    // ~2:30 at 0.85x delivery. Tighter than the original 3-minute cut —
-    // trims filler while preserving every pedagogical anchor and every
-    // vocab chunk (uplift window, roll / rolled cargo, reefer, build-up,
-    // cold chain, break out of, AWB).
+    // ~2:30 at 0.80x delivery. 0.85 came in short (~2:15 on the first
+    // bake); dropping to 0.80 plus a light script extension lands the
+    // render at ~2:28-2:33 while preserving every pedagogical anchor
+    // and every vocab chunk (uplift window, roll / rolled cargo,
+    // reefer, build-up, cold chain, break out of, AWB).
     durationSec: 150,
-    speed:       0.85,
+    speed:       0.80,
     speakers: [
       {
         id: 'marcela', displayName: 'Marcela', accent: 'US', gender: 'f',
@@ -68,20 +69,20 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
       },
     ],
     script: [
-      { speakerId: 'marcela', approxStartSec:   0, text: 'Omar, Marcela at SCL cargo. Quick one — problem on tonight\'s Miami freighter. The reefers from Puerto Montt are ninety minutes behind. Customs cleared the plants, but the trucks hit traffic south of Chillán.' },
-      { speakerId: 'omar',    approxStartSec:  17, text: 'How bad? Are we still making the uplift window?' },
-      { speakerId: 'marcela', approxStartSec:  22, text: 'If we keep the full manifest — eighteen tonnes, six pallets — no. My build-up team can\'t turn that around before the ramp closes. We\'d be forty minutes short.' },
-      { speakerId: 'omar',    approxStartSec:  36, text: 'Walk me through the options.' },
-      { speakerId: 'marcela', approxStartSec:  40, text: 'Four pallets clean. The last two come on the second truck — if we commit to four and roll the other two to Thursday, we protect the cold chain and we make the flight.' },
-      { speakerId: 'omar',    approxStartSec:  54, text: 'Which customer sits on the two?' },
-      { speakerId: 'marcela', approxStartSec:  58, text: 'AquaChile — on their own single AWB, so we split cleanly. I\'d rather roll AquaChile than break out of cold chain on all eighteen tonnes.' },
-      { speakerId: 'omar',    approxStartSec:  71, text: 'Agreed. No temperature excursion on a salmon shipment into Miami. Can you hold the rolled cargo in your reefer cells until Thursday?' },
-      { speakerId: 'marcela', approxStartSec:  83, text: 'Yes — two slots in cold storage, temperature logger on the whole time. Thursday\'s build-up starts with the chain documented.' },
-      { speakerId: 'omar',    approxStartSec:  95, text: 'Good. I\'ll call AquaChile\'s forwarder myself. Send me the split manifest and the Thursday pallet plan by ten tonight.' },
-      { speakerId: 'marcela', approxStartSec: 107, text: 'You\'ll have it. Anything else to flag the customer besides the roll?' },
-      { speakerId: 'omar',    approxStartSec: 115, text: 'Put the temperature logger IDs on the rolled cargo in the note. That\'s what will land this well.' },
-      { speakerId: 'marcela', approxStartSec: 125, text: 'Done. I\'ll start the build-up on the four now.' },
-      { speakerId: 'omar',    approxStartSec: 132, text: 'Thanks, Marcela. Good call flagging this early.' },
+      { speakerId: 'marcela', approxStartSec:   0, text: 'Omar, Marcela at SCL cargo. Quick one — problem on tonight\'s Miami freighter. The reefers from Puerto Montt are ninety minutes behind. Customs cleared the plants on schedule, but the trucks hit traffic south of Chillán — a crash on the highway, forty-minute full stop.' },
+      { speakerId: 'omar',    approxStartSec:  21, text: 'How bad? Are we still making the uplift window?' },
+      { speakerId: 'marcela', approxStartSec:  26, text: 'If we keep the full manifest — eighteen tonnes, six pallets — no. My build-up team can\'t turn that around before the ramp closes. Best case, we\'d be forty minutes short.' },
+      { speakerId: 'omar',    approxStartSec:  40, text: 'Walk me through the options.' },
+      { speakerId: 'marcela', approxStartSec:  44, text: 'Four pallets clean. The last two come on the second truck — if we commit to four and roll the other two to Thursday\'s service, we protect the cold chain and we make the flight.' },
+      { speakerId: 'omar',    approxStartSec:  59, text: 'Which customer sits on the two?' },
+      { speakerId: 'marcela', approxStartSec:  63, text: 'AquaChile — both on their own single AWB, so we can split cleanly. I\'d rather roll AquaChile two pallets than break out of cold chain on all eighteen tonnes trying to force it.' },
+      { speakerId: 'omar',    approxStartSec:  78, text: 'Agreed. The last thing we need is a temperature excursion on a salmon shipment into Miami. Can you hold the rolled cargo in your reefer cells until Thursday?' },
+      { speakerId: 'marcela', approxStartSec:  91, text: 'Yes — two slots in cold storage, temperature logger on the whole time. Thursday\'s build-up starts with the chain documented.' },
+      { speakerId: 'omar',    approxStartSec: 103, text: 'Good. I\'ll call AquaChile\'s forwarder myself before the night shift ends. Send me the split manifest and the new Thursday pallet plan by ten tonight, so I can brief the Miami station before their morning.' },
+      { speakerId: 'marcela', approxStartSec: 121, text: 'You\'ll have it. Anything else to flag the customer besides the roll?' },
+      { speakerId: 'omar',    approxStartSec: 129, text: 'Put the temperature logger IDs on the rolled cargo in the note, so AquaChile sees we\'re documenting the cold chain minute by minute. That\'s what will land this well.' },
+      { speakerId: 'marcela', approxStartSec: 140, text: 'Done. I\'ll start the build-up on the four now.' },
+      { speakerId: 'omar',    approxStartSec: 147, text: 'Thanks, Marcela. Good call flagging this early — gives us a fighting chance to land AquaChile well on Thursday.' },
     ],
   },
 
