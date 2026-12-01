@@ -87,7 +87,31 @@ function writeValue(el: AnyFormEl, stored: string): void {
 // Bumped when we change the render strategy — a loud marker so we can tell
 // at a glance whether a given client is running the latest code (iframe)
 // or an old cached chunk (inline innerHTML).
-const HTML_SLIDE_BUILD = 'iframe-v2-raw-html-2026-11-19';
+const HTML_SLIDE_BUILD = 'iframe-v3-audio-proxy-2026-11-30';
+
+// Firebase Storage no manda headers CORS para los MP3, así que un
+// <audio src="https://firebasestorage.googleapis.com/..."> adentro del
+// iframe sandboxeado baja el chunk inicial (~4s) y después las Range
+// requests mueren en el preflight — el alumno escucha los primeros
+// segundos y se corta. Mismo síntoma en Friendlistenings, resuelto allá
+// con /api/audio-proxy. Acá hacemos lo mismo: rewriteamos en vuelo todos
+// los src que apunten a hosts de Firebase Storage para que vayan por el
+// proxy same-origin (que sí propaga Range + accept-ranges).
+const FIREBASE_MEDIA_HOST_RE =
+  /\b(src\s*=\s*)(['"])(https?:\/\/(?:firebasestorage\.googleapis\.com|storage\.googleapis\.com)[^'"\s]+)\2/gi;
+const MEDIA_TAG_RE = /<(audio|source|video)\b([^>]*)>/gi;
+
+function rewriteFirebaseMediaSources(html: string, origin: string): string {
+  if (!html || !origin) return html;
+  return html.replace(MEDIA_TAG_RE, (_m, tag: string, attrs: string) => {
+    const newAttrs = attrs.replace(
+      FIREBASE_MEDIA_HOST_RE,
+      (_a: string, head: string, quote: string, url: string) =>
+        `${head}${quote}${origin}/api/audio-proxy?url=${encodeURIComponent(url)}${quote}`,
+    );
+    return `<${tag}${newAttrs}>`;
+  });
+}
 
 export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId }: Props) {
   useEffect(() => {
@@ -96,6 +120,14 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
 
   const [hostedHtml, setHostedHtml] = useState<string | null>(null);
   const [hostedError, setHostedError] = useState<string | null>(null);
+  // Mounted-only origin — usado para reescribir <audio src="…firebase…"> a
+  // través del proxy same-origin. Lo guardamos en state para que el primer
+  // render SSR no genere un srcDoc distinto al del cliente (el proxy sólo
+  // tiene sentido en el browser).
+  const [origin, setOrigin] = useState('');
+  useEffect(() => {
+    if (typeof window !== 'undefined') setOrigin(window.location.origin);
+  }, []);
 
   useEffect(() => {
     if (!slide.hostedHtmlUrl) return;
@@ -115,7 +147,15 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
     return () => { cancelled = true; };
   }, [slide.hostedHtmlUrl]);
 
-  const rawHtml = hostedHtml ?? slide.htmlContent ?? '';
+  const rawHtmlOriginal = hostedHtml ?? slide.htmlContent ?? '';
+  // Proxy-rewrite audio sources antes de cualquier otro procesamiento,
+  // así tanto el iframe como el fallback con cleanHtml ven los src ya
+  // normalizados. En SSR origin=='' y pasa el html tal cual; recomputa
+  // cuando el effect setea origin.
+  const rawHtml = useMemo(
+    () => rewriteFirebaseMediaSources(rawHtmlOriginal, origin),
+    [rawHtmlOriginal, origin],
+  );
 
   // The iframe is sandboxed (allow-scripts + allow-same-origin), which
   // provides stronger isolation than DOMPurify ever did — parent styles
