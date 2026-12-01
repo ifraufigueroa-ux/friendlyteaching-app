@@ -152,6 +152,10 @@ export default function RandomTopicsPage() {
   const { practicedIds, exists: progressExists, loading: progressLoading, markPracticed, resetProgress } =
     useRandomTopicProgress(studentId);
   const [confirmReset, setConfirmReset] = useState(false);
+  // Last failed save so the teacher sees when a Done click didn't
+  // persist. Auto-dismissed on the next successful save or on End
+  // Session / student switch.
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const activeStudent = useMemo(
     () => students.find(s => s.uid === studentId) ?? null,
@@ -261,11 +265,16 @@ export default function RandomTopicsPage() {
 
   function markDoneAndDraw() {
     setPracticed(n => n + 1);
-    // Persist the practiced topic for the current student (fire-and-forget;
-    // the subscription will reflect the write, which also removes it from
-    // the pool). No-op when there's no student selected.
+    // Persist the practiced topic for the current student. We fire the
+    // write without awaiting so the UI advances immediately, but we
+    // surface failures (permission/offline) via a visible banner so
+    // the teacher never thinks a card was saved when it wasn't.
     if (picked && sessionActive && studentId) {
-      void markPracticed(picked.id);
+      const topicLabel = picked.topic;
+      void markPracticed(picked.id).then(ok => {
+        if (ok) setSaveError(null);
+        else    setSaveError(`Couldn't save "${topicLabel}". Check your connection and try again.`);
+      });
     }
     // After exclusion the pool shrinks by one, so if that leaves zero we
     // go back to the deck so the "deck complete" banner surfaces instead
@@ -285,6 +294,7 @@ export default function RandomTopicsPage() {
     setPracticed(0);
     setSessionActive(true);
     setConfirmReset(false);
+    setSaveError(null);
     backToDeck();
   }
 
@@ -292,12 +302,14 @@ export default function RandomTopicsPage() {
     if (!studentId) return;
     setPracticed(0);
     setSessionActive(true);
+    setSaveError(null);
     backToDeck();
   }
 
   function endSession() {
     setSessionActive(false);
     setPracticed(0);
+    setSaveError(null);
     backToDeck();
   }
 
@@ -382,6 +394,7 @@ export default function RandomTopicsPage() {
                   // new one.
                   setSessionActive(false);
                   setPracticed(0);
+                  setSaveError(null);
                   backToDeck();
                 }}
                 className="text-xs font-semibold px-3 py-1.5 rounded-full border border-[#5EAEA8] bg-white text-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/30"
@@ -562,6 +575,28 @@ export default function RandomTopicsPage() {
                 className="text-[11px] font-bold text-[#0F766E] hover:underline"
               >
                 End session
+              </button>
+            </div>
+          )}
+
+          {/* ── Save error banner ─────────────────────────────────────── */}
+          {/* Surfaces a failed Firestore write (permission/offline) so the
+              teacher doesn't trust the "practiced count" that didn't
+              actually persist. Auto-dismissed on the next successful
+              save, End Session, or student switch. */}
+          {saveError && (
+            <div className="max-w-xl mx-auto mb-4 bg-rose-50 border-2 border-rose-200 rounded-2xl px-5 py-3 flex items-start gap-3">
+              <span className="text-rose-600 text-lg leading-none mt-0.5">⚠️</span>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold text-rose-800">Save failed</p>
+                <p className="text-[11px] text-rose-700 mt-0.5 leading-snug">{saveError}</p>
+              </div>
+              <button
+                onClick={() => setSaveError(null)}
+                className="text-rose-600 hover:text-rose-900 text-xs font-bold px-2"
+                aria-label="Dismiss"
+              >
+                ✕
               </button>
             </div>
           )}

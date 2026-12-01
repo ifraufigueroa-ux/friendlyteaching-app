@@ -6,7 +6,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import {
-  doc, onSnapshot, setDoc, updateDoc, serverTimestamp,
+  doc, onSnapshot, setDoc, serverTimestamp,
   arrayUnion, type FieldValue, type DocumentSnapshot, type DocumentData,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
@@ -56,28 +56,32 @@ export function useRandomTopicProgress(studentId: string | null) {
     return unsub;
   }, [studentId]);
 
+  // Fire-and-forget persistence. Uses setDoc + merge:true + arrayUnion
+  // so the write is safe regardless of whether the doc already exists
+  // locally — kills the race where two rapid "Done" clicks on a brand
+  // new student doc both see exists=false and the second setDoc
+  // overwrites the first. Returns a boolean so the UI can toast on
+  // failure instead of silently swallowing permission/offline errors.
   const markPracticed = useCallback(
-    async (topicId: string) => {
-      if (!studentId) return;
+    async (topicId: string): Promise<boolean> => {
+      if (!studentId) return false;
       const ref = doc(db, COLLECTION, studentId);
       try {
-        if (exists) {
-          await updateDoc(ref, {
+        await setDoc(
+          ref,
+          {
             practicedIds: arrayUnion(topicId),
             updatedAt: serverTimestamp() as FieldValue,
-          });
-        } else {
-          await setDoc(ref, {
-            practicedIds: [topicId],
-            sessionStartedAt: serverTimestamp() as FieldValue,
-            updatedAt: serverTimestamp() as FieldValue,
-          });
-        }
+          },
+          { merge: true },
+        );
+        return true;
       } catch (err) {
         console.warn('[useRandomTopicProgress] markPracticed failed:', err);
+        return false;
       }
     },
-    [studentId, exists],
+    [studentId],
   );
 
   const resetProgress = useCallback(async () => {
