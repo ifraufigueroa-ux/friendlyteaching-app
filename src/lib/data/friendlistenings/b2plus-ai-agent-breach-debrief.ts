@@ -125,10 +125,10 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
           prompt: 'Grant says "Pulling that off at that speed is unnerving." The phrasal verb is used to convey…',
           options: [
             { id: 'a', text: 'simple approval — well done' },
-            { id: 'b', text: 'grudging respect for something difficult that worked' },
-            { id: 'c', text: 'disappointment that a plan failed' },
+            { id: 'b', text: 'disappointment that a plan failed' },
+            { id: 'c', text: 'grudging respect for something difficult that worked' },
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'To pull (something) off = to achieve something hard. Grant is NOT congratulating the attacker — he\'s acknowledging the technical difficulty of what the agent did in a tone that\'s half admiration, half alarm.',
         },
         {
@@ -148,11 +148,11 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
           id: 'vq4',
           prompt: '"A rule we\'d rolled out two weeks ago." The phrasal verb to roll (sth) out here means…',
           options: [
-            { id: 'a', text: 'to delete or disable it' },
-            { id: 'b', text: 'to deploy / release it into production' },
+            { id: 'a', text: 'to deploy / release it into production' },
+            { id: 'b', text: 'to delete or disable it' },
             { id: 'c', text: 'to document it internally' },
           ],
-          correct: 'b',
+          correct: 'a',
           explain: 'Standard engineering-English: you roll out a feature, a policy, a rule, a detection. Deleting would be "rolling back".',
         },
       ],
@@ -170,10 +170,10 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
           prompt: 'The signal that will tip the SOC team off is most likely to be…',
           options: [
             { id: 'a', text: 'an obvious failed login from a known malicious IP' },
-            { id: 'b', text: 'the sheer speed and pattern of probing, not the volume' },
-            { id: 'c', text: 'a ransom note left on an internal share' },
+            { id: 'b', text: 'a ransom note left on an internal share' },
+            { id: 'c', text: 'the sheer speed and pattern of probing, not the volume' },
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind: 'mcq',
@@ -287,10 +287,10 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
           prompt: 'Even though the key itself had been rotated, the attacker still got in because…',
           options: [
             { id: 'a', text: 'the key hadn\'t actually been rotated at all' },
-            { id: 'b', text: 'the IAM role it was attached to still had read on an un-locked-down S3 bucket' },
-            { id: 'c', text: 'the dev reused the same key everywhere' },
+            { id: 'b', text: 'the dev reused the same key everywhere' },
+            { id: 'c', text: 'the IAM role it was attached to still had read on an un-locked-down S3 bucket' },
           ],
-          correct: 'b',
+          correct: 'c',
           explain: '"The key itself had been rotated — but the IAM role it was attached to still had read on an S3 bucket we forgot to lock down." The misconfiguration survived the rotation.',
         },
         {

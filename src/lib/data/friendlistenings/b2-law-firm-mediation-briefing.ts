@@ -112,10 +112,10 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
           prompt: 'In the sentence "The problem is quantum", quantum refers to…',
           options: [
             { id: 'a', text: 'the type of breach' },
-            { id: 'b', text: 'the amount of damages being claimed' },
-            { id: 'c', text: 'the physics of the contract' },
+            { id: 'b', text: 'the physics of the contract' },
+            { id: 'c', text: 'the amount of damages being claimed' },
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'In legal English, "quantum" is the amount side of a damages claim. Separate from liability ("did they breach?") which Harper says is settled.',
         },
         {
@@ -167,11 +167,11 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
           id: 'p2',
           prompt: 'Where is the real tension in the conversation likely to be?',
           options: [
-            { id: 'a', text: 'Legal argument vs. client\'s real goal' },
+            { id: 'a', text: 'Whether Harper has read the contract carefully' },
             { id: 'b', text: 'Whether to accept or reject the mediation entirely' },
-            { id: 'c', text: 'Whether Harper has read the contract carefully' },
+            { id: 'c', text: 'Legal argument vs. client\'s real goal' },
           ],
-          correct: 'a',
+          correct: 'c',
         },
         {
           kind: 'mcq',
