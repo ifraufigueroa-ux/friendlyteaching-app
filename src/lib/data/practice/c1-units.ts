@@ -55,12 +55,12 @@ export const C1_UNITS: PracticeUnit[] = [
         type: 'multiple-choice',
         prompt: 'The lights are off. Which sentence speculates with the HIGHEST certainty that they are out?',
         options: [
-          'They might have gone out.',
-          'They could have gone out.',
           'They must have gone out.',
+          'They could have gone out.',
+          'They might have gone out.',
           'They may have gone out.',
         ],
-        correctIndex: 2,
+        correctIndex: 0,
         explain: '"Must have" expresses near-certainty based on evidence.',
       },
       {
@@ -119,11 +119,11 @@ export const C1_UNITS: PracticeUnit[] = [
         prompt: 'Which sentence best fits: "His car is in the driveway, so …"?',
         options: [
           'he could have come home.',
-          'he must have come home.',
-          'he might have come home.',
           'he can\'t have come home.',
+          'he might have come home.',
+          'he must have come home.',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
         explain: 'Clear evidence (the car) justifies the strong deduction with "must have".',
       },
       {
@@ -143,11 +143,11 @@ export const C1_UNITS: PracticeUnit[] = [
         prompt: 'Which option describes a REGRET?',
         options: [
           'I could have asked for a refund.',
-          'I should have checked the dates before I booked.',
           'I might have left my wallet at the restaurant.',
+          'I should have checked the dates before I booked.',
           'I must have forgotten her birthday.',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
         explain: '"Should have + past participle" = looking back, that was the right action I failed to take.',
       },
       {
@@ -209,11 +209,11 @@ export const C1_UNITS: PracticeUnit[] = [
         prompt: 'Which sentence is the formal inversion of "If I had known the answer, I would have told you"?',
         options: [
           'If had I known the answer, I would have told you.',
-          'Had I known the answer, I would have told you.',
-          'Known I had the answer, I would have told you.',
           'Known had I the answer, I would have told you.',
+          'Known I had the answer, I would have told you.',
+          'Had I known the answer, I would have told you.',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
         explain: 'Drop "if" and invert aux + subject: "Had I known…".',
       },
       {
@@ -236,11 +236,11 @@ export const C1_UNITS: PracticeUnit[] = [
         prompt: 'Which of these is CORRECT formal English?',
         options: [
           'Was he to resign, the company would struggle.',
-          'Were he to resign, the company would struggle.',
           'Would he resign, the company would struggle.',
+          'Were he to resign, the company would struggle.',
           'If he would resign, the company would struggle.',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
         explain: 'The "were + subject + to-infinitive" pattern uses WERE for all subjects.',
       },
       {
@@ -255,12 +255,12 @@ export const C1_UNITS: PracticeUnit[] = [
         type: 'multiple-choice',
         prompt: 'The sentence "Should you require further assistance, please contact us" uses…',
         options: [
-          'first conditional with "if" dropped and inversion.',
           'second conditional.',
+          'first conditional with "if" dropped and inversion.',
           'third conditional with "if" dropped and inversion.',
           'present subjunctive.',
         ],
-        correctIndex: 0,
+        correctIndex: 1,
         explain: '"Should you need…" = formal version of "If you should need…" / "If you need…".',
       },
       {
@@ -286,12 +286,12 @@ export const C1_UNITS: PracticeUnit[] = [
         type: 'multiple-choice',
         prompt: 'Which sentence is NOT grammatically correct?',
         options: [
-          'Were she to decline, we would offer the role to someone else.',
+          'If I would have known, I would have come.',
           'Had he studied more, he might have passed.',
           'Should any issues arise, contact the manager.',
-          'If I would have known, I would have come.',
+          'Were she to decline, we would offer the role to someone else.',
         ],
-        correctIndex: 3,
+        correctIndex: 0,
         explain: 'Classic error: "If I would have known" is wrong. Correct: "If I had known" or inverted "Had I known".',
       },
       {

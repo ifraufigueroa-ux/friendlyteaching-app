@@ -73,15 +73,15 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a0-rfw-03',
         type: 'multiple-choice',
         prompt: 'Read: "The dog is in the garden. The cat is on the sofa."\n\nWhere is the cat?',
-        options: ['In the garden', 'On the sofa', 'In the kitchen', 'On the table'],
-        correctIndex: 1,
+        options: ['In the garden', 'On the table', 'In the kitchen', 'On the sofa'],
+        correctIndex: 3,
       },
       {
         id: 'a0-rfw-04',
         type: 'multiple-choice',
         prompt: 'Read: "I have three sisters and one brother."\n\nHow many sisters does the person have?',
-        options: ['One', 'Two', 'Three', 'Four'],
-        correctIndex: 2,
+        options: ['Three', 'Two', 'One', 'Four'],
+        correctIndex: 0,
       },
       {
         id: 'a0-rfw-05',
@@ -94,29 +94,29 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a0-rfw-06',
         type: 'multiple-choice',
         prompt: 'Read: "The school opens at 8. The school closes at 4."\n\nWhen does the school close?',
-        options: ['At 8', 'At 4', 'At 12', 'At 6'],
-        correctIndex: 1,
+        options: ['At 8', 'At 6', 'At 12', 'At 4'],
+        correctIndex: 3,
       },
       {
         id: 'a0-rfw-07',
         type: 'multiple-choice',
         prompt: 'Read: "I have a big black dog. His name is Max."\n\nWhat colour is the dog?',
-        options: ['White', 'Brown', 'Black', 'Grey'],
-        correctIndex: 2,
+        options: ['White', 'Black', 'Brown', 'Grey'],
+        correctIndex: 1,
       },
       {
         id: 'a0-rfw-08',
         type: 'multiple-choice',
         prompt: 'Read: "I have a big black dog. His name is Max."\n\nWhat is the dog\'s name?',
-        options: ['Rex', 'Max', 'Buddy', 'Sam'],
-        correctIndex: 1,
+        options: ['Max', 'Rex', 'Buddy', 'Sam'],
+        correctIndex: 0,
       },
       {
         id: 'a0-rfw-09',
         type: 'multiple-choice',
         prompt: 'Read: "The bus comes at 9. The train comes at 10."\n\nWhen does the bus come?',
-        options: ['At 8', 'At 9', 'At 10', 'At 11'],
-        correctIndex: 1,
+        options: ['At 8', 'At 11', 'At 10', 'At 9'],
+        correctIndex: 3,
       },
       {
         id: 'a0-rfw-10',
@@ -171,8 +171,8 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a1-rdr-02',
         type: 'multiple-choice',
         prompt: 'Read: "Maria is a nurse. She starts work at 7 a.m. and finishes at 3 p.m. She usually has lunch at the hospital."\n\nWhat time does she finish work?',
-        options: ['7 a.m.', '3 p.m.', '12 p.m.', '5 p.m.'],
-        correctIndex: 1,
+        options: ['7 a.m.', '5 p.m.', '12 p.m.', '3 p.m.'],
+        correctIndex: 3,
       },
       {
         id: 'a1-rdr-03',
@@ -185,22 +185,22 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a1-rdr-04',
         type: 'multiple-choice',
         prompt: 'Read: "Tom lives in London. He takes the bus to university every morning. In the evening he studies at the library."\n\nWhen does Tom study at the library?',
-        options: ['In the morning', 'At lunchtime', 'In the afternoon', 'In the evening'],
-        correctIndex: 3,
+        options: ['In the evening', 'At lunchtime', 'In the afternoon', 'In the morning'],
+        correctIndex: 0,
       },
       {
         id: 'a1-rdr-05',
         type: 'multiple-choice',
         prompt: 'Read: "On Saturdays, Jenny goes to the market with her mother. They buy fresh fruit and bread. They do not go on Sundays because the market is closed."\n\nWhy don\'t they go on Sundays?',
-        options: ['It\'s too far', 'The market is closed', 'They are tired', 'They don\'t like it'],
-        correctIndex: 1,
+        options: ['It\'s too far', 'They don\'t like it', 'They are tired', 'The market is closed'],
+        correctIndex: 3,
       },
       {
         id: 'a1-rdr-06',
         type: 'multiple-choice',
         prompt: 'Read: "Carlos plays football twice a week. On Tuesdays he trains with his team, and on Saturdays they play a match."\n\nWhen does Carlos play a match?',
-        options: ['On Tuesdays', 'On Saturdays', 'Every day', 'On Sundays'],
-        correctIndex: 1,
+        options: ['On Saturdays', 'On Tuesdays', 'Every day', 'On Sundays'],
+        correctIndex: 0,
       },
       {
         id: 'a1-rdr-07',
@@ -213,8 +213,8 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a1-rdr-08',
         type: 'multiple-choice',
         prompt: 'Read: "Emma works from home. She starts at 8 in the morning and takes a break at 12 for lunch. In the afternoon she walks her dog in the park."\n\nWhat does Emma do in the afternoon?',
-        options: ['Takes a nap', 'Walks her dog in the park', 'Goes to the gym', 'Cooks lunch'],
-        correctIndex: 1,
+        options: ['Takes a nap', 'Goes to the gym', 'Walks her dog in the park', 'Cooks lunch'],
+        correctIndex: 2,
       },
       {
         id: 'a1-rdr-09',
@@ -227,8 +227,8 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a1-rdr-10',
         type: 'multiple-choice',
         prompt: 'Read: "The gym opens at 6 a.m. every day. On Sundays it closes earlier — at 2 p.m. instead of 10 p.m."\n\nWhen does the gym close early?',
-        options: ['On Saturdays', 'On Sundays', 'On Mondays', 'Every day'],
-        correctIndex: 1,
+        options: ['On Sundays', 'On Saturdays', 'On Mondays', 'Every day'],
+        correctIndex: 0,
       },
     ],
   },
@@ -276,15 +276,15 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a2-rme-02',
         type: 'multiple-choice',
         prompt: 'Email subject: "Meeting moved to 4 p.m."\n\nBody: "Hi team, due to a scheduling conflict, tomorrow\'s meeting is now at 4 p.m. instead of 2 p.m. Same room."\n\nWhat has changed?',
-        options: ['The day', 'The time', 'The room', 'The attendees'],
-        correctIndex: 1,
+        options: ['The time', 'The day', 'The room', 'The attendees'],
+        correctIndex: 0,
       },
       {
         id: 'a2-rme-03',
         type: 'multiple-choice',
         prompt: 'Note on fridge: "Dinner is in the microwave. Just 2 min on high. Love, Mom"\n\nWhat should you do?',
-        options: ['Cook dinner', 'Heat the food', 'Order food', 'Go out to eat'],
-        correctIndex: 1,
+        options: ['Cook dinner', 'Order food', 'Heat the food', 'Go out to eat'],
+        correctIndex: 2,
       },
       {
         id: 'a2-rme-04',
@@ -297,15 +297,15 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a2-rme-05',
         type: 'multiple-choice',
         prompt: 'Email: "Dear Mr. Patel, I would like to book a table for 4 people this Friday at 8 p.m. Best, Sofia"\n\nWhat is Sofia asking for?',
-        options: ['Directions', 'A reservation', 'A refund', 'A job'],
-        correctIndex: 1,
+        options: ['Directions', 'A job', 'A refund', 'A reservation'],
+        correctIndex: 3,
       },
       {
         id: 'a2-rme-06',
         type: 'multiple-choice',
         prompt: 'Text from boss: "The report looks great. One small fix: page 4 chart — the numbers should be in thousands, not millions. Can you update and resend by 5?"\n\nWhat does the boss need?',
-        options: ['A new report', 'Just a correction on page 4, by 5 p.m.', 'A phone call', 'Someone else to write it'],
-        correctIndex: 1,
+        options: ['Just a correction on page 4, by 5 p.m.', 'A new report', 'A phone call', 'Someone else to write it'],
+        correctIndex: 0,
       },
       {
         id: 'a2-rme-07',
@@ -318,22 +318,22 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'a2-rme-08',
         type: 'multiple-choice',
         prompt: 'Chat message: "Hey! I\'m bringing cake to the party tomorrow — do you want chocolate or vanilla?"\n\nWhat is the writer asking?',
-        options: ['What time to come', 'Which flavour to bring', 'Where the party is', 'Who else is invited'],
-        correctIndex: 1,
+        options: ['What time to come', 'Where the party is', 'Which flavour to bring', 'Who else is invited'],
+        correctIndex: 2,
       },
       {
         id: 'a2-rme-09',
         type: 'multiple-choice',
         prompt: 'Email from landlord: "Hi Pedro, the plumber is coming on Friday at 10 a.m. to fix the kitchen sink. Please let him in or leave the key with your neighbour. — Clara"\n\nWho is coming on Friday?',
-        options: ['The electrician', 'The plumber', 'The landlord herself', 'The cleaner'],
-        correctIndex: 1,
+        options: ['The electrician', 'The cleaner', 'The landlord herself', 'The plumber'],
+        correctIndex: 3,
       },
       {
         id: 'a2-rme-10',
         type: 'multiple-choice',
         prompt: 'Email from landlord: "Hi Pedro, the plumber is coming on Friday at 10 a.m. to fix the kitchen sink. Please let him in or leave the key with your neighbour. — Clara"\n\nWhat should Pedro do if he can\'t be home?',
-        options: ['Cancel the visit', 'Leave the key with the neighbour', 'Call the plumber on Monday', 'Fix the sink himself'],
-        correctIndex: 1,
+        options: ['Leave the key with the neighbour', 'Cancel the visit', 'Call the plumber on Monday', 'Fix the sink himself'],
+        correctIndex: 0,
       },
     ],
   },
@@ -366,15 +366,15 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'b1-rns-01',
         type: 'multiple-choice',
         prompt: 'Read: "Local Café Reopens After Flood. Blue Mug Café in Westfield reopened on Monday, two months after heavy rain flooded the basement and damaged the coffee machines. Owner Marta Diaz said the community helped with donations and volunteer cleaning days. Regular customers were among the first in line."\n\nHow long was the café closed?',
-        options: ['One week', 'One month', 'Two months', 'A year'],
-        correctIndex: 2,
+        options: ['Two months', 'One month', 'One week', 'A year'],
+        correctIndex: 0,
       },
       {
         id: 'b1-rns-02',
         type: 'multiple-choice',
         prompt: 'Read: "Local Café Reopens After Flood. Blue Mug Café in Westfield reopened on Monday, two months after heavy rain flooded the basement and damaged the coffee machines. Owner Marta Diaz said the community helped with donations and volunteer cleaning days. Regular customers were among the first in line."\n\nWho was damaged in the flood?',
-        options: ['The windows', 'The coffee machines', 'The sign', 'The chairs'],
-        correctIndex: 1,
+        options: ['The windows', 'The sign', 'The coffee machines', 'The chairs'],
+        correctIndex: 2,
       },
       {
         id: 'b1-rns-03',
@@ -387,15 +387,15 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'b1-rns-04',
         type: 'multiple-choice',
         prompt: 'Read: "City Bans Scooters in Parks. Starting next month, electric scooters will no longer be allowed in city parks. The council voted 6-3 after months of complaints from walkers. Fines will start at $50. Rental companies say they will update their apps to warn users."\n\nWhat will rental companies do?',
-        options: ['Stop their business', 'Update their apps to warn users', 'Pay all the fines', 'Move to other cities'],
-        correctIndex: 1,
+        options: ['Stop their business', 'Move to other cities', 'Pay all the fines', 'Update their apps to warn users'],
+        correctIndex: 3,
       },
       {
         id: 'b1-rns-05',
         type: 'multiple-choice',
         prompt: 'Read: "Marathon Record Broken. Runner Luis Ortiz, 28, set a new national marathon record on Sunday with a time of 2 hours 7 minutes. Ortiz, who trained for the event in the mountains near his hometown, beat the previous record by 42 seconds. He said the cool weather helped."\n\nBy how much did Ortiz beat the record?',
-        options: ['2 minutes', '42 seconds', '7 minutes', '10 seconds'],
-        correctIndex: 1,
+        options: ['42 seconds', '2 minutes', '7 minutes', '10 seconds'],
+        correctIndex: 0,
       },
       {
         id: 'b1-rns-06',
@@ -408,22 +408,22 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         id: 'b1-rns-07',
         type: 'multiple-choice',
         prompt: 'Read: "New Bike Lane Opens Downtown. The city opened a 5-kilometre bike lane on Main Street yesterday. Mayor Chen said the project cost $2 million and took eighteen months to complete. Critics argued the money should have gone to repairing existing roads, but early user numbers suggest high demand."\n\nHow long did the project take?',
-        options: ['Six months', 'One year', 'Eighteen months', 'Two years'],
-        correctIndex: 2,
+        options: ['Six months', 'Eighteen months', 'One year', 'Two years'],
+        correctIndex: 1,
       },
       {
         id: 'b1-rns-08',
         type: 'multiple-choice',
         prompt: 'Read: "New Bike Lane Opens Downtown. The city opened a 5-kilometre bike lane on Main Street yesterday. Mayor Chen said the project cost $2 million and took eighteen months to complete. Critics argued the money should have gone to repairing existing roads, but early user numbers suggest high demand."\n\nWhat did critics say about the project?',
-        options: ['It was too short', 'The money should have been spent on repairing existing roads', 'Mayor Chen had too much power', 'Bike lanes are unsafe'],
-        correctIndex: 1,
+        options: ['It was too short', 'Bike lanes are unsafe', 'Mayor Chen had too much power', 'The money should have been spent on repairing existing roads'],
+        correctIndex: 3,
       },
       {
         id: 'b1-rns-09',
         type: 'multiple-choice',
         prompt: 'Read: "Farmers\' Market Returns to Riverside. After a two-year renovation of the main square, the Saturday farmers\' market will restart this weekend. Thirty-eight local producers have signed up. Organiser Elena Ruiz said the new covered area will let the market run in any weather."\n\nHow many producers signed up?',
-        options: ['Eighteen', 'Twenty-eight', 'Thirty-eight', 'Forty-eight'],
-        correctIndex: 2,
+        options: ['Thirty-eight', 'Twenty-eight', 'Eighteen', 'Forty-eight'],
+        correctIndex: 0,
       },
       {
         id: 'b1-rns-10',
@@ -464,12 +464,12 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         type: 'multiple-choice',
         prompt: 'Read: "Working from home sounds ideal — no commute, flexible hours, no office noise. But the hidden cost is social. In five years of remote work, I have met many colleagues I would struggle to recognise at an airport. The bonds that let a team solve hard problems together are built in small moments: a shared coffee, a hallway chat. Zoom calls do not replace those."\n\nWhat is the writer\'s main argument?',
         options: [
-          'Remote work saves money',
           'Remote work weakens team relationships',
+          'Remote work saves money',
           'Offices should be redesigned',
           'Zoom should be improved',
         ],
-        correctIndex: 1,
+        correctIndex: 0,
       },
       {
         id: 'b2-rop-02',
@@ -477,11 +477,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Working from home sounds ideal — no commute, flexible hours, no office noise. But the hidden cost is social. In five years of remote work, I have met many colleagues I would struggle to recognise at an airport. The bonds that let a team solve hard problems together are built in small moments: a shared coffee, a hallway chat. Zoom calls do not replace those."\n\nWhich of these is the writer\'s evidence?',
         options: [
           'Statistics from surveys',
-          'Personal experience over five years',
           'Expert interviews',
-          'Published research'
+          'Personal experience over five years',
+          'Published research',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
       },
       {
         id: 'b2-rop-03',
@@ -489,11 +489,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Public libraries are often seen as old-fashioned, but visit one on a Saturday morning and you will see something different: children at story time, teenagers studying, older adults getting help with government forms. In a world where almost every service costs money, a library is a rare place where anyone can walk in, sit down, and belong — no purchase required."\n\nThe writer\'s view of libraries is:',
         options: [
           'Nostalgic for the past',
-          'Critical of their current state',
           'Supportive because they include everyone',
-          'Neutral — just describing them'
+          'Critical of their current state',
+          'Neutral — just describing them',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
       },
       {
         id: 'b2-rop-04',
@@ -501,11 +501,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Public libraries are often seen as old-fashioned, but visit one on a Saturday morning and you will see something different: children at story time, teenagers studying, older adults getting help with government forms. In a world where almost every service costs money, a library is a rare place where anyone can walk in, sit down, and belong — no purchase required."\n\nThe phrase "no purchase required" is used to highlight:',
         options: [
           'The low cost of books',
-          'That libraries are free to enter and use',
+          'That membership is cheap',
           'A discount available',
-          'That membership is cheap'
+          'That libraries are free to enter and use',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
       },
       {
         id: 'b2-rop-05',
@@ -525,23 +525,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "The best advice I ever got about public speaking was unexpected: don\'t try to be interesting — try to be useful. Audiences forgive dullness much faster than they forgive the feeling of wasting their time. If you give them one thing they can actually use when they get home, they will leave happy. If you entertain them without that, they leave empty."\n\nAccording to the text, what do audiences dislike most?',
         options: [
           'A dull speaker',
-          'A long speech',
           'Feeling their time was wasted',
-          'A nervous speaker'
+          'A long speech',
+          'A nervous speaker',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
       },
       {
         id: 'b2-rop-07',
         type: 'multiple-choice',
         prompt: 'Read: "Social media is often blamed for shortening attention spans. But the more interesting change is not how long we can focus — it\'s that we have lost the ability to be bored. Boredom was once the raw material for daydreaming, for noticing, for thinking something new. Now every empty moment is filled with a screen, and the quiet space where ideas start has disappeared."\n\nWhat is the writer\'s main argument?',
         options: [
-          'Social media makes people lazy',
           'The real loss is not attention span but the ability to be bored',
+          'Social media makes people lazy',
           'Daydreaming is a waste of time',
-          'Screens should be banned at school'
+          'Screens should be banned at school',
         ],
-        correctIndex: 1,
+        correctIndex: 0,
       },
       {
         id: 'b2-rop-08',
@@ -561,11 +561,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "There is a popular belief that hard work is always rewarded. In most careers, however, timing and luck play a role that we are not comfortable admitting. This isn\'t an argument against working hard — it\'s an argument for humility. The successful often credit themselves for what was, in part, a lottery."\n\nThe writer\'s main point is that:',
         options: [
           'Hard work does not matter',
-          'Success is pure luck',
           'Timing and luck play a bigger role in success than we admit',
-          'We should stop praising successful people'
+          'Success is pure luck',
+          'We should stop praising successful people',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
       },
       {
         id: 'b2-rop-10',
@@ -574,10 +574,10 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         options: [
           'Cynical and bitter',
           'Angry at successful people',
+          'Sarcastic and dismissive',
           'Reflective and humble',
-          'Sarcastic and dismissive'
         ],
-        correctIndex: 2,
+        correctIndex: 3,
       },
     ],
   },
@@ -612,11 +612,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "When I asked the hotel receptionist about the Wi-Fi, she smiled and said, \'It works most of the time.\' I spent the next three evenings writing emails from the café across the street."\n\nWhat can we infer?',
         options: [
           'The receptionist was friendly',
-          'The Wi-Fi was reliable',
           'The Wi-Fi did not actually work well',
-          'The café had faster internet'
+          'The Wi-Fi was reliable',
+          'The café had faster internet',
         ],
-        correctIndex: 2,
+        correctIndex: 1,
       },
       {
         id: 'b2p-rif-02',
@@ -624,11 +624,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "When I asked the hotel receptionist about the Wi-Fi, she smiled and said, \'It works most of the time.\' I spent the next three evenings writing emails from the café across the street."\n\nThe receptionist\'s phrase "most of the time" suggests she:',
         options: [
           'Was being precise and accurate',
-          'Knew the Wi-Fi often failed but softened it',
+          'Was joking',
           'Had never used the Wi-Fi herself',
-          'Was joking'
+          'Knew the Wi-Fi often failed but softened it',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
       },
       {
         id: 'b2p-rif-03',
@@ -636,23 +636,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "The report arrived on Monday with a single Post-it note on the cover: \'Please review when you have a moment.\' By Thursday morning, three more Post-its had appeared, each one slightly more colourful than the last."\n\nWhat can we infer about the person waiting for the review?',
         options: [
           'They were patient and relaxed',
-          'They were getting increasingly impatient',
           'They had lost interest',
-          'They were on holiday'
+          'They were getting increasingly impatient',
+          'They were on holiday',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
       },
       {
         id: 'b2p-rif-04',
         type: 'multiple-choice',
         prompt: 'Read: "At the end of the interview, the manager said, \'We\'ll be in touch.\' That was in April. It is now November. The autumn leaves outside my window are the same colour as the suit I wore that day."\n\nThe writer\'s tone is:',
         options: [
-          'Hopeful',
-          'Angry',
           'Resigned and mildly ironic',
-          'Confused'
+          'Angry',
+          'Hopeful',
+          'Confused',
         ],
-        correctIndex: 2,
+        correctIndex: 0,
       },
       {
         id: 'b2p-rif-05',
@@ -660,11 +660,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "At the end of the interview, the manager said, \'We\'ll be in touch.\' That was in April. It is now November. The autumn leaves outside my window are the same colour as the suit I wore that day."\n\nWhat happened after the interview?',
         options: [
           'The manager contacted the writer soon',
-          'The writer never heard back',
+          'The writer withdrew their application',
           'The writer got the job',
-          'The writer withdrew their application'
+          'The writer never heard back',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
       },
       {
         id: 'b2p-rif-06',
@@ -697,10 +697,10 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         options: [
           'Bored and distracted',
           'Confused about the topic',
+          'Excited about the announcement',
           'Tense and expecting bad news',
-          'Excited about the announcement'
         ],
-        correctIndex: 2,
+        correctIndex: 3,
       },
       {
         id: 'b2p-rif-09',
@@ -708,23 +708,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "I asked my teenage son how school was. \'Fine,\' he said, without looking up. In our house, \'fine\' has three definitions. \'Fine\' with eye contact means fine. \'Fine\' without eye contact means something happened. \'Fine\' delivered while walking out of the room means we will not discuss this further."\n\nWhat does the writer want you to understand?',
         options: [
           'The son had a good day',
-          'The word \'fine\' here means the opposite of fine',
           'The son is dishonest',
-          'The writer does not care how school went'
+          'The word \'fine\' here means the opposite of fine',
+          'The writer does not care how school went',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
       },
       {
         id: 'b2p-rif-10',
         type: 'multiple-choice',
         prompt: 'Read: "I asked my teenage son how school was. \'Fine,\' he said, without looking up. In our house, \'fine\' has three definitions. \'Fine\' with eye contact means fine. \'Fine\' without eye contact means something happened. \'Fine\' delivered while walking out of the room means we will not discuss this further."\n\nThe writer\'s tone is:',
         options: [
-          'Angry and frustrated',
           'Gently humorous — a parent observing teenage life',
+          'Angry and frustrated',
           'Deeply worried',
-          'Confused and lost'
+          'Confused and lost',
         ],
-        correctIndex: 1,
+        correctIndex: 0,
       },
     ],
   },
@@ -760,23 +760,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Recent studies suggest that short, frequent exposure to a second language is often more effective than infrequent long sessions, though the mechanism remains debated. One hypothesis attributes this to consolidation during sleep; another, to reduced cognitive fatigue."\n\nWhich statement best matches the passage?',
         options: [
           'Short frequent sessions definitely work better',
-          'Short frequent sessions appear to work better, but researchers disagree on why',
           'Long sessions are useless',
-          'Sleep has no role in language learning'
+          'Short frequent sessions appear to work better, but researchers disagree on why',
+          'Sleep has no role in language learning',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
       },
       {
         id: 'c1-rar-02',
         type: 'multiple-choice',
         prompt: 'Read: "Recent studies suggest that short, frequent exposure to a second language is often more effective than infrequent long sessions, though the mechanism remains debated. One hypothesis attributes this to consolidation during sleep; another, to reduced cognitive fatigue."\n\nThe word "hypothesis" indicates that the explanations are:',
         options: [
-          'Proven facts',
           'Proposed explanations not yet confirmed',
+          'Proven facts',
           'Historical traditions',
-          'Personal opinions'
+          'Personal opinions',
         ],
-        correctIndex: 1,
+        correctIndex: 0,
       },
       {
         id: 'c1-rar-03',
@@ -784,11 +784,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Minimum wage increases have, in the economic literature, long been associated with reduced employment among low-skilled workers. More recent studies, however, have complicated this narrative, finding modest or negligible effects in a range of settings. Whether this reflects a genuine shift or methodological refinement remains contested."\n\nThe passage implies that:',
         options: [
           'Minimum wage has no effect on employment',
-          'Older studies and newer studies disagree, and the reason is unclear',
+          'Methodology does not matter',
           'Minimum wage always reduces employment',
-          'Methodology does not matter'
+          'Older studies and newer studies disagree, and the reason is unclear',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
       },
       {
         id: 'c1-rar-04',
@@ -796,11 +796,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Minimum wage increases have, in the economic literature, long been associated with reduced employment among low-skilled workers. More recent studies, however, have complicated this narrative, finding modest or negligible effects in a range of settings. Whether this reflects a genuine shift or methodological refinement remains contested."\n\n"Complicated this narrative" means:',
         options: [
           'Agreed with the earlier view',
-          'Challenged the simple earlier view with mixed evidence',
           'Ignored the earlier view',
-          'Confirmed the earlier view'
+          'Challenged the simple earlier view with mixed evidence',
+          'Confirmed the earlier view',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
       },
       {
         id: 'c1-rar-05',
@@ -819,12 +819,12 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         type: 'multiple-choice',
         prompt: 'Read: "Although the technology in question is frequently described as revolutionary, a closer reading of the field\'s history suggests a more incremental trajectory. Each celebrated breakthrough can typically be traced to a decade or more of preceding work, much of it unglamorous and poorly funded."\n\n"Poorly funded" in context suggests the author believes that:',
         options: [
-          'The important work is often under-recognised',
+          'Early-stage work should not be funded',
           'Funding is always the right amount',
           'Breakthroughs come from rich labs only',
-          'Early-stage work should not be funded'
+          'The important work is often under-recognised',
         ],
-        correctIndex: 0,
+        correctIndex: 3,
       },
       {
         id: 'c1-rar-07',
@@ -832,23 +832,23 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Cognitive psychology has, for decades, operated on the assumption that memory functions as a kind of archive — fixed records, retrieved as needed. Contemporary research increasingly complicates this view. Memories, it now appears, are reconstructed rather than retrieved; each act of recall subtly rewrites the original. Whether this constitutes a flaw or a feature of the system remains a matter of interpretation."\n\nWhich statement best summarises the passage?',
         options: [
           'Memory is a reliable archive we retrieve from',
-          'The classical archive view of memory is being challenged; memories may be rebuilt each time',
           'Memory and recall are the same thing',
-          'Memory research has reached a definitive conclusion'
+          'The classical archive view of memory is being challenged; memories may be rebuilt each time',
+          'Memory research has reached a definitive conclusion',
         ],
-        correctIndex: 1,
+        correctIndex: 2,
       },
       {
         id: 'c1-rar-08',
         type: 'multiple-choice',
         prompt: 'Read: "Cognitive psychology has, for decades, operated on the assumption that memory functions as a kind of archive — fixed records, retrieved as needed. Contemporary research increasingly complicates this view. Memories, it now appears, are reconstructed rather than retrieved; each act of recall subtly rewrites the original. Whether this constitutes a flaw or a feature of the system remains a matter of interpretation."\n\n"A matter of interpretation" signals that:',
         options: [
-          'The question has a clear right answer',
-          'Scientists have abandoned the topic',
           'Researchers can reasonably read it as either a flaw or a strength',
-          'Only one view is still held'
+          'Scientists have abandoned the topic',
+          'The question has a clear right answer',
+          'Only one view is still held',
         ],
-        correctIndex: 2,
+        correctIndex: 0,
       },
       {
         id: 'c1-rar-09',
@@ -856,11 +856,11 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Energy transitions, historically, have unfolded over decades — electrification took the better part of a century to reach rural areas. The current move away from fossil fuels is often described as unprecedentedly fast, and in some respects it is. Yet the lag between early adoption and mass diffusion remains substantial, suggesting that headlines may run considerably ahead of the actual pace of change."\n\nThe writer\'s view of the current energy transition is:',
         options: [
           'It is identical in pace to past transitions',
-          'It is faster in some ways, but slower than the headlines suggest',
+          'It cannot succeed without a century of work',
           'It is finished in developed countries',
-          'It cannot succeed without a century of work'
+          'It is faster in some ways, but slower than the headlines suggest',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
       },
       {
         id: 'c1-rar-10',
