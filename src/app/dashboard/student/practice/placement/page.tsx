@@ -14,7 +14,7 @@ import { useRouter } from 'next/navigation';
 import TopBar from '@/components/layout/TopBar';
 import FullscreenButton from '@/components/ui/FullscreenButton';
 import {
-  Trophy, ArrowRight, ArrowLeft, Pause, Play, Target, Check, X, PartyPopper,
+  Trophy, ArrowRight, ArrowLeft, Pause, Play, Target, PartyPopper,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useDailyPracticePlacement } from '@/hooks/useDailyPracticePlacement';
@@ -580,21 +580,23 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
           {question.prompt}
         </p>
 
+        {/* Hide correctness feedback DURING the placement. The student
+            shouldn't learn mid-test whether each answer was right —
+            that biases the rest of the session (confidence inflation,
+            or "I failed, let me rush") and defeats the whole point of
+            an adaptive diagnostic. The reveal state is still used to
+            lock the choices and to show the Next button; it just no
+            longer paints green / red / explain. All that lives in the
+            teacher report. */}
         <div className="space-y-2">
           {question.options.map((opt, i) => {
             const isPicked = pickedIndex === i;
-            const isRight  = question.correct === i;
-            const className = (() => {
-              const base = 'w-full text-left px-4 py-3 rounded-2xl border-2 transition-colors text-sm';
-              if (!revealed) {
-                return `${base} ${isPicked
-                  ? 'border-[#5A3D7A] bg-[#F7EFFF] text-[#4b3869]'
-                  : 'border-[#e5d9f2] hover:border-[#C8A8DC] text-[#4b3869]'}`;
-              }
-              if (isRight)   return `${base} border-emerald-400 bg-emerald-50 text-emerald-900`;
-              if (isPicked)  return `${base} border-rose-300    bg-rose-50    text-rose-900`;
-              return `${base} border-[#e5d9f2] text-slate-500`;
-            })();
+            const base = 'w-full text-left px-4 py-3 rounded-2xl border-2 transition-colors text-sm';
+            const className = isPicked
+              ? `${base} border-[#5A3D7A] bg-[#F7EFFF] text-[#4b3869]`
+              : revealed
+                ? `${base} border-[#e5d9f2] text-slate-400`
+                : `${base} border-[#e5d9f2] hover:border-[#C8A8DC] text-[#4b3869]`;
             return (
               <button
                 key={i}
@@ -604,17 +606,15 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
               >
                 <span className="font-black mr-2 text-[#9B7CB8]">{String.fromCharCode(65 + i)}.</span>
                 {opt}
-                {revealed && isRight  && <Check className="float-right w-4 h-4 text-emerald-600" strokeWidth={2.5} />}
-                {revealed && !isRight && isPicked && <X className="float-right w-4 h-4 text-rose-500" strokeWidth={2.5} />}
               </button>
             );
           })}
         </div>
 
-        {revealed && question.explain && (
-          <div className="mt-4 rounded-2xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900 leading-snug">
-            <strong>Why:</strong> {question.explain}
-          </div>
+        {revealed && (
+          <p className="mt-4 text-xs text-[#5A3D7A]/70 text-center">
+            Answer saved — tap <span className="font-bold">Next question</span> to continue.
+          </p>
         )}
 
         <div className="mt-6 flex items-center gap-3">
