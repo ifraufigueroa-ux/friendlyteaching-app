@@ -53,12 +53,36 @@ export default function PlacementPage() {
   if (isCompleted) {
     return <Shell><ResultView session={session!} onRestart={() => startNew()} /></Shell>;
   }
+
+  // An in_progress session that hasn't been touched in 2+ hours gets
+  // treated as paused so the student sees the "Resume vs Start over"
+  // screen instead of being dropped straight back into the runner
+  // mid-question. Audit 2026-12-02 B10 — Sebastian Tsveray signal: one
+  // Q answered on 11-27, idle since; without this guard the student
+  // comes back five days later and immediately sees Q2 with no
+  // context. Threshold is generous (2h) so a lunch break doesn't flip
+  // the UI. "Stale" only ever upgrades protection — it doesn't change
+  // state in Firestore.
+  const STALE_IN_PROGRESS_MS = 2 * 60 * 60 * 1000;
+  const sessionUpdatedAtMs = (() => {
+    const u = session?.updatedAt as unknown;
+    if (u && typeof u === 'object' && 'toMillis' in u && typeof (u as { toMillis: () => number }).toMillis === 'function') {
+      return (u as { toMillis: () => number }).toMillis();
+    }
+    return 0;
+  })();
+  const isStaleInProgress =
+    isInProgress &&
+    (session?.answers?.length ?? 0) > 0 &&
+    sessionUpdatedAtMs > 0 &&
+    Date.now() - sessionUpdatedAtMs > STALE_IN_PROGRESS_MS;
+
   // Paused: dedicated "resume vs start over" screen so clicking Pause
   // inside the runner actually takes the student OUT of the test,
   // not back into the same question. Earlier bug: condition was
   // `isInProgress || isPaused`, which re-rendered the runner even
   // after pause() wrote status='paused' to Firestore.
-  if (isPaused) {
+  if (isPaused || isStaleInProgress) {
     return (
       <Shell>
         <PausedView
@@ -66,6 +90,7 @@ export default function PlacementPage() {
           currentEstimate={session?.currentLevelEstimate}
           onResume={resume}
           onRestart={startNew}
+          staleSince={isStaleInProgress ? sessionUpdatedAtMs : undefined}
         />
       </Shell>
     );
@@ -214,15 +239,20 @@ function StatTile({ icon, title, sub }: { icon: string; title: string; sub: stri
 // in_progress) or Start Over (overwrites with a fresh session).
 
 function PausedView({
-  answered, currentEstimate, onResume, onRestart,
+  answered, currentEstimate, onResume, onRestart, staleSince,
 }: {
   answered: number;
   currentEstimate: string | undefined;
   onResume: () => Promise<void>;
   onRestart: () => Promise<void>;
+  /** Set when the UI promoted an in_progress session to paused because
+   *  the student had been idle for 2+ hours. Used to tweak the copy so
+   *  the student knows WHY they are back on this screen. */
+  staleSince?: number;
 }) {
   const [resuming, setResuming] = useState(false);
   const [restarting, setRestarting] = useState(false);
+  const staleHoursAgo = staleSince ? Math.max(1, Math.floor((Date.now() - staleSince) / (60 * 60 * 1000))) : 0;
 
   async function handleResume() {
     setResuming(true);
@@ -242,13 +272,26 @@ function PausedView({
         <Pause className="w-8 h-8" strokeWidth={2.25} />
       </div>
       <h2 className="font-fun text-3xl md:text-4xl font-extrabold text-[#4b3869] tracking-tight">
-        Test paused
+        {staleSince ? 'Welcome back' : 'Test paused'}
       </h2>
       <p className="text-sm text-slate-600 max-w-md mx-auto">
-        You answered <strong className="text-[#4b3869]">{answered}</strong> of{' '}
-        {DPP_CONFIG.MAX_QUESTIONS} questions.{' '}
-        {currentEstimate && (
-          <>Current estimate: <strong className="text-[#4b3869]">{currentEstimate}</strong>.</>
+        {staleSince ? (
+          <>
+            Your placement has been idle for about {staleHoursAgo}h. You answered{' '}
+            <strong className="text-[#4b3869]">{answered}</strong> of {DPP_CONFIG.MAX_QUESTIONS}{' '}
+            questions before stepping away.{' '}
+            {currentEstimate && (
+              <>Current estimate: <strong className="text-[#4b3869]">{currentEstimate}</strong>.</>
+            )}
+          </>
+        ) : (
+          <>
+            You answered <strong className="text-[#4b3869]">{answered}</strong> of{' '}
+            {DPP_CONFIG.MAX_QUESTIONS} questions.{' '}
+            {currentEstimate && (
+              <>Current estimate: <strong className="text-[#4b3869]">{currentEstimate}</strong>.</>
+            )}
+          </>
         )}
       </p>
 

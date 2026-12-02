@@ -9,8 +9,8 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import {
-  doc, getDoc, onSnapshot, serverTimestamp, setDoc,
-  type DocumentData,
+  doc, getDoc, onSnapshot, runTransaction, serverTimestamp, setDoc,
+  type DocumentData, type Transaction,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { DPPAnswer, DPPSession, DPPStatus } from '@/types/daily-practice-placement';
@@ -76,21 +76,33 @@ export function useDailyPracticePlacement(uid: string) {
     await setDoc(doc(db, 'dailyPracticePlacement', uid), fresh);
   }, [uid]);
 
-  /** Append one answer and persist. Recomputes the current level
-   *  estimate on the fly so the UI (and any other watcher) can see it
-   *  move in real time. */
+  /** Append one answer and persist. Uses runTransaction so two rapid
+   *  submits (e.g. an iOS double-tap on Submit before the UI guard flips
+   *  `submitting`) can't both start from the same `session.answers` and
+   *  silently drop one answer. The transaction also idempotently skips
+   *  a re-submit of the same questionId — if the local state is stale
+   *  by one tick and we retry, we don't double-append. Audit 2026-12-02 B1. */
   const submitAnswer = useCallback(async (answer: DPPAnswer) => {
-    if (!uid || !session) return;
-    const nextAnswers = [...session.answers, answer];
-    const nextEstimate = estimateLevel(nextAnswers);
-    await setDoc(doc(db, 'dailyPracticePlacement', uid), {
-      ...session,
-      answers:              nextAnswers,
-      currentLevelEstimate: nextEstimate,
-      updatedAt:            serverTimestamp(),
-      status:               'in_progress',
+    if (!uid) return;
+    const ref = doc(db, 'dailyPracticePlacement', uid);
+    await runTransaction(db, async (tx: Transaction) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) return;
+      const current = snap.data() as DPPSession;
+      // Idempotency: if the last answer written matches by questionId,
+      // this is a duplicate submit — don't append again.
+      const last = current.answers[current.answers.length - 1];
+      if (last && last.questionId === answer.questionId) return;
+      const nextAnswers = [...current.answers, answer];
+      tx.set(ref, {
+        ...current,
+        answers:              nextAnswers,
+        currentLevelEstimate: estimateLevel(nextAnswers),
+        updatedAt:            serverTimestamp(),
+        status:               'in_progress',
+      });
     });
-  }, [uid, session]);
+  }, [uid]);
 
   /** Pause: the student closes the session explicitly. Resuming later
    *  re-opens it as 'in_progress'. */
@@ -104,8 +116,12 @@ export function useDailyPracticePlacement(uid: string) {
     });
   }, [uid, session]);
 
+  /** Resume a paused session, OR touch an in_progress session that has
+   *  been treated as stale by the UI. Either way, write a fresh
+   *  updatedAt so the stale-detection (2h idle = show PausedView)
+   *  exits and the runner renders again. Audit 2026-12-02 B10. */
   const resume = useCallback(async () => {
-    if (!uid || !session || session.status !== 'paused') return;
+    if (!uid || !session || session.status === 'completed') return;
     await setDoc(doc(db, 'dailyPracticePlacement', uid), {
       ...session,
       status:    'in_progress',

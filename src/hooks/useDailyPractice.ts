@@ -9,7 +9,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import {
   doc, onSnapshot, setDoc, serverTimestamp, collection, addDoc,
-  Timestamp, type DocumentSnapshot,
+  runTransaction, Timestamp,
+  type DocumentSnapshot, type Transaction,
 } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase/config';
@@ -95,7 +96,18 @@ export function useDailyPractice() {
     );
   }, [uid]);
 
-  /** Called by the lesson runner when a session finishes. */
+  /** Called by the lesson runner when a session finishes.
+   *
+   *  Uses runTransaction on `practiceProgress/{uid}` so a hydration race
+   *  (the student finishing a unit via a deep link before the onSnapshot
+   *  has populated local `progress` state) can't merge against the
+   *  in-memory `defaultProgress` and clobber real totalXp / currentStreak
+   *  with zeros. Audit 2026-12-02 B3.
+   *
+   *  The session doc is added OUTSIDE the transaction because Firestore
+   *  transactions can't addDoc to a subcollection with auto-id; we
+   *  accept eventual-consistency on the session log — the progress doc
+   *  is the source of truth for streak/XP/mastery. */
   const recordSession = useCallback(async (opts: {
     unitId:       string;
     totalCount:   number;
@@ -104,35 +116,41 @@ export function useDailyPractice() {
     if (!uid) return;
 
     const today    = todayStr();
-    const prev     = progress ?? defaultProgress(uid);
-    const streak   = nextStreak(prev.currentStreak, prev.lastPracticedAt);
     const accuracy = opts.totalCount > 0 ? opts.correctCount / opts.totalCount : 0;
     const xpEarned =
       opts.correctCount * PRACTICE_XP.perCorrect +
       PRACTICE_XP.lessonCompletion +
       (accuracy >= 0.9 ? PRACTICE_XP.perfectBonus : 0);
-
-    // Stars: 0-3 by accuracy, keep the best score ever. This replaces
-    // the old "crowns accumulate per attempt" model and powers the
-    // unlock gate (≥2 stars opens the next unit).
     const earnedStars = starsForAccuracy(accuracy);
-    const prevStars   = toStars(prev.mastery[opts.unitId]);
-    const newMastery  = { ...prev.mastery };
-    newMastery[opts.unitId] = Math.min(STARS_MAX, Math.max(prevStars, earnedStars));
 
-    const next: PracticeProgress = {
-      ...prev,
-      currentStreak:   streak.streak,
-      longestStreak:   Math.max(prev.longestStreak, streak.streak),
-      lastPracticedAt: today,
-      totalXp:         prev.totalXp + xpEarned,
-      mastery:         newMastery,
-    };
+    const progressRef = doc(db, 'practiceProgress', uid);
+    const txResult = await runTransaction(db, async (tx: Transaction) => {
+      const snap = await tx.get(progressRef);
+      const prev: PracticeProgress = snap.exists()
+        ? { ...defaultProgress(uid), ...(snap.data() as Partial<PracticeProgress>) }
+        : defaultProgress(uid);
 
-    await setDoc(doc(db, 'practiceProgress', uid), {
-      ...next,
-      updatedAt: serverTimestamp(),
-    }, { merge: true });
+      const streak = nextStreak(prev.currentStreak, prev.lastPracticedAt);
+      const prevStars = toStars(prev.mastery[opts.unitId]);
+      const newMastery = { ...prev.mastery };
+      newMastery[opts.unitId] = Math.min(STARS_MAX, Math.max(prevStars, earnedStars));
+
+      const next: PracticeProgress = {
+        ...prev,
+        currentStreak:   streak.streak,
+        longestStreak:   Math.max(prev.longestStreak, streak.streak),
+        lastPracticedAt: today,
+        totalXp:         prev.totalXp + xpEarned,
+        mastery:         newMastery,
+      };
+
+      if (snap.exists()) {
+        tx.update(progressRef, { ...next, updatedAt: serverTimestamp() });
+      } else {
+        tx.set(progressRef, { ...next, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      }
+      return { newStreak: streak.streak, isNewDay: streak.isNewDay };
+    });
 
     const session: Omit<PracticeSession, 'completedAt'> & { completedAt: ReturnType<typeof serverTimestamp> } = {
       studentId:    uid,
@@ -148,8 +166,8 @@ export function useDailyPractice() {
       session,
     );
 
-    return { xpEarned, newStreak: streak.streak, isNewDay: streak.isNewDay, starsEarned: earnedStars };
-  }, [uid, progress]);
+    return { xpEarned, newStreak: txResult.newStreak, isNewDay: txResult.isNewDay, starsEarned: earnedStars };
+  }, [uid]);
 
   return {
     uid,

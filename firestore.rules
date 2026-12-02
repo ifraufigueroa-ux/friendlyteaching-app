@@ -744,7 +744,10 @@ service cloud.firestore {
     // on every answer so the session can resume mid-test. Owner
     // read/write; teachers can peek at their students' results.
     match /dailyPracticePlacement/{studentId} {
-      allow read:          if isOwner(studentId) || isTeacher() || isMaster();
+      // Corporate account managers see practiceProgress + practiceSessions
+      // for their students; the placement is part of the same workflow,
+      // so grant read to isCorporate() too. Audit 2026-12-02 B12.
+      allow read:          if isOwner(studentId) || isTeacher() || isMaster() || isCorporate();
       allow create, update: if isOwner(studentId);
       allow delete:        if false;
     }

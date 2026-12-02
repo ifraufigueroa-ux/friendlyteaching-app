@@ -413,7 +413,7 @@ function DashboardView({ progress }: { progress: PracticeProgress }) {
                             </span>
                           ) : (
                             <span className="text-[10px] font-black px-2 py-0.5 rounded-full border border-slate-200 bg-slate-50 text-slate-500 inline-flex items-center gap-1">
-                              <Lock className="w-2.5 h-2.5" strokeWidth={2.5} /> Bloqueada
+                              <Lock className="w-2.5 h-2.5" strokeWidth={2.5} /> Locked
                             </span>
                           )}
                           {unlocked && stars > 0 && (
@@ -432,7 +432,7 @@ function DashboardView({ progress }: { progress: PracticeProgress }) {
                           {u.title}
                         </p>
                         <p className={`text-xs mt-0.5 leading-snug ${unlocked ? 'text-slate-500' : 'text-slate-400'}`}>
-                          {unlocked ? u.description : 'Terminá la unidad anterior con 2★ o más para desbloquearla.'}
+                          {unlocked ? u.description : 'Finish the previous unit with 2★ or more to unlock this one.'}
                         </p>
                       </div>
                     </>

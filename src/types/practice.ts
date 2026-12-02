@@ -42,6 +42,12 @@ export interface MultipleChoiceExercise extends BaseExercise {
   type:        'multiple-choice';
   options:     string[];
   correctIndex: number;
+  /** When true, the runtime option-shuffle (added 2026-12-02) is skipped.
+   *  Use for items whose option ORDER carries semantic meaning (a
+   *  numeric sequence, a pedagogical present → past → future progression,
+   *  or paired/composite options where re-ordering reads as gibberish).
+   *  Default (undefined / false) → shuffle normally. */
+  fixedOrder?: boolean;
 }
 
 /** Fill one or more blanks in a sentence. Blanks are "___". */
@@ -75,6 +81,9 @@ export interface ListenChooseExercise extends BaseExercise {
   voiceId?:      string;
   options:       string[];
   correctIndex:  number;
+  /** Same semantics as MultipleChoiceExercise.fixedOrder — opt out of
+   *  the runtime option-shuffle when option order carries meaning. */
+  fixedOrder?:   boolean;
 }
 
 /** Pronunciation drill: the student records themselves saying a target

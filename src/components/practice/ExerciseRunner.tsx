@@ -31,6 +31,7 @@ import ConfettiBurst from './ConfettiBurst';
 import FullscreenButton from '@/components/ui/FullscreenButton';
 import { usePracticeAudios } from '@/hooks/usePracticeAudios';
 import PronunciationBody from './PronunciationBody';
+import { maybeShufflePracticeExercise } from '@/lib/practice/shuffleOptions';
 
 interface Props {
   unit:        PracticeUnit;
@@ -104,7 +105,24 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
   }, [milestone]);
 
   const total   = unit.exercises.length;
-  const current = unit.exercises[idx];
+
+  // Per-session seed for the option shuffle. Fresh on every Runner mount
+  // (new attempt = new permutation) but stable across re-renders of the
+  // same attempt, so the options don't swap position mid-answer.
+  // Audit 2026-12-02 B7 — closes the "always B scores 56%" exploit for
+  // the authored 447-MCQ catalogue without rewriting the content.
+  const sessionSeed = useMemo(
+    () => `${studentId ?? 'anon'}:${unit.id}:${Date.now()}`,
+    [studentId, unit.id],
+  );
+  const current = useMemo(() => {
+    const raw = unit.exercises[idx];
+    if (!raw) return raw;
+    if (raw.type === 'multiple-choice' || raw.type === 'listen-choose') {
+      return maybeShufflePracticeExercise(raw, sessionSeed);
+    }
+    return raw;
+  }, [unit.exercises, idx, sessionSeed]);
   const progress = ((idx + (verdict !== 'pending' ? 1 : 0)) / total) * 100;
 
   // Freeze a cheer per exercise so it doesn't flicker on re-render.
