@@ -80,14 +80,15 @@ service firebase.storage {
     // ── Homework HTML attachments ─────────────────────────────────────────────
     // Teachers upload a standalone .html lesson that gets assigned as
     // homework. Same shape as /presentations/: uid-namespaced write,
-    // 2MB cap, text/html only. Read is open because the download URL
+    // 10MB cap (raised from 2MB on 2026-12-02 to match the three client
+    // modals), text/html only. Read is open because the download URL
     // itself carries an access token — the student just follows the
     // link in a new tab and the browser renders the file.
     match /homeworkHtmlAttachments/{teacherId}/{fileName} {
       allow read: if true;
       allow write: if isAuthenticated()
         && request.auth.uid == teacherId
-        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType == 'text/html';
       allow delete: if isAuthenticated() && request.auth.uid == teacherId;
     }
