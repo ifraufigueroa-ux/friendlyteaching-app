@@ -100,6 +100,8 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
         { left: 'grandmother', right: 'grandma' },
       ] },
       { id: 'a0-vfp-08', type: 'multiple-choice', prompt: 'You are her child. She is your…', options: ['sister', 'mother', 'friend', 'daughter'], correctIndex: 1 },
+      { id: 'a0-vfp-09', type: 'fill-blank',      prompt: 'Complete.', sentence: 'Your mother and father together are your ___.', answers: ['parents'] },
+      { id: 'a0-vfp-10', type: 'multiple-choice', prompt: 'Someone you share time with and like a lot — but not family — is a…', options: ['sister', 'friend', 'wife', 'parent'], correctIndex: 1 },
     ],
   },
 
@@ -170,7 +172,9 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
         { left: 'cash',      right: 'card' },
       ] },
       { id: 'a1-vms-07', type: 'multiple-choice', prompt: '"Do you take cash or card?" is a question about…', options: ['the product', 'the price', 'how you pay', 'where the shop is'], correctIndex: 2 },
-      { id: 'a1-vms-08', type: 'fill-blank', prompt: 'Complete.', sentence: 'This phone is too ___ — I don\'t have that much money.', answers: ['expensive'] },
+      { id: 'a1-vms-08', type: 'fill-blank',      prompt: 'Complete.', sentence: 'This phone is too ___ — I don\'t have that much money.', answers: ['expensive'] },
+      { id: 'a1-vms-09', type: 'fill-blank',      prompt: 'Complete.', sentence: 'The ___ of this book is twelve dollars.', answers: ['price'] },
+      { id: 'a1-vms-10', type: 'multiple-choice', prompt: 'The opposite of "spend" is…', options: ['buy', 'pay', 'save', 'cost'], correctIndex: 2 },
     ],
   },
 
@@ -232,6 +236,8 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       { id: 'a2-vhf-06', type: 'multiple-choice', prompt: 'The opposite of "I feel worse" is…', options: ['I feel well', 'I feel sick', 'I feel better', 'I feel bad'], correctIndex: 2 },
       { id: 'a2-vhf-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'My throat hurts when I speak. I have a sore ___.', answers: ['throat'] },
       { id: 'a2-vhf-08', type: 'multiple-choice', prompt: 'You just ate a big lunch. You feel…', options: ['hungry', 'full', 'thirsty', 'tired'], correctIndex: 1 },
+      { id: 'a2-vhf-09', type: 'fill-blank',      prompt: 'Complete (small illness in your belly area).', sentence: 'I ate too much pizza. Now I have a ___.', answers: ['stomachache'], alts: [['stomach ache']] },
+      { id: 'a2-vhf-10', type: 'multiple-choice', prompt: '"I have a cold" means you probably…', options: ['need a warmer jacket', 'have a runny nose and sneeze a lot', 'are hungry', 'just finished exercise'], correctIndex: 1 },
     ],
   },
 
@@ -280,6 +286,8 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       { id: 'b1-vrf-06', type: 'multiple-choice', prompt: '"To argue" is DIFFERENT from "to discuss" because arguing is…', options: ['quieter', 'more formal', 'heated / emotional', 'always written'], correctIndex: 2 },
       { id: 'b1-vrf-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'She was going through a hard time and her family really ___ her. (verb — stood by her side)', answers: ['supported'] },
       { id: 'b1-vrf-08', type: 'multiple-choice', prompt: 'If you "break up with" someone, you…', options: ['start dating them', 'end your romantic relationship', 'move in with them', 'become close friends'], correctIndex: 1 },
+      { id: 'b1-vrf-09', type: 'fill-blank',      prompt: 'Complete.', sentence: 'After a long fight, she finally decided to ___ him. (verb — stop being angry)', answers: ['forgive'] },
+      { id: 'b1-vrf-10', type: 'multiple-choice', prompt: '"To apologise" means to…', options: ['promise not to do it again', 'say sorry and mean it', 'keep in touch over text', 'never speak again'], correctIndex: 1 },
     ],
   },
 
@@ -327,7 +335,9 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       { id: 'b2-vbl-05', type: 'fill-blank', prompt: 'Complete.', sentence: 'She gave a great investor ___ at the demo day. (short persuasive presentation)', answers: ['pitch'] },
       { id: 'b2-vbl-06', type: 'multiple-choice', prompt: '"The bottom line is: we need more engineers." Here, "the bottom line" means…', options: ['the last line in the budget spreadsheet', 'the most important point', 'the lowest salary in the team', 'the newest hire\'s name'], correctIndex: 1 },
       { id: 'b2-vbl-07', type: 'multiple-choice', prompt: '"We\'ll roll it out in three markets first" means we\'ll launch it…', options: ['everywhere at once', 'in stages, starting with three markets', 'only in three markets forever', 'only internally for employees'], correctIndex: 1 },
-      { id: 'b2-vbl-08', type: 'fill-blank', prompt: 'Complete (the ONE number that matters most).', sentence: 'Our ___ ___ this quarter is active monthly users.', answers: ['key', 'metric'] },
+      { id: 'b2-vbl-08', type: 'fill-blank',      prompt: 'Complete (the ONE number that matters most).', sentence: 'Our ___ ___ this quarter is active monthly users.', answers: ['key', 'metric'] },
+      { id: 'b2-vbl-09', type: 'fill-blank',      prompt: 'Complete.', sentence: 'The year is divided into Q1, Q2, Q3 and Q4 — four three-month ___.', answers: ['quarters'] },
+      { id: 'b2-vbl-10', type: 'multiple-choice', prompt: 'A "milestone" in a project is…', options: ['a small weekly meeting', 'a key checkpoint along the way', 'the official company office', 'the person in charge of money'], correctIndex: 1 },
     ],
   },
 
@@ -376,6 +386,8 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       { id: 'b2p-vfr-06', type: 'multiple-choice', prompt: '"He is confident." vs "He is arrogant." The difference is…', options: ['one is grammar; the other is slang', 'they mean the same thing', 'connotation — the speaker approves of confidence and disapproves of arrogance', 'one is past; the other is present'], correctIndex: 2 },
       { id: 'b2p-vfr-07', type: 'multiple-choice', prompt: 'Which pair are BOTH formal swaps for "start"?', options: ['kick off / wrap up', 'commence / initiate', 'drop / pick up', 'open / close'], correctIndex: 1 },
       { id: 'b2p-vfr-08', type: 'multiple-choice', prompt: 'Saying "she\'s frugal" (instead of "she\'s cheap") shows the speaker…', options: ['respects her money habits', 'is being sarcastic', 'disapproves of her money habits', 'thinks she is lying'], correctIndex: 0 },
+      { id: 'b2p-vfr-09', type: 'multiple-choice', prompt: 'The NEGATIVE partner of "decisive" is…', options: ['assertive', 'determined', 'bossy', 'frugal'], correctIndex: 2 },
+      { id: 'b2p-vfr-10', type: 'multiple-choice', prompt: 'In a formal corporate email, "help the team" sounds more professional as "___ the team".', options: ['help out', 'assist', 'back up', 'give a hand to'], correctIndex: 1 },
     ],
   },
 
@@ -425,6 +437,8 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       { id: 'c1-vnh-06', type: 'multiple-choice', prompt: 'A news report says "the CEO is reportedly resigning". This signals…', options: ['the writer confirmed it directly', 'second-hand information, not yet verified', 'a legal fact', 'something that definitely won\'t happen'], correctIndex: 1 },
       { id: 'c1-vnh-07', type: 'multiple-choice', prompt: '"The policy has been notably effective in rural areas." The word "notably" highlights that the rural result is…', options: ['disappointing', 'worth pointing out', 'confidential', 'identical to urban areas'], correctIndex: 1 },
       { id: 'c1-vnh-08', type: 'multiple-choice', prompt: 'Which sentence is the MOST hedged?', options: ['This is the quietest quarter ever.', 'This may well be the quietest quarter we\'ve had.', 'This quarter is quiet.', 'This quarter was quiet.'], correctIndex: 1 },
+      { id: 'c1-vnh-09', type: 'multiple-choice', prompt: '"Presumably, they received the email by now." The word "presumably" signals…', options: ['confirmed fact — the writer checked', 'a reasonable guess with no confirmation', 'a strong denial', 'a legal statement'], correctIndex: 1 },
+      { id: 'c1-vnh-10', type: 'multiple-choice', prompt: '"The data suggests a stronger trend in Q2." Compared to "proves", "suggests" is…', options: ['stronger — leaves no room for doubt', 'the same meaning', 'weaker — indicates possibility, not certainty', 'about the future, not the past'], correctIndex: 2 },
     ],
   },
 

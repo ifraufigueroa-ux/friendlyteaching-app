@@ -112,6 +112,78 @@ const WORDS: WordEntry[] = [
   { word: 'Idiosyncratic', ipa: '/ˌɪd.i.oʊ.sɪŋˈkræt.ɪk/', type: 'adjective', level: 'C2', meaning: 'Idiosincrático, peculiar',               example: 'His writing style is highly idiosyncratic.',       tip: 'Describe rasgos personales distintivos. Sustantivo: idiosyncrasy.' },
   { word: 'Esoteric',       ipa: '/ˌes.əˈter.ɪk/',        type: 'adjective', level: 'C2', meaning: 'Esotérico, especializado, oscuro',       example: 'The lecture was too esoteric for most students.',  tip: 'No místico — significa "para pocos iniciados". Opuesto: accessible.' },
   { word: 'Pernicious',     ipa: '/pɚˈnɪʃ.əs/',           type: 'adjective', level: 'C2', meaning: 'Pernicioso, dañino de forma gradual',   example: 'Social media can have a pernicious effect on teenagers.', tip: 'Más fuerte que "harmful" — implica daño sutil y acumulativo.' },
+
+  // ── A0 wave 2 — pedir, agradecer, pagar ──
+  { word: 'Help',    ipa: '/help/',       type: 'verb',         level: 'A0', meaning: 'Ayudar; ayuda',             example: 'Can you help me, please?',          tip: 'También sustantivo: "I need help". La forma más directa de pedir asistencia.' },
+  { word: 'Please',  ipa: '/pliːz/',       type: 'adverb',       level: 'A0', meaning: 'Por favor',                  example: 'Can I have some water, please?',    tip: 'Al principio o al final de la pregunta. Clave para sonar cortés.' },
+  { word: 'Sorry',   ipa: '/ˈsɑː.ri/',     type: 'adjective',    level: 'A0', meaning: 'Lo siento; disculpa',        example: "Sorry, I'm late.",                  tip: '"Sorry for" + sustantivo. "Sorry to" + verbo: "Sorry to bother you".' },
+  { word: 'Buy',     ipa: '/baɪ/',          type: 'verb',         level: 'A0', meaning: 'Comprar',                    example: 'I want to buy a coffee.',           tip: 'Pasado irregular: bought /bɔːt/. No confundir con "by" (preposición).' },
+  { word: 'Welcome', ipa: '/ˈwel.kəm/',    type: 'interjection', level: 'A0', meaning: 'Bienvenido; de nada',        example: "Welcome to Chile! — Thanks! — You're welcome.", tip: '"You\'re welcome" es la respuesta estándar a "thank you".' },
+
+  // ── A1 wave 2 — memoria, acciones básicas ──
+  { word: 'Remember', ipa: '/rɪˈmem.bɚ/',  type: 'verb', level: 'A1', meaning: 'Recordar',         example: 'I remember your birthday.',   tip: '"Remember + ing" = recuerdo haber hecho. "Remember + to" = acuérdate de hacer.' },
+  { word: 'Forget',   ipa: '/fɚˈɡet/',     type: 'verb', level: 'A1', meaning: 'Olvidar',           example: "Don't forget your keys!",     tip: 'Pasado irregular: forgot / forgotten. Opuesto exacto de "remember".' },
+  { word: 'Wait',     ipa: '/weɪt/',        type: 'verb', level: 'A1', meaning: 'Esperar',           example: 'Please wait a minute.',       tip: '"Wait for someone/something". No confundir con "hope" (desear).' },
+  { word: 'Need',     ipa: '/niːd/',        type: 'verb', level: 'A1', meaning: 'Necesitar',         example: 'I need a pen.',               tip: '"Need + to" + verbo para expresar obligación suave: "I need to study".' },
+  { word: 'Try',      ipa: '/traɪ/',        type: 'verb', level: 'A1', meaning: 'Intentar; probar', example: "Let's try this new café.",    tip: '"Try + ing" = probar una vez. "Try + to" = esforzarse. Matiz clave.' },
+
+  // ── A2 wave 2 — descriptores y acciones diarias ──
+  { word: 'Amazing',  ipa: '/əˈmeɪ.zɪŋ/',   type: 'adjective', level: 'A2', meaning: 'Increíble, asombroso',                   example: 'The concert was amazing!',           tip: 'Más coloquial que "wonderful". Super versátil para elogiar algo.' },
+  { word: 'Boring',   ipa: '/ˈbɔːr.ɪŋ/',    type: 'adjective', level: 'A2', meaning: 'Aburrido (algo o alguien que aburre)',   example: 'This movie is so boring.',           tip: 'Cuidado: "I am boring" = soy aburrido. "I am bored" = estoy aburrido.' },
+  { word: 'Careful',  ipa: '/ˈker.fəl/',    type: 'adjective', level: 'A2', meaning: 'Cuidadoso',                              example: 'Be careful with the hot plate!',     tip: '"Be careful of/with + sustantivo". Opuesto: careless.' },
+  { word: 'Decide',   ipa: '/dɪˈsaɪd/',     type: 'verb',      level: 'A2', meaning: 'Decidir',                                example: 'We decided to stay home.',           tip: '"Decide + to" + verbo. Sustantivo: decision.' },
+  { word: 'Finish',   ipa: '/ˈfɪn.ɪʃ/',     type: 'verb',      level: 'A2', meaning: 'Terminar',                               example: 'I finished my homework.',            tip: '"Finish + ing" (nunca + to). "I finished reading", no "finished to read".' },
+  { word: 'Guess',    ipa: '/ɡes/',          type: 'verb',      level: 'A2', meaning: 'Adivinar; suponer',                     example: 'Guess what I bought!',               tip: '"I guess" = supongo. Muy usado para suavizar una opinión.' },
+  { word: 'Healthy',  ipa: '/ˈhel.θi/',     type: 'adjective', level: 'A2', meaning: 'Saludable, sano',                        example: 'Eating vegetables is healthy.',      tip: '"Health" es el sustantivo. Opuesto: unhealthy.' },
+  { word: 'Keep',     ipa: '/kiːp/',         type: 'verb',      level: 'A2', meaning: 'Mantener; guardar',                     example: 'Keep the change.',                   tip: 'Pasado irregular: kept. "Keep + ing" = seguir haciendo algo.' },
+  { word: 'Prepare',  ipa: '/prɪˈper/',     type: 'verb',      level: 'A2', meaning: 'Preparar',                               example: "I'm preparing dinner.",              tip: '"Prepare for + sustantivo" = prepararse para. Sustantivo: preparation.' },
+
+  // ── B1 wave 2 — logro y motivación ──
+  { word: 'Achieve',   ipa: '/əˈtʃiːv/',      type: 'verb', level: 'B1', meaning: 'Lograr, conseguir',  example: 'She achieved her dream of becoming a doctor.', tip: 'Más formal que "get". Sustantivo: achievement.' },
+  { word: 'Encourage', ipa: '/ɪnˈkɝː.ɪdʒ/',   type: 'verb', level: 'B1', meaning: 'Alentar, animar',    example: 'My parents encourage me to study abroad.',    tip: '"Encourage someone + to" + verbo. Opuesto: discourage.' },
+
+  // ── B1+ wave 2 — phrasal verbs útiles y vocab de trabajo ──
+  { word: 'Pick up',       ipa: '/pɪk ʌp/',          type: 'phrasal verb', level: 'B1+', meaning: 'Recoger; aprender (algo rápido)', example: 'I need to pick up my sister from school.',   tip: 'Separable: "pick it up". Otro uso: "pick up Spanish" = aprender sin estudiar formal.' },
+  { word: 'Set up',        ipa: '/sɛt ʌp/',          type: 'phrasal verb', level: 'B1+', meaning: 'Instalar, organizar, montar',      example: 'Let me set up the camera first.',             tip: 'Separable: "set it up". También: "set up a meeting" = agendar una reunión.' },
+  { word: 'Give up',       ipa: '/ɡɪv ʌp/',          type: 'phrasal verb', level: 'B1+', meaning: 'Rendirse, abandonar',               example: "Don't give up on your goals!",                tip: '"Give up + ing" para dejar un hábito: "give up smoking".' },
+  { word: 'Reach out',     ipa: '/riːtʃ aʊt/',       type: 'phrasal verb', level: 'B1+', meaning: 'Contactar, acercarse',              example: 'Feel free to reach out if you have questions.', tip: 'Ultra común en emails profesionales. Reemplaza "contact" con tono más cálido.' },
+  { word: 'Deadline',      ipa: '/ˈded.laɪn/',       type: 'noun',         level: 'B1+', meaning: 'Fecha límite, plazo',               example: 'The deadline is Friday at 5 pm.',             tip: '"Meet a deadline" = cumplir el plazo. "Miss a deadline" = pasarse.' },
+  { word: 'Overwhelming',  ipa: '/ˌoʊ.vɚˈwel.mɪŋ/', type: 'adjective',    level: 'B1+', meaning: 'Abrumador',                          example: 'The amount of information was overwhelming.', tip: 'Del verbo "overwhelm". Muy usado para describir sensaciones intensas.' },
+  { word: 'Appreciate',    ipa: '/əˈpriː.ʃi.eɪt/',   type: 'verb',         level: 'B1+', meaning: 'Apreciar, agradecer, valorar',      example: 'I really appreciate your help.',              tip: '"I would appreciate it if…" es una fórmula muy educada para pedir algo.' },
+
+  // ── B2 wave 2 — precisión y matiz ──
+  { word: 'Elaborate',   ipa: '/ɪˈlæb.ə.reɪt/',   type: 'verb',      level: 'B2', meaning: 'Elaborar, dar detalles',          example: 'Could you elaborate on that point?',          tip: 'Verbo /ɪˈlæb.ə.reɪt/ vs adjetivo /ɪˈlæb.ər.ət/ — mismo escrito, distinto acento.' },
+  { word: 'Embrace',     ipa: '/ɪmˈbreɪs/',        type: 'verb',      level: 'B2', meaning: 'Abrazar (una idea), acoger',      example: 'We should embrace new technologies.',          tip: 'Formal: "embrace change" es colocación clave en contextos empresariales.' },
+  { word: 'Reluctant',   ipa: '/rɪˈlʌk.tənt/',     type: 'adjective', level: 'B2', meaning: 'Reacio, poco dispuesto',           example: 'He was reluctant to answer the question.',     tip: '"Reluctant to" + verbo. Sustantivo: reluctance. Opuesto: eager.' },
+  { word: 'Spontaneous', ipa: '/spɑːnˈteɪ.ni.əs/', type: 'adjective', level: 'B2', meaning: 'Espontáneo',                       example: 'We took a spontaneous trip to the coast.',     tip: 'Adverbio: spontaneously. Sustantivo: spontaneity.' },
+  { word: 'Highlight',   ipa: '/ˈhaɪ.laɪt/',       type: 'verb',      level: 'B2', meaning: 'Destacar, resaltar',               example: 'The report highlights several key issues.',    tip: 'También sustantivo: "the highlight of the trip" = lo mejor del viaje.' },
+
+  // ── B2+ wave 2 — vocab de trabajo y análisis ──
+  { word: 'Shortcut',       ipa: '/ˈʃɔːrt.kʌt/',           type: 'noun',      level: 'B2+', meaning: 'Atajo',                                   example: 'This app is a great shortcut for learning vocabulary.', tip: 'Literal (camino corto) y figurado (truco rápido). Muy usado en tech y productividad.' },
+  { word: 'Draft',          ipa: '/dræft/',                  type: 'noun',      level: 'B2+', meaning: 'Borrador; redactar',                     example: 'This is just the first draft of my essay.',             tip: 'También verbo: "to draft a document". En deportes: elegir jugador.' },
+  { word: 'Insight',        ipa: '/ˈɪn.saɪt/',              type: 'noun',      level: 'B2+', meaning: 'Perspectiva profunda, visión clara',     example: 'Her book offers valuable insights into human behavior.', tip: '"Insights INTO" + tema. Adjetivo: insightful = perspicaz.' },
+  { word: 'Underestimate',  ipa: '/ˌʌn.dɚˈes.tɪ.meɪt/',   type: 'verb',      level: 'B2+', meaning: 'Subestimar',                              example: "Don't underestimate how hard the exam is.",             tip: 'Opuesto: overestimate. Muy útil para advertir sobre algo.' },
+  { word: 'Trigger',        ipa: '/ˈtrɪɡ.ɚ/',               type: 'verb',      level: 'B2+', meaning: 'Desencadenar, provocar',                  example: 'The news triggered a strong reaction.',                  tip: 'También sustantivo: "trigger warning" = aviso de contenido sensible.' },
+  { word: 'Underlying',     ipa: '/ˌʌn.dɚˈlaɪ.ɪŋ/',       type: 'adjective', level: 'B2+', meaning: 'Subyacente, de fondo',                    example: 'We need to address the underlying causes of the problem.', tip: 'Formal y muy utilizado en análisis y academic English.' },
+  { word: 'Framework',      ipa: '/ˈfreɪm.wɝːk/',          type: 'noun',      level: 'B2+', meaning: 'Marco (de trabajo), estructura',          example: 'This framework guides all our decisions.',               tip: 'Omnipresente en ambiente académico y empresarial.' },
+
+  // ── C1 wave 2 — registro profesional avanzado ──
+  { word: 'Discrepancy', ipa: '/dɪˈskrep.ən.si/', type: 'noun',      level: 'C1', meaning: 'Discrepancia, diferencia',                 example: "There's a discrepancy between the two reports.", tip: 'Más formal que "difference". Perfecto para contextos técnicos o legales.' },
+  { word: 'Nurture',     ipa: '/ˈnɝː.tʃɚ/',       type: 'verb',      level: 'C1', meaning: 'Nutrir, cultivar, fomentar',               example: 'Good teachers nurture curiosity in their students.', tip: 'El clásico debate "nature vs nurture" = genética vs crianza.' },
+  { word: 'Leverage',    ipa: '/ˈlev.ər.ɪdʒ/',    type: 'verb',      level: 'C1', meaning: 'Apalancar, aprovechar al máximo',          example: 'We can leverage our network to find new clients.',    tip: 'Jerga corporativa pura. También sustantivo: "gain leverage" = obtener ventaja.' },
+  { word: 'Fluctuate',   ipa: '/ˈflʌk.tʃu.eɪt/',  type: 'verb',      level: 'C1', meaning: 'Fluctuar, variar',                         example: 'Prices fluctuate depending on the season.',           tip: 'Sustantivo: fluctuation. Clave en finanzas, clima y datos.' },
+  { word: 'Streamline',  ipa: '/ˈstriːm.laɪn/',   type: 'verb',      level: 'C1', meaning: 'Agilizar, simplificar un proceso',         example: 'We need to streamline the approval process.',         tip: 'Alto valor en entrevistas de trabajo y propuestas empresariales.' },
+  { word: 'Robust',      ipa: '/roʊˈbʌst/',       type: 'adjective', level: 'C1', meaning: 'Robusto, sólido',                          example: 'The system has a robust security layer.',             tip: 'Muy usado en tech. También "robust health" = salud fuerte.' },
+  { word: 'Sustain',     ipa: '/səˈsteɪn/',       type: 'verb',      level: 'C1', meaning: 'Sostener, mantener en el tiempo',          example: 'This growth is not sustainable.',                     tip: 'Adjetivo clave derivado: sustainable. Sustantivo: sustainability.' },
+
+  // ── C2 wave 2 — registro literario / académico ──
+  { word: 'Juxtapose',    ipa: '/ˈdʒʌk.stə.poʊz/',  type: 'verb',      level: 'C2', meaning: 'Yuxtaponer, colocar lado a lado',         example: 'The artist juxtaposes modern and classical styles.',    tip: 'Alto registro académico. Sustantivo: juxtaposition.' },
+  { word: 'Equivocal',    ipa: '/ɪˈkwɪv.ə.kəl/',    type: 'adjective', level: 'C2', meaning: 'Ambiguo, equívoco',                       example: 'His response was equivocal — neither yes nor no.',       tip: 'Opuesto: unequivocal = claro, sin ambigüedad. Ambos muy formales.' },
+  { word: 'Lucid',        ipa: '/ˈluː.sɪd/',         type: 'adjective', level: 'C2', meaning: 'Lúcido, claro mentalmente',                example: 'She gave a lucid explanation of a complex topic.',       tip: '"Lucid dream" = sueño lúcido. Sustantivo: lucidity.' },
+  { word: 'Perplexing',   ipa: '/pɚˈplek.sɪŋ/',      type: 'adjective', level: 'C2', meaning: 'Desconcertante',                           example: 'The data showed a perplexing pattern.',                  tip: 'Verbo: perplex. Más fuerte que "confusing".' },
+  { word: 'Harrowing',    ipa: '/ˈher.oʊ.ɪŋ/',       type: 'adjective', level: 'C2', meaning: 'Angustiante, desgarrador',                 example: 'She shared a harrowing account of her escape.',          tip: 'Describe experiencias emocionalmente intensas. Más literario que "scary".' },
+  { word: 'Dissonance',   ipa: '/ˈdɪs.ə.nəns/',      type: 'noun',      level: 'C2', meaning: 'Disonancia, desarmonía',                   example: "There's cognitive dissonance between what she says and does.", tip: '"Cognitive dissonance" es un término clave en psicología.' },
+  { word: 'Trailblazing', ipa: '/ˈtreɪlˌbleɪ.zɪŋ/',  type: 'adjective', level: 'C2', meaning: 'Pionero, innovador',                       example: 'Her trailblazing research changed the field.',           tip: 'Sustantivo: trailblazer. Adjetivo ideal para destacar innovadores.' },
 ];
 
 // ── ZPD (Zone of Proximal Development) mapping ──────────────────

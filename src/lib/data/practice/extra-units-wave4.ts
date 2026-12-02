@@ -97,6 +97,34 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         options: ['At 8', 'At 4', 'At 12', 'At 6'],
         correctIndex: 1,
       },
+      {
+        id: 'a0-rfw-07',
+        type: 'multiple-choice',
+        prompt: 'Read: "I have a big black dog. His name is Max."\n\nWhat colour is the dog?',
+        options: ['White', 'Brown', 'Black', 'Grey'],
+        correctIndex: 2,
+      },
+      {
+        id: 'a0-rfw-08',
+        type: 'multiple-choice',
+        prompt: 'Read: "I have a big black dog. His name is Max."\n\nWhat is the dog\'s name?',
+        options: ['Rex', 'Max', 'Buddy', 'Sam'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a0-rfw-09',
+        type: 'multiple-choice',
+        prompt: 'Read: "The bus comes at 9. The train comes at 10."\n\nWhen does the bus come?',
+        options: ['At 8', 'At 9', 'At 10', 'At 11'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a0-rfw-10',
+        type: 'multiple-choice',
+        prompt: 'Read: "Anna likes tea. Her sister likes coffee."\n\nWhat does Anna like?',
+        options: ['Coffee', 'Water', 'Tea', 'Juice'],
+        correctIndex: 2,
+      },
     ],
   },
 
@@ -172,6 +200,34 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         type: 'multiple-choice',
         prompt: 'Read: "Carlos plays football twice a week. On Tuesdays he trains with his team, and on Saturdays they play a match."\n\nWhen does Carlos play a match?',
         options: ['On Tuesdays', 'On Saturdays', 'Every day', 'On Sundays'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a1-rdr-07',
+        type: 'multiple-choice',
+        prompt: 'Read: "Emma works from home. She starts at 8 in the morning and takes a break at 12 for lunch. In the afternoon she walks her dog in the park."\n\nWhere does Emma work?',
+        options: ['In an office', 'At home', 'At a hospital', 'At a café'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a1-rdr-08',
+        type: 'multiple-choice',
+        prompt: 'Read: "Emma works from home. She starts at 8 in the morning and takes a break at 12 for lunch. In the afternoon she walks her dog in the park."\n\nWhat does Emma do in the afternoon?',
+        options: ['Takes a nap', 'Walks her dog in the park', 'Goes to the gym', 'Cooks lunch'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a1-rdr-09',
+        type: 'multiple-choice',
+        prompt: 'Read: "The gym opens at 6 a.m. every day. On Sundays it closes earlier — at 2 p.m. instead of 10 p.m."\n\nWhat time does the gym open?',
+        options: ['5 a.m.', '6 a.m.', '7 a.m.', '8 a.m.'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a1-rdr-10',
+        type: 'multiple-choice',
+        prompt: 'Read: "The gym opens at 6 a.m. every day. On Sundays it closes earlier — at 2 p.m. instead of 10 p.m."\n\nWhen does the gym close early?',
+        options: ['On Saturdays', 'On Sundays', 'On Mondays', 'Every day'],
         correctIndex: 1,
       },
     ],
@@ -251,6 +307,34 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         options: ['A new report', 'Just a correction on page 4, by 5 p.m.', 'A phone call', 'Someone else to write it'],
         correctIndex: 1,
       },
+      {
+        id: 'a2-rme-07',
+        type: 'multiple-choice',
+        prompt: 'Chat message: "Hey! I\'m bringing cake to the party tomorrow — do you want chocolate or vanilla?"\n\nWhat is the writer bringing?',
+        options: ['Drinks', 'Cake', 'Pizza', 'Fruit'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a2-rme-08',
+        type: 'multiple-choice',
+        prompt: 'Chat message: "Hey! I\'m bringing cake to the party tomorrow — do you want chocolate or vanilla?"\n\nWhat is the writer asking?',
+        options: ['What time to come', 'Which flavour to bring', 'Where the party is', 'Who else is invited'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a2-rme-09',
+        type: 'multiple-choice',
+        prompt: 'Email from landlord: "Hi Pedro, the plumber is coming on Friday at 10 a.m. to fix the kitchen sink. Please let him in or leave the key with your neighbour. — Clara"\n\nWho is coming on Friday?',
+        options: ['The electrician', 'The plumber', 'The landlord herself', 'The cleaner'],
+        correctIndex: 1,
+      },
+      {
+        id: 'a2-rme-10',
+        type: 'multiple-choice',
+        prompt: 'Email from landlord: "Hi Pedro, the plumber is coming on Friday at 10 a.m. to fix the kitchen sink. Please let him in or leave the key with your neighbour. — Clara"\n\nWhat should Pedro do if he can\'t be home?',
+        options: ['Cancel the visit', 'Leave the key with the neighbour', 'Call the plumber on Monday', 'Fix the sink himself'],
+        correctIndex: 1,
+      },
     ],
   },
 
@@ -319,6 +403,34 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         prompt: 'Read: "Marathon Record Broken. Runner Luis Ortiz, 28, set a new national marathon record on Sunday with a time of 2 hours 7 minutes. Ortiz, who trained for the event in the mountains near his hometown, beat the previous record by 42 seconds. He said the cool weather helped."\n\nWhat did Ortiz say helped him?',
         options: ['His diet', 'The crowd', 'The cool weather', 'His coach'],
         correctIndex: 2,
+      },
+      {
+        id: 'b1-rns-07',
+        type: 'multiple-choice',
+        prompt: 'Read: "New Bike Lane Opens Downtown. The city opened a 5-kilometre bike lane on Main Street yesterday. Mayor Chen said the project cost $2 million and took eighteen months to complete. Critics argued the money should have gone to repairing existing roads, but early user numbers suggest high demand."\n\nHow long did the project take?',
+        options: ['Six months', 'One year', 'Eighteen months', 'Two years'],
+        correctIndex: 2,
+      },
+      {
+        id: 'b1-rns-08',
+        type: 'multiple-choice',
+        prompt: 'Read: "New Bike Lane Opens Downtown. The city opened a 5-kilometre bike lane on Main Street yesterday. Mayor Chen said the project cost $2 million and took eighteen months to complete. Critics argued the money should have gone to repairing existing roads, but early user numbers suggest high demand."\n\nWhat did critics say about the project?',
+        options: ['It was too short', 'The money should have been spent on repairing existing roads', 'Mayor Chen had too much power', 'Bike lanes are unsafe'],
+        correctIndex: 1,
+      },
+      {
+        id: 'b1-rns-09',
+        type: 'multiple-choice',
+        prompt: 'Read: "Farmers\' Market Returns to Riverside. After a two-year renovation of the main square, the Saturday farmers\' market will restart this weekend. Thirty-eight local producers have signed up. Organiser Elena Ruiz said the new covered area will let the market run in any weather."\n\nHow many producers signed up?',
+        options: ['Eighteen', 'Twenty-eight', 'Thirty-eight', 'Forty-eight'],
+        correctIndex: 2,
+      },
+      {
+        id: 'b1-rns-10',
+        type: 'multiple-choice',
+        prompt: 'Read: "Farmers\' Market Returns to Riverside. After a two-year renovation of the main square, the Saturday farmers\' market will restart this weekend. Thirty-eight local producers have signed up. Organiser Elena Ruiz said the new covered area will let the market run in any weather."\n\nWhat improvement does the new location offer?',
+        options: ['A larger parking area', 'A covered area so the market works in any weather', 'More producers than before', 'Free entry'],
+        correctIndex: 1,
       },
     ],
   },
@@ -416,6 +528,54 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
           'A long speech',
           'Feeling their time was wasted',
           'A nervous speaker'
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'b2-rop-07',
+        type: 'multiple-choice',
+        prompt: 'Read: "Social media is often blamed for shortening attention spans. But the more interesting change is not how long we can focus — it\'s that we have lost the ability to be bored. Boredom was once the raw material for daydreaming, for noticing, for thinking something new. Now every empty moment is filled with a screen, and the quiet space where ideas start has disappeared."\n\nWhat is the writer\'s main argument?',
+        options: [
+          'Social media makes people lazy',
+          'The real loss is not attention span but the ability to be bored',
+          'Daydreaming is a waste of time',
+          'Screens should be banned at school'
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: 'b2-rop-08',
+        type: 'multiple-choice',
+        prompt: 'Read: "Social media is often blamed for shortening attention spans. But the more interesting change is not how long we can focus — it\'s that we have lost the ability to be bored. Boredom was once the raw material for daydreaming, for noticing, for thinking something new. Now every empty moment is filled with a screen, and the quiet space where ideas start has disappeared."\n\nThe writer sees boredom as:',
+        options: [
+          'A problem to avoid',
+          'A sign of weakness',
+          'The space where new ideas start',
+          'A mental health issue'
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'b2-rop-09',
+        type: 'multiple-choice',
+        prompt: 'Read: "There is a popular belief that hard work is always rewarded. In most careers, however, timing and luck play a role that we are not comfortable admitting. This isn\'t an argument against working hard — it\'s an argument for humility. The successful often credit themselves for what was, in part, a lottery."\n\nThe writer\'s main point is that:',
+        options: [
+          'Hard work does not matter',
+          'Success is pure luck',
+          'Timing and luck play a bigger role in success than we admit',
+          'We should stop praising successful people'
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'b2-rop-10',
+        type: 'multiple-choice',
+        prompt: 'Read: "There is a popular belief that hard work is always rewarded. In most careers, however, timing and luck play a role that we are not comfortable admitting. This isn\'t an argument against working hard — it\'s an argument for humility. The successful often credit themselves for what was, in part, a lottery."\n\nThe writer\'s tone is:',
+        options: [
+          'Cynical and bitter',
+          'Angry at successful people',
+          'Reflective and humble',
+          'Sarcastic and dismissive'
         ],
         correctIndex: 2,
       },
@@ -518,6 +678,54 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
         ],
         correctIndex: 2,
       },
+      {
+        id: 'b2p-rif-07',
+        type: 'multiple-choice',
+        prompt: 'Read: "The CEO\'s speech began with the line, \'This year has been a journey.\' Nobody in the room moved; nobody looked at their neighbour. Behind the stage, the press release scheduled for 5 p.m. already carried the word \'restructuring\' in its subject line."\n\nWhat can we infer the speech will announce?',
+        options: [
+          'A record-profit year',
+          'Layoffs or major cuts',
+          'A product launch',
+          'A new partnership'
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: 'b2p-rif-08',
+        type: 'multiple-choice',
+        prompt: 'Read: "The CEO\'s speech began with the line, \'This year has been a journey.\' Nobody in the room moved; nobody looked at their neighbour. Behind the stage, the press release scheduled for 5 p.m. already carried the word \'restructuring\' in its subject line."\n\n"Nobody in the room moved" suggests the audience was:',
+        options: [
+          'Bored and distracted',
+          'Confused about the topic',
+          'Tense and expecting bad news',
+          'Excited about the announcement'
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'b2p-rif-09',
+        type: 'multiple-choice',
+        prompt: 'Read: "I asked my teenage son how school was. \'Fine,\' he said, without looking up. In our house, \'fine\' has three definitions. \'Fine\' with eye contact means fine. \'Fine\' without eye contact means something happened. \'Fine\' delivered while walking out of the room means we will not discuss this further."\n\nWhat does the writer want you to understand?',
+        options: [
+          'The son had a good day',
+          'The word \'fine\' here means the opposite of fine',
+          'The son is dishonest',
+          'The writer does not care how school went'
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: 'b2p-rif-10',
+        type: 'multiple-choice',
+        prompt: 'Read: "I asked my teenage son how school was. \'Fine,\' he said, without looking up. In our house, \'fine\' has three definitions. \'Fine\' with eye contact means fine. \'Fine\' without eye contact means something happened. \'Fine\' delivered while walking out of the room means we will not discuss this further."\n\nThe writer\'s tone is:',
+        options: [
+          'Angry and frustrated',
+          'Gently humorous — a parent observing teenage life',
+          'Deeply worried',
+          'Confused and lost'
+        ],
+        correctIndex: 1,
+      },
     ],
   },
 
@@ -617,6 +825,54 @@ export const EXTRA_UNITS_WAVE_4: PracticeUnit[] = [
           'Early-stage work should not be funded'
         ],
         correctIndex: 0,
+      },
+      {
+        id: 'c1-rar-07',
+        type: 'multiple-choice',
+        prompt: 'Read: "Cognitive psychology has, for decades, operated on the assumption that memory functions as a kind of archive — fixed records, retrieved as needed. Contemporary research increasingly complicates this view. Memories, it now appears, are reconstructed rather than retrieved; each act of recall subtly rewrites the original. Whether this constitutes a flaw or a feature of the system remains a matter of interpretation."\n\nWhich statement best summarises the passage?',
+        options: [
+          'Memory is a reliable archive we retrieve from',
+          'The classical archive view of memory is being challenged; memories may be rebuilt each time',
+          'Memory and recall are the same thing',
+          'Memory research has reached a definitive conclusion'
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: 'c1-rar-08',
+        type: 'multiple-choice',
+        prompt: 'Read: "Cognitive psychology has, for decades, operated on the assumption that memory functions as a kind of archive — fixed records, retrieved as needed. Contemporary research increasingly complicates this view. Memories, it now appears, are reconstructed rather than retrieved; each act of recall subtly rewrites the original. Whether this constitutes a flaw or a feature of the system remains a matter of interpretation."\n\n"A matter of interpretation" signals that:',
+        options: [
+          'The question has a clear right answer',
+          'Scientists have abandoned the topic',
+          'Researchers can reasonably read it as either a flaw or a strength',
+          'Only one view is still held'
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: 'c1-rar-09',
+        type: 'multiple-choice',
+        prompt: 'Read: "Energy transitions, historically, have unfolded over decades — electrification took the better part of a century to reach rural areas. The current move away from fossil fuels is often described as unprecedentedly fast, and in some respects it is. Yet the lag between early adoption and mass diffusion remains substantial, suggesting that headlines may run considerably ahead of the actual pace of change."\n\nThe writer\'s view of the current energy transition is:',
+        options: [
+          'It is identical in pace to past transitions',
+          'It is faster in some ways, but slower than the headlines suggest',
+          'It is finished in developed countries',
+          'It cannot succeed without a century of work'
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: 'c1-rar-10',
+        type: 'multiple-choice',
+        prompt: 'Read: "Energy transitions, historically, have unfolded over decades — electrification took the better part of a century to reach rural areas. The current move away from fossil fuels is often described as unprecedentedly fast, and in some respects it is. Yet the lag between early adoption and mass diffusion remains substantial, suggesting that headlines may run considerably ahead of the actual pace of change."\n\n"Headlines may run considerably ahead of the actual pace of change" means that:',
+        options: [
+          'News is published before it happens',
+          'Media coverage overstates how fast the transition is happening',
+          'Journalists are faster than scientists',
+          'Readers cannot keep up with the news'
+        ],
+        correctIndex: 1,
       },
     ],
   },
