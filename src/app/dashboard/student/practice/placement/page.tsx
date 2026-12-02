@@ -8,7 +8,7 @@
 
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import TopBar from '@/components/layout/TopBar';
@@ -355,15 +355,41 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
   const [submitting, setSubmitting] = useState(false);
   const [startedAt, setStartedAt] = useState<number>(Date.now());
 
-  // Pick the NEXT question from the current server state. Option-order
-  // shuffle breaks the pool's "~54 % at index 1" authoring bias so
-  // pattern-picking ("always B") can't over-place a student;
-  // deterministic per (seed, question.id) so pause → resume shows the
-  // same permutation, and items with `fixedOrder: true` pass through.
+  // Pending-answer ref. The runTransaction in submitAnswer writes to
+  // Firestore before resolving, but the onSnapshot that updates
+  // `session.answers` in-memory fires ASYNCHRONOUSLY after that. A
+  // student who tapped Next quickly enough would run pickFresh()
+  // against a session.answers that didn't yet include the just-written
+  // answer — same `answers.length`, same seed, same `idx` out of the
+  // picker, same question. That's how "never eaten sushi" and the
+  // Anna possessive drill were coming back around.
+  //
+  // So we record each answer locally the moment submitAnswer resolves,
+  // consume it in advance(), and surface it to pickFresh as a virtual
+  // appendage to session.answers until Firestore catches up.
+  const pendingAnswerRef = useRef<{
+    questionId: string;
+    level: 'A0'|'A1'|'A2'|'B1'|'B2'|'B2+'|'C1';
+    topic: string;
+    pickedIndex: number;
+    correct: boolean;
+  } | null>(null);
+
+  // Pick the NEXT question. Option-order shuffle breaks the pool's
+  // "~54 % at index 1" authoring bias so pattern-picking ("always B")
+  // can't over-place a student; deterministic per (seed, question.id)
+  // so pause → resume shows the same permutation, and items with
+  // `fixedOrder: true` pass through. The pending-answer ref is folded
+  // in so the picker's `seen` set and level stats already include the
+  // student's latest reveal even before onSnapshot writes it back.
   const pickFresh = useCallback(() => {
     const normalisedAnswers = session.answers.map((a) => ({
       ...a, level: a.level as 'A0'|'A1'|'A2'|'B1'|'B2'|'B2+'|'C1',
     }));
+    const pending = pendingAnswerRef.current;
+    if (pending && !normalisedAnswers.some((a) => a.questionId === pending.questionId)) {
+      normalisedAnswers.push(pending);
+    }
     const raw = pickNextQuestion(normalisedAnswers, pool, seed);
     return raw ? maybeShuffleQuestion(raw, seed) : null;
   }, [session.answers, pool, seed]);
@@ -403,16 +429,31 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
   }, [session.answers, session.currentLevelEstimate]);
 
   // Advance to the next question after the student reads the
-  // explanation. Pulls a fresh pick off the current session.answers —
-  // which includes the just-written answer by the time the student
-  // clicks Next — resets the per-question UI state, and resets the
-  // elapsed-ms timer for the new question.
+  // explanation. pickFresh already folds in the pendingAnswerRef, so
+  // the picker's seen-set and level stats include the just-answered
+  // question even if onSnapshot hasn't delivered the write yet. We
+  // don't clear the ref here — Firestore might still take a few ticks
+  // to catch up. The ref self-clears via a useEffect once
+  // session.answers contains the pending questionId.
   const advance = useCallback(() => {
     setCurrentQuestion(pickFresh());
     setPickedIndex(null);
     setRevealed(false);
     setStartedAt(Date.now());
   }, [pickFresh]);
+
+  // Clear the pending-answer ref once Firestore catches up — otherwise
+  // the ref would stay populated indefinitely and pickFresh would keep
+  // folding it into the seen set, which is harmless (the questionId is
+  // now really in session.answers so the `.some()` check skips it) but
+  // tidier to release the handle.
+  useEffect(() => {
+    const pending = pendingAnswerRef.current;
+    if (!pending) return;
+    if (session.answers.some((a) => a.questionId === pending.questionId)) {
+      pendingAnswerRef.current = null;
+    }
+  }, [session.answers]);
 
   // When the engine decides we're done, flip the session to completed.
   // Guard: NEVER call onFinish() with zero answers — that path exists
@@ -468,6 +509,19 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
     try {
       const correct = pickedIndex === question.correct;
       setRevealed(true);
+      // Stash the answer locally so advance() sees it even if the
+      // student taps Next before onSnapshot has brought the
+      // just-written doc back. pickFresh folds this into its view of
+      // session.answers, which keeps the just-answered questionId in
+      // the picker's `seen` set and advances the level stats so the
+      // next pick doesn't collapse back onto the same question.
+      pendingAnswerRef.current = {
+        questionId: question.id,
+        level:      question.level,
+        topic:      question.topic,
+        pickedIndex,
+        correct,
+      };
       await onAnswer({
         questionId:  question.id,
         level:       question.level,
