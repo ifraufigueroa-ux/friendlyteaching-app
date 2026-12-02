@@ -658,7 +658,7 @@ function ExternalHomeworkModal({
 // knows how to open an externalUrl in a new tab and offer "Mark as
 // done", so no student-side code has to change.
 
-const MAX_HTML_BYTES = 2 * 1024 * 1024; // 2MB — a chunky interactive lesson is <1MB
+const MAX_HTML_BYTES = 10 * 1024 * 1024; // 10MB — covers interactive lessons with embedded media (raised from 2MB on 2026-12-02)
 
 function HtmlHomeworkModal({
   teacherId, onClose, onSaved,
@@ -688,7 +688,7 @@ function HtmlHomeworkModal({
       return;
     }
     if (f.size > MAX_HTML_BYTES) {
-      setError(`El archivo pesa ${(f.size / 1024 / 1024).toFixed(1)}MB. El límite es 2MB.`);
+      setError(`El archivo pesa ${(f.size / 1024 / 1024).toFixed(1)}MB. El límite es 10MB.`);
       return;
     }
     setError(null);
@@ -777,7 +777,7 @@ function HtmlHomeworkModal({
                 <>
                   <p className="text-sm font-bold text-[#5A3D7A]">Elegir archivo .html</p>
                   <p className="text-[11px] text-gray-500 mt-0.5">
-                    Hasta 2MB. Se abre en pestaña nueva como una lección.
+                    Hasta 10MB. Se abre en pestaña nueva como una lección.
                   </p>
                 </>
               )}

@@ -82,8 +82,8 @@ export default function UploadAndAssignHtmlModal({ teacherId, onClose, onSaved, 
       setError('El archivo debe ser .html, .htm o .xhtml.');
       return;
     }
-    if (file.size > 2 * 1024 * 1024) {
-      setError(`El archivo es muy grande (${(file.size / 1024 / 1024).toFixed(1)} MB). Máximo 2 MB.`);
+    if (file.size > 10 * 1024 * 1024) {
+      setError(`El archivo es muy grande (${(file.size / 1024 / 1024).toFixed(1)} MB). Máximo 10 MB.`);
       return;
     }
     const text = await file.text();
