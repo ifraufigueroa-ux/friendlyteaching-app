@@ -1,10 +1,11 @@
 // Friendlistenings® — student library.
 //
 // Shows ONLY the Friendlistenings lessons the student's teacher has
-// assigned (we don't open the full static catalog on the student side,
-// same policy as before). The runner's close button lands here so the
-// student gets a focused Friendlistenings space instead of the merged
-// "My lessons" grid.
+// assigned. Layout: a small hero with per-status counts, an optional
+// "Continue where you left off" strip for in-progress items, and
+// level-grouped collapsible sections (A1 → C2) so a student with
+// lessons across the CEFR ladder can see the shape of their path
+// without a wall of 20 cards.
 
 'use client';
 
@@ -12,10 +13,12 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '@/lib/firebase/config';
-import { Headphones, ArrowLeft, Check, Clock, Sparkles } from 'lucide-react';
+import {
+  Headphones, ArrowLeft, Check, Clock, Sparkles, ChevronDown, Play, Trophy,
+} from 'lucide-react';
 import { useStudentListeningAssignments } from '@/hooks/useFriendlisteningAssignments';
 import { FRIENDLISTENINGS_LESSONS } from '@/lib/data/friendlistenings';
-import type { FLLesson } from '@/types/friendlistenings';
+import type { FLLesson, FLLevel } from '@/types/friendlistenings';
 import type { FriendlisteningAssignment } from '@/types/firebase';
 
 const BRAND = {
@@ -28,16 +31,27 @@ const BRAND = {
   mute:     '#7A7387',
 };
 
-const LEVEL_COLORS: Record<string, string> = {
-  A1:    'bg-blue-100 text-blue-700',
-  A2:    'bg-sky-100 text-sky-700',
-  B1:    'bg-green-100 text-green-700',
-  'B1+': 'bg-emerald-100 text-emerald-700',
-  B2:    'bg-amber-100 text-amber-700',
-  'B2+': 'bg-orange-100 text-orange-700',
-  C1:    'bg-purple-100 text-purple-700',
-  C2:    'bg-fuchsia-100 text-fuchsia-700',
+// CEFR ladder for ordering the level sections. 'A0' and 'C2' are not
+// authored yet but included so any future addition shows up in order.
+const LEVEL_ORDER: Record<string, number> = {
+  A0: 0, A1: 1, A2: 2, B1: 3, 'B1+': 4, B2: 5, 'B2+': 6, C1: 7, C2: 8,
 };
+const LEVEL_SEQUENCE: FLLevel[] = ['A1', 'A2', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2'];
+
+// Per-level palette. Level pill uses the FG on an alpha-washed BG;
+// section header uses the heavier accent for visual grouping.
+const LEVEL_THEME: Record<string, { pill: string; accent: string; gradient: string; label: string }> = {
+  A1:    { pill: 'bg-blue-100 text-blue-700',           accent: '#60A5FA', gradient: 'from-blue-50 to-white',          label: 'Starter'       },
+  A2:    { pill: 'bg-sky-100 text-sky-700',             accent: '#38BDF8', gradient: 'from-sky-50 to-white',           label: 'Elementary'    },
+  B1:    { pill: 'bg-green-100 text-green-700',         accent: '#34D399', gradient: 'from-green-50 to-white',         label: 'Intermediate'  },
+  'B1+': { pill: 'bg-emerald-100 text-emerald-700',     accent: '#10B981', gradient: 'from-emerald-50 to-white',       label: 'Intermediate+' },
+  B2:    { pill: 'bg-amber-100 text-amber-700',         accent: '#F59E0B', gradient: 'from-amber-50 to-white',         label: 'Upper-intermediate' },
+  'B2+': { pill: 'bg-orange-100 text-orange-700',       accent: '#F97316', gradient: 'from-orange-50 to-white',        label: 'Advanced-lite' },
+  C1:    { pill: 'bg-purple-100 text-purple-700',       accent: '#A78BFA', gradient: 'from-purple-50 to-white',        label: 'Advanced'      },
+  C2:    { pill: 'bg-fuchsia-100 text-fuchsia-700',     accent: '#D946EF', gradient: 'from-fuchsia-50 to-white',       label: 'Mastery'       },
+};
+
+type Status = 'assigned' | 'in_progress' | 'completed';
 
 interface Card {
   assignmentId: string;
@@ -48,13 +62,11 @@ interface Card {
   emoji?:       string;
   accent?:      string;
   estimatedMin?: number;
-  status:       'assigned' | 'in_progress' | 'completed';
+  status:       Status;
   assignedAtMs: number;
 }
 
-function buildCards(
-  assignments: FriendlisteningAssignment[],
-): Card[] {
+function buildCards(assignments: FriendlisteningAssignment[]): Card[] {
   const rows: Card[] = [];
   for (const a of assignments) {
     const catalog: FLLesson | undefined =
@@ -72,34 +84,67 @@ function buildCards(
       assignedAtMs: a.assignedAt?.toDate?.().getTime() ?? 0,
     });
   }
-  // Active work first (assigned / in_progress), completed last.
-  rows.sort((x, y) => {
-    const rank = (s: Card['status']) => (s === 'completed' ? 1 : 0);
-    const r = rank(x.status) - rank(y.status);
-    if (r !== 0) return r;
-    return y.assignedAtMs - x.assignedAtMs;
-  });
+  // Newest assignment first within whatever group they fall into.
+  rows.sort((x, y) => y.assignedAtMs - x.assignedAtMs);
   return rows;
 }
 
 export default function FriendlisteningsLibrary() {
-  // Subscribe directly to onAuthStateChanged — useAuthStore can briefly
-  // report null after a reload in this app.
   const [uid, setUid] = useState<string | null>(null);
   useEffect(() => onAuthStateChanged(auth, u => setUid(u?.uid ?? null)), []);
 
-  const { assignments, loading } =
-    useStudentListeningAssignments(uid ?? '');
-
+  const { assignments, loading } = useStudentListeningAssignments(uid ?? '');
   const cards = useMemo(() => buildCards(assignments), [assignments]);
 
-  const activeCount = cards.filter(c => c.status !== 'completed').length;
-  const doneCount   = cards.filter(c => c.status === 'completed').length;
+  const inProgress = cards.filter(c => c.status === 'in_progress');
+  const assigned   = cards.filter(c => c.status === 'assigned');
+  const completed  = cards.filter(c => c.status === 'completed');
+  const toDoCount  = inProgress.length + assigned.length;
+
+  // Group every card by level, then order groups by CEFR. Keep a stable
+  // "Unleveled" bucket at the end just in case an assignment loses its
+  // level metadata.
+  const byLevel = useMemo(() => {
+    const m = new Map<string, Card[]>();
+    for (const c of cards) {
+      const k = c.level || 'Unleveled';
+      if (!m.has(k)) m.set(k, []);
+      m.get(k)!.push(c);
+    }
+    return m;
+  }, [cards]);
+  const orderedLevels = useMemo(() => {
+    const seen = Array.from(byLevel.keys());
+    return seen.sort((a, b) => (LEVEL_ORDER[a] ?? 99) - (LEVEL_ORDER[b] ?? 99));
+  }, [byLevel]);
+
+  // Collapsed-state persistence per browser so a student doesn't lose
+  // their layout on reload. Default: all levels OPEN (library is small
+  // today), but we respect any saved overrides.
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('ft-fl-library-collapsed');
+      if (saved) {
+        const arr = JSON.parse(saved) as string[];
+        if (Array.isArray(arr)) setCollapsed(new Set(arr));
+      }
+    } catch { /* ignore */ }
+  }, []);
+  function toggleLevel(lvl: string) {
+    setCollapsed(prev => {
+      const next = new Set(prev);
+      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      try { window.localStorage.setItem('ft-fl-library-collapsed', JSON.stringify([...next])); }
+      catch { /* ignore */ }
+      return next;
+    });
+  }
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-[#E8D8F5] to-[#FFFDF5] text-[#2E2A33]">
       <div className="max-w-5xl mx-auto px-4 pt-6 pb-20">
-        {/* Header */}
+        {/* ── Header ───────────────────────────────────────── */}
         <div className="flex items-center gap-3 mb-6">
           <Link
             href="/dashboard/student/lessons"
@@ -125,30 +170,117 @@ export default function FriendlisteningsLibrary() {
           </div>
         </div>
 
-        {/* Counts */}
+        {/* ── Stats hero (compact) ─────────────────────────── */}
         {!loading && cards.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-5 text-xs font-bold">
-            {activeCount > 0 && (
-              <span className="px-3 py-1.5 rounded-full bg-white/80 text-[#4A2060] inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" strokeWidth={2.5} /> {activeCount} to do
-              </span>
-            )}
-            {doneCount > 0 && (
-              <span className="px-3 py-1.5 rounded-full bg-green-100 text-green-700 inline-flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5" strokeWidth={2.5} /> {doneCount} completed
-              </span>
-            )}
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+            <StatTile
+              icon={<Clock className="w-4 h-4" strokeWidth={2.5} />}
+              label="To do"
+              value={toDoCount}
+              tone="purple"
+            />
+            <StatTile
+              icon={<Play className="w-4 h-4 fill-current" strokeWidth={2.5} />}
+              label="In progress"
+              value={inProgress.length}
+              tone="amber"
+            />
+            <StatTile
+              icon={<Trophy className="w-4 h-4" strokeWidth={2.5} />}
+              label="Completed"
+              value={completed.length}
+              tone="green"
+            />
           </div>
         )}
 
-        {/* Body */}
+        {/* ── Continue strip — only when there IS unfinished work ── */}
+        {!loading && inProgress.length > 0 && (
+          <div className="mb-6 rounded-3xl bg-gradient-to-r from-[#5A3D7A] via-[#4A2060] to-[#2D1B4E] p-5 text-white shadow-lg">
+            <div className="flex items-center gap-2 mb-3">
+              <Play className="w-4 h-4 fill-current" strokeWidth={2.5} />
+              <p className="text-[11px] font-black uppercase tracking-[0.25em]">
+                Continue where you left off
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {inProgress.slice(0, 2).map(c => (
+                <Link
+                  key={c.assignmentId}
+                  href={`/dashboard/student/listenings/${c.lessonId}`}
+                  className="group bg-white/10 hover:bg-white/15 rounded-2xl p-3 flex items-center gap-3 transition-colors"
+                >
+                  <div
+                    className="w-11 h-11 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 bg-white/15"
+                    aria-hidden
+                  >
+                    {c.emoji ?? '🎧'}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-white/70">
+                      {c.level ?? ''} {typeof c.estimatedMin === 'number' ? `· ~${c.estimatedMin} min` : ''}
+                    </p>
+                    <p className="font-serif text-sm font-bold leading-tight truncate">
+                      {c.title}
+                    </p>
+                  </div>
+                  <ChevronDown className="w-4 h-4 -rotate-90 text-white/60 group-hover:text-white/90 transition-colors flex-shrink-0" strokeWidth={2.5} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── Body ─────────────────────────────────────────── */}
         {loading ? (
           <LoadingGrid />
         ) : cards.length === 0 ? (
           <EmptyState />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {cards.map(c => <LessonCard key={c.assignmentId} card={c} />)}
+          <div className="space-y-5">
+            {orderedLevels.map(level => {
+              const rows = byLevel.get(level) ?? [];
+              const theme = LEVEL_THEME[level] ?? { pill: 'bg-gray-100 text-gray-600', accent: '#9CA3AF', gradient: 'from-gray-50 to-white', label: '' };
+              const isOpen = !collapsed.has(level);
+              const doneHere = rows.filter(r => r.status === 'completed').length;
+              return (
+                <section key={level}>
+                  <button
+                    type="button"
+                    onClick={() => toggleLevel(level)}
+                    className="w-full flex items-center gap-3 text-left group mb-3"
+                    aria-expanded={isOpen}
+                  >
+                    <span className={`text-[10px] font-black uppercase tracking-[0.25em] px-2.5 py-1 rounded-full ${theme.pill}`}>
+                      {level}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-serif text-base font-bold text-[#2E2A33] leading-tight">
+                        {theme.label || 'Lessons'}
+                      </p>
+                      <p className="text-[11px] text-[#7A7387] leading-tight">
+                        {rows.length} {rows.length === 1 ? 'lesson' : 'lessons'}
+                        {doneHere > 0 && <> · {doneHere} completed</>}
+                      </p>
+                    </div>
+                    <div
+                      className="h-0.5 flex-1 rounded-full"
+                      style={{ background: `linear-gradient(to right, ${theme.accent}66, transparent)` }}
+                      aria-hidden
+                    />
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#7A7387] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                      strokeWidth={2.5}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {rows.map(c => <LessonCard key={c.assignmentId} card={c} />)}
+                    </div>
+                  )}
+                </section>
+              );
+            })}
           </div>
         )}
       </div>
@@ -156,18 +288,50 @@ export default function FriendlisteningsLibrary() {
   );
 }
 
-// ─── Card ───────────────────────────────────────────────────
+// ─── Stat tile ──────────────────────────────────────────────
+
+function StatTile({
+  icon, label, value, tone,
+}: {
+  icon:  React.ReactNode;
+  label: string;
+  value: number;
+  tone:  'purple' | 'amber' | 'green';
+}) {
+  const palette = {
+    purple: { bg: 'bg-white/80 border-[#E8D8F5]', text: 'text-[#4A2060]', iconBg: 'bg-[#E8D8F5] text-[#4A2060]' },
+    amber:  { bg: 'bg-white/80 border-amber-200',  text: 'text-amber-800', iconBg: 'bg-amber-100 text-amber-700'  },
+    green:  { bg: 'bg-white/80 border-green-200',  text: 'text-green-800', iconBg: 'bg-green-100 text-green-700'  },
+  }[tone];
+  return (
+    <div className={`rounded-2xl ${palette.bg} border p-3 flex items-center gap-2.5 shadow-sm`}>
+      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${palette.iconBg}`} aria-hidden>
+        {icon}
+      </div>
+      <div className="min-w-0">
+        <p className={`font-serif text-lg font-bold leading-none tabular-nums ${palette.text}`}>
+          {value}
+        </p>
+        <p className="text-[10px] font-black uppercase tracking-wider text-[#7A7387]">
+          {label}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ─── Lesson card ────────────────────────────────────────────
 
 function LessonCard({ card }: { card: Card }) {
-  const levelColor = LEVEL_COLORS[card.level ?? ''] ?? 'bg-gray-100 text-gray-600';
+  const theme = LEVEL_THEME[card.level ?? ''] ?? LEVEL_THEME.B1;
   const isDone = card.status === 'completed';
   const isNew  = card.status === 'assigned';
-  const accent = card.accent ?? BRAND.purple;
+  const accent = card.accent ?? theme.accent;
 
   const statusPill = isDone
-    ? { className: 'bg-green-100 text-green-700',       label: 'Completed', icon: <Check     className="w-3 h-3" strokeWidth={3} /> }
+    ? { className: 'bg-green-100 text-green-700',       label: 'Completed',  icon: <Check     className="w-3 h-3" strokeWidth={3} /> }
     : card.status === 'in_progress'
-    ? { className: 'bg-amber-100 text-amber-700',       label: 'In progress', icon: <Clock    className="w-3 h-3" strokeWidth={3} /> }
+    ? { className: 'bg-amber-100 text-amber-700',       label: 'In progress',icon: <Clock    className="w-3 h-3" strokeWidth={3} /> }
     : { className: 'bg-[#F0E5FF] text-[#5A3D7A]',       label: 'New',        icon: <Sparkles className="w-3 h-3" strokeWidth={3} /> };
 
   return (
@@ -176,34 +340,34 @@ function LessonCard({ card }: { card: Card }) {
       className="group card-interactive rounded-2xl overflow-hidden bg-white flex flex-col"
     >
       <div
-        className="h-24 flex items-center justify-center text-4xl"
-        style={{ background: `linear-gradient(135deg, ${accent}22, ${accent}44)` }}
+        className="h-20 flex items-center justify-center text-3xl relative overflow-hidden"
+        style={{ background: `linear-gradient(135deg, ${accent}22, ${accent}55)` }}
         aria-hidden
       >
         <span>{card.emoji ?? '🎧'}</span>
+        {isDone && (
+          <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center shadow-sm">
+            <Check className="w-3 h-3" strokeWidth={3} />
+          </span>
+        )}
       </div>
-      <div className="p-4 flex-1 flex flex-col">
-        <div className="flex items-center gap-2 mb-2">
-          {card.level && (
-            <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${levelColor}`}>
-              {card.level}
-            </span>
-          )}
+      <div className="p-3.5 flex-1 flex flex-col">
+        <div className="flex items-center gap-1.5 mb-1.5 flex-wrap">
           <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${statusPill.className}`}>
             {statusPill.icon} {statusPill.label}
           </span>
+          {typeof card.estimatedMin === 'number' && (
+            <span className="text-[10px] font-semibold text-[#7A7387] inline-flex items-center gap-0.5">
+              <Clock className="w-2.5 h-2.5" strokeWidth={2.5} /> ~{card.estimatedMin} min
+            </span>
+          )}
         </div>
-        <h3 className="font-serif text-base font-bold leading-tight text-[#2E2A33] group-hover:text-[#4A2060] transition-colors">
+        <h3 className="font-serif text-sm font-bold leading-tight text-[#2E2A33] group-hover:text-[#4A2060] transition-colors">
           {card.title}
         </h3>
         {card.subtitle && (
-          <p className="text-xs text-[#7A7387] mt-1 line-clamp-2">
+          <p className="text-[11px] text-[#7A7387] mt-1 line-clamp-2 leading-snug">
             {card.subtitle}
-          </p>
-        )}
-        {typeof card.estimatedMin === 'number' && (
-          <p className="text-[11px] text-[#7A7387] mt-2 inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" strokeWidth={2.5} /> ~{card.estimatedMin} min
           </p>
         )}
       </div>
@@ -218,13 +382,20 @@ function LessonCard({ card }: { card: Card }) {
 
 function LoadingGrid() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div
-          key={i}
-          className="h-52 rounded-2xl bg-white/60 animate-pulse"
-          aria-hidden
-        />
+    <div className="space-y-5">
+      {Array.from({ length: 2 }).map((_, i) => (
+        <div key={i} className="space-y-3">
+          <div className="h-6 w-40 rounded-full bg-white/50 animate-pulse" aria-hidden />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {Array.from({ length: 3 }).map((_, j) => (
+              <div
+                key={j}
+                className="h-40 rounded-2xl bg-white/60 animate-pulse"
+                aria-hidden
+              />
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   );
