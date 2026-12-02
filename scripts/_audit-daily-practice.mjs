@@ -1,16 +1,22 @@
-// Audit the Daily Practice catalogue for three failure classes:
+// Audit the Daily Practice catalogue for structural + content-quality
+// failures. Grew out of the "10 → 30 items/level" placement pool
+// expansion and now covers 25+ layers across the catalogue, the
+// placement pool, the quick-lesson bodies, and the WOD seed.
 //
-// 1. B2+ label handling — count of units at each level, confirm the
-//    plus-sign survived imports/keys/URLs. If anything silently drops
-//    B2+ to B2, we'll see a zero.
-// 2. Quick-lesson coverage — for every wave-5 unit, extract the words
-//    exercised (correct options, fill-blank answers, match-pairs
-//    values) and check each one appears in the quickLesson body OR a
-//    section example. Misses are the "b1-phrasal-verbs incident"
-//    pattern — drilling a word the student has never been shown.
-// 3. Flow sanity — can every wave-5 unit be opened, rendered, and
-//    completed by shape? (All exercises validate as a known union
-//    member; every exercise has prompt/correct info.)
+// === HOW TO RUN ===
+//
+//   node_modules/.bin/tsx scripts/_audit-daily-practice.mjs
+//
+// (The `.mjs` extension is historical. The script imports .ts files
+//  directly, so it needs a TypeScript loader. `tsx` is already in
+//  devDependencies — invoke it via the local .bin, not plain `node`.
+//  Plain node will crash on `Cannot find module './quick-lessons'`
+//  because Node ESM requires explicit extensions that the TS source
+//  does not have. Audit 2026-12-02 B2.)
+//
+// If you touch a .ts data file and want to re-run this audit, remember
+// the loader — otherwise the "existing baseline is clean" claim in the
+// handoff memories is wrong-by-default.
 
 import { PRACTICE_UNITS, unitsByLevel } from '../src/lib/data/practice/general-english.ts';
 import { EXTRA_UNITS_WAVE_5 } from '../src/lib/data/practice/extra-units-wave5.ts';
@@ -441,7 +447,9 @@ console.log('\n=== Layer Q12 · Fill-blank alts length must match answers length
 }
 
 console.log('\n=== Layer Q13 · Unit-wide correctIndex distribution (catalogue-level) ===\n');
-console.log('  Hunts for a platform-level "always B" exploit. Expected: ~25% each.\n');
+console.log('  Hunts for a platform-level "always B" exploit. Expected: ~25% each.');
+console.log('  Runtime shuffle (placement 2026-11-30, practice 2026-12-02) protects');
+console.log('  users today; this layer still runs so authoring drift doesn\'t grow.\n');
 {
   const counts = [0, 0, 0, 0];
   let total = 0;
@@ -455,8 +463,85 @@ console.log('  Hunts for a platform-level "always B" exploit. Expected: ~25% eac
   const pcts = counts.map(c => Math.round(c * 100 / total));
   const flag = Math.max(...pcts) > 35 || Math.min(...pcts) < 15;
   console.log(`  A: ${counts[0]} (${pcts[0]}%)   B: ${counts[1]} (${pcts[1]}%)   C: ${counts[2]} (${pcts[2]}%)   D: ${counts[3]} (${pcts[3]}%)   total: ${total}`);
-  if (flag) console.log('  ⚠️  distribution is off — runtime shuffle protects users, but review authoring process');
+  if (flag) console.log('  ⚠️  catalogue distribution is skewed — authoring process should rebalance');
   else console.log('  ✓ roughly balanced');
+}
+
+console.log('\n=== Layer Q15 · Per-unit MCQ position bias (BLOCKING rule) ===\n');
+console.log('  Rule: within a single unit, no correctIndex slot may hold more than 50%');
+console.log('  of the MCQs, and (for units with ≥4 MCQs across ≥3 options) no slot may be 0.');
+console.log('  Rationale: the runtime shuffle neutralises per-serve bias but an author who');
+console.log('  consistently clusters answers at one slot still shapes other quality signals');
+console.log('  (option length, distractor variety). Force equitable authoring at source.\n');
+{
+  let flagged = 0;
+  for (const u of PRACTICE_UNITS) {
+    const mcqs = (u.exercises ?? []).filter((ex) => ex.type === 'multiple-choice' || ex.type === 'listen-choose');
+    if (mcqs.length < 4) continue;
+    const slots = [0, 0, 0, 0];
+    let optMaxLen = 2;
+    for (const ex of mcqs) {
+      slots[ex.correctIndex] = (slots[ex.correctIndex] || 0) + 1;
+      optMaxLen = Math.max(optMaxLen, (ex.options ?? []).length);
+    }
+    const maxShare = Math.max(...slots) / mcqs.length;
+    const zeroSlots = slots.slice(0, optMaxLen).filter((n) => n === 0).length;
+    const shareBad  = maxShare > 0.50;
+    const zeroBad   = optMaxLen >= 3 && zeroSlots > 0 && mcqs.length >= 4;
+    if (shareBad || zeroBad) {
+      flagged += 1;
+      const label = `A:${slots[0]} B:${slots[1]} C:${slots[2]} D:${slots[3]}`;
+      const why = [
+        shareBad ? `max slot ${Math.round(maxShare * 100)}% > 50%` : null,
+        zeroBad  ? `${zeroSlots} slot(s) at 0`                     : null,
+      ].filter(Boolean).join('; ');
+      console.log(`  ⚠️  ${u.id}  [${mcqs.length} MCQ]  ${label}  —  ${why}`);
+    }
+  }
+  if (flagged === 0) console.log('  ✓ every unit\'s correct-answer positions are within balance.');
+  else console.log(`\n  ${flagged} unit(s) need rebalancing. Fix: reorder options so the correct`);
+  if (flagged > 0) console.log('  one sits at a different slot — pedagogical content is unchanged.');
+}
+
+console.log('\n=== Layer Q16 · Global exercise-id uniqueness ===\n');
+console.log('  Prefix check (R5) catches typos within a unit; this one catches two units');
+console.log('  that accidentally share an exercise id (recovery was ugly last time —\n  see commit d4f615d, "renamed 20 duplicate IDs across two pairs of units").\n');
+{
+  const seen = new Map(); // exerciseId → first-seen unit id
+  const dupes = [];
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      const prior = seen.get(ex.id);
+      if (prior && prior !== u.id) {
+        dupes.push({ exerciseId: ex.id, firstUnit: prior, secondUnit: u.id });
+      } else if (!prior) {
+        seen.set(ex.id, u.id);
+      }
+    }
+  }
+  if (dupes.length === 0) console.log(`  ✓ every exercise id is unique across the catalogue (${seen.size} total).`);
+  else {
+    for (const d of dupes) console.log(`  ⚠️  ${d.exerciseId} appears in ${d.firstUnit} AND ${d.secondUnit}`);
+    console.log(`\n  ${dupes.length} collision(s). Rename the duplicates — they'll break\n  per-exercise analytics and any future "practiceAttempts" write.`);
+  }
+}
+
+console.log('\n=== Layer Q17 · Global unit-id uniqueness ===\n');
+console.log('  Same catch, one layer up: no two PracticeUnits may share an id (would mean\n  the second one silently wins in unitsByLevel / findUnit).\n');
+{
+  const seenUnits = new Map();
+  const dupes = [];
+  for (const u of PRACTICE_UNITS) {
+    if (seenUnits.has(u.id)) {
+      dupes.push({ id: u.id, firstLevel: seenUnits.get(u.id), secondLevel: u.level });
+    } else {
+      seenUnits.set(u.id, u.level);
+    }
+  }
+  if (dupes.length === 0) console.log(`  ✓ every unit id is unique (${seenUnits.size} total).`);
+  else {
+    for (const d of dupes) console.log(`  ⚠️  ${d.id} appears twice — levels ${d.firstLevel} and ${d.secondLevel}`);
+  }
 }
 
 console.log('\n=== Layer Q14 · Fill-blank answers containing punctuation (likely a smell) ===\n');

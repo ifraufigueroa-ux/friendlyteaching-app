@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "audit:practice": "tsx scripts/_audit-daily-practice.mjs"
   },
   "dependencies": {
     "@types/dompurify": "^3.0.5",
