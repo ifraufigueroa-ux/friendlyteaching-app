@@ -642,7 +642,18 @@ function FillBlankBody({
   }, [ex.id]);
 
   function normalize(s: string): string {
-    return s.trim().toLowerCase().replace(/\s+/g, ' ');
+    return s
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      // Fold typographic quotes to their ASCII equivalents. iOS auto-
+      // corrects a straight `'` into the right single quotation mark
+      // `U+2019`, so a student typing "don't" lands on a string that
+      // doesn't match the pool's straight-apostrophe "don't". Covers
+      // left/right single quotes, left/right double quotes, grave and
+      // acute as apostrophe stand-ins.
+      .replace(/[‘’‛′´`]/g, "'")
+      .replace(/[“”‟″]/g, '"');
   }
 
   function handleCheck() {
