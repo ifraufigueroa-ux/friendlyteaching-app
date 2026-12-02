@@ -8,7 +8,7 @@
 
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import TopBar from '@/components/layout/TopBar';
@@ -355,18 +355,37 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
   const [submitting, setSubmitting] = useState(false);
   const [startedAt, setStartedAt] = useState<number>(Date.now());
 
-  const question = useMemo(() => {
+  // Pick the NEXT question from the current server state. Option-order
+  // shuffle breaks the pool's "~54 % at index 1" authoring bias so
+  // pattern-picking ("always B") can't over-place a student;
+  // deterministic per (seed, question.id) so pause → resume shows the
+  // same permutation, and items with `fixedOrder: true` pass through.
+  const pickFresh = useCallback(() => {
     const normalisedAnswers = session.answers.map((a) => ({
       ...a, level: a.level as 'A0'|'A1'|'A2'|'B1'|'B2'|'B2+'|'C1',
     }));
     const raw = pickNextQuestion(normalisedAnswers, pool, seed);
-    // Option-order shuffle: breaks the pool's "~54% of correct answers
-    // sit at index 1" authoring bias so pattern-picking ("always B")
-    // can't over-place a student. Deterministic per (seed, question.id)
-    // so pause → resume shows the same permutation; items marked
-    // `fixedOrder: true` pass through untouched.
-    return raw ? maybeShuffleQuestion(raw, seed) : raw;
+    return raw ? maybeShuffleQuestion(raw, seed) : null;
   }, [session.answers, pool, seed]);
+
+  // Locally-held displayed question. Starts at whatever pickNextQuestion
+  // returns against the mounted session state; only advances when the
+  // student clicks "Next question". If we recomputed from
+  // `session.answers` on every render (the pre-2026-12-02 behaviour),
+  // the onSnapshot update that fires right after onAnswer() writes would
+  // grow session.answers, the useMemo would pick the next question, the
+  // id-change reset effect would wipe `revealed`, and the explanation
+  // would disappear before the student could read a single word.
+  // Keeping this in state locks the view until the student actively
+  // chooses to move on.
+  const [currentQuestion, setCurrentQuestion] = useState<DPPQuestion | null>(() => {
+    const normalisedAnswers = session.answers.map((a) => ({
+      ...a, level: a.level as 'A0'|'A1'|'A2'|'B1'|'B2'|'B2+'|'C1',
+    }));
+    const raw = pickNextQuestion(normalisedAnswers, pool, seed);
+    return raw ? maybeShuffleQuestion(raw, seed) : null;
+  });
+  const question = currentQuestion;
 
   // Chip value — show the FINAL placement rule (bridge-up), not the
   // aspirational `currentLevelEstimate` stored on the session. The
@@ -383,12 +402,17 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
       : determineFinalLevel(normalised);
   }, [session.answers, session.currentLevelEstimate]);
 
-  // Reset local UI state for every new question.
-  useEffect(() => {
+  // Advance to the next question after the student reads the
+  // explanation. Pulls a fresh pick off the current session.answers —
+  // which includes the just-written answer by the time the student
+  // clicks Next — resets the per-question UI state, and resets the
+  // elapsed-ms timer for the new question.
+  const advance = useCallback(() => {
+    setCurrentQuestion(pickFresh());
     setPickedIndex(null);
     setRevealed(false);
     setStartedAt(Date.now());
-  }, [question?.id]);
+  }, [pickFresh]);
 
   // When the engine decides we're done, flip the session to completed.
   // Guard: NEVER call onFinish() with zero answers — that path exists
@@ -550,7 +574,7 @@ function RunnerView({ pool, seed, session, onAnswer, onPause, onFinish }: {
             </button>
           ) : (
             <button
-              onClick={() => { setRevealed(false); setPickedIndex(null); }}
+              onClick={advance}
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-[#845ec2] to-[#5A3D7A] text-white rounded-full font-bold text-sm transition-shadow shadow-sm hover:shadow-md"
             >
               Next question <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
