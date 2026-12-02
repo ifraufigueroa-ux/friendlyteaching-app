@@ -20,6 +20,7 @@ import { useSkillAssessments } from '@/hooks/useSkillAssessments';
 import { useLevelHistory } from '@/hooks/useLevelHistory';
 import { useStudentBookings } from '@/hooks/useStudentBookings';
 import { useDailyPractice } from '@/hooks/useDailyPractice';
+import { useWordOfDay } from '@/hooks/useWordOfDay';
 import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import TopBar from '@/components/layout/TopBar';
@@ -93,6 +94,9 @@ export default function ProfilePage() {
   // the profile page is safe for teachers too (progress stays null).
   const { progress: practiceProgress } = useDailyPractice();
   const practiceDoneToday = practiceProgress?.lastPracticedAt === todayStr();
+  // Per-day WOD signal (see /dashboard/student/page.tsx for context).
+  const { todaySubmission: wordTodaySubmission } = useWordOfDay(uid);
+  const wordDoneToday = wordTodaySubmission !== null;
 
   useEffect(() => {
     if (profile) {
@@ -338,6 +342,7 @@ export default function ProfilePage() {
             levelHistory={levelHistory}
             billingTileSlot={<ClassPlanTile weekBookings={weekBookings} />}
             practiceDoneToday={practiceDoneToday}
+            wordDoneToday={wordDoneToday}
           />
         )}
         {/* ──────────── /STUDENT-ONLY ──────────── */}

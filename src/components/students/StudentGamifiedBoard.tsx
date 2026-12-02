@@ -126,13 +126,22 @@ export interface StudentGamifiedBoardProps {
    *  Falls back to the generic "any completed lesson today" check for
    *  surfaces that don't pass it. */
   practiceDoneToday?: boolean;
+  /** Was today's Word of the Day submitted? `wordOfDaySubmissions` is a
+   *  per-day doc keyed on `(studentId, date='YYYY-MM-DD')`, and the
+   *  parent is expected to inject a boolean from
+   *  `useWordOfDay(uid).todaySubmission !== null`. Without this signal
+   *  the mission only had `wordStreak > 0` to go on — and streak is a
+   *  CUMULATIVE counter that survives the day, so a student with a
+   *  streak from yesterday would see the mission marked done just for
+   *  opening the app today, without submitting. Audit 2026-12-02. */
+  wordDoneToday?: boolean;
 }
 
 export default function StudentGamifiedBoard({
   firstName, email, level, memberSince, gamification,
   progress, skillScores, levelHistory,
   afterHeroSlot, heroSideSlot, beforeSkillsSlot,
-  compact = false, billingTileSlot, practiceDoneToday,
+  compact = false, billingTileSlot, practiceDoneToday, wordDoneToday: wordDoneTodaySignal,
 }: StudentGamifiedBoardProps) {
   const [resetLabel, setResetLabel] = useState(timeUntilMidnightLabel);
   useEffect(() => {
@@ -158,7 +167,14 @@ export default function StudentGamifiedBoard({
 
   const todayLessons = todayCompletedLessons(progress);
   const loggedInToday = wasActiveToday;
-  const wordDoneToday = wasActiveToday && (gamification?.wordStreak ?? 0) > 0;
+  // Word of Day resets daily by DATE, not by streak. The old
+  // `wordStreak > 0` heuristic treated a cumulative counter as a daily
+  // flag, so any student with a streak from yesterday saw the mission
+  // "done" the moment they opened the app today without actually
+  // submitting. Prefer the explicit per-day signal when the parent
+  // injects it; the streak-based fallback stays only for surfaces that
+  // haven't been updated yet.
+  const wordDoneToday = wordDoneTodaySignal ?? (wasActiveToday && (gamification?.wordStreak ?? 0) > 0);
   // The "Complete today's Daily Practice" mission is specifically about
   // Daily Practice, which writes to practiceProgress — a separate
   // collection from `progress`. Prefer the explicit signal the parent

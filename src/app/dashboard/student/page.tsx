@@ -23,6 +23,7 @@ import { useLevelHistory } from '@/hooks/useLevelHistory';
 import { useGamification } from '@/hooks/useGamification';
 import { useStudentPlacementAssignments } from '@/hooks/usePlacementAssignments';
 import { useDailyPractice } from '@/hooks/useDailyPractice';
+import { useWordOfDay } from '@/hooks/useWordOfDay';
 import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import BadgeUnlockToast from '@/components/gamification/BadgeUnlockToast';
@@ -82,6 +83,12 @@ export default function StudentDashboardPage() {
   // without this the mission bar never fills after a daily practice.
   const { progress: practiceProgress } = useDailyPractice();
   const practiceDoneToday = practiceProgress?.lastPracticedAt === todayStr();
+  // Per-day WOD signal — the "Submit today's Word of the Day" mission
+  // needs an actual submission for today, not just a non-zero streak
+  // from any prior day. useWordOfDay watches the submission doc keyed
+  // on (studentId, date=today) so this flag flips off at local midnight.
+  const { todaySubmission: wordTodaySubmission } = useWordOfDay(uid);
+  const wordDoneToday = wordTodaySubmission !== null;
 
   // Record daily login XP (once)
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -229,6 +236,7 @@ export default function StudentDashboardPage() {
              (merged with the class-plan billing tile). */
           compact
           practiceDoneToday={practiceDoneToday}
+          wordDoneToday={wordDoneToday}
         />
 
         {/* Badge unlock toast */}
