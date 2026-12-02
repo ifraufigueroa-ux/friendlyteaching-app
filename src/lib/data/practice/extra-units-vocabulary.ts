@@ -267,7 +267,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
     },
     exercises: [
       { id: 'a1-vc-01', type: 'multiple-choice', prompt: 'You wear ___ on your feet.', options: ['gloves', 'shoes', 'a hat', 'a scarf'], correctIndex: 1 },
-      { id: 'a1-vc-02', type: 'fill-blank', prompt: 'Complete.', sentence: 'It\'s cold — put ___ ___ your coat. (phrasal verb)', answers: ['on'], alts: [['']] },
+      { id: 'a1-vc-02', type: 'fill-blank', prompt: 'Complete (phrasal verb: cover your body with it).', sentence: 'It\'s cold — put ___ your coat.', answers: ['on'] },
       { id: 'a1-vc-03', type: 'multiple-choice', prompt: 'You put ___ around your neck when it\'s cold.', options: ['a hat', 'gloves', 'a scarf', 'socks'], correctIndex: 2 },
       { id: 'a1-vc-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'My new ___ are blue and ripped. (US word for trousers made of denim)', answers: ['jeans'] },
       { id: 'a1-vc-05', type: 'match-pairs', prompt: 'Match clothes with body part.', pairs: [

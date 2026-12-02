@@ -15,6 +15,7 @@
 import { PRACTICE_UNITS, unitsByLevel } from '../src/lib/data/practice/general-english.ts';
 import { EXTRA_UNITS_WAVE_5 } from '../src/lib/data/practice/extra-units-wave5.ts';
 import { PRACTICE_LEVELS } from '../src/types/practice.ts';
+import { readFileSync } from 'node:fs';
 
 console.log('\n=== Layer 1 · Level counts (B2+ sanity) ===\n');
 const grouped = unitsByLevel();
@@ -220,6 +221,561 @@ for (const unit of PRACTICE_UNITS) {
 }
 if (thinUnits === 0) console.log(`  ✓ every unit has at least ${MIN_EXERCISES} exercises`);
 else console.log(`\n  total thin units: ${thinUnits}`);
+
+// ═════════════════════════════════════════════════════════════════
+// Deeper quality layers — automated surface of common defects.
+// ═════════════════════════════════════════════════════════════════
+
+console.log('\n=== Layer Q1 · Duplicate exercise IDs across catalogue ===\n');
+{
+  const seen = new Map(); // id → unitId
+  const dupes = [];
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (seen.has(ex.id)) {
+        dupes.push({ id: ex.id, first: seen.get(ex.id), second: u.id });
+      } else {
+        seen.set(ex.id, u.id);
+      }
+    }
+  }
+  if (dupes.length === 0) console.log('  ✓ every exercise id is unique');
+  else for (const d of dupes) console.log(`  ⚠️  ${d.id} appears in both ${d.first} and ${d.second}`);
+}
+
+console.log('\n=== Layer Q2 · Duplicate unit IDs ===\n');
+{
+  const seen = new Set();
+  const dupes = [];
+  for (const u of PRACTICE_UNITS) {
+    if (seen.has(u.id)) dupes.push(u.id);
+    else seen.add(u.id);
+  }
+  if (dupes.length === 0) console.log('  ✓ every unit id is unique');
+  else for (const d of dupes) console.log(`  ⚠️  duplicate unit id: ${d}`);
+}
+
+console.log('\n=== Layer Q3 · MCQ correctIndex position bias (per unit) ===\n');
+console.log('  Target: roughly uniform (25% each for 4-option). Flag ≥60% in one position.\n');
+{
+  let biased = 0;
+  for (const u of PRACTICE_UNITS) {
+    const mcqs = (u.exercises ?? []).filter(e => e.type === 'multiple-choice');
+    if (mcqs.length < 4) continue; // too few to judge
+    const counts = [0, 0, 0, 0];
+    for (const ex of mcqs) counts[ex.correctIndex] = (counts[ex.correctIndex] || 0) + 1;
+    const total = mcqs.length;
+    const max = Math.max(...counts);
+    const maxPct = max / total;
+    if (maxPct >= 0.6) {
+      biased += 1;
+      const pcts = counts.map(c => `${Math.round(c * 100 / total)}%`).join(' / ');
+      console.log(`  ⚠️  ${u.id}  (${total} MCQs) → A/B/C/D = ${pcts}`);
+    }
+  }
+  if (biased === 0) console.log('  ✓ no unit exceeds 60% in one position');
+  else console.log(`\n  ${biased} units biased. (Runtime shuffle neutralises this, but authors still see it.)`);
+}
+
+console.log('\n=== Layer Q4 · MCQ duplicate options within a single question ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'multiple-choice') continue;
+      const opts = (ex.options ?? []).map(o => normaliseForAudit(String(o)));
+      const seen = new Set();
+      const dupes = [];
+      for (const o of opts) {
+        if (seen.has(o)) dupes.push(o);
+        else seen.add(o);
+      }
+      if (dupes.length) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → duplicate options: ${dupes.join(' | ')}`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ no MCQ has duplicate options');
+}
+
+console.log('\n=== Layer Q5 · MCQ answer text leaks into other options ===\n');
+console.log('  Flags when the correct answer string is a substring of a wrong option\n  (potential tell-tale), excluding stopwords.\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'multiple-choice') continue;
+      const correct = normaliseForAudit(String(ex.options?.[ex.correctIndex] ?? ''));
+      if (!correct || STOPWORDS.has(correct) || correct.length < 4) continue;
+      for (let i = 0; i < (ex.options?.length ?? 0); i++) {
+        if (i === ex.correctIndex) continue;
+        const other = normaliseForAudit(String(ex.options[i]));
+        if (other === correct) continue;
+        // Only flag when `correct` is a non-trivial substring (not a stopword fragment)
+        if (other.includes(' ' + correct + ' ') || other.startsWith(correct + ' ') || other.endsWith(' ' + correct)) {
+          found += 1;
+          console.log(`  ⚠️  ${u.id} · ${ex.id} → correct "${ex.options[ex.correctIndex]}" is a substring of distractor "${ex.options[i]}"`);
+        }
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ no answer leaks into distractors');
+}
+
+console.log('\n=== Layer Q6 · Fill-blank answers with curly apostrophes ===\n');
+console.log('  Pool data must use ASCII \' — the runtime now normalises both sides,\n  but curly in authored data is still a bug waiting to happen.\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'fill-blank') continue;
+      const strings = [...(ex.answers ?? []), ...((ex.alts ?? []).flat())];
+      for (const s of strings) {
+        if (/[‘’‛′´“”‟″]/.test(s)) {
+          found += 1;
+          console.log(`  ⚠️  ${u.id} · ${ex.id} → curly quote in "${s}"`);
+        }
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ all fill-blank answers/alts use ASCII quotes');
+}
+
+console.log('\n=== Layer Q7 · Match-pairs: trivial or duplicate pairs ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'match-pairs') continue;
+      const seenLeft = new Set();
+      const seenRight = new Set();
+      for (const p of (ex.pairs ?? [])) {
+        const L = normaliseForAudit(String(p.left));
+        const R = normaliseForAudit(String(p.right));
+        if (L === R) { found += 1; console.log(`  ⚠️  ${u.id} · ${ex.id} → trivial pair "${p.left}" ↔ "${p.right}"`); }
+        if (seenLeft.has(L))  { found += 1; console.log(`  ⚠️  ${u.id} · ${ex.id} → duplicate LEFT  "${p.left}"`); }
+        if (seenRight.has(R)) { found += 1; console.log(`  ⚠️  ${u.id} · ${ex.id} → duplicate RIGHT "${p.right}"`); }
+        seenLeft.add(L); seenRight.add(R);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ no trivial or duplicate pairs');
+}
+
+console.log('\n=== Layer Q8 · listen-choose with empty / missing audioScript ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'listen-choose') continue;
+      if (!ex.audioScript || String(ex.audioScript).trim().length === 0) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → missing or empty audioScript`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every listen-choose has an audioScript');
+}
+
+console.log('\n=== Layer Q9 · Exercise missing prompt ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (!ex.prompt || String(ex.prompt).trim().length === 0) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → missing prompt`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every exercise has a prompt');
+}
+
+console.log('\n=== Layer Q10 · MCQ options count (must be 2-4, correctIndex in range) ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'multiple-choice') continue;
+      const n = ex.options?.length ?? 0;
+      if (n < 2 || n > 4) { found += 1; console.log(`  ⚠️  ${u.id} · ${ex.id} → ${n} options (want 2-4)`); }
+      if (typeof ex.correctIndex !== 'number' || ex.correctIndex < 0 || ex.correctIndex >= n) {
+        found += 1; console.log(`  ⚠️  ${u.id} · ${ex.id} → correctIndex ${ex.correctIndex} out of range`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ all MCQs have valid options/correctIndex');
+}
+
+console.log('\n=== Layer Q11 · Fill-blank blank count must equal answer count ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'fill-blank') continue;
+      const blanks = (ex.sentence ?? '').match(/___/g)?.length ?? 0;
+      const answers = ex.answers?.length ?? 0;
+      if (blanks !== answers) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → ${blanks} blanks vs ${answers} answers in "${ex.sentence}"`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every fill-blank has matching blanks/answers');
+}
+
+console.log('\n=== Layer Q12 · Fill-blank alts length must match answers length ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'fill-blank' || !ex.alts) continue;
+      if (ex.alts.length !== ex.answers.length) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → ${ex.answers.length} answers vs ${ex.alts.length} alt groups`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every alts array matches answers length');
+}
+
+console.log('\n=== Layer Q13 · Unit-wide correctIndex distribution (catalogue-level) ===\n');
+console.log('  Hunts for a platform-level "always B" exploit. Expected: ~25% each.\n');
+{
+  const counts = [0, 0, 0, 0];
+  let total = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'multiple-choice') continue;
+      counts[ex.correctIndex] = (counts[ex.correctIndex] || 0) + 1;
+      total += 1;
+    }
+  }
+  const pcts = counts.map(c => Math.round(c * 100 / total));
+  const flag = Math.max(...pcts) > 35 || Math.min(...pcts) < 15;
+  console.log(`  A: ${counts[0]} (${pcts[0]}%)   B: ${counts[1]} (${pcts[1]}%)   C: ${counts[2]} (${pcts[2]}%)   D: ${counts[3]} (${pcts[3]}%)   total: ${total}`);
+  if (flag) console.log('  ⚠️  distribution is off — runtime shuffle protects users, but review authoring process');
+  else console.log('  ✓ roughly balanced');
+}
+
+console.log('\n=== Layer Q14 · Fill-blank answers containing punctuation (likely a smell) ===\n');
+console.log('  A student types the answer without punctuation; trailing . or ! in the\n  answer pool is a normalisation concern even after folding.\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'fill-blank') continue;
+      for (const a of (ex.answers ?? [])) {
+        if (/[.,!?;:]/.test(a)) {
+          found += 1;
+          console.log(`  ⚠️  ${u.id} · ${ex.id} → answer has punctuation: "${a}"`);
+        }
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ no fill-blank answer carries punctuation');
+}
+
+// ═════════════════════════════════════════════════════════════════
+// Round 2 — deeper quality checks + WOD + cross-cutting.
+// ═════════════════════════════════════════════════════════════════
+
+console.log('\n=== Layer R1 · Units without a quickLesson ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    if (!u.quickLesson) {
+      found += 1;
+      console.log(`  ⚠️  ${u.id}  [${u.level}, ${u.skill}]`);
+    }
+  }
+  if (found === 0) console.log('  ✓ every unit has a quickLesson');
+  else console.log(`\n  ${found} units without a quickLesson — students see raw exercises with no priming.`);
+}
+
+console.log('\n=== Layer R2 · QuickLesson with empty body sections ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    const ql = u.quickLesson;
+    if (!ql) continue;
+    for (const s of (ql.sections ?? [])) {
+      if (!s.body || String(s.body).trim().length === 0) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} → section "${s.heading ?? '(no heading)'}" has empty body`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every quickLesson section has a body');
+}
+
+console.log('\n=== Layer R3 · Match-pairs sanity (3-5 pairs) ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'match-pairs') continue;
+      const n = ex.pairs?.length ?? 0;
+      if (n < 3) { found += 1; console.log(`  ⚠️  ${u.id} · ${ex.id} → only ${n} pair(s) — too few to feel like a match`); }
+      if (n > 5) { found += 1; console.log(`  ⚠️  ${u.id} · ${ex.id} → ${n} pairs — cognitive load too high`); }
+    }
+  }
+  if (found === 0) console.log('  ✓ all match-pairs between 3 and 5 pairs');
+}
+
+console.log('\n=== Layer R4 · listen-choose: correct option must appear in audioScript ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'listen-choose') continue;
+      const audio = normaliseForAudit(String(ex.audioScript ?? ''));
+      const correct = normaliseForAudit(String(ex.options?.[ex.correctIndex] ?? ''));
+      if (!audio || !correct || STOPWORDS.has(correct)) continue;
+      // "Which word did you hear?" style questions: the option IS the word spoken.
+      // "What time…" / "When…" / "What does the speaker say…": the option may paraphrase.
+      // Flag only when NEITHER the correct option nor any singular candidate is in the audio.
+      const candidates = singularCandidates(correct);
+      const anyHit = candidates.some(c => audio.includes(c));
+      // Also fine if the prompt is a comprehension question (not a "which word" one).
+      const promptIsWordSpot = /which word|which verb|did you hear/i.test(ex.prompt ?? '');
+      if (!anyHit && promptIsWordSpot) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → correct "${ex.options[ex.correctIndex]}" not in audioScript "${ex.audioScript}"`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ word-spotting listen-choose exercises have correct answer in audio');
+}
+
+console.log('\n=== Layer R5 · Exercise ID prefix consistency within a unit ===\n');
+console.log('  All exercises in a unit should share a common prefix. A rogue id suggests copy-paste.\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    const prefixes = new Set();
+    for (const ex of (u.exercises ?? [])) {
+      // Extract the prefix: everything up to the last "-NN" number.
+      const m = String(ex.id).match(/^(.+?)-\d+$/);
+      if (m) prefixes.add(m[1]);
+    }
+    if (prefixes.size > 1) {
+      found += 1;
+      console.log(`  ⚠️  ${u.id} uses ${prefixes.size} different exercise prefixes: ${[...prefixes].join(', ')}`);
+    }
+  }
+  if (found === 0) console.log('  ✓ every unit uses a single exercise-id prefix');
+}
+
+console.log('\n=== Layer R6 · Skill coverage per level ===\n');
+console.log('  A student at level X should see a healthy mix of skills in their unit pool.\n');
+{
+  const bySkillLevel = {};
+  for (const u of PRACTICE_UNITS) {
+    bySkillLevel[u.level] = bySkillLevel[u.level] ?? {};
+    bySkillLevel[u.level][u.skill] = (bySkillLevel[u.level][u.skill] ?? 0) + 1;
+  }
+  for (const lvl of PRACTICE_LEVELS) {
+    const by = bySkillLevel[lvl] ?? {};
+    const parts = Object.entries(by).map(([s, n]) => `${s}:${n}`).join('  ');
+    console.log(`  ${lvl.padEnd(4)} → ${parts}`);
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════
+// Round 2 — Word of the Day audit (fresh dimension).
+// ═════════════════════════════════════════════════════════════════
+
+console.log('\n=== Layer W1 · WOD duplicates, IPA shape, example validity ===\n');
+// The module exports only the function + interface. We re-read the TS
+// source to inspect raw entries since WORDS is internal to the module.
+const WOD_SRC = readFileSync('src/data/wordOfTheDay.ts', 'utf8');
+// Parse each `{ word: 'X', ipa: '…', type: '…', level: '…', meaning: '…', example: '…' }` entry.
+const ENTRY_RE = /\{\s*word:\s*'([^']+)',\s*ipa:\s*'([^']+)',\s*type:\s*'([^']+)',\s*level:\s*'([^']+)',\s*meaning:\s*'([^']*(?:\\'[^']*)*)',\s*example:\s*"?([^"']*(?:\\'[^']*)*)"?[^}]*\}/g;
+const simple = /\{\s*word:\s*'([^']+)'[^}]*level:\s*'([^']+)'[^}]*\}/g;
+const wodEntries = [];
+let m;
+while ((m = simple.exec(WOD_SRC)) !== null) wodEntries.push({ word: m[1], level: m[2] });
+
+const wodDupes = [];
+const seenWod = new Set();
+for (const e of wodEntries) {
+  const k = e.word.toLowerCase();
+  if (seenWod.has(k)) wodDupes.push(e.word);
+  else seenWod.add(k);
+}
+if (wodDupes.length) for (const d of wodDupes) console.log(`  ⚠️  duplicate WOD entry: ${d}`);
+else console.log('  ✓ no duplicate WOD words');
+
+console.log('\n=== Layer W2 · WOD ipa must be wrapped in / … / ===\n');
+{
+  const ipaBad = [];
+  const ipaRe = /\{\s*word:\s*'([^']+)',\s*ipa:\s*'([^']+)'/g;
+  let mm;
+  while ((mm = ipaRe.exec(WOD_SRC)) !== null) {
+    if (!mm[2].startsWith('/') || !mm[2].endsWith('/')) ipaBad.push({ word: mm[1], ipa: mm[2] });
+  }
+  if (ipaBad.length) for (const b of ipaBad) console.log(`  ⚠️  ${b.word} → ipa "${b.ipa}" missing /…/`);
+  else console.log('  ✓ every WOD ipa is wrapped in /…/');
+}
+
+console.log('\n=== Layer W3 · WOD example should contain the target word ===\n');
+{
+  // Strip common English inflections to find a stem that matches
+  // "run → running", "point → pointed", "save → saving", "come → came".
+  // Falls back to the first 4 chars for irregulars like "come/came".
+  function wordStem(w) {
+    const s = w.toLowerCase();
+    // Drop common suffixes
+    for (const suf of ['ing', 'ed', 'es', 's', 'e']) {
+      if (s.length - suf.length >= 3 && s.endsWith(suf)) return s.slice(0, -suf.length);
+    }
+    return s;
+  }
+  // Common irregular past / past-participle forms we might see in
+  // examples when the entry is in base form.
+  const IRREGULAR = {
+    come: ['came'], go: ['went', 'gone'], eat: ['ate', 'eaten'],
+    see: ['saw', 'seen'], take: ['took', 'taken'], make: ['made'],
+    give: ['gave', 'given'], get: ['got', 'gotten'], run: ['ran'],
+    drive: ['drove', 'driven'], write: ['wrote', 'written'],
+    buy: ['bought'], bring: ['brought'], think: ['thought'],
+    fall: ['fell', 'fallen'], feel: ['felt'], find: ['found'],
+    keep: ['kept'], know: ['knew', 'known'], leave: ['left'],
+    lose: ['lost'], mean: ['meant'], meet: ['met'], pay: ['paid'],
+    say: ['said'], sell: ['sold'], send: ['sent'], sit: ['sat'],
+    sleep: ['slept'], speak: ['spoke', 'spoken'], spend: ['spent'],
+    stand: ['stood'], teach: ['taught'], tell: ['told'],
+    understand: ['understood'], win: ['won'],
+  };
+
+  function looseContains(example, word) {
+    const ex = example.toLowerCase();
+    const parts = word.toLowerCase().split(/\s+/);
+    const main = parts[0];
+    const mainStem = wordStem(main);
+    const particles = parts.slice(1);
+    const irregulars = IRREGULAR[main] ?? [];
+    const mainHit =
+      ex.includes(main) ||
+      ex.includes(mainStem) ||
+      irregulars.some(f => ex.includes(f)) ||
+      (mainStem.length >= 4 && ex.includes(mainStem.slice(0, 4)));
+    const particlesHit = particles.every(p => ex.includes(p));
+    return mainHit && particlesHit;
+  }
+
+  const bad = [];
+  const re = /\{\s*word:\s*'([^']+)',[^}]*example:\s*(['"])((?:\\\2|.)*?)\2/g;
+  let mm;
+  while ((mm = re.exec(WOD_SRC)) !== null) {
+    const word = mm[1];
+    const example = mm[3];
+    if (!looseContains(example, word)) bad.push({ word, example });
+  }
+  if (bad.length) for (const b of bad) console.log(`  ⚠️  "${b.word}" not visible in example: "${b.example}"`);
+  else console.log('  ✓ every WOD example references its target word (allowing inflection)');
+}
+
+console.log('\n=== Layer R8 · MCQ options length variance (tell-tale guessing) ===\n');
+console.log('  Flags when the correct option is >2x longer than the average distractor.\n  "The longest option" is a classic guessing shortcut students pick up fast.\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'multiple-choice') continue;
+      const opts = ex.options ?? [];
+      if (opts.length < 3) continue;
+      const correctLen = String(opts[ex.correctIndex] ?? '').length;
+      const distractors = opts.filter((_, i) => i !== ex.correctIndex);
+      const avgDistLen = distractors.reduce((a, o) => a + String(o).length, 0) / distractors.length;
+      if (avgDistLen >= 6 && correctLen > avgDistLen * 2) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → correct is ${correctLen} chars vs avg distractor ${Math.round(avgDistLen)} chars`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ no option-length tells detected');
+}
+
+console.log('\n=== Layer R9 · Very long fill-blank sentences (mobile pain, >140 chars) ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'fill-blank') continue;
+      const len = (ex.sentence ?? '').length;
+      if (len > 140) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → ${len} chars: "${ex.sentence.slice(0, 80)}…"`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every fill-blank sentence ≤140 chars');
+}
+
+console.log('\n=== Layer R10 · Very long MCQ prompts (>200 chars, mobile pain) ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'multiple-choice') continue;
+      const len = (ex.prompt ?? '').length;
+      if (len > 200) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → prompt is ${len} chars`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every MCQ prompt ≤200 chars');
+  else console.log('\n  Long prompts are OK for reading comprehension; flag is informational.');
+}
+
+console.log('\n=== Layer R11 · QuickLesson section bodies that exceed 300 chars (mobile reading friction) ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    const ql = u.quickLesson;
+    if (!ql) continue;
+    for (const s of (ql.sections ?? [])) {
+      const len = (s.body ?? '').length;
+      if (len > 300) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} → section "${s.heading ?? '(no heading)'}" body is ${len} chars`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ every quickLesson section body ≤300 chars');
+  else console.log('\n  Long sections risk being skipped. Consider splitting into smaller chunks.');
+}
+
+console.log('\n=== Layer W4 · WOD meaning (Spanish) non-empty ===\n');
+{
+  const bad = [];
+  const re = /\{\s*word:\s*'([^']+)',[^}]*meaning:\s*(['"])((?:\\\2|.)*?)\2/g;
+  let mm;
+  while ((mm = re.exec(WOD_SRC)) !== null) {
+    if (!mm[3] || mm[3].trim().length === 0) bad.push(mm[1]);
+  }
+  if (bad.length) for (const b of bad) console.log(`  ⚠️  ${b} → empty Spanish meaning`);
+  else console.log('  ✓ every WOD has a Spanish meaning');
+}
+
+console.log('\n=== Layer R7 · Fill-blank sentences that end with a trailing space ===\n');
+{
+  let found = 0;
+  for (const u of PRACTICE_UNITS) {
+    for (const ex of (u.exercises ?? [])) {
+      if (ex.type !== 'fill-blank') continue;
+      if ((ex.sentence ?? '').endsWith(' ')) {
+        found += 1;
+        console.log(`  ⚠️  ${u.id} · ${ex.id} → trailing space in "${ex.sentence}"`);
+      }
+    }
+  }
+  if (found === 0) console.log('  ✓ no fill-blank sentence has trailing whitespace');
+}
 
 console.log('\n=== Layer 3 · Flow sanity (wave 5) ===\n');
 const validExerciseTypes = new Set(['multiple-choice', 'fill-blank', 'match-pairs', 'listen-choose', 'pronunciation']);

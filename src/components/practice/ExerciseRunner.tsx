@@ -764,8 +764,14 @@ function MatchPairsBody({
   function handleCheck() {
     if (locked) return;
     if (picks.some(p => p === null)) return;
+    // Compare by TEXT, not by originalIndex. When two pairs share the
+    // same right-side text (e.g. "I → go" and "They → go"), the UI
+    // renders two visually identical buttons and the student can't tell
+    // which maps to which. Index-matching would mark one choice wrong
+    // even when both are pedagogically correct. Text-matching accepts
+    // either button for either compatible left.
     const allCorrect = picks.every((ri, li) =>
-      ri !== null && shuffledRights[ri].originalIndex === li,
+      ri !== null && shuffledRights[ri].right === ex.pairs[li].right,
     );
     onGrade(allCorrect);
   }
@@ -777,8 +783,11 @@ function MatchPairsBody({
           {ex.pairs.map((p, i) => {
             const isActive  = activeLeft === i;
             const assigned  = picks[i] !== null;
-            const isCorrect = locked && picks[i] !== null && shuffledRights[picks[i]!].originalIndex === i;
-            const isWrong   = locked && picks[i] !== null && shuffledRights[picks[i]!].originalIndex !== i;
+            // Visual feedback uses text match too — consistent with
+            // handleCheck's text-based correctness so the student sees
+            // the same verdict the grade produces when rights collide.
+            const isCorrect = locked && picks[i] !== null && shuffledRights[picks[i]!].right === p.right;
+            const isWrong   = locked && picks[i] !== null && shuffledRights[picks[i]!].right !== p.right;
             const tone =
               !locked
                 ? isActive
