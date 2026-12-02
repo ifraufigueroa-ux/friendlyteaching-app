@@ -19,6 +19,8 @@ import { useStudentProgress } from '@/hooks/useProgress';
 import { useSkillAssessments } from '@/hooks/useSkillAssessments';
 import { useLevelHistory } from '@/hooks/useLevelHistory';
 import { useStudentBookings } from '@/hooks/useStudentBookings';
+import { useDailyPractice } from '@/hooks/useDailyPractice';
+import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import TopBar from '@/components/layout/TopBar';
 
@@ -86,6 +88,11 @@ export default function ProfilePage() {
     isStudent ? uid : undefined,
     getWeekStartForProfile(),
   );
+  // Daily Practice signal for the "Complete today's Daily Practice"
+  // mission. Hook self-gates on auth.currentUser, so calling it from
+  // the profile page is safe for teachers too (progress stays null).
+  const { progress: practiceProgress } = useDailyPractice();
+  const practiceDoneToday = practiceProgress?.lastPracticedAt === todayStr();
 
   useEffect(() => {
     if (profile) {
@@ -330,6 +337,7 @@ export default function ProfilePage() {
             skillScores={skillScores}
             levelHistory={levelHistory}
             billingTileSlot={<ClassPlanTile weekBookings={weekBookings} />}
+            practiceDoneToday={practiceDoneToday}
           />
         )}
         {/* ──────────── /STUDENT-ONLY ──────────── */}

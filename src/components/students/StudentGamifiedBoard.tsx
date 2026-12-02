@@ -119,13 +119,20 @@ export interface StudentGamifiedBoardProps {
    *  page injects a Billing / Class plan summary here so the tile does
    *  double duty: billing state in the same row as XP + lessons. */
   billingTileSlot?: ReactNode;
+  /** Was today's Daily Practice lesson completed? Daily Practice writes
+   *  to its own doc (`practiceProgress.lastPracticedAt`) — not to the
+   *  general `progress` collection — so the "Complete today's Daily
+   *  Practice" mission needs this signal injected by the parent.
+   *  Falls back to the generic "any completed lesson today" check for
+   *  surfaces that don't pass it. */
+  practiceDoneToday?: boolean;
 }
 
 export default function StudentGamifiedBoard({
   firstName, email, level, memberSince, gamification,
   progress, skillScores, levelHistory,
   afterHeroSlot, heroSideSlot, beforeSkillsSlot,
-  compact = false, billingTileSlot,
+  compact = false, billingTileSlot, practiceDoneToday,
 }: StudentGamifiedBoardProps) {
   const [resetLabel, setResetLabel] = useState(timeUntilMidnightLabel);
   useEffect(() => {
@@ -152,7 +159,12 @@ export default function StudentGamifiedBoard({
   const todayLessons = todayCompletedLessons(progress);
   const loggedInToday = wasActiveToday;
   const wordDoneToday = wasActiveToday && (gamification?.wordStreak ?? 0) > 0;
-  const lessonDoneToday = todayLessons > 0;
+  // The "Complete today's Daily Practice" mission is specifically about
+  // Daily Practice, which writes to practiceProgress — a separate
+  // collection from `progress`. Prefer the explicit signal the parent
+  // injects; fall back to the generic "any completed lesson today" for
+  // hosts that haven't been updated yet.
+  const lessonDoneToday = practiceDoneToday ?? (todayLessons > 0);
 
   const missions: {
     key: string; title: string; icon: ReactNode; xp: number;

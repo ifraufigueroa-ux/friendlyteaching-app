@@ -22,6 +22,8 @@ import { useSkillAssessments } from '@/hooks/useSkillAssessments';
 import { useLevelHistory } from '@/hooks/useLevelHistory';
 import { useGamification } from '@/hooks/useGamification';
 import { useStudentPlacementAssignments } from '@/hooks/usePlacementAssignments';
+import { useDailyPractice } from '@/hooks/useDailyPractice';
+import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import BadgeUnlockToast from '@/components/gamification/BadgeUnlockToast';
 import WordOfTheDay from '@/components/gamification/WordOfTheDay';
@@ -75,6 +77,11 @@ export default function StudentDashboardPage() {
   const { history: levelHistory } = useLevelHistory(uid, teacherUid);
   const { gamification: gam, newBadges, dismissBadges, recordDailyLogin, recordWordOfDay } = useGamification(uid);
   const { assignments: placementAssignments } = useStudentPlacementAssignments(uid);
+  // Daily Practice signal for the "Complete today's Daily Practice"
+  // mission — practiceProgress is a separate doc from `progress`, so
+  // without this the mission bar never fills after a daily practice.
+  const { progress: practiceProgress } = useDailyPractice();
+  const practiceDoneToday = practiceProgress?.lastPracticedAt === todayStr();
 
   // Record daily login XP (once)
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -221,6 +228,7 @@ export default function StudentDashboardPage() {
              and "My English progress" card live in /dashboard/profile
              (merged with the class-plan billing tile). */
           compact
+          practiceDoneToday={practiceDoneToday}
         />
 
         {/* Badge unlock toast */}
