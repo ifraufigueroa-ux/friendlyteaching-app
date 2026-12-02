@@ -37,6 +37,7 @@ import TopBar from '@/components/layout/TopBar';
 import { StudentsListSkeleton } from '@/components/ui/Skeleton';
 import { updateDoc, doc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
+import { areSimilarNames } from '@/lib/utils/nameUtils';
 
 const CURRENCY_SYMBOL: Record<PaymentCurrency, string> = {
   CLP: '$',
@@ -1013,7 +1014,13 @@ export default function BillingPage() {
         ? rawStart.toDate().getTime()
         : rawStart?.seconds ? rawStart.seconds * 1000 : 0;
 
-      const planNameNorm = plan.studentName.trim().toLowerCase();
+      // Name match: delegated to areSimilarNames so initials with a dot
+      // (e.g. plan "D. Correa" vs history "Daniela Correa"), accent
+      // variants and nickname/shared-last-name pairs all land on the
+      // same person. Prior implementation was a bare `startsWith` that
+      // the dot in "D." broke, so legacy plans created before students
+      // linked accounts silently stopped counting classes once history
+      // started writing the full name.
       const matched: ClassHistoryEntry[] = [];
 
       for (const h of history) {
@@ -1021,9 +1028,8 @@ export default function BillingPage() {
         const directId = plan.studentId && h.studentId && h.studentId === plan.studentId;
         const viaBooking = !directId && plan.studentId && h.bookingId
           && bookingStudentMap.get(h.bookingId) === plan.studentId;
-        const entryNorm = h.studentName.trim().toLowerCase();
         const nameMatch = !directId && !viaBooking
-          && (entryNorm === planNameNorm || planNameNorm.startsWith(entryNorm) || entryNorm.startsWith(planNameNorm));
+          && areSimilarNames(plan.studentName, h.studentName);
         if (!directId && !viaBooking && !nameMatch) continue;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const rawDate = h.date as any;

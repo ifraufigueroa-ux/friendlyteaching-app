@@ -55,14 +55,20 @@ export function areSimilarNames(a: string, b: string): boolean {
 
   // Rule 3 (lenient): shared LAST token + first-token prefix pattern.
   // Requires both names to have ≥2 tokens so we do not accidentally merge
-  // single-token first names that happen to share a prefix.
+  // single-token first names that happen to share a prefix. Trailing
+  // periods on initials are stripped before the prefix check so
+  // "D. Correa" matches "Daniela Correa" and "D Correa" matches the
+  // same — the shared last-token requirement keeps this safe (two
+  // people with the same last name AND different first initials would
+  // still fail unless one first token prefixes the other).
   if (ta.length >= 2 && tb.length >= 2) {
     if (ta[ta.length - 1] === tb[tb.length - 1]) {
-      const fa = ta[0];
-      const fb = tb[0];
+      const stripDot = (s: string) => s.replace(/\.+$/, '');
+      const fa = stripDot(ta[0]);
+      const fb = stripDot(tb[0]);
       const shortFirst = fa.length <= fb.length ? fa : fb;
       const longFirst  = fa.length <= fb.length ? fb : fa;
-      if (shortFirst !== longFirst && longFirst.startsWith(shortFirst)) return true;
+      if (shortFirst.length > 0 && shortFirst !== longFirst && longFirst.startsWith(shortFirst)) return true;
     }
   }
 
