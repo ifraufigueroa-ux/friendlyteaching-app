@@ -25,6 +25,7 @@ import { lessonB1VetVaccineAdverseEffects } from './b1-vet-vaccine-adverse-effec
 import { lessonB2OffTheBeatenPath } from './b2-off-the-beaten-path';
 import { lessonB2JobOfferDilemma } from './b2-job-offer-dilemma';
 import { lessonB2AtcGoAround } from './b2-atc-go-around';
+import { lessonB2LawFirmMediationBriefing } from './b2-law-firm-mediation-briefing';
 import { lessonB2PlusDevSupplyChainAttack } from './b2plus-dev-supply-chain-attack';
 import { lessonB2PlusVendorInvoiceFraud } from './b2plus-vendor-invoice-fraud';
 import { lessonC1LastPromotion } from './c1-last-promotion';
@@ -50,6 +51,7 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2OffTheBeatenPath,
   lessonB2JobOfferDilemma,
   lessonB2AtcGoAround,      // B2: ATC debrief after an aborted landing
+  lessonB2LawFirmMediationBriefing, // B2: pre-mediation briefing at a law firm · breach-of-contract case · negotiation vs. legal argument
   lessonB2PlusDevSupplyChainAttack,
   lessonB2PlusVendorInvoiceFraud,      // B2+: BEC / vendor-email compromise · 5 phrasal verbs anchored in vocab
   lessonC1LastPromotion,
