@@ -3,9 +3,10 @@
 // The dashboard mirrors the My Profile gamified board end-to-end
 // (header pills → welcome hero → daily missions → stats strip → CEFR +
 // Skills) so the student sees one consistent surface regardless of
-// which route they land on. Dashboard-specific blocks (Next Lesson,
-// Word of the Day) are injected into the board through its slot props
-// instead of reimplementing the layout.
+// which route they land on. The Next Lesson is injected into the
+// hero's right-hand slot; the Word of the Day moved out to its own
+// sidebar section (/dashboard/student/word-of-the-day) so the
+// dashboard stays focused on today's loop.
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -27,7 +28,6 @@ import { useWordOfDay } from '@/hooks/useWordOfDay';
 import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import BadgeUnlockToast from '@/components/gamification/BadgeUnlockToast';
-import WordOfTheDay from '@/components/gamification/WordOfTheDay';
 import type { Booking } from '@/types/firebase';
 
 const DAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -76,7 +76,7 @@ export default function StudentDashboardPage() {
   const { lessons } = usePublishedLessons();
   const { averageScores: skillScores } = useSkillAssessments(uid, teacherUid);
   const { history: levelHistory } = useLevelHistory(uid, teacherUid);
-  const { gamification: gam, newBadges, dismissBadges, recordDailyLogin, recordWordOfDay } = useGamification(uid);
+  const { gamification: gam, newBadges, dismissBadges, recordDailyLogin } = useGamification(uid);
   const { assignments: placementAssignments } = useStudentPlacementAssignments(uid);
   // Daily Practice signal for the "Complete today's Daily Practice"
   // mission — practiceProgress is a separate doc from `progress`, so
@@ -230,7 +230,6 @@ export default function StudentDashboardPage() {
              that previously held the (now-redundant) Level Progress
              card. */
           heroSideSlot={<NextLessonCard booking={nextBooking} lessonTitle={nextBookingLessonTitle} />}
-          beforeSkillsSlot={uid ? <WordOfTheDay studentId={uid} recordWordOfDay={recordWordOfDay} /> : null}
           /* Dashboard stays focused on today's loop. The stats strip
              and "My English progress" card live in /dashboard/profile
              (merged with the class-plan billing tile). */

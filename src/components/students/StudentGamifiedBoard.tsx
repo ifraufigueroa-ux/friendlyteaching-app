@@ -182,13 +182,19 @@ export default function StudentGamifiedBoard({
   // hosts that haven't been updated yet.
   const lessonDoneToday = practiceDoneToday ?? (todayLessons > 0);
 
+  // Each mission carries an optional href so the pill doubles as the
+  // entry point to the activity it tracks. The "Open FriendlyTeaching
+  // today" mission completes just by being on this page, so it has no
+  // destination and renders as a plain pill. The other two redirect to
+  // their corresponding product: Word of the Day → its dedicated
+  // section, Daily Practice → the practice runner.
   const missions: {
     key: string; title: string; icon: ReactNode; xp: number;
-    done: boolean; pct: number; tone: string;
+    done: boolean; pct: number; tone: string; href?: string;
   }[] = [
     { key: 'login',  title: 'Open FriendlyTeaching today', icon: <CheckCircle2 className="w-5 h-5" strokeWidth={2.25} />, xp: 5,  done: loggedInToday,   pct: loggedInToday ? 100 : 0,   tone: 'emerald' },
-    { key: 'word',   title: "Submit today's Word of the Day", icon: <PenTool className="w-5 h-5" strokeWidth={2.25} />,     xp: 15, done: wordDoneToday,   pct: wordDoneToday ? 100 : 0,   tone: 'ft' },
-    { key: 'lesson', title: "Complete today's Daily Practice", icon: <Headphones className="w-5 h-5" strokeWidth={2.25} />, xp: 25, done: lessonDoneToday, pct: lessonDoneToday ? 100 : 0, tone: 'amber' },
+    { key: 'word',   title: "Submit today's Word of the Day", icon: <PenTool className="w-5 h-5" strokeWidth={2.25} />,     xp: 15, done: wordDoneToday,   pct: wordDoneToday ? 100 : 0,   tone: 'ft',     href: '/dashboard/student/word-of-the-day' },
+    { key: 'lesson', title: "Complete today's Daily Practice", icon: <Headphones className="w-5 h-5" strokeWidth={2.25} />, xp: 25, done: lessonDoneToday, pct: lessonDoneToday ? 100 : 0, tone: 'amber', href: '/dashboard/student/practice' },
   ];
 
   const weekGrid = weekdayGrid(gamification);
@@ -310,10 +316,25 @@ export default function StudentGamifiedBoard({
               amber:   { leftBar: 'border-l-amber-500',  iconBg: 'bg-amber-100',  iconFg: 'text-amber-600',   chipBg: 'bg-amber-50 border-amber-200', chipFg: 'text-amber-700', bar: 'bg-amber-500' },
             };
             const t = toneMap[m.tone];
+            // Only pending missions with an href become links — a done
+            // mission stays a plain pill (nothing to redo), and the
+            // "login" mission has no destination at all.
+            const actionable = !!m.href && !m.done;
+            const Wrapper: React.ElementType = actionable ? Link : 'div';
+            const wrapperProps = actionable ? { href: m.href! } : {};
             return (
               /* Polish E — card tilt on hover. Opposite tilt per even
-                 row so a 3-card strip feels like a dealt hand. */
-              <div key={m.key} className={`game-card game-card--tilt rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 border-l-4 ${t.leftBar}`}>
+                 row so a 3-card strip feels like a dealt hand. When
+                 actionable, the row also gets a ring on hover + a
+                 translate-y lift so it reads as a tappable call-to-
+                 action instead of a passive status card. */
+              <Wrapper
+                key={m.key}
+                {...wrapperProps}
+                className={`game-card game-card--tilt rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 border-l-4 ${t.leftBar} ${
+                  actionable ? 'cursor-pointer hover:-translate-y-0.5 hover:shadow-md transition-transform' : ''
+                }`}
+              >
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                   <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl ${t.iconBg} ${t.iconFg} flex items-center justify-center flex-shrink-0`}>
                     {m.icon}
@@ -329,15 +350,23 @@ export default function StudentGamifiedBoard({
                     </div>
                   </div>
                 </div>
-                <div className="text-right flex-shrink-0">
+                <div className="flex items-center gap-2 flex-shrink-0">
                   {/* Polish D — the "Done!" chip lands with a rubber-stamp
                       motion the first time it mounts. The animation runs
                       once; subsequent renders keep the final rotated pose. */}
                   <span className={`inline-block text-[11px] font-fun font-bold px-2.5 py-1 rounded-xl border ${t.chipBg} ${t.chipFg} whitespace-nowrap ${m.done ? 'animate-stamp' : ''}`}>
                     {m.done ? 'Done!' : `+${m.xp} XP`}
                   </span>
+                  {actionable && (
+                    <span
+                      aria-hidden="true"
+                      className={`hidden sm:inline-flex items-center gap-0.5 text-[11px] font-fun font-bold px-2.5 py-1 rounded-xl ${t.bar} text-white whitespace-nowrap shadow-sm`}
+                    >
+                      Go →
+                    </span>
+                  )}
                 </div>
-              </div>
+              </Wrapper>
             );
           })}
         </div>
