@@ -46,8 +46,24 @@ export default function TopBar({ title, subtitle, actions, breadcrumbs, leading 
                 ))}
               </nav>
             )}
-            <h1 className="text-lg sm:text-xl font-bold text-gradient-purple truncate">{title}</h1>
-            {subtitle && <p className="text-xs sm:text-sm text-gray-400 mt-0.5 truncate">{subtitle}</p>}
+            {/* Title in Fraunces (serif, SOFT axis) to match the brand
+                mark in the Sidebar and the welcome hero. The previous
+                Inter extra-bold read as generic SaaS copy on the
+                dashboards; Fraunces gives each section a voice. */}
+            <h1
+              className="font-serif text-xl sm:text-2xl font-semibold text-gradient-purple truncate tracking-tight leading-tight"
+              style={{ fontVariationSettings: '"SOFT" 50' }}
+            >
+              {title}
+            </h1>
+            {subtitle && (
+              <p
+                className="font-serif italic text-xs sm:text-sm text-gray-500 mt-0.5 truncate"
+                style={{ fontVariationSettings: '"SOFT" 70' }}
+              >
+                {subtitle}
+              </p>
+            )}
           </div>
         </div>
 

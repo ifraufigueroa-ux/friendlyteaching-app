@@ -135,6 +135,11 @@ export interface StudentGamifiedBoardProps {
    *  streak from yesterday would see the mission marked done just for
    *  opening the app today, without submitting. Audit 2026-12-02. */
   wordDoneToday?: boolean;
+  /** Hooks a small (?) button next to the XP pill. When wired, the
+   *  button opens the dashboard walkthrough tour. Only the dashboard
+   *  passes this today — the profile surface omits it so no (?) shows
+   *  up there. */
+  onOpenWalkthrough?: () => void;
 }
 
 export default function StudentGamifiedBoard({
@@ -142,6 +147,7 @@ export default function StudentGamifiedBoard({
   progress, skillScores, levelHistory,
   afterHeroSlot, heroSideSlot, beforeSkillsSlot,
   compact = false, billingTileSlot, practiceDoneToday, wordDoneToday: wordDoneTodaySignal,
+  onOpenWalkthrough,
 }: StudentGamifiedBoardProps) {
   const [resetLabel, setResetLabel] = useState(timeUntilMidnightLabel);
   useEffect(() => {
@@ -217,7 +223,7 @@ export default function StudentGamifiedBoard({
             used to say. Shows Level + XP + "N to next level" plus a
             tiny inline progress bar, so the info lives in the running-
             counter row instead of competing for hero real estate. */}
-        <div className="flex items-center gap-2 bg-[#f3eefc] pl-2 pr-3 py-1.5 rounded-2xl border border-[#e5d9f2] shadow-sm">
+        <div data-walkthrough="xp-pill" className="flex items-center gap-2 bg-[#f3eefc] pl-2 pr-3 py-1.5 rounded-2xl border border-[#e5d9f2] shadow-sm">
           <div className="w-7 h-7 rounded-lg bg-[#845ec2] text-white flex items-center justify-center flex-shrink-0">
             <Zap className="w-3.5 h-3.5" strokeWidth={2.5} />
           </div>
@@ -238,6 +244,21 @@ export default function StudentGamifiedBoard({
             </div>
           </div>
         </div>
+
+        {/* Walkthrough trigger — small (?) button next to the XP pill.
+            Autoshow on first visit is handled by the dashboard page;
+            this button lets the student replay the tour any time. */}
+        {onOpenWalkthrough && (
+          <button
+            type="button"
+            onClick={onOpenWalkthrough}
+            aria-label="Show dashboard walkthrough"
+            title="Show dashboard tour"
+            className="w-8 h-8 rounded-full bg-white border border-[#e5d9f2] text-[#845ec2] hover:bg-[#f3eefc] hover:border-[#d0bdf4] shadow-sm inline-flex items-center justify-center font-fun font-bold text-sm transition-colors"
+          >
+            ?
+          </button>
+        )}
       </div>
 
       {/* ── Welcome hero ─────────────────────────────────────── */}
@@ -300,7 +321,7 @@ export default function StudentGamifiedBoard({
 
       {/* ── Daily missions + streak ──────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
-        <div className="lg:col-span-2 space-y-3">
+        <div data-walkthrough="missions" className="lg:col-span-2 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-fun font-bold text-[#4b3869] text-lg inline-flex items-center gap-2">
               <Target className="w-4 h-4 text-[#845ec2]" strokeWidth={2.25} />
@@ -373,6 +394,7 @@ export default function StudentGamifiedBoard({
 
         <div className="space-y-4">
           <div
+            data-walkthrough="streak"
             className="game-card rounded-3xl p-6 text-center border-amber-300 shadow-md"
             style={{ background: 'linear-gradient(to bottom, rgba(254, 243, 199, 0.5), #ffffff)', boxShadow: '0 4px 0 0 #fcd34d' }}
           >

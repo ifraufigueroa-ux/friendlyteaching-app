@@ -28,6 +28,7 @@ import { useWordOfDay } from '@/hooks/useWordOfDay';
 import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import BadgeUnlockToast from '@/components/gamification/BadgeUnlockToast';
+import DashboardWalkthrough, { DEFAULT_DASHBOARD_STEPS } from '@/components/students/DashboardWalkthrough';
 import type { Booking } from '@/types/firebase';
 
 const DAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -93,6 +94,35 @@ export default function StudentDashboardPage() {
   // Record daily login XP (once)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (uid) recordDailyLogin(); }, [uid]);
+
+  // Dashboard walkthrough. Autoshows once per account on the first
+  // entry — keyed by uid in localStorage so switching accounts on the
+  // same device still triggers it for a brand-new student. A small (?)
+  // button next to the XP pill lets anyone replay the tour.
+  const [walkthroughOpen, setWalkthroughOpen] = useState(false);
+  useEffect(() => {
+    if (!uid) return;
+    const key = `ft.walkthrough.dashboard.${uid}`;
+    try {
+      if (localStorage.getItem(key)) return;
+    } catch {
+      // Private-mode / storage-blocked browsers just get the tour
+      // every time they land — not a problem, the (?) button can
+      // skip it.
+    }
+    // Delay opening so the target elements have painted and the
+    // smooth-scroll in the walkthrough can measure them.
+    const t = window.setTimeout(() => setWalkthroughOpen(true), 900);
+    return () => window.clearTimeout(t);
+  }, [uid]);
+
+  function closeWalkthrough() {
+    setWalkthroughOpen(false);
+    if (uid) {
+      try { localStorage.setItem(`ft.walkthrough.dashboard.${uid}`, new Date().toISOString()); }
+      catch { /* ignore */ }
+    }
+  }
 
   const isPending = profile?.status === 'pending';
   const firstName = profile?.fullName?.split(' ')[0] ?? 'Student';
@@ -236,10 +266,20 @@ export default function StudentDashboardPage() {
           compact
           practiceDoneToday={practiceDoneToday}
           wordDoneToday={wordDoneToday}
+          onOpenWalkthrough={() => setWalkthroughOpen(true)}
         />
 
         {/* Badge unlock toast */}
         <BadgeUnlockToast badgeIds={newBadges} onDismiss={dismissBadges} />
+
+        {/* Guided tour of the dashboard. Autoshows once per account on
+            the first entry; the (?) button next to the XP pill reopens
+            it. See DashboardWalkthrough for the per-step copy. */}
+        <DashboardWalkthrough
+          open={walkthroughOpen}
+          onClose={closeWalkthrough}
+          steps={DEFAULT_DASHBOARD_STEPS}
+        />
       </div>
     </div>
   );
@@ -273,7 +313,7 @@ function NextLessonCard({
 
   if (!booking) {
     return (
-      <div className="game-card rounded-2xl p-4">
+      <div data-walkthrough="next-lesson" className="game-card rounded-2xl p-4">
         <div className="flex items-start gap-3">
           <div className="w-11 h-11 rounded-2xl bg-[#f3eefc] text-[#845ec2] flex items-center justify-center flex-shrink-0">
             <Calendar className="w-5 h-5" strokeWidth={2.25} />
@@ -313,7 +353,7 @@ function NextLessonCard({
   })();
 
   return (
-    <div className="game-card rounded-2xl p-4">
+    <div data-walkthrough="next-lesson" className="game-card rounded-2xl p-4">
       {/* Compact layout — fits into the hero's right-hand slot (384px).
           Icon + title stack on top; title + sub + countdown occupy the
           text column; two CTA buttons share a row at the bottom. */}
