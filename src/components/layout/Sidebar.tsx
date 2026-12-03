@@ -33,6 +33,8 @@ import {
   Activity,
   Medal,
   PenTool,
+  ChevronLeft,
+  ChevronRight,
   type LucideIcon,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
@@ -321,57 +323,106 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   : role === 'corporate' ? CORPORATE_NAV
                          : studentNavWithWeeklyIelts(!!weeklyIeltsAssignment, studentShortcuts, !isStandalone);
 
+  // Collapsible sidebar — student role only. Teacher and corporate
+  // navs carry enough signal density that an icon-only view would
+  // hurt more than help, so they keep their fixed width. The chosen
+  // state persists per device in localStorage so a page change
+  // doesn't re-expand the chrome.
+  const canCollapse = role === 'student';
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    if (!canCollapse) return;
+    try {
+      if (localStorage.getItem('ft.sidebar.collapsed') === '1') setCollapsed(true);
+    } catch { /* ignore */ }
+  }, [canCollapse]);
+  function toggleCollapsed() {
+    setCollapsed((c) => {
+      const next = !c;
+      try { localStorage.setItem('ft.sidebar.collapsed', next ? '1' : '0'); } catch { /* ignore */ }
+      return next;
+    });
+  }
+  const isCollapsed = canCollapse && collapsed;
+
   async function handleLogout() {
     await logOut();
     window.location.href = '/';
   }
 
   return (
-    <aside className={`${role === 'corporate' ? 'w-72 bg-[#F6EEFF] border-[#E8D5F0]' : 'w-64 bg-white border-gray-100'} flex-shrink-0 flex flex-col h-full border-r shadow-[2px_0_16px_rgba(90,61,122,0.06)]`}>
+    <aside className={`relative ${
+      role === 'corporate' ? 'w-72 bg-[#F6EEFF] border-[#E8D5F0]'
+      : isCollapsed       ? 'w-16 bg-white border-gray-100'
+                          : 'w-64 bg-white border-gray-100'
+    } flex-shrink-0 flex flex-col h-full border-r shadow-[2px_0_16px_rgba(90,61,122,0.06)] transition-[width] duration-200`}>
+
+      {/* Collapse toggle — student only, desktop only. Sits as a tab
+          on the right edge so it stays reachable in both states
+          without cluttering the brand row. The hamburger on mobile
+          already handles the overlay there. */}
+      {canCollapse && (
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="hidden md:flex absolute -right-3 top-6 z-10 w-6 h-6 rounded-full bg-white border border-[#E5D9F2] text-[#845ec2] hover:bg-[#F3EEFC] hover:border-[#D0BDF4] shadow-sm items-center justify-center transition-colors"
+        >
+          {isCollapsed
+            ? <ChevronRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+            : <ChevronLeft  className="w-3.5 h-3.5" strokeWidth={2.5} />}
+        </button>
+      )}
 
       {/* ── Brand ───────────────────────────────────────────── */}
-      <div className="px-5 pt-6 pb-5">
-        <div className="flex items-center gap-3">
+      <div className={`${isCollapsed ? 'px-2 pt-5 pb-4' : 'px-5 pt-6 pb-5'}`}>
+        <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'}`}>
           <div className="w-10 h-10 rounded-2xl overflow-hidden shadow-md flex-shrink-0 ring-2 ring-[#C8A8DC]/30">
             <Image src="/logo-friendlyteaching.jpg" alt="FT" width={40} height={40} className="object-cover w-full h-full" />
           </div>
-          <div>
-            {/* Brand uses Fraunces (serif) with the SOFT axis for a warm,
-                editorial logotype feel — sans here read as generic. */}
-            <p
-              className="font-serif text-base font-semibold text-[#3D1F6B] leading-none tracking-tight"
-              style={{ fontVariationSettings: '"SOFT" 60' }}
-            >
-              FriendlyTeaching
-            </p>
-            <p className="text-[10px] font-medium text-[#C8A8DC] tracking-[0.2em] mt-0.5">.cl</p>
-          </div>
+          {!isCollapsed && (
+            <div>
+              {/* Brand uses Fraunces (serif) with the SOFT axis for a warm,
+                  editorial logotype feel — sans here read as generic. */}
+              <p
+                className="font-serif text-base font-semibold text-[#3D1F6B] leading-none tracking-tight"
+                style={{ fontVariationSettings: '"SOFT" 60' }}
+              >
+                FriendlyTeaching
+              </p>
+              <p className="text-[10px] font-medium text-[#C8A8DC] tracking-[0.2em] mt-0.5">.cl</p>
+            </div>
+          )}
         </div>
       </div>
 
       {/* ── User card ───────────────────────────────────────── */}
-      <div className="mx-3 mb-4 rounded-2xl bg-gradient-to-br from-[#F5EEFF] via-[#EDE5FF] to-[#E6DAFF] px-4 py-3 border border-[#DDD0F5]">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7B5EA7] to-[#5A3D7A] flex items-center justify-center text-base font-bold text-white shadow-md flex-shrink-0 select-none">
+      <div className={`${isCollapsed ? 'mx-2 mb-3 rounded-xl bg-gradient-to-br from-[#F5EEFF] to-[#E6DAFF] p-1.5 border border-[#DDD0F5]' : 'mx-3 mb-4 rounded-2xl bg-gradient-to-br from-[#F5EEFF] via-[#EDE5FF] to-[#E6DAFF] px-4 py-3 border border-[#DDD0F5]'}`}>
+        <div className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'}`}>
+          <div className={`${isCollapsed ? 'w-9 h-9' : 'w-10 h-10'} rounded-xl bg-gradient-to-br from-[#7B5EA7] to-[#5A3D7A] flex items-center justify-center text-base font-bold text-white shadow-md flex-shrink-0 select-none`}
+               title={isCollapsed ? `${firstName} ${lastName}` : undefined}>
             {firstName[0]?.toUpperCase() ?? '?'}
           </div>
-          <div className="min-w-0">
-            <p
-              className="font-serif text-[15px] font-semibold text-[#3D1F6B] leading-tight truncate"
-              style={{ fontVariationSettings: '"SOFT" 50' }}
-            >
-              {firstName} {lastName}
-            </p>
-            <span className={`inline-block mt-0.5 text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full ${
-              role === 'teacher'
-                ? 'bg-[#5A3D7A] text-white'
-              : role === 'corporate'
-                ? 'bg-[#F59E0B] text-white'
-                : 'bg-[#D4EDDA] text-[#2E7D4F]'
-            }`}>
-              {role === 'teacher' ? 'Teacher' : role === 'corporate' ? 'Corporate' : 'Student'}
-            </span>
-          </div>
+          {!isCollapsed && (
+            <div className="min-w-0">
+              <p
+                className="font-serif text-[15px] font-semibold text-[#3D1F6B] leading-tight truncate"
+                style={{ fontVariationSettings: '"SOFT" 50' }}
+              >
+                {firstName} {lastName}
+              </p>
+              <span className={`inline-block mt-0.5 text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full ${
+                role === 'teacher'
+                  ? 'bg-[#5A3D7A] text-white'
+                : role === 'corporate'
+                  ? 'bg-[#F59E0B] text-white'
+                  : 'bg-[#D4EDDA] text-[#2E7D4F]'
+              }`}>
+                {role === 'teacher' ? 'Teacher' : role === 'corporate' ? 'Corporate' : 'Student'}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -379,9 +430,15 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       {/* Corporate role gets a chunkier, more illustrated nav to match the
           Carolina/Skechers mockups — bigger mascot tiles, generous spacing,
           softer rounded cards. Teacher/student keep the compact look. */}
-      <nav className={`flex-1 px-3 pb-4 overflow-y-auto ${role === 'corporate' ? 'space-y-1.5 pt-2' : 'space-y-0.5'}`}>
+      <nav className={`flex-1 ${isCollapsed ? 'px-2' : 'px-3'} pb-4 overflow-y-auto ${role === 'corporate' ? 'space-y-1.5 pt-2' : 'space-y-0.5'}`}>
         {nav.map((item, i) => {
           if (item.type === 'group') {
+            // Collapsed mode replaces chapter labels with a thin
+            // divider so sections still read as separate, without
+            // showing text that no longer fits.
+            if (isCollapsed) {
+              return <div key={`group-${i}`} className="my-2 mx-auto h-px w-6 bg-[#E5D9F2]" />;
+            }
             return (
               /* Group labels styled as Fraunces italic chapter dividers —
                  reads as an editorial section break rather than a CRM
@@ -416,6 +473,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               key={`${label}-${href}`}
               href={href}
               onClick={onNavigate}
+              title={isCollapsed ? label : undefined}
               {...linkExtraProps}
               className={`group relative flex items-center transition-all duration-150 ${
                 corporate
@@ -426,7 +484,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     }`
                   /* Nav labels use font-fun (Fredoka) so each row reads as
                      a game-menu quest rather than a generic CRM link. */
-                  : `gap-3 px-3 py-2.5 rounded-xl font-fun text-[14px] tracking-tight ${
+                  : `${isCollapsed ? 'justify-center px-0 py-2' : 'gap-3 px-3 py-2.5'} rounded-xl font-fun text-[14px] tracking-tight ${
                       isActive
                         ? 'bg-[#F0E5FF] text-[#3D1F6B] font-bold'
                         : 'text-[#6b5f7a] font-semibold hover:bg-[#f8f4fe] hover:text-[#5A3D7A]'
@@ -434,8 +492,10 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               }`}
             >
               {/* Active left accent bar — teacher/student only; the
-                  corporate active state is a floating white card instead. */}
-              {isActive && !corporate && (
+                  corporate active state is a floating white card instead.
+                  Hidden in collapsed mode so the thin aside doesn't lose
+                  centering on the icon. */}
+              {isActive && !corporate && !isCollapsed && (
                 <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#5A3D7A]" />
               )}
 
@@ -461,14 +521,21 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 </span>
               )}
 
-              <span className="flex-1 truncate">{label}</span>
+              {!isCollapsed && <span className="flex-1 truncate">{label}</span>}
 
               {badge > 0 && (
-                <span className="flex-shrink-0 min-w-[20px] h-[20px] px-1.5 bg-red-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-[0_2px_6px_rgba(239,68,68,0.45)] ring-2 ring-white animate-pulse">
-                  {badge > 99 ? '99+' : badge}
-                </span>
+                /* Collapsed mode: a single red dot floats on the icon's
+                   top-right — the count would not fit. Expanded: the
+                   usual numeric pill. */
+                isCollapsed ? (
+                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white shadow-[0_0_0_1px_rgba(239,68,68,0.3)] animate-pulse" />
+                ) : (
+                  <span className="flex-shrink-0 min-w-[20px] h-[20px] px-1.5 bg-red-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-[0_2px_6px_rgba(239,68,68,0.45)] ring-2 ring-white animate-pulse">
+                    {badge > 99 ? '99+' : badge}
+                  </span>
+                )
               )}
-              {external && (
+              {external && !isCollapsed && (
                 <ExternalLink className="flex-shrink-0 w-3 h-3 text-gray-300 group-hover:text-[#5A3D7A]" strokeWidth={2.5} />
               )}
             </LinkEl>
@@ -477,10 +544,11 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       {/* ── Bottom: profile + logout ─────────────────────────── */}
-      <div className={`${role === 'corporate' ? 'px-3 py-3 border-t border-[#E8D5F0] space-y-1.5' : 'px-3 py-3 border-t border-gray-100 space-y-0.5'}`}>
+      <div className={`${role === 'corporate' ? 'px-3 py-3 border-t border-[#E8D5F0] space-y-1.5' : `${isCollapsed ? 'px-2' : 'px-3'} py-3 border-t border-gray-100 space-y-0.5`}`}>
         <Link
           href="/dashboard/profile"
           onClick={onNavigate}
+          title={isCollapsed ? 'My Profile' : undefined}
           className={`group w-full flex items-center transition-all ${
             role === 'corporate'
               ? `gap-4 px-3 py-2.5 rounded-2xl text-[15px] font-semibold ${
@@ -489,7 +557,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     : 'text-[#5A3D7A]/80 hover:bg-white/55 hover:text-[#3D1F6B]'
                 }`
               /* Match the nav rows above — Fredoka for quest-item feel. */
-              : `gap-3 px-3 py-2.5 rounded-xl font-fun text-[14px] tracking-tight ${
+              : `${isCollapsed ? 'justify-center px-0 py-2' : 'gap-3 px-3 py-2.5'} rounded-xl font-fun text-[14px] tracking-tight ${
                   pathname === '/dashboard/profile'
                     ? 'bg-[#F0E5FF] text-[#3D1F6B] font-bold'
                     : 'text-[#6b5f7a] font-semibold hover:bg-[#f8f4fe] hover:text-[#5A3D7A]'
@@ -503,15 +571,16 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           }`}>
             <Image src="/sidebar-icons/mi-perfil.png" alt="" width={role === 'corporate' ? 56 : 32} height={role === 'corporate' ? 56 : 32} className="w-full h-full object-cover" />
           </span>
-          {role === 'corporate' ? 'Mi perfil' : 'My Profile'}
+          {!isCollapsed && (role === 'corporate' ? 'Mi perfil' : 'My Profile')}
         </Link>
         <button
           onClick={handleLogout}
+          title={isCollapsed ? 'Sign Out' : undefined}
           className={`group w-full flex items-center transition-all ${
             role === 'corporate'
               ? 'gap-3 px-4 py-3 rounded-2xl text-[15px] font-semibold bg-[#F43F5E] text-white shadow-[0_10px_24px_-10px_rgba(244,63,94,0.6)] hover:bg-[#E11D48]'
               /* Sign Out matches the other nav rows typographically. */
-              : 'gap-3 px-3 py-2.5 rounded-xl font-fun text-[14px] font-semibold tracking-tight text-[#9b8fa8] hover:bg-red-50 hover:text-red-500'
+              : `${isCollapsed ? 'justify-center px-0 py-2' : 'gap-3 px-3 py-2.5'} rounded-xl font-fun text-[14px] font-semibold tracking-tight text-[#9b8fa8] hover:bg-red-50 hover:text-red-500`
           }`}
         >
           <span className={`${role === 'corporate' ? 'w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg' : 'w-8 h-8 rounded-lg overflow-hidden group-hover:scale-105 group-hover:ring-1 group-hover:ring-red-300'} flex-shrink-0 transition-all`}>
@@ -525,8 +594,8 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               <Image src="/sidebar-icons/cerrar-sesion.png" alt="" width={32} height={32} className="w-full h-full object-cover" />
             )}
           </span>
-          <span className="flex-1 text-left">{role === 'corporate' ? 'Cerrar Sesión' : 'Sign Out'}</span>
-          {role === 'corporate' && <span className="text-white/80 text-base leading-none">×</span>}
+          {!isCollapsed && <span className="flex-1 text-left">{role === 'corporate' ? 'Cerrar Sesión' : 'Sign Out'}</span>}
+          {role === 'corporate' && !isCollapsed && <span className="text-white/80 text-base leading-none">×</span>}
         </button>
       </div>
     </aside>
