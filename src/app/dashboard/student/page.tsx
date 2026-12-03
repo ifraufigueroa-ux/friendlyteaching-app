@@ -110,9 +110,10 @@ export default function StudentDashboardPage() {
       // every time they land — not a problem, the (?) button can
       // skip it.
     }
-    // Delay opening so the target elements have painted and the
-    // smooth-scroll in the walkthrough can measure them.
-    const t = window.setTimeout(() => setWalkthroughOpen(true), 900);
+    // Small delay so the dashboard has painted its target anchors
+    // before the tour tries to measure them. ~250 ms is enough for
+    // hydration + first paint without feeling like the tour is late.
+    const t = window.setTimeout(() => setWalkthroughOpen(true), 250);
     return () => window.clearTimeout(t);
   }, [uid]);
 

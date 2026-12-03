@@ -60,9 +60,11 @@ export default function DashboardWalkthrough({ open, onClose, steps }: Props) {
     return () => window.removeEventListener('resize', sync);
   }, [open]);
 
-  // Resolve the current step's anchor, scroll it into view, measure,
-  // and re-measure on resize. A short timeout lets the smooth scroll
-  // settle before we read getBoundingClientRect.
+  // Resolve the current step's anchor, scroll it into view, measure
+  // immediately, and re-measure on resize. Earlier versions waited
+  // ~450 ms for a smooth-scroll to settle before reading the rect, which
+  // showed up as a visible lag between pressing Next and the highlight
+  // landing. Instant scroll + immediate measure keeps the tour snappy.
   useLayoutEffect(() => {
     if (!open) return;
     const step = steps[idx];
@@ -77,11 +79,10 @@ export default function DashboardWalkthrough({ open, onClose, steps }: Props) {
     const el = document.querySelector<HTMLElement>(`[data-walkthrough="${step.target}"]`);
     if (!el) { setRect(null); return; }
 
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    const t = window.setTimeout(measure, 450);
+    el.scrollIntoView({ behavior: 'auto', block: 'center' });
+    measure();
     window.addEventListener('resize', measure);
     return () => {
-      window.clearTimeout(t);
       window.removeEventListener('resize', measure);
     };
   }, [idx, open, steps]);
@@ -232,33 +233,36 @@ export default function DashboardWalkthrough({ open, onClose, steps }: Props) {
 
 // Default steps used on the student dashboard. Exported so the host
 // page can tweak copy or reorder without forking the component.
+// Descriptions are in neutral Latin-American Spanish (tú) because the
+// student audience is Spanish-speaking; the surrounding platform UI
+// labels (buttons, sidebar) stay in English per the house style.
 export const DEFAULT_DASHBOARD_STEPS: WalkthroughStep[] = [
   {
-    title: 'Welcome to FriendlyTeaching!',
-    body: "A quick tour of your dashboard — it takes less than a minute. You can replay it anytime from the (?) button next to your XP.",
+    title: '¡Bienvenido a FriendlyTeaching!',
+    body: 'Un recorrido rápido por tu panel — toma menos de un minuto. Puedes volver a verlo cuando quieras desde el botón (?) al lado de tu XP.',
   },
   {
     target: 'xp-pill',
-    title: 'Your level & XP',
-    body: 'Every mission you finish adds XP. Fill the bar to level up and climb toward the next milestone.',
+    title: 'Tu nivel y XP',
+    body: 'Cada misión que completas suma XP. Llena la barra para subir de nivel y avanzar hacia la siguiente meta.',
   },
   {
     target: 'missions',
-    title: 'Daily missions',
-    body: "Three small goals every day: open the app, send today's Word of the Day, and finish a Daily Practice. Tap any pending pill to go do it.",
+    title: 'Misiones diarias',
+    body: 'Tres objetivos pequeños cada día: abre la app, envía la Palabra del Día y completa una Práctica Diaria. Toca cualquier misión pendiente para ir a hacerla.',
   },
   {
     target: 'streak',
-    title: 'Your streak',
-    body: 'Doing one mission a day keeps your flame alive. Consistency matters more than volume — show up daily, even for five minutes.',
+    title: 'Tu racha',
+    body: 'Hacer una misión por día mantiene tu llama viva. La constancia importa más que el volumen — aparece todos los días aunque sea cinco minutos.',
   },
   {
     target: 'next-lesson',
-    title: 'Your next class',
-    body: "Your upcoming class with your teacher shows here with a countdown. The Join Meeting button activates one minute before class starts.",
+    title: 'Tu próxima clase',
+    body: 'Tu próxima clase con tu profesor aparece aquí con una cuenta regresiva. El botón Join Meeting se activa un minuto antes del inicio.',
   },
   {
-    title: "You're ready!",
-    body: "Explore the sidebar for Daily Practice, Word of the Day, Schedule and more. Tap the (?) next to your XP anytime to replay this tour.",
+    title: '¡Listo!',
+    body: 'Explora el menú lateral para Daily Practice, Word of the Day, Schedule y más. Toca el (?) al lado de tu XP cuando quieras repetir este recorrido.',
   },
 ];
