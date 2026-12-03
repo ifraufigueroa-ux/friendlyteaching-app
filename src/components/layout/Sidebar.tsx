@@ -45,6 +45,7 @@ import { useCoworkChatUnread } from '@/hooks/useCoworkChatUnread';
 import { useCoworkChatSound } from '@/hooks/useCoworkChatSound';
 import { useNewLeadsCount } from '@/hooks/useNewLeadsCount';
 import { useStudentWeeklyIelts } from '@/hooks/useWeeklyIelts';
+import { useBillingAlerts } from '@/hooks/useBillingAlerts';
 
 // ── Types ─────────────────────────────────────────────────────
 
@@ -241,6 +242,10 @@ function useNavBadges(role: string | null, uid: string): Map<string, number> {
   // aviso aunque el profe no este en /cowork.
   useCoworkChatSound(role === 'teacher' ? uid : '');
   const newLeads = useNewLeadsCount(role === 'teacher');
+  // Students-with-completed-quota alert for the Billing row. Drives
+  // the (N) badge so the teacher can see from any page that someone
+  // finished their plan cycle and is ready to be billed.
+  const { completedCount: completedPlans } = useBillingAlerts(role === 'teacher' ? uid : '');
 
   return useMemo(() => {
     const badges = new Map<string, number>();
@@ -257,9 +262,10 @@ function useNavBadges(role: string | null, uid: string): Map<string, number> {
       const coworkTotal = coworkAnnUnread + coworkChatUnread;
       if (coworkTotal > 0) badges.set('/dashboard/teacher/cowork', coworkTotal);
       if (newLeads > 0) badges.set('/dashboard/teacher/admin/leads', newLeads);
+      if (completedPlans > 0) badges.set('/dashboard/teacher/billing', completedPlans);
     }
     return badges;
-  }, [role, studentHw.homework, teacherHw.homework, pendingStudents, placementSessions, coworkAnnUnread, coworkChatUnread, newLeads]);
+  }, [role, studentHw.homework, teacherHw.homework, pendingStudents, placementSessions, coworkAnnUnread, coworkChatUnread, newLeads, completedPlans]);
 }
 
 // ── Component ─────────────────────────────────────────────────
