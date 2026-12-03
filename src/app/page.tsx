@@ -43,7 +43,7 @@ const PLANS = [
 // The sale prices live next to the regular ones here so a future BF
 // run only needs to update the numbers and re-flip the flag.
 const BLACK_FRIDAY = {
-  active: true,
+  active: false,
   endsLabel: 'hasta el domingo',
   prices: {
     'Básico':    '$59.000',
