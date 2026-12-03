@@ -19,10 +19,11 @@
 
 import { useMemo, useState } from 'react';
 import {
-  Activity, X, Target, Flame, Zap, Clock, TrendingUp, TrendingDown, Minus, Search, GraduationCap, CheckCircle2, AlertCircle, ChevronDown, FileText,
+  Activity, X, Target, Flame, Zap, Clock, TrendingUp, TrendingDown, Minus, Search, GraduationCap, CheckCircle2, AlertCircle, ChevronDown, FileText, LogIn,
 } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
 import { useStudents } from '@/hooks/useStudents';
+import { impersonateStudent } from '@/lib/firebase/impersonate';
 import {
   useStudentMonitoring,
   recentAccuracy, accuracyTrend, daysSinceLastPractice,
@@ -132,6 +133,7 @@ function MonitoringRow({ student, onOpen }: { student: FTUser; onOpen: () => voi
   const daysAgo = daysSinceLastPractice(data.sessions);
   const placement = data.placement;
   const placementDone = placement?.status === 'completed';
+  const [impersonating, setImpersonating] = useState(false);
 
   const Trend =
     trend === null ? Minus
@@ -142,10 +144,35 @@ function MonitoringRow({ student, onOpen }: { student: FTUser; onOpen: () => voi
     trend === null || Math.abs(trend) <= 2 ? 'text-slate-400'
     : trend > 0 ? 'text-emerald-600' : 'text-rose-600';
 
+  async function handleImpersonate(e: React.MouseEvent) {
+    // Keep the click from bubbling up to the row, which would open the
+    // detail drawer underneath the impersonation redirect.
+    e.stopPropagation();
+    if (!confirm(
+      `Open ${student.fullName}'s account?\n\n` +
+      `You'll be signed out of your teacher session and logged in as the student. ` +
+      `A banner at the top lets you return with one click (your email will be prefilled).`,
+    )) return;
+    setImpersonating(true);
+    try {
+      await impersonateStudent({ studentId: student.uid });
+      window.location.assign('/dashboard');
+    } catch (err) {
+      setImpersonating(false);
+      alert('Impersonation failed: ' + ((err as Error).message ?? 'unknown error'));
+    }
+  }
+
+  // Row is a div (not a button) so we can nest the inner "Login as"
+  // action button without invalid HTML. Role + keyboard handlers
+  // preserve the clickable-row affordance.
   return (
-    <button
+    <div
+      role="button"
+      tabIndex={0}
       onClick={onOpen}
-      className="w-full bg-white border border-[#E5D9F2] hover:border-[#9B7CB8] rounded-2xl px-4 py-3 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition-all"
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }}
+      className="w-full bg-white border border-[#E5D9F2] hover:border-[#9B7CB8] rounded-2xl px-4 py-3 flex items-center gap-4 text-left shadow-sm hover:shadow-md transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9B7CB8]"
     >
       <div className="w-10 h-10 rounded-full bg-[#F7EFFF] text-[#5A3D7A] flex items-center justify-center text-sm font-bold flex-shrink-0">
         {student.fullName.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}
@@ -176,7 +203,18 @@ function MonitoringRow({ student, onOpen }: { student: FTUser; onOpen: () => voi
         : daysAgo === 0 ? 'today'
         : `${daysAgo}d ago`
       } label="last" tone="slate" />
-    </button>
+
+      <button
+        type="button"
+        onClick={handleImpersonate}
+        disabled={impersonating}
+        className="ml-1 px-3 py-1.5 bg-[#F7EFFF] hover:bg-[#EADAFB] text-[#5A3D7A] rounded-full text-[11px] font-bold transition-colors inline-flex items-center gap-1 disabled:opacity-40 flex-shrink-0"
+        title="Sign in as this student (no password needed)"
+      >
+        <LogIn className="w-3 h-3" strokeWidth={2.5} />
+        {impersonating ? '…' : 'Login as'}
+      </button>
+    </div>
   );
 }
 
