@@ -404,22 +404,20 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   }
   const isCollapsed = canCollapse && collapsed;
 
-  // Per-group collapse — each section header (Students, Library, …)
-  // can be folded so the long teacher nav doesn't demand scrolling.
-  // State lives per role in localStorage so a teacher's folded
-  // sections survive navigation and a reload; the "whole sidebar
-  // collapsed" mode (student w-16) already hides the labels so this
-  // state is ignored there. Corporate has no groups, so this is a
-  // no-op for them.
+  // Per-group collapse — teacher-only. The student nav has few items
+  // per group (Daily Practice / Word of the Day / My Lessons / Library
+  // under Learning, etc.) so folding would hide more than it reveals;
+  // students keep plain chapter labels. Corporate has no groups at
+  // all. Teachers get the full fold/unfold machinery because their
+  // nav grew past scannable length after the 2026-12-04 restructure.
   //
-  // Default: every group starts COLLAPSED on a first visit. The nav
-  // got long after the audit; most teachers only need two or three
-  // sections open at a time, and asking them to fold the rest every
-  // session wasted their first minute. The default flips the burden
-  // — they open what they need, and localStorage persists the state
-  // from then on.
+  // Default for teachers: every group starts COLLAPSED on a first
+  // visit. Most teachers only need two or three sections open at a
+  // time; the default flips the burden so they open what they need,
+  // and localStorage persists the state from then on.
+  const canCollapseGroups = role === 'teacher';
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
-  const groupsStorageKey = role ? `ft.sidebar.groups.${role}` : null;
+  const groupsStorageKey = canCollapseGroups ? `ft.sidebar.groups.${role}` : null;
   useEffect(() => {
     if (!groupsStorageKey) return;
     try {
@@ -431,7 +429,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         }
         return;
       }
-      // First visit for this role → collapse every group in the
+      // First visit for this teacher → collapse every group in the
       // current nav. Groups added later by conditional branches
       // (Shortcuts when the teacher sets platform links, App when
       // not running as PWA) will appear expanded, which is fine —
@@ -568,16 +566,16 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               }
 
               const folded = collapsedGroups.has(item.label);
-              // Two visual flavours for group headers:
-              //  · with icon (teacher nav)  → Fredoka + icon tile, same
-              //    font family as the Dashboard link row so the sections
-              //    read as part of the same system. Icon stays subtler
-              //    (text-[13px], smaller tile) so the group header does
-              //    not outweigh the links beneath it.
-              //  · without icon (student nav) → kept as the original
-              //    Fraunces-italic chapter divider; the student side
-              //    wasn't part of this redesign.
-              if (item.icon) {
+              // Three flavours for group headers:
+              //  · teacher nav (icons, collapsible) → Fredoka + icon
+              //    tile + chevron, same font family as the Dashboard
+              //    row. Clicking folds/unfolds its items.
+              //  · student nav (no icons, NOT collapsible) → the
+              //    original Fraunces-italic chapter label, no chevron.
+              //    Student groups are short enough that folding would
+              //    hide more than it reveals.
+              //  · corporate has no groups so neither branch runs.
+              if (canCollapseGroups && item.icon) {
                 const GroupIcon = item.icon;
                 out.push(
                   <button
@@ -599,34 +597,24 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 );
               } else {
                 out.push(
-                  <button
+                  <p
                     key={`group-${i}`}
-                    type="button"
-                    onClick={() => toggleGroup(item.label)}
-                    aria-expanded={!folded}
-                    className="w-full flex items-center justify-between pt-4 pb-1.5 px-3 text-left select-none group"
+                    className="font-serif italic pt-4 pb-1.5 px-3 text-[13px] font-medium text-[#9B7CB8] select-none leading-none"
+                    style={{ fontVariationSettings: '"SOFT" 70' }}
                   >
-                    <span
-                      className="font-serif italic text-[13px] font-medium text-[#9B7CB8] leading-none group-hover:text-[#5A3D7A] transition-colors"
-                      style={{ fontVariationSettings: '"SOFT" 70' }}
-                    >
-                      {item.label}
-                    </span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 text-[#9B7CB8] group-hover:text-[#5A3D7A] transition-transform ${folded ? '-rotate-90' : ''}`}
-                      strokeWidth={2.5}
-                    />
-                  </button>,
+                    {item.label}
+                  </p>,
                 );
               }
               continue;
             }
 
             // item is a link. Skip it when its containing group is
-            // folded and we're not in whole-sidebar-collapsed mode
-            // (whole-sidebar collapse already hides labels, so the
-            // per-group state doesn't apply there).
-            if (!isCollapsed && currentGroup && collapsedGroups.has(currentGroup)) continue;
+            // folded — teacher-only; for students groups are not
+            // collapsible so every link always renders. Whole-sidebar
+            // collapse (student w-16) already hides labels so the
+            // per-group state doesn't apply there either.
+            if (canCollapseGroups && !isCollapsed && currentGroup && collapsedGroups.has(currentGroup)) continue;
 
             const { href, icon: Icon, label, iconBg, iconColor, iconImg, external } = item;
             const isActive = !external && (
