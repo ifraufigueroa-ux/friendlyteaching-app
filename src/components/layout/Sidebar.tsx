@@ -397,16 +397,41 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   // collapsed" mode (student w-16) already hides the labels so this
   // state is ignored there. Corporate has no groups, so this is a
   // no-op for them.
+  //
+  // Default: every group starts COLLAPSED on a first visit. The nav
+  // got long after the audit; most teachers only need two or three
+  // sections open at a time, and asking them to fold the rest every
+  // session wasted their first minute. The default flips the burden
+  // — they open what they need, and localStorage persists the state
+  // from then on.
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
   const groupsStorageKey = role ? `ft.sidebar.groups.${role}` : null;
   useEffect(() => {
     if (!groupsStorageKey) return;
     try {
       const raw = localStorage.getItem(groupsStorageKey);
-      if (!raw) return;
-      const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) setCollapsedGroups(new Set(arr.filter((x): x is string => typeof x === 'string')));
+      if (raw !== null) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          setCollapsedGroups(new Set(arr.filter((x): x is string => typeof x === 'string')));
+        }
+        return;
+      }
+      // First visit for this role → collapse every group in the
+      // current nav. Groups added later by conditional branches
+      // (Shortcuts when the teacher sets platform links, App when
+      // not running as PWA) will appear expanded, which is fine —
+      // they'll be rare and the user can fold them on demand.
+      const initial = new Set<string>();
+      for (const item of nav) {
+        if (item.type === 'group') initial.add(item.label);
+      }
+      setCollapsedGroups(initial);
     } catch { /* ignore malformed state */ }
+    // We only read the storage once per role; `nav` is intentionally
+    // omitted from deps so we don't re-collapse groups every time
+    // the nav array shape changes (weeklyIelts, install prompt, …).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groupsStorageKey]);
   function toggleGroup(label: string) {
     setCollapsedGroups((prev) => {
