@@ -1,6 +1,14 @@
 {
   "indexes": [
     {
+      "collectionGroup": "wordOfDaySubmissions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "studentId", "order": "ASCENDING" },
+        { "fieldPath": "date", "order": "DESCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "bookingRequests",
       "queryScope": "COLLECTION",
       "fields": [
