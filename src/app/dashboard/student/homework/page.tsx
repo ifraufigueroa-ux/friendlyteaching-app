@@ -19,7 +19,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
-import { useStudentHomework, submitHomework, markExternalHomeworkDone } from '@/hooks/useHomework';
+import { useStudentHomework, submitHomework, markExternalHomeworkDone, saveHomeworkDraft } from '@/hooks/useHomework';
 import { usePublishedLessons } from '@/hooks/useLessons';
 import { useGamification } from '@/hooks/useGamification';
 import TopBar from '@/components/layout/TopBar';
@@ -69,6 +69,12 @@ export default function StudentHomeworkPage() {
   const [activeHw, setActiveHw] = useState<Homework | null>(null);
   const [answer, setAnswer] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [savingDraft, setSavingDraft] = useState(false);
+  // Local clock for the "Last saved…" chip. Prefer the Firestore
+  // timestamp from the hw doc, but when the student just saved it
+  // this tick carries the write-moment so the chip updates right
+  // away without waiting for the snapshot round-trip.
+  const [justSavedAt, setJustSavedAt] = useState<number | null>(null);
   const [filterStatus, setFilterStatus] = useState<string>('pending');
   // Guarda el id de la tarea externa que se está marcando para desactivar
   // el botón y evitar doble click mientras Firestore responde.
@@ -89,8 +95,26 @@ export default function StudentHomeworkPage() {
       recordHomeworkSubmit(onTime, false).catch(() => {/* non-critical */});
       setActiveHw(null);
       setAnswer('');
+      setJustSavedAt(null);
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  // Saves the current textarea as a draft without changing status.
+  // The student can close the modal and reopen it later with their
+  // text still there. Does nothing if the textarea is empty — no
+  // point creating a draft that would just erase itself.
+  const handleSaveDraft = async () => {
+    if (!activeHw || savingDraft) return;
+    const trimmed = answer.trim();
+    if (!trimmed) return;
+    setSavingDraft(true);
+    try {
+      await saveHomeworkDraft(activeHw.id, { textAnswer: answer });
+      setJustSavedAt(Date.now());
+    } finally {
+      setSavingDraft(false);
     }
   };
 
@@ -255,7 +279,15 @@ export default function StudentHomeworkPage() {
                         </button>
                       ) : (
                         <button
-                          onClick={() => { setActiveHw(hw); setAnswer(''); }}
+                          onClick={() => {
+                            setActiveHw(hw);
+                            // Hydrate the textarea from a previously
+                            // saved draft so the student picks up where
+                            // they left off.
+                            const draft = (hw.draftAnswers as { textAnswer?: string } | undefined)?.textAnswer;
+                            setAnswer(typeof draft === 'string' ? draft : '');
+                            setJustSavedAt(null);
+                          }}
                           className="px-4 py-2 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-sm font-bold transition-colors"
                         >
                           Submit
@@ -283,7 +315,26 @@ export default function StudentHomeworkPage() {
               </div>
             )}
             <div>
-              <label className="text-xs font-bold text-[#5A3D7A] uppercase tracking-wider block mb-1">Your answer</label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-bold text-[#5A3D7A] uppercase tracking-wider">Your answer</label>
+                {/* Saved-at chip. Prefer the fresh local timestamp when
+                    the student just clicked Save, otherwise fall back to
+                    whatever the hw doc carries so the chip is still
+                    visible on first open with a draft from a prior
+                    session. */}
+                {(() => {
+                  const liveMs = justSavedAt;
+                  const docMs  = (activeHw.draftSavedAt as { toMillis?: () => number } | undefined)?.toMillis?.();
+                  const ms = liveMs ?? docMs ?? null;
+                  if (!ms) return null;
+                  const when = new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                  return (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
+                      <Check className="w-3 h-3" strokeWidth={2.5} /> Saved · {when}
+                    </span>
+                  );
+                })()}
+              </div>
               <textarea
                 value={answer}
                 onChange={e => setAnswer(e.target.value)}
@@ -291,18 +342,30 @@ export default function StudentHomeworkPage() {
                 className="w-full border border-[#C8A8DC] rounded-xl px-3 py-2.5 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[#C8A8DC]"
                 placeholder="Write your answer here…"
               />
+              <p className="text-[11px] text-gray-400 mt-1">
+                Use <strong>Save progress</strong> to keep your work safe and come back later. <strong>Submit</strong> sends it to your teacher for review.
+              </p>
             </div>
-            <div className="flex gap-3 mt-4">
+            <div className="flex flex-col sm:flex-row gap-2 mt-4">
               <button
                 onClick={() => setActiveHw(null)}
-                className="flex-1 py-2.5 border border-gray-200 rounded-xl text-sm font-semibold text-gray-500 hover:bg-gray-50 transition-colors"
+                className="sm:flex-1 py-2.5 border border-gray-200 rounded-xl text-sm font-semibold text-gray-500 hover:bg-gray-50 transition-colors"
               >
-                Cancel
+                Close
+              </button>
+              <button
+                onClick={handleSaveDraft}
+                disabled={!answer.trim() || savingDraft}
+                className="sm:flex-1 py-2.5 bg-white border border-[#C8A8DC] text-[#5A3D7A] hover:bg-[#F9F5FF] rounded-xl text-sm font-bold disabled:opacity-40 transition-colors inline-flex items-center justify-center gap-1.5"
+              >
+                {savingDraft
+                  ? 'Saving…'
+                  : <><Clock className="w-3.5 h-3.5" strokeWidth={2.5} /> Save progress</>}
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={!answer.trim() || submitting}
-                className="flex-1 py-2.5 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-sm font-bold disabled:opacity-40 transition-colors"
+                className="sm:flex-1 py-2.5 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-sm font-bold disabled:opacity-40 transition-colors"
               >
                 {submitting ? 'Sending…' : <span className="inline-flex items-center gap-1.5"><Send className="w-3.5 h-3.5" strokeWidth={2.25} /> Submit</span>}
               </button>

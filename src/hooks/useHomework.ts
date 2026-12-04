@@ -196,20 +196,43 @@ export async function updateHomeworkFeedback(
 }
 
 /**
+ * Save a work-in-progress draft without changing the homework status.
+ * Lets the student come back later with their text pre-populated —
+ * no accidental loss when they close the modal mid-task.
+ */
+export async function saveHomeworkDraft(
+  hwId: string,
+  draftAnswers: Record<string, unknown>,
+) {
+  await updateDoc(doc(db, 'homework', hwId), {
+    draftAnswers,
+    draftSavedAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+}
+
+/**
  * Submits homework and auto-grades if slides are present.
  * Auto-gradeable types: multiple_choice, true_false, matching, selection, drag_drop.
  * Returns the auto-grade result (or null if no gradeable slides).
+ * Clears the draft so it doesn't shadow the final answer anywhere.
  */
 export async function submitHomework(
   hwId: string,
   answers: Record<string, unknown>,
   slides?: Slide[],
 ) {
+  // deleteField lives next to the other firestore exports — import on
+  // demand so tree-shaking keeps the core unchanged for consumers that
+  // only call createHomework / updateHomeworkFeedback.
+  const { deleteField } = await import('firebase/firestore');
   const patch: Record<string, unknown> = {
     submittedAnswers: answers,
     submittedAt: serverTimestamp(),
     status: 'submitted',
     updatedAt: serverTimestamp(),
+    draftAnswers: deleteField(),
+    draftSavedAt: deleteField(),
   };
 
   // Auto-grade if slides are available

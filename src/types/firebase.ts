@@ -725,6 +725,12 @@ export interface Homework {
   status: 'assigned' | 'submitted' | 'reviewed' | 'pending';
   submittedAt?: Timestamp;
   submittedAnswers?: Record<string, unknown>;
+  // Work-in-progress saved by the student before they click Submit.
+  // Lives on the SAME doc as the final answers so the student sees their
+  // draft re-hydrated the next time they open the task. Cleared on
+  // submit — only `submittedAnswers` survives as the final record.
+  draftAnswers?: Record<string, unknown>;
+  draftSavedAt?: Timestamp;
   autoGradeResult?: AutoGradeResult;
   feedback?: string;
   score?: number;
