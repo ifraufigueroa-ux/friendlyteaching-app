@@ -33,6 +33,14 @@ export interface FTUser {
   teacherData?: {
     bio?: string;
     specializations?: string[];
+    // Google Meet room this teacher owns. Students enrolled with this
+    // teacher are routed to THIS URL when they click Join Meeting on
+    // their Next Lesson card — otherwise every student across the
+    // academy would land in the same Meet room. Set once per teacher
+    // via scripts/_seed-teacher-meet-urls.js; the dashboard falls back
+    // to Ignacio's historical room if the field is missing so no
+    // student is left without a link mid-rollout.
+    meetUrl?: string;
   };
   studentData?: {
     approvedByTeacherId?: string;

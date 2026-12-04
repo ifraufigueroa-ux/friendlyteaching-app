@@ -25,6 +25,7 @@ import { useGamification } from '@/hooks/useGamification';
 import { useStudentPlacementAssignments } from '@/hooks/usePlacementAssignments';
 import { useDailyPractice } from '@/hooks/useDailyPractice';
 import { useWordOfDay } from '@/hooks/useWordOfDay';
+import { useTeacherMeetUrl } from '@/hooks/useTeacherMeetUrl';
 import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import BadgeUnlockToast from '@/components/gamification/BadgeUnlockToast';
@@ -90,6 +91,14 @@ export default function StudentDashboardPage() {
   // on (studentId, date=today) so this flag flips off at local midnight.
   const { todaySubmission: wordTodaySubmission } = useWordOfDay(uid);
   const wordDoneToday = wordTodaySubmission !== null;
+
+  // Each teacher has their own Meet room on their profile. Reading it
+  // here keeps the Next Lesson card agnostic of Firestore — we pass
+  // the resolved URL as a prop so the card doesn't need to know what
+  // a user doc looks like. Falls back to the historical Ignacio URL
+  // inside the card itself, so a brand-new teacher with no meetUrl
+  // yet still shows an active Join button.
+  const teacherMeetUrl = useTeacherMeetUrl(teacherUid);
 
   // Record daily login XP (once)
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -260,7 +269,7 @@ export default function StudentDashboardPage() {
              instead of as a full-width strip below it. Takes the slot
              that previously held the (now-redundant) Level Progress
              card. */
-          heroSideSlot={<NextLessonCard booking={nextBooking} lessonTitle={nextBookingLessonTitle} />}
+          heroSideSlot={<NextLessonCard booking={nextBooking} lessonTitle={nextBookingLessonTitle} meetUrl={teacherMeetUrl} />}
           /* Dashboard stays focused on today's loop. The stats strip
              and "My English progress" card live in /dashboard/profile
              (merged with the class-plan billing tile). */
@@ -293,7 +302,11 @@ export default function StudentDashboardPage() {
 // hour of class; the Join Lesson button is enabled only when the
 // teacher has pinned a lesson to the booking.
 
-const MEET_URL = 'https://meet.google.com/rhq-agda-ajs';
+// Historical Ignacio room — kept as the last-resort fallback so a
+// brand-new teacher without meetUrl set does not leave their student
+// with a dead button. The teacher-specific URL takes precedence via
+// the `meetUrl` prop below.
+const FALLBACK_MEET_URL = 'https://meet.google.com/rhq-agda-ajs';
 const MEET_EARLY_MS = 60_000;
 // Match the dashboard's GRACE_MS so the Meet link / "Meeting is live" badge
 // stays active for the full class plus a short buffer (90 min from start),
@@ -301,11 +314,13 @@ const MEET_EARLY_MS = 60_000;
 const MEET_LATE_MS  = 90 * 60_000;
 
 function NextLessonCard({
-  booking, lessonTitle,
+  booking, lessonTitle, meetUrl,
 }: {
   booking: Booking | undefined;
   lessonTitle: string | null;
+  meetUrl: string | null;
 }) {
+  const roomUrl = meetUrl ?? FALLBACK_MEET_URL;
   const [now, setNow] = useState<number>(() => Date.now());
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 15_000);
@@ -384,7 +399,7 @@ function NextLessonCard({
 
       <div className="flex gap-2">
         <a
-          href={meetingActive ? MEET_URL : undefined}
+          href={meetingActive ? roomUrl : undefined}
           target={meetingActive ? '_blank' : undefined}
           rel="noopener noreferrer"
           aria-disabled={!meetingActive}
