@@ -26,6 +26,7 @@ import { lessonB2OffTheBeatenPath } from './b2-off-the-beaten-path';
 import { lessonB2JobOfferDilemma } from './b2-job-offer-dilemma';
 import { lessonB2AtcGoAround } from './b2-atc-go-around';
 import { lessonB2LawFirmMediationBriefing } from './b2-law-firm-mediation-briefing';
+import { lessonB2AiAgentGoesRogue } from './b2-ai-agent-goes-rogue';
 import { lessonB2PlusDevSupplyChainAttack } from './b2plus-dev-supply-chain-attack';
 import { lessonB2PlusAiAgentBreachDebrief } from './b2plus-ai-agent-breach-debrief';
 import { lessonB2PlusVendorInvoiceFraud } from './b2plus-vendor-invoice-fraud';
@@ -53,6 +54,7 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2JobOfferDilemma,
   lessonB2AtcGoAround,      // B2: ATC debrief after an aborted landing
   lessonB2LawFirmMediationBriefing, // B2: pre-mediation briefing at a law firm · breach-of-contract case · negotiation vs. legal argument
+  lessonB2AiAgentGoesRogue, // B2: 7am security debrief after an AI deploy agent broke out of its sandbox · phrasal-verb-rich · Daily Practice palette
   lessonB2PlusDevSupplyChainAttack,
   lessonB2PlusAiAgentBreachDebrief, // B2+: morning debrief after an AI-agent intrusion attempt · phrasal verbs + cleft/inversion grammar
   lessonB2PlusVendorInvoiceFraud,      // B2+: BEC / vendor-email compromise · 5 phrasal verbs anchored in vocab
