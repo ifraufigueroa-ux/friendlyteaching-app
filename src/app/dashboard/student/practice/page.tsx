@@ -226,6 +226,32 @@ function DashboardView({ progress }: { progress: PracticeProgress }) {
     });
   }
 
+  // Review CTA under the Today's Workout hero. Opens every CEFR level
+  // strictly BELOW the student's current level so they can see — and
+  // fill — gaps they skipped over, then smooth-scrolls to the levels
+  // list so they land straight on the newly-expanded sections. The
+  // current level stays as-is (already open for most students). The
+  // persisted expansion state is updated so the choice survives a
+  // reload — a student in review mode generally wants it to stick.
+  function handleReviewPast() {
+    const currentIdx = LEVEL_ORDER[progress.currentLevel] ?? 0;
+    setExpandedLevels((prev) => {
+      const next = new Set(prev);
+      for (const lvl of PRACTICE_LEVELS) {
+        if ((LEVEL_ORDER[lvl] ?? 0) < currentIdx) next.add(lvl);
+      }
+      try { window.localStorage.setItem('ft-practice-expanded-levels', JSON.stringify([...next])); }
+      catch { /* ignore */ }
+      return next;
+    });
+    // Defer the scroll a tick so the expand reflows the layout first;
+    // otherwise the scroll target offset is stale and lands above the
+    // newly-opened sections.
+    requestAnimationFrame(() => {
+      document.getElementById('practice-levels')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   const nextUnit: PracticeUnit | null = useMemo(() => {
     // Rank candidate units by how close they are to the student's CEFR
     // level — the current level comes first, then the level above, then
@@ -316,13 +342,29 @@ function DashboardView({ progress }: { progress: PracticeProgress }) {
                 </p>
               </div>
             </div>
-            <Link
-              href={`/dashboard/student/practice/lesson/${nextUnit.id}`}
-              className="btn-game w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-fun font-bold text-xs uppercase tracking-wider whitespace-nowrap shadow-md flex-shrink-0 md:self-center"
-            >
-              <Play className="w-3.5 h-3.5 fill-current" strokeWidth={2.5} />
-              Start now 🚀
-            </Link>
+            <div className="flex flex-col items-stretch md:items-end gap-1.5 w-full md:w-auto flex-shrink-0 md:self-center">
+              <Link
+                href={`/dashboard/student/practice/lesson/${nextUnit.id}`}
+                className="btn-game w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-fun font-bold text-xs uppercase tracking-wider whitespace-nowrap shadow-md"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" strokeWidth={2.5} />
+                Start now 🚀
+              </Link>
+              {/* Secondary CTA — subtler link so the daily habit stays
+                  the obvious action, but the gap-filling path is one
+                  tap away. Only renders when there IS a lower level to
+                  review; a student placed at A0 has nothing to go back
+                  to. */}
+              {(LEVEL_ORDER[progress.currentLevel] ?? 0) > 0 && (
+                <button
+                  type="button"
+                  onClick={handleReviewPast}
+                  className="text-[11px] font-bold text-[#845ec2] hover:text-[#5A3D7A] inline-flex items-center justify-center md:justify-end gap-1 px-2 py-1 transition-colors"
+                >
+                  Review past lessons <ArrowRight className="w-3 h-3" strokeWidth={2.5} />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
@@ -359,7 +401,7 @@ function DashboardView({ progress }: { progress: PracticeProgress }) {
       </div>
 
       {/* ── Units by level ──────────────────────────────── */}
-      <div className="space-y-5">
+      <div id="practice-levels" className="space-y-5 scroll-mt-4">
         {levels.map(level => {
           const unitsAtLevel = grouped[level] ?? [];
           if (unitsAtLevel.length === 0) return null;
