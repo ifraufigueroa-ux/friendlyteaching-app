@@ -50,14 +50,15 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
 
   audio: {
     durationSec: 119,
+    speed: 0.78,
     speakers: [
       {
         id: 'lena', displayName: 'Dr. Lena', accent: 'US', gender: 'f',
-        suggestedVoice: { voiceId: 'FGY2WhTYpPnrIDTdsKH5', name: 'Laura', note: 'ElevenLabs · sunny US female, mid-30s — researcher-friendly energy, explains numbers clearly without being formal.' },
+        suggestedVoice: { voiceId: 'jSezV46tOzGqoFXOm689', name: 'Shannon - American Professor', note: 'ElevenLabs professional clone · American female, middle-aged professor cadence — natural, intelligent, explains data like a real researcher. Replaces Laura (premade) which sounded too "social media".' },
       },
       {
         id: 'omar', displayName: 'Dr. Omar', accent: 'UK', gender: 'm',
-        suggestedVoice: { voiceId: 'JBFqnCBsd6RMkjVDRZzb', name: 'George', note: 'ElevenLabs · warm UK male — collaborator cadence, asks tight follow-up questions.' },
+        suggestedVoice: { voiceId: 'Z4PTrXjozXIfS7qbVx4X', name: 'Barny - Neutral, Measured, Professional', note: 'ElevenLabs professional clone · British male, middle-aged — neutral, measured delivery that matches Omar\'s tight follow-up questions. Replaces George (premade storyteller) which sounded declamatory.' },
       },
     ],
     script: [
