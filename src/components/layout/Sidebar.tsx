@@ -100,7 +100,7 @@ const TEACHER_NAV: NavItem[] = [
   { type: 'link', href: '/dashboard/teacher',                 icon: Home,          label: 'Dashboard',          iconBg: 'bg-violet-100',  iconColor: 'text-violet-600', iconImg: '/sidebar-icons/panel-principal.png' },
 
   { type: 'group', label: 'Students' },
-  { type: 'link', href: '/dashboard/teacher/students',        icon: Users,         label: 'Students',           iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/estudiantes.png' },
+  { type: 'link', href: '/dashboard/teacher/students',        icon: Users,         label: 'Roster',             iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/estudiantes.png' },
   { type: 'link', href: '/dashboard/teacher/history',         icon: ClipboardList, label: 'Class History',      iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/historial-clases.png' },
   { type: 'link', href: '/dashboard/teacher/monitoring',      icon: Activity,      label: 'Monitoring',         iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
   { type: 'link', href: '/dashboard/teacher/progress',        icon: BarChart3,     label: 'Progress',           iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/placement-test.png' },
