@@ -44,6 +44,7 @@ import {
   MessageSquare,
   Smile,
   Shuffle,
+  ChevronDown,
   type LucideIcon,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
@@ -389,6 +390,36 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   }
   const isCollapsed = canCollapse && collapsed;
 
+  // Per-group collapse — each section header (Students, Library, …)
+  // can be folded so the long teacher nav doesn't demand scrolling.
+  // State lives per role in localStorage so a teacher's folded
+  // sections survive navigation and a reload; the "whole sidebar
+  // collapsed" mode (student w-16) already hides the labels so this
+  // state is ignored there. Corporate has no groups, so this is a
+  // no-op for them.
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
+  const groupsStorageKey = role ? `ft.sidebar.groups.${role}` : null;
+  useEffect(() => {
+    if (!groupsStorageKey) return;
+    try {
+      const raw = localStorage.getItem(groupsStorageKey);
+      if (!raw) return;
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) setCollapsedGroups(new Set(arr.filter((x): x is string => typeof x === 'string')));
+    } catch { /* ignore malformed state */ }
+  }, [groupsStorageKey]);
+  function toggleGroup(label: string) {
+    setCollapsedGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(label)) next.delete(label); else next.add(label);
+      if (groupsStorageKey) {
+        try { localStorage.setItem(groupsStorageKey, JSON.stringify([...next])); }
+        catch { /* ignore */ }
+      }
+      return next;
+    });
+  }
+
   async function handleLogout() {
     await logOut();
     window.location.href = '/';
@@ -475,116 +506,145 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           Carolina/Skechers mockups — bigger mascot tiles, generous spacing,
           softer rounded cards. Teacher/student keep the compact look. */}
       <nav className={`flex-1 ${isCollapsed ? 'px-2' : 'px-3'} pb-4 overflow-y-auto ${role === 'corporate' ? 'space-y-1.5 pt-2' : 'space-y-0.5'}`}>
-        {nav.map((item, i) => {
-          if (item.type === 'group') {
-            // Collapsed mode replaces chapter labels with a thin
-            // divider so sections still read as separate, without
-            // showing text that no longer fits.
-            if (isCollapsed) {
-              return <div key={`group-${i}`} className="my-2 mx-auto h-px w-6 bg-[#E5D9F2]" />;
+        {(() => {
+          // Walk nav as a list, tracking which group each link belongs
+          // to so we can skip children of a collapsed group. A plain
+          // `.map` would need either a pre-processed [{group, items}]
+          // or a backwards lookup per link; the explicit for-loop is
+          // simpler and runs once per render.
+          const out: React.ReactNode[] = [];
+          let currentGroup = '';
+          for (let i = 0; i < nav.length; i++) {
+            const item = nav[i];
+
+            if (item.type === 'group') {
+              currentGroup = item.label;
+
+              // Whole-sidebar collapsed (student w-16) replaces
+              // chapter labels with a thin divider — no space for text
+              // and no space for a toggle either.
+              if (isCollapsed) {
+                out.push(<div key={`group-${i}`} className="my-2 mx-auto h-px w-6 bg-[#E5D9F2]" />);
+                continue;
+              }
+
+              const folded = collapsedGroups.has(item.label);
+              out.push(
+                /* Group labels — Fraunces italic chapter dividers that
+                   double as toggles. Chevron on the right tells the
+                   state. Corporate has no groups so this branch never
+                   runs for them. */
+                <button
+                  key={`group-${i}`}
+                  type="button"
+                  onClick={() => toggleGroup(item.label)}
+                  aria-expanded={!folded}
+                  className="w-full flex items-center justify-between pt-4 pb-1.5 px-3 text-left select-none group"
+                >
+                  <span
+                    className="font-serif italic text-[13px] font-medium text-[#9B7CB8] leading-none group-hover:text-[#5A3D7A] transition-colors"
+                    style={{ fontVariationSettings: '"SOFT" 70' }}
+                  >
+                    {item.label}
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[#9B7CB8] group-hover:text-[#5A3D7A] transition-transform ${folded ? '-rotate-90' : ''}`}
+                    strokeWidth={2.5}
+                  />
+                </button>,
+              );
+              continue;
             }
-            return (
-              /* Group labels styled as Fraunces italic chapter dividers —
-                 reads as an editorial section break rather than a CRM
-                 nav header. */
-              <p
-                key={`group-${i}`}
-                className="font-serif italic pt-4 pb-1.5 px-3 text-[13px] font-medium text-[#9B7CB8] select-none leading-none"
-                style={{ fontVariationSettings: '"SOFT" 70' }}
+
+            // item is a link. Skip it when its containing group is
+            // folded and we're not in whole-sidebar-collapsed mode
+            // (whole-sidebar collapse already hides labels, so the
+            // per-group state doesn't apply there).
+            if (!isCollapsed && currentGroup && collapsedGroups.has(currentGroup)) continue;
+
+            const { href, icon: Icon, label, iconBg, iconColor, iconImg, external } = item;
+            const isActive = !external && (
+              pathname === href || (
+                href !== '/dashboard/teacher' && href !== '/dashboard/student' && pathname.startsWith(href)
+              )
+            );
+            const badge = navBadges.get(href) ?? 0;
+            const corporate = role === 'corporate';
+            // External shortcuts open in a new tab and don't use Next
+            // routing; internal links still go through next/link.
+            const LinkEl: React.ElementType = external ? 'a' : Link;
+            const linkExtraProps = external
+              ? { target: '_blank' as const, rel: 'noopener noreferrer' }
+              : {};
+
+            out.push(
+              <LinkEl
+                key={`${label}-${href}`}
+                href={href}
+                onClick={onNavigate}
+                title={isCollapsed ? label : undefined}
+                {...linkExtraProps}
+                className={`group relative flex items-center transition-all duration-150 ${
+                  corporate
+                    ? `gap-4 px-3 py-2.5 rounded-2xl text-[15px] font-semibold ${
+                        isActive
+                          ? 'bg-white text-[#3D1F6B] shadow-[0_6px_18px_-6px_rgba(90,61,122,0.25)] ring-1 ring-[#E8D5F0]'
+                          : 'text-[#5A3D7A]/80 hover:bg-white/55 hover:text-[#3D1F6B]'
+                      }`
+                    /* Nav labels use font-fun (Fredoka) so each row reads as
+                       a game-menu quest rather than a generic CRM link. */
+                    : `${isCollapsed ? 'justify-center px-0 py-2' : 'gap-3 px-3 py-2.5'} rounded-xl font-fun text-[14px] tracking-tight ${
+                        isActive
+                          ? 'bg-[#F0E5FF] text-[#3D1F6B] font-bold'
+                          : 'text-[#6b5f7a] font-semibold hover:bg-[#f8f4fe] hover:text-[#5A3D7A]'
+                      }`
+                }`}
               >
-                {item.label}
-              </p>
+                {/* Active left accent bar — teacher/student only; the
+                    corporate active state is a floating white card
+                    instead. Hidden in whole-sidebar-collapsed mode so
+                    the thin aside doesn't lose icon centering. */}
+                {isActive && !corporate && !isCollapsed && (
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#5A3D7A]" />
+                )}
+
+                {/* Icon container — usa imagen si iconImg está seteado,
+                    sino renderiza el icono lucide. */}
+                {iconImg ? (
+                  <span className={`${corporate ? 'w-14 h-14 rounded-2xl' : 'w-8 h-8 rounded-lg'} overflow-hidden flex-shrink-0 transition-all duration-150 ${
+                    isActive
+                      ? corporate ? 'shadow-sm' : 'ring-2 ring-[#5A3D7A] scale-105 shadow-sm'
+                      : corporate ? 'group-hover:scale-105' : 'group-hover:scale-105 group-hover:ring-1 group-hover:ring-[#C8A8DC]'
+                  }`}>
+                    <Image src={iconImg} alt="" width={corporate ? 56 : 32} height={corporate ? 56 : 32} className="w-full h-full object-cover scale-[1.35]" />
+                  </span>
+                ) : (
+                  <span className={`${corporate ? 'w-14 h-14 rounded-2xl' : 'w-7 h-7 rounded-lg'} flex items-center justify-center flex-shrink-0 transition-transform duration-150 ${
+                    isActive ? 'bg-[#5A3D7A] text-white shadow-sm scale-105' : `${iconBg} ${iconColor} group-hover:scale-105`
+                  }`}>
+                    <Icon className={corporate ? 'w-5 h-5' : 'w-4 h-4'} strokeWidth={2.25} />
+                  </span>
+                )}
+
+                {!isCollapsed && <span className="flex-1 truncate">{label}</span>}
+
+                {badge > 0 && (
+                  isCollapsed ? (
+                    <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white shadow-[0_0_0_1px_rgba(239,68,68,0.3)] animate-pulse" />
+                  ) : (
+                    <span className="flex-shrink-0 min-w-[20px] h-[20px] px-1.5 bg-red-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-[0_2px_6px_rgba(239,68,68,0.45)] ring-2 ring-white animate-pulse">
+                      {badge > 99 ? '99+' : badge}
+                    </span>
+                  )
+                )}
+                {external && !isCollapsed && (
+                  <ExternalLink className="flex-shrink-0 w-3 h-3 text-gray-300 group-hover:text-[#5A3D7A]" strokeWidth={2.5} />
+                )}
+              </LinkEl>,
             );
           }
-
-          const { href, icon: Icon, label, iconBg, iconColor, iconImg, external } = item;
-          const isActive = !external && (
-            pathname === href || (
-              href !== '/dashboard/teacher' && href !== '/dashboard/student' && pathname.startsWith(href)
-            )
-          );
-          const badge = navBadges.get(href) ?? 0;
-          const corporate = role === 'corporate';
-          // External shortcuts open in a new tab and don't use Next
-          // routing; internal links still go through next/link.
-          const LinkEl: React.ElementType = external ? 'a' : Link;
-          const linkExtraProps = external
-            ? { target: '_blank' as const, rel: 'noopener noreferrer' }
-            : {};
-
-          return (
-            <LinkEl
-              key={`${label}-${href}`}
-              href={href}
-              onClick={onNavigate}
-              title={isCollapsed ? label : undefined}
-              {...linkExtraProps}
-              className={`group relative flex items-center transition-all duration-150 ${
-                corporate
-                  ? `gap-4 px-3 py-2.5 rounded-2xl text-[15px] font-semibold ${
-                      isActive
-                        ? 'bg-white text-[#3D1F6B] shadow-[0_6px_18px_-6px_rgba(90,61,122,0.25)] ring-1 ring-[#E8D5F0]'
-                        : 'text-[#5A3D7A]/80 hover:bg-white/55 hover:text-[#3D1F6B]'
-                    }`
-                  /* Nav labels use font-fun (Fredoka) so each row reads as
-                     a game-menu quest rather than a generic CRM link. */
-                  : `${isCollapsed ? 'justify-center px-0 py-2' : 'gap-3 px-3 py-2.5'} rounded-xl font-fun text-[14px] tracking-tight ${
-                      isActive
-                        ? 'bg-[#F0E5FF] text-[#3D1F6B] font-bold'
-                        : 'text-[#6b5f7a] font-semibold hover:bg-[#f8f4fe] hover:text-[#5A3D7A]'
-                    }`
-              }`}
-            >
-              {/* Active left accent bar — teacher/student only; the
-                  corporate active state is a floating white card instead.
-                  Hidden in collapsed mode so the thin aside doesn't lose
-                  centering on the icon. */}
-              {isActive && !corporate && !isCollapsed && (
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#5A3D7A]" />
-              )}
-
-              {/* Icon container — usa imagen si iconImg está seteado, sino
-                  renderiza el icono lucide. Los mascots PNG traen bordes
-                  blancos y a veces texto embebido en la ilustración, así
-                  que los mostramos ampliados con object-cover + scale
-                  dentro de overflow-hidden — eso recorta los bordes y la
-                  mayoría del texto queda fuera del viewport del icono. */}
-              {iconImg ? (
-                <span className={`${corporate ? 'w-14 h-14 rounded-2xl' : 'w-8 h-8 rounded-lg'} overflow-hidden flex-shrink-0 transition-all duration-150 ${
-                  isActive
-                    ? corporate ? 'shadow-sm' : 'ring-2 ring-[#5A3D7A] scale-105 shadow-sm'
-                    : corporate ? 'group-hover:scale-105' : 'group-hover:scale-105 group-hover:ring-1 group-hover:ring-[#C8A8DC]'
-                }`}>
-                  <Image src={iconImg} alt="" width={corporate ? 56 : 32} height={corporate ? 56 : 32} className="w-full h-full object-cover scale-[1.35]" />
-                </span>
-              ) : (
-                <span className={`${corporate ? 'w-14 h-14 rounded-2xl' : 'w-7 h-7 rounded-lg'} flex items-center justify-center flex-shrink-0 transition-transform duration-150 ${
-                  isActive ? 'bg-[#5A3D7A] text-white shadow-sm scale-105' : `${iconBg} ${iconColor} group-hover:scale-105`
-                }`}>
-                  <Icon className={corporate ? 'w-5 h-5' : 'w-4 h-4'} strokeWidth={2.25} />
-                </span>
-              )}
-
-              {!isCollapsed && <span className="flex-1 truncate">{label}</span>}
-
-              {badge > 0 && (
-                /* Collapsed mode: a single red dot floats on the icon's
-                   top-right — the count would not fit. Expanded: the
-                   usual numeric pill. */
-                isCollapsed ? (
-                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white shadow-[0_0_0_1px_rgba(239,68,68,0.3)] animate-pulse" />
-                ) : (
-                  <span className="flex-shrink-0 min-w-[20px] h-[20px] px-1.5 bg-red-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-[0_2px_6px_rgba(239,68,68,0.45)] ring-2 ring-white animate-pulse">
-                    {badge > 99 ? '99+' : badge}
-                  </span>
-                )
-              )}
-              {external && !isCollapsed && (
-                <ExternalLink className="flex-shrink-0 w-3 h-3 text-gray-300 group-hover:text-[#5A3D7A]" strokeWidth={2.5} />
-              )}
-            </LinkEl>
-          );
-        })}
+          return out;
+        })()}
       </nav>
 
       {/* ── Bottom: profile + logout ─────────────────────────── */}
