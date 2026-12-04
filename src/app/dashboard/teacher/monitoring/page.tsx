@@ -30,7 +30,6 @@ import {
   sessionsInWindow, accuracyByPracticeLevel, placementTopicSkills,
 } from '@/hooks/useStudentMonitoring';
 import { DPP_QUESTIONS } from '@/lib/data/practice/placement-questions';
-import { maybeShuffleQuestion } from '@/lib/placement/shuffleOptions';
 import type { DPPQuestion } from '@/types/daily-practice-placement';
 import type { FTUser } from '@/types/firebase';
 import type { PracticeLevel } from '@/types/practice';
@@ -340,7 +339,7 @@ function DetailDrawer({ student, onClose }: { student: FTUser; onClose: () => vo
 
           {/* Full answer-by-answer review */}
           {placement && (placement.answers?.length ?? 0) > 0 && (
-            <PlacementAnswerReview placement={placement} studentId={student.uid} />
+            <PlacementAnswerReview placement={placement} />
           )}
 
           {/* Lifetime accuracy by level */}
@@ -412,9 +411,6 @@ function DetailDrawer({ student, onClose }: { student: FTUser; onClose: () => vo
 
 interface PlacementAnswerReviewProps {
   placement: {
-    uid?:             string;
-    clientStartedAt?: number;
-    startedAt?:       unknown;  // Timestamp | FieldValue | null — we only read toMillis
     answers?: {
       questionId:  string;
       level:       string;
@@ -424,10 +420,9 @@ interface PlacementAnswerReviewProps {
       pickedText?: string;
     }[];
   };
-  studentId: string;
 }
 
-function PlacementAnswerReview({ placement, studentId }: PlacementAnswerReviewProps) {
+function PlacementAnswerReview({ placement }: PlacementAnswerReviewProps) {
   const [open, setOpen] = useState(false);
   const [wrongOnly, setWrongOnly] = useState(false);
   const [levelFilter, setLevelFilter] = useState<string>('all');
@@ -442,25 +437,6 @@ function PlacementAnswerReview({ placement, studentId }: PlacementAnswerReviewPr
     for (const q of DPP_QUESTIONS) m.set(q.id, q);
     return m;
   }, []);
-
-  // Reconstruct the session seed so we can re-apply the per-question
-  // option shuffle for display. Without this, showing `q.options[pickedIndex]`
-  // from the RAW pool gives the wrong text whenever the shuffle isn't
-  // the identity (~96% of cases). Matches the picker's seed derivation
-  // in src/app/dashboard/student/practice/placement/page.tsx.
-  const sessionSeed = useMemo(() => {
-    const cs = placement.clientStartedAt;
-    let startedAtMs = 0;
-    if (typeof cs === 'number' && cs > 0) {
-      startedAtMs = cs;
-    } else {
-      const s = placement.startedAt;
-      if (s && typeof s === 'object' && 'toMillis' in s && typeof (s as { toMillis: () => number }).toMillis === 'function') {
-        startedAtMs = (s as { toMillis: () => number }).toMillis();
-      }
-    }
-    return `${placement.uid ?? studentId}:${startedAtMs}`;
-  }, [placement.clientStartedAt, placement.startedAt, placement.uid, studentId]);
 
   const filtered = useMemo(() => {
     return answers.filter((a) => {
@@ -532,21 +508,20 @@ function PlacementAnswerReview({ placement, studentId }: PlacementAnswerReviewPr
                 const q = pool.get(a.questionId);
                 // Correct label is safe to read off the raw pool — the
                 // index points to the right option TEXT regardless of
-                // how the shuffle moved things around. For the student's
-                // pick, prefer the stored `pickedText` snapshot (new);
-                // for legacy answers written before 2026-12-01 fall back
-                // to reconstructing the shuffle and indexing into the
-                // displayed order.
+                // how the shuffle moved things around. For the pick,
+                // show the stored `pickedText` snapshot. Legacy answers
+                // (before 2026-12-01) lack it; reconstructing from the
+                // shuffle was unreliable because the session seed can
+                // drift from the runner's (startedAt was a server
+                // timestamp, often null at first write) and produced
+                // "ghost-correct" labels that matched the right option
+                // text even on wrong answers. Audit 2026-12-04 found 68
+                // such ghosts across 865 OLD answers. Safer to show a
+                // neutral placeholder than a false-confident label.
                 const correctLabel = q?.options[q.correct] ?? '—';
-                let pickedLabel: string;
-                if (a.pickedText && a.pickedText.length > 0) {
-                  pickedLabel = a.pickedText;
-                } else if (q) {
-                  const shuffled = maybeShuffleQuestion(q, sessionSeed);
-                  pickedLabel = shuffled.options[a.pickedIndex] ?? `Option ${a.pickedIndex + 1}`;
-                } else {
-                  pickedLabel = `Option ${a.pickedIndex + 1}`;
-                }
+                const pickedLabel = a.pickedText && a.pickedText.length > 0
+                  ? a.pickedText
+                  : `Option ${a.pickedIndex + 1}`;
                 return (
                   <div key={`${a.questionId}-${i}`} className={`rounded-xl border p-3 text-xs ${a.correct ? 'border-emerald-100 bg-emerald-50/40' : 'border-rose-100 bg-rose-50/40'}`}>
                     <div className="flex items-center gap-2 mb-1.5">
