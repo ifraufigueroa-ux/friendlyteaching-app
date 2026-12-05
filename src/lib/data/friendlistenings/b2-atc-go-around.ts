@@ -46,7 +46,7 @@ export const lessonB2AtcGoAround: FLLesson = {
     speakers: [
       {
         id: 'alice', displayName: 'Alice', accent: 'UK', gender: 'f',
-        suggestedVoice: { voiceId: 'LI283TzJcIwSKqsXiH7u', name: 'Poppy - Calm & Kind', note: 'ElevenLabs professional clone · British female, middle-aged, calm and warm — reads as a senior approach controller debriefing a colleague. Replaces premade Alice which sounded too synthetic for a 20-year veteran.' },
+        suggestedVoice: { voiceId: 'ThT5KcBeYPX3keUQqHPh', name: 'Dorothy', note: 'ElevenLabs · British female, deliberate and mature — measured, authoritative, clear through technical terms. Reads as a senior approach controller running the debrief. Replaces Poppy which read as too passive/relaxed for a 20-year veteran.' },
       },
       {
         id: 'charlie', displayName: 'Charlie', accent: 'UK', gender: 'm',
