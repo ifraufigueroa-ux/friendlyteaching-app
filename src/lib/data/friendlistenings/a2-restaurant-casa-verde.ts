@@ -50,11 +50,11 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
     speakers: [
       {
         id: 'olivia', displayName: 'Olivia', accent: 'US', gender: 'f',
-        suggestedVoice: { voiceId: 'SAz9YHcvj6GT2YYXdXww', name: 'River', note: 'ElevenLabs · warm US female, late-20s — relaxed social-dinner energy; fresh voice not yet used elsewhere in the FL catalog' },
+        suggestedVoice: { voiceId: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', note: 'ElevenLabs · bright US female, mid-20s — animated storyteller, natural catch-up energy. Replaces River which read too flat/synthetic for a friend chatting over dinner.' },
       },
       {
         id: 'theo', displayName: 'Theo', accent: 'US', gender: 'm',
-        suggestedVoice: { voiceId: 'yoZ06aMxZJJ28mfd3POQ', name: 'Sam', note: 'ElevenLabs · casual US male, mid-20s — easy, friendly cadence; also fresh in the catalog' },
+        suggestedVoice: { voiceId: 'TxGEqnHWrfWFTfGW9XjX', name: 'Josh', note: 'ElevenLabs · young US male, mid-20s — bright, casual, catch-up energy; same pairing as b1-bakery-catch-up per teacher preference. Replaces Sam which read as emotionless.' },
       },
     ],
     script: [
