@@ -46,11 +46,11 @@ export const lessonB2AtcGoAround: FLLesson = {
     speakers: [
       {
         id: 'alice', displayName: 'Alice', accent: 'UK', gender: 'f',
-        suggestedVoice: { voiceId: 'Xb7hH8MSUJpSbSDYk0k2', name: 'Alice', note: 'ElevenLabs · UK female, calm and measured — reads as a senior approach controller reviewing the shift' },
+        suggestedVoice: { voiceId: 'LI283TzJcIwSKqsXiH7u', name: 'Poppy - Calm & Kind', note: 'ElevenLabs professional clone · British female, middle-aged, calm and warm — reads as a senior approach controller debriefing a colleague. Replaces premade Alice which sounded too synthetic for a 20-year veteran.' },
       },
       {
         id: 'charlie', displayName: 'Charlie', accent: 'UK', gender: 'm',
-        suggestedVoice: { voiceId: 'IKne3meq5aSn9XLyUdCD', name: 'Charlie', note: 'ElevenLabs · UK male, late 20s — tower controller a few years in, slightly rattled but professional' },
+        suggestedVoice: { voiceId: 'TX3LPaxmHKxFdv7VOQHJ', name: 'Daniel', note: 'ElevenLabs · deep British male, staff-engineer tone — composed under pressure, lightly apologetic; reads as a tower controller three years in, walking through a call he had to make.' },
       },
     ],
     script: [
@@ -102,6 +102,7 @@ export const lessonB2AtcGoAround: FLLesson = {
         { id: 'v6', word: 'spacing',                 pos: 'noun',        translation: 'La separación entre aviones (en millas / segundos). "Textbook spacing" = la separación perfecta del manual.',                  example: 'On paper the spacing was textbook.',                                  definition: 'the distance kept between two aircraft; by extension: any orderly gap' },
         { id: 'v7', word: 'the deck',                pos: 'noun',        translation: 'Jerga de controlador para "la pista" (en inglés también "the runway"). Se usa coloquialmente entre pilotos y controladores.',  example: 'The Dash shouldn\'t have been that slow off the deck.',               definition: 'informal name for the runway (pilot/controller slang)' },
         { id: 'v8', word: 'better safe than sorry',  pos: 'idiom',       translation: 'Más vale prevenir que lamentar — expresión fija, idéntica en español como idea.',                                              example: 'Yeah. Better safe than sorry.',                                       definition: 'it\'s wiser to be cautious even if it turns out to have been unnecessary' },
+        { id: 'v9', word: 'approach controller',     pos: 'noun',        translation: 'Controlador de aproximación: gestiona los aviones en la fase de aproximación al aeropuerto y los entrega a torre antes del aterrizaje.',                                                          example: 'Alice, the approach controller, had set up five-mile spacing on final before handing the aircraft off to tower.',  definition: 'the air traffic controller who manages arriving aircraft on approach and hands them off to the tower before landing' },
       ],
       quiz: [
         {
