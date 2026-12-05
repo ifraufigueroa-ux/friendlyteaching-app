@@ -43,7 +43,7 @@ export const lessonB1FirstWeekNewJob: FLLesson = {
     speakers: [
       {
         id: 'oscar', displayName: 'Oscar', accent: 'US', gender: 'm',
-        suggestedVoice: { voiceId: 'pNInz6obpgDQGcFmaJgB', name: 'Adam', note: 'ElevenLabs · deep US male, mid-30s — mature, casual catch-up tone' },
+        suggestedVoice: { voiceId: 'TxGEqnHWrfWFTfGW9XjX', name: 'Josh', note: 'ElevenLabs · young US male, mid-20s — bright, casual, catch-up energy; same voice as Leo in b1-bakery-catch-up per teacher preference. Replaces Adam which read too mature/flat for an excited first-week-on-the-job catch-up.' },
       },
       {
         id: 'leila', displayName: 'Leila', accent: 'US', gender: 'f',
