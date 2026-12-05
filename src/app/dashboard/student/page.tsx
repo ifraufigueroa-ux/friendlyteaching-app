@@ -30,6 +30,8 @@ import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
 import BadgeUnlockToast from '@/components/gamification/BadgeUnlockToast';
 import DashboardWalkthrough, { DEFAULT_DASHBOARD_STEPS } from '@/components/students/DashboardWalkthrough';
+import { doc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import { db } from '@/lib/firebase/config';
 import type { Booking } from '@/types/firebase';
 
 const DAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -104,34 +106,47 @@ export default function StudentDashboardPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (uid) recordDailyLogin(); }, [uid]);
 
-  // Dashboard walkthrough. Autoshows once per account on the first
-  // entry — keyed by uid in localStorage so switching accounts on the
-  // same device still triggers it for a brand-new student. A small (?)
-  // button next to the XP pill lets anyone replay the tour.
+  // Dashboard walkthrough. Autoshows ONCE per account on the first
+  // entry — keyed by (a) uid in localStorage for a fast device-local
+  // check and (b) a timestamp on the user profile so the "seen" state
+  // syncs across devices and survives a cleared localStorage. We now
+  // mark the tour as seen the moment it autoshows (not just on close),
+  // so navigating away mid-tour still counts as "seen" — fixes the
+  // reports of the tour reappearing. A small (?) button next to the
+  // XP pill lets anyone replay the tour on demand.
   const [walkthroughOpen, setWalkthroughOpen] = useState(false);
+  const walkthroughSeen = !!profile?.walkthroughDashboardSeenAt;
   useEffect(() => {
     if (!uid) return;
     const key = `ft.walkthrough.dashboard.${uid}`;
     try {
       if (localStorage.getItem(key)) return;
     } catch {
-      // Private-mode / storage-blocked browsers just get the tour
-      // every time they land — not a problem, the (?) button can
-      // skip it.
+      // Private-mode / storage-blocked browsers: Firestore flag still
+      // gates subsequent autoshows across sessions.
+    }
+    if (walkthroughSeen) {
+      // Cross-device catch — profile already remembers.
+      try { localStorage.setItem(key, new Date().toISOString()); } catch { /* ignore */ }
+      return;
     }
     // Small delay so the dashboard has painted its target anchors
     // before the tour tries to measure them. ~250 ms is enough for
     // hydration + first paint without feeling like the tour is late.
-    const t = window.setTimeout(() => setWalkthroughOpen(true), 250);
+    const t = window.setTimeout(() => {
+      setWalkthroughOpen(true);
+      // Persist "seen" eagerly: localStorage immediately, Firestore in
+      // the background. Either one blocks a future autoshow.
+      try { localStorage.setItem(key, new Date().toISOString()); } catch { /* ignore */ }
+      updateDoc(doc(db, 'users', uid), {
+        walkthroughDashboardSeenAt: serverTimestamp(),
+      }).catch(() => { /* non-fatal; localStorage still gates */ });
+    }, 250);
     return () => window.clearTimeout(t);
-  }, [uid]);
+  }, [uid, walkthroughSeen]);
 
   function closeWalkthrough() {
     setWalkthroughOpen(false);
-    if (uid) {
-      try { localStorage.setItem(`ft.walkthrough.dashboard.${uid}`, new Date().toISOString()); }
-      catch { /* ignore */ }
-    }
   }
 
   const isPending = profile?.status === 'pending';

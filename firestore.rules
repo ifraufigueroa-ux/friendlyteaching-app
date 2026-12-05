@@ -84,7 +84,7 @@ service cloud.firestore {
       allow update: if isTeacher()
                       || (isOwner(userId)
                           && request.resource.data.diff(resource.data).affectedKeys()
-                               .hasOnly(['fullName', 'phone', 'bio', 'preferences', 'teacherData', 'updatedAt']));
+                               .hasOnly(['fullName', 'phone', 'bio', 'preferences', 'teacherData', 'updatedAt', 'walkthroughDashboardSeenAt']));
       allow delete: if false;
     }
 

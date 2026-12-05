@@ -69,6 +69,11 @@ export interface FTUser {
   };
   createdAt: Timestamp;
   updatedAt?: Timestamp;
+  // Timestamp of the first time this account saw the student dashboard
+  // guided tour. Set eagerly the moment the walkthrough autoshows, so
+  // the tour never fires again on any device unless the user clicks
+  // the (?) replay button. Missing = never shown.
+  walkthroughDashboardSeenAt?: Timestamp;
 }
 
 // ─── Booking (Clase agendada) ─────────────────────────────────
