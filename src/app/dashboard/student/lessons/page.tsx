@@ -15,7 +15,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '@/lib/firebase/config';
-import { BookMarked, BookOpen, Link2, Clapperboard, Music, Check, Clock, Inbox, Search, Headphones, PenLine, LayoutGrid, List as ListIcon, ArrowRight } from 'lucide-react';
+import { BookMarked, BookOpen, Link2, Clapperboard, Music, Check, Clock, Inbox, Search, Headphones, PenLine, LayoutGrid, List as ListIcon, ArrowRight, ChevronDown } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useStudentAssignments } from '@/hooks/useStudentAssignments';
 import { useStudentMovieLessons } from '@/hooks/useMovieLessons';
@@ -41,6 +41,22 @@ const LEVEL_COLORS: Record<string, string> = {
 };
 
 const LEVELS_ORDER = ['A0', 'A1', 'A2', 'B1', 'B1+', 'B2', 'B2+', 'C1'];
+
+// Matches the palette used in the dedicated /dashboard/student/listenings
+// library so the Friendlistenings folders look the same on both surfaces.
+const LEVEL_FOLDER_THEME: Record<string, { pill: string; accent: string; label: string }> = {
+  A0:    { pill: 'bg-gray-100 text-gray-600',       accent: '#9CA3AF', label: 'Pre-starter'       },
+  A1:    { pill: 'bg-blue-100 text-blue-700',       accent: '#60A5FA', label: 'Starter'           },
+  A2:    { pill: 'bg-sky-100 text-sky-700',         accent: '#38BDF8', label: 'Elementary'        },
+  B1:    { pill: 'bg-green-100 text-green-700',     accent: '#34D399', label: 'Intermediate'      },
+  'B1+': { pill: 'bg-emerald-100 text-emerald-700', accent: '#10B981', label: 'Intermediate+'     },
+  B2:    { pill: 'bg-amber-100 text-amber-700',     accent: '#F59E0B', label: 'Upper-intermediate'},
+  'B2+': { pill: 'bg-orange-100 text-orange-700',   accent: '#F97316', label: 'Advanced-lite'     },
+  C1:    { pill: 'bg-purple-100 text-purple-700',   accent: '#A78BFA', label: 'Advanced'          },
+  C2:    { pill: 'bg-fuchsia-100 text-fuchsia-700', accent: '#D946EF', label: 'Mastery'           },
+};
+
+const LISTENING_COLLAPSED_KEY = 'ft:lessons-listening-collapsed';
 
 // ─── Unified card model ─────────────────────────────────────────
 type CardKind = 'ft-lesson' | 'ft-movie' | 'ft-music' | 'ft-text' | 'ft-listening' | 'ft-writing' | 'external';
@@ -212,6 +228,24 @@ export default function StudentLessonsPage() {
   const [levelFilter, setLevelFilter] = useState<string>('');
   const [kindFilter, setKindFilter] = useState<'all' | 'ft' | 'external'>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+
+  // Per-level collapse state for the Friendlistenings folders. Persisted
+  // in localStorage so the student's last-open shape survives a reload.
+  const [collapsedListeningLevels, setCollapsedListeningLevels] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(LISTENING_COLLAPSED_KEY);
+      if (raw) setCollapsedListeningLevels(new Set(JSON.parse(raw) as string[]));
+    } catch { /* ignore quota / private mode */ }
+  }, []);
+  function toggleListeningLevel(lvl: string) {
+    setCollapsedListeningLevels((prev) => {
+      const next = new Set(prev);
+      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      try { localStorage.setItem(LISTENING_COLLAPSED_KEY, JSON.stringify([...next])); } catch {}
+      return next;
+    });
+  }
   // Hydrate preferred view from localStorage so switching modes sticks
   // across sessions on the same device.
   useEffect(() => {
@@ -367,6 +401,29 @@ export default function StudentLessonsPage() {
     return true;
   });
 
+  // Friendlistenings get their own section rendered as a grid of CEFR
+  // folders — the layout the student also sees on /dashboard/student/listenings.
+  // Everything else stays in the flat grid/list below so the rest of this
+  // page's design is unchanged.
+  const listeningCards = filtered.filter((c) => c.kind === 'ft-listening');
+  const otherCards     = filtered.filter((c) => c.kind !== 'ft-listening');
+
+  const listeningLevelOrder: string[] = [];
+  const listeningByLevel = new Map<string, UnifiedCard[]>();
+  for (const c of listeningCards) {
+    const key = String(c.level ?? '—');
+    if (!listeningByLevel.has(key)) {
+      listeningByLevel.set(key, []);
+      listeningLevelOrder.push(key);
+    }
+    listeningByLevel.get(key)!.push(c);
+  }
+  listeningLevelOrder.sort((a, b) => {
+    const ai = LEVELS_ORDER.indexOf(a); const bi = LEVELS_ORDER.indexOf(b);
+    return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+  });
+  const listeningsCompletedCount = listeningCards.filter((c) => c.isCompleted).length;
+
   const loading = aLoading || mLoading || mmLoading || tLoading || lLoading || wLoading;
 
   return (
@@ -478,58 +535,141 @@ export default function StudentLessonsPage() {
             Clear filters
           </button>
         </div>
-      ) : viewMode === 'list' ? (
-        <div className="flex flex-col gap-2 max-w-3xl">
-          {filtered.map(c => {
-            const pct = c.kind === 'ft-lesson'
-              ? (() => {
-                  const a = assignments.find(x => `assign-${x.id}` === c.key);
-                  if (!a?.refId) return null;
-                  return c.isStarted && !c.isCompleted ? slidePercent(a.refId, 999) : null;
-                })()
-              : null;
-            return (
-              <CardShell
-                key={c.key}
-                variant="list"
-                href={c.href}
-                externalUrl={c.externalUrl}
-                title={c.title}
-                level={c.level ? String(c.level) : undefined}
-                badgeIcon={c.badgeIcon}
-                badgeLabel={c.badgeLabel}
-                isStarted={c.isStarted}
-                isCompleted={c.isCompleted}
-                pct={pct}
-              />
-            );
-          })}
-        </div>
       ) : (
-        <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))' }}>
-          {filtered.map(c => {
-            const pct = c.kind === 'ft-lesson'
-              ? (() => {
-                  const a = assignments.find(x => `assign-${x.id}` === c.key);
-                  if (!a?.refId) return null;
-                  return c.isStarted && !c.isCompleted ? slidePercent(a.refId, 999) : null;
-                })()
-              : null;
-            return (
-              <CardShell
-                key={c.key}
-                href={c.href}
-                externalUrl={c.externalUrl}
-                title={c.title}
-                level={c.level ? String(c.level) : undefined}
-                badgeIcon={c.badgeIcon}
-                badgeLabel={c.badgeLabel}
-                isStarted={c.isStarted}
-                isCompleted={c.isCompleted}
-                pct={pct}
-              />
-            );
-          })}
+        <div className="space-y-6">
+          {/* ── Friendlistenings — grouped into CEFR folders (always a
+                mosaic, regardless of viewMode) ── */}
+          {listeningCards.length > 0 && (
+            <section>
+              <div className="flex items-center gap-2 mb-3">
+                <Headphones className="w-4 h-4 text-[#4A2060]" strokeWidth={2.5} />
+                <h2 className="font-serif text-base font-bold text-[#2E2A33]">Friendlistenings</h2>
+                <span className="text-[11px] text-[#7A7387]">
+                  {listeningCards.length} {listeningCards.length === 1 ? 'lesson' : 'lessons'}
+                  {listeningsCompletedCount > 0 && <> · {listeningsCompletedCount} completed</>}
+                </span>
+              </div>
+              <div className="space-y-4">
+                {listeningLevelOrder.map((level) => {
+                  const rows = listeningByLevel.get(level) ?? [];
+                  const theme = LEVEL_FOLDER_THEME[level] ?? { pill: 'bg-gray-100 text-gray-600', accent: '#9CA3AF', label: '' };
+                  const isOpen = !collapsedListeningLevels.has(level);
+                  const doneHere = rows.filter((r) => r.isCompleted).length;
+                  return (
+                    <section key={`listening-folder-${level}`}>
+                      <button
+                        type="button"
+                        onClick={() => toggleListeningLevel(level)}
+                        className="w-full flex items-center gap-3 text-left group mb-2"
+                        aria-expanded={isOpen}
+                      >
+                        <span className={`text-[10px] font-black uppercase tracking-[0.25em] px-2.5 py-1 rounded-full ${theme.pill}`}>
+                          {level}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-serif text-sm font-bold text-[#2E2A33] leading-tight">
+                            {theme.label || 'Lessons'}
+                          </p>
+                          <p className="text-[10px] text-[#7A7387] leading-tight">
+                            {rows.length} {rows.length === 1 ? 'lesson' : 'lessons'}
+                            {doneHere > 0 && <> · {doneHere} completed</>}
+                          </p>
+                        </div>
+                        <div
+                          className="h-0.5 flex-1 rounded-full"
+                          style={{ background: `linear-gradient(to right, ${theme.accent}66, transparent)` }}
+                          aria-hidden
+                        />
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#7A7387] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                          strokeWidth={2.5}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div
+                          className="grid gap-3"
+                          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))' }}
+                        >
+                          {rows.map((c) => (
+                            <CardShell
+                              key={c.key}
+                              href={c.href}
+                              externalUrl={c.externalUrl}
+                              title={c.title}
+                              level={c.level ? String(c.level) : undefined}
+                              badgeIcon={c.badgeIcon}
+                              badgeLabel={c.badgeLabel}
+                              isStarted={c.isStarted}
+                              isCompleted={c.isCompleted}
+                              pct={null}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* ── Everything else — honours the viewMode toggle ── */}
+          {otherCards.length > 0 && (
+            viewMode === 'list' ? (
+              <div className="flex flex-col gap-2 max-w-3xl">
+                {otherCards.map(c => {
+                  const pct = c.kind === 'ft-lesson'
+                    ? (() => {
+                        const a = assignments.find(x => `assign-${x.id}` === c.key);
+                        if (!a?.refId) return null;
+                        return c.isStarted && !c.isCompleted ? slidePercent(a.refId, 999) : null;
+                      })()
+                    : null;
+                  return (
+                    <CardShell
+                      key={c.key}
+                      variant="list"
+                      href={c.href}
+                      externalUrl={c.externalUrl}
+                      title={c.title}
+                      level={c.level ? String(c.level) : undefined}
+                      badgeIcon={c.badgeIcon}
+                      badgeLabel={c.badgeLabel}
+                      isStarted={c.isStarted}
+                      isCompleted={c.isCompleted}
+                      pct={pct}
+                    />
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))' }}>
+                {otherCards.map(c => {
+                  const pct = c.kind === 'ft-lesson'
+                    ? (() => {
+                        const a = assignments.find(x => `assign-${x.id}` === c.key);
+                        if (!a?.refId) return null;
+                        return c.isStarted && !c.isCompleted ? slidePercent(a.refId, 999) : null;
+                      })()
+                    : null;
+                  return (
+                    <CardShell
+                      key={c.key}
+                      href={c.href}
+                      externalUrl={c.externalUrl}
+                      title={c.title}
+                      level={c.level ? String(c.level) : undefined}
+                      badgeIcon={c.badgeIcon}
+                      badgeLabel={c.badgeLabel}
+                      isStarted={c.isStarted}
+                      isCompleted={c.isCompleted}
+                      pct={pct}
+                    />
+                  );
+                })}
+              </div>
+            )
+          )}
         </div>
       )}
     </div>
