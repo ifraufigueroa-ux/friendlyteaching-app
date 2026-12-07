@@ -6,7 +6,7 @@ import { adminDb } from '@/lib/firebase/admin';
 import { FieldValue } from 'firebase-admin/firestore';
 
 interface NotifyBody {
-  type: 'student_approved' | 'student_registered' | 'student_activated' | 'student_invited' | 'homework_reviewed' | 'class_reminder' | 'class_access_link' | 'evaluation_request';
+  type: 'student_approved' | 'student_registered' | 'student_activated' | 'student_invited' | 'homework_reviewed' | 'class_reminder' | 'class_access_link' | 'evaluation_request' | 'streak_reminder';
   to: string;
   // Optional envelope overrides — mostly used by class_access_link so the
   // cron can BCC a records inbox and route replies to the teacher's Gmail.
@@ -39,6 +39,9 @@ interface NotifyBody {
   plan?: string;
   // student_invited fields
   tempPassword?: string;
+  // streak_reminder fields
+  currentStreak?: number;      // the streak at risk of being lost
+  daysSincePractice?: number;  // 2 for the first reminder; could be 3 for a last-chance
 }
 
 function buildEmail(body: NotifyBody): { subject: string; html: string } {
@@ -210,6 +213,38 @@ function buildEmail(body: NotifyBody): { subject: string; html: string } {
               </p>
             </div>
             <p style="color:#999;font-size:12px;">FriendlyTeaching.cl · Recuerda conectarte a tiempo.</p>
+          </div>
+        `,
+      };
+    }
+
+    case 'streak_reminder': {
+      const firstName = (body.studentName ?? 'estudiante').split(/\s+/)[0];
+      const streak = body.currentStreak ?? 0;
+      const practiceUrl = `${appUrl}/dashboard/student/practice`;
+      return {
+        subject: `🔥 Tu racha de ${streak} día${streak === 1 ? '' : 's'} está en peligro`,
+        html: `
+          <div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;">
+            <h1 style="color:#5A3D7A;font-size:22px;margin-bottom:8px;">¡No pierdas tu racha, ${firstName}! 🔥</h1>
+            <p style="color:#555;font-size:15px;line-height:1.6;">
+              Llevas <strong>${streak} día${streak === 1 ? '' : 's'} seguido${streak === 1 ? '' : 's'}</strong>
+              practicando inglés en FriendlyTeaching, pero hace 2 días que no te vemos por aquí.
+            </p>
+            <p style="color:#555;font-size:15px;line-height:1.6;">
+              Una sesión corta de Daily Practice <strong>hoy</strong> mantiene tu racha viva.
+              Son solo unos minutos y vale la pena — el inglés se queda cuando lo tocas seguido.
+            </p>
+            <div style="margin:28px 0;text-align:center;">
+              <a href="${practiceUrl}"
+                style="display:inline-block;background:#C8A8DC;color:#fff;font-weight:700;font-size:15px;padding:14px 32px;border-radius:12px;text-decoration:none;">
+                Continuar mi racha →
+              </a>
+            </div>
+            <p style="color:#999;font-size:12px;text-align:center;">
+              FriendlyTeaching.cl · Si prefieres no recibir estos recordatorios,
+              desactiva las notificaciones por correo desde tu perfil.
+            </p>
           </div>
         `,
       };

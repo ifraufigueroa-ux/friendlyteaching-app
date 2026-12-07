@@ -195,6 +195,12 @@ export interface PracticeProgress {
   longestStreak:     number;
   /** YYYY-MM-DD of the last day the student completed any session. */
   lastPracticedAt:   string | null;
+  /** YYYY-MM-DD the streak-at-risk reminder email was last sent FOR. Written
+   *  by /api/cron/send-streak-reminders — set to the then-current
+   *  `lastPracticedAt` after a send, so the same inactivity gap never
+   *  triggers two emails even if the cron runs more than once. Cleared on
+   *  the next practice session. */
+  streakReminderSentFor?: string | null;
   /** Total XP earned specifically from Daily Practice (separate from
    *  gamification.totalXp so the teacher view can split them apart). */
   totalXp:           number;
