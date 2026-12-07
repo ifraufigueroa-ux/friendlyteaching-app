@@ -16,13 +16,13 @@
 // ("we've already eaten thirty K in detention"), mixed conditional
 // ("if we'd rolled this out last quarter, we wouldn't be chasing
 // reschedules now"), hedged business framing ("I'm not loving the
-// per-appointment fee"), phrasal verbs ("push back a slot",
+// per-appointment fee"), phrasal verbs ("roll something out",
 // "walk X back to Y"), and a clean "that's covered" that mirrors
 // the TMS lesson's reassurance move.
 //
 // 8-step arc, ~55-minute slot:
 //   1. Lead-in     · 4 min — appointments slip, detention piles up
-//   2. Vocab       · 8 min — 8 appointment / dock chunks + 3 checks
+//   2. Vocab       · 8 min — 8 dispatch / business chunks + 3 checks
 //   3. Prediction  · 3 min — how will Dev frame the integration?
 //   4. Gist        · 6 min — the single-dashboard proposal
 //   5. Detail      · 12 min — portals, alerts, TMS, cutover
@@ -99,11 +99,11 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
       intro: 'Eight chunks that anyone running dispatch or working the dock will hear in an appointment-scheduling conversation.',
       items: [
         { id: 'v1', word: 'to be maxed out',            pos: 'phrase',        translation: 'Estar al límite / a tope — sin margen (personas, sistemas, capacidad).',                                 example: 'My dispatchers are maxed out juggling six portals.',              definition: 'to be at full capacity, with no room left' },
-        { id: 'v2', word: 'a (delivery) appointment',   pos: 'noun',          translation: 'La cita reservada en un centro de distribución para dejar o retirar carga.',                             example: 'We book eight hundred appointments a week across six retailers.', definition: 'a booked time slot at a dock for a delivery or pickup' },
-        { id: 'v3', word: 'a reschedule (to reschedule)', pos: 'noun',        translation: 'La cita movida a otro horario; el verbo "to reschedule" = cambiar la cita.',                              example: 'We find out about a reschedule when the driver is already there.', definition: 'a moved appointment — the verb "to reschedule" means to change its time' },
+        { id: 'v2', word: 'to roll (something) out',    pos: 'phrasal-verb',  translation: 'Desplegar o lanzar algo (un sistema, un proceso, una política) en producción, a escala.',                 example: 'If we\'d rolled this out last quarter, we wouldn\'t be chasing reschedules every morning now.', definition: 'to deploy or launch something fully — not a test, the real thing' },
+        { id: 'v3', word: 'to chase (something)',       pos: 'verb',          translation: 'Andar atrás de algo que deberías tener resuelto — cobranzas, confirmaciones, decisiones, reagendamientos.', example: 'My dispatchers are chasing reschedules every single morning.',                                  definition: 'to keep pursuing something (an invoice, a decision, a reply) that should already be settled' },
         { id: 'v4', word: 'detention (fee)',            pos: 'noun',          translation: 'Lo que se le cobra al cliente cuando el camión espera más del tiempo gratis en el dock.',                example: 'We\'ve eaten thirty K in detention this quarter.',                definition: 'the fee charged when a truck waits too long at a dock' },
         { id: 'v5', word: 'a dock door / dock slot',    pos: 'noun',          translation: 'Una de las puertas de descarga del almacén; el slot es su ventana de tiempo asignada.',                example: 'Each retailer gives us a specific dock door and a 30-minute slot.', definition: 'a specific loading bay at a warehouse, or its assigned time window' },
-        { id: 'v6', word: 'to push back (a slot)',      pos: 'phrasal-verb',  translation: 'Mover la cita a más tarde (no cancelar, solo retrasar).',                                               example: 'The receiver pushed our slot back by two hours — we had to tell the driver.', definition: 'to move a scheduled time later (without cancelling)' },
+        { id: 'v6', word: 'to eat (a cost / fees)',     pos: 'idiom',         translation: 'Absorber una pérdida o un gasto — pagarlo uno sin trasladárselo al cliente.',                           example: 'We\'ve already eaten thirty K in detention this quarter.',           definition: 'to absorb a cost or loss yourself — pay it without passing it on' },
         { id: 'v7', word: 'to feed into (something)',   pos: 'phrasal-verb',  translation: 'Que una información o datos entren automáticamente a otro sistema.',                                   example: 'The live window feeds straight into our TMS load board.',         definition: 'for data to flow automatically from one system into another' },
         { id: 'v8', word: 'a cutover (window)',         pos: 'noun',          translation: 'La ventana de tiempo donde se hace el cambio del sistema viejo al nuevo.',                               example: 'We need a weekend cutover window, back live by Monday 5 AM.',     definition: 'the scheduled time to switch from an old system to a new one' },
       ],
