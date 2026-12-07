@@ -1,29 +1,32 @@
-// FriendlyTeaching.cl — Streak-at-risk reminder cron
+// FriendlyTeaching.cl — Streak-at-risk Web Push cron
 //
-// Scheduled by .github/workflows/streak-reminders.yml to run once per day
-// in the Santiago morning. On each tick:
+// Scheduled daily by .github/workflows/streak-reminders.yml. On each tick:
 //   1. Compute today's YYYY-MM-DD in America/Santiago.
-//   2. Compute the YYYY-MM-DD of the day 2 days before today — any student
-//      whose `practiceProgress.lastPracticedAt` equals that date has
-//      exactly 2 days of inactivity on their record and is one day short
-//      of losing their streak (the streak dies when the gap exceeds 3
-//      days — see types/practice.ts:193).
-//   3. Query `practiceProgress where lastPracticedAt == target AND
-//      currentStreak >= 1`. Students who never started a streak are not
-//      emailed (nothing to save) and students who already got a reminder
-//      for THIS same lastPracticedAt value are skipped via the
-//      `streakReminderSentFor` flag (see types/practice.ts).
-//   4. For each hit, look up the user doc, honor
-//      `preferences.emailNotifications` (defaults to true when missing),
-//      POST to /api/notify with type `streak_reminder`, then stamp
-//      `streakReminderSentFor = target` so the same gap can't trigger
-//      a second send tomorrow or on a workflow_dispatch retry.
+//   2. Compute the YYYY-MM-DD of 2 days ago — any student whose
+//      `practiceProgress.lastPracticedAt` equals that date has exactly
+//      2 days of inactivity and is one day short of losing their streak
+//      (the streak dies when the gap exceeds 3 days — see
+//      types/practice.ts:193).
+//   3. Query `practiceProgress where lastPracticedAt == target`, then
+//      in-memory filter for `currentStreak >= 1` and the dedup flag.
+//   4. For each hit, load the student's FCM tokens from the
+//      `users/{uid}/fcmTokens/*` subcollection (written by
+//      /lib/push/registerPush.ts on opt-in) and broadcast via
+//      firebase-admin/messaging. Invalid/expired tokens are deleted so
+//      the next run doesn't waste a slot on them.
+//   5. Stamp `streakReminderSentFor = target` on a successful send so
+//      the same gap never triggers two pushes — even on a manual
+//      workflow_dispatch retry or a second cron tick.
 //
 // Protected by CRON_SECRET: callers must send
 // `Authorization: Bearer $CRON_SECRET`. Any other caller gets 401.
+//
+// NO EMAIL is sent by this route. The /api/notify/route.ts file does not
+// (and must not) carry a streak_reminder template.
 
 import { NextRequest, NextResponse } from 'next/server';
-import { adminDb } from '@/lib/firebase/admin';
+import { adminDb, adminMessaging } from '@/lib/firebase/admin';
+import type { Message } from 'firebase-admin/messaging';
 
 export const runtime = 'nodejs';
 // Must always run fresh; never serve a cached 200 to the scheduler.
@@ -46,16 +49,11 @@ interface PracticeProgressDoc {
   streakReminderSentFor?:  string | null;
 }
 
-interface UserDoc {
-  email?:    string;
-  fullName?: string;
-  role?:    string;
-  status?:  string;
-  preferences?: { emailNotifications?: boolean };
+interface TokenDoc {
+  token?: string;
 }
 
-/** Today's YYYY-MM-DD in a given IANA timezone — mirrors the convention
- *  the practice runner uses when it writes `lastPracticedAt`. */
+/** Today's YYYY-MM-DD in a given IANA timezone. */
 function todayInTz(tz: string, now: Date = new Date()): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: tz,
@@ -67,9 +65,8 @@ function todayInTz(tz: string, now: Date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
-/** Subtract `days` from a YYYY-MM-DD string. Done via UTC math on the
- *  anchor date (noon) so DST shifts around the boundary never shift the
- *  resulting calendar day. */
+/** Subtract `days` from a YYYY-MM-DD string via UTC noon-anchored math,
+ *  so DST boundary days around the anchor never shift the result. */
 function subtractDays(ymd: string, days: number): string {
   const [y, m, d] = ymd.split('-').map(Number);
   const anchor = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
@@ -93,93 +90,119 @@ export async function GET(req: NextRequest) {
   }
 
   const today = todayInTz(TEACHER_TZ);
-  const target = subtractDays(today, 2); // "2 days of inactivity" ago
+  const target = subtractDays(today, 2);
 
   const db = adminDb();
+  const messaging = adminMessaging();
+
   // Equality-only on lastPracticedAt avoids a composite index; the
-  // currentStreak filter happens in-memory below. The candidate set is
-  // tiny (students whose last session was exactly two days ago), so a
-  // post-filter is cheaper than maintaining another Firestore index.
+  // currentStreak + dedup filters happen in-memory below. The candidate
+  // set is tiny (one day's worth of students) so a post-filter is
+  // cheaper than maintaining another Firestore index.
   const snap = await db.collection('practiceProgress')
     .where('lastPracticedAt', '==', target)
     .get();
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://friendlyteaching.cl';
-  const results: Array<{ uid: string; status: 'sent' | 'skipped' | 'error'; reason?: string }> = [];
+  type RowResult = { uid: string; status: 'sent' | 'skipped' | 'error'; reason?: string; delivered?: number; pruned?: number };
+  const results: RowResult[] = [];
 
   for (const docSnap of snap.docs) {
     const uid = docSnap.id;
     const progress = docSnap.data() as PracticeProgressDoc;
 
-    // Only email students with a streak worth saving — a 0-streak user
-    // has nothing to lose from one more skipped day.
+    // A 0-streak user has nothing worth saving.
     if ((progress.currentStreak ?? 0) < 1) {
       results.push({ uid, status: 'skipped', reason: 'no_streak' });
       continue;
     }
 
-    // Dedup: never send twice for the same inactivity gap.
+    // Dedup on the exact gap.
     if (progress.streakReminderSentFor === target) {
       results.push({ uid, status: 'skipped', reason: 'already_sent' });
       continue;
     }
 
-    // Resolve the student's email + preferences.
-    let userDoc: UserDoc | null = null;
-    try {
-      const u = await db.collection('users').doc(uid).get();
-      userDoc = u.exists ? (u.data() as UserDoc) : null;
-    } catch (err) {
-      console.error('[streak-reminders] user lookup failed', uid, err);
-      results.push({ uid, status: 'error', reason: 'user_lookup_failed' });
+    // Collect the student's FCM tokens.
+    const tokensSnap = await db.collection('users').doc(uid).collection('fcmTokens').get();
+    if (tokensSnap.empty) {
+      results.push({ uid, status: 'skipped', reason: 'no_tokens' });
       continue;
     }
 
-    if (!userDoc || !userDoc.email) {
-      results.push({ uid, status: 'skipped', reason: 'no_email' });
-      continue;
-    }
-    if (userDoc.role && userDoc.role !== 'student') {
-      results.push({ uid, status: 'skipped', reason: 'not_student' });
-      continue;
-    }
-    // Default true: if the preference was never set, treat as opted-in.
-    const emailOptIn = userDoc.preferences?.emailNotifications ?? true;
-    if (!emailOptIn) {
-      results.push({ uid, status: 'skipped', reason: 'opted_out' });
+    const tokenEntries = tokensSnap.docs
+      .map((t) => ({ id: t.id, token: (t.data() as TokenDoc).token ?? '' }))
+      .filter((t) => !!t.token);
+    if (tokenEntries.length === 0) {
+      results.push({ uid, status: 'skipped', reason: 'no_tokens' });
       continue;
     }
 
+    // ── Build the push payload ───────────────────────────────────
+    // `data` carries the click-through URL; the FCM SW renders the
+    // notification from `notification` and uses `data.url` on click
+    // (see src/app/firebase-messaging-sw.js/route.ts).
+    const streak = progress.currentStreak ?? 1;
+    const title = `🔥 Tu racha de ${streak} día${streak === 1 ? '' : 's'} está en peligro`;
+    const body  = `Hace 2 días que no practicas. Una sesión corta hoy la mantiene viva.`;
+    const clickUrl = '/dashboard/student/practice';
+
+    // One Message per token so a dead token on device A doesn't blame
+    // device B in the response index. sendEach returns a per-message
+    // result we can map 1-to-1 back to our tokenEntries.
+    const messages: Message[] = tokenEntries.map((t) => ({
+      token: t.token,
+      notification: { title, body },
+      data: { url: clickUrl, tag: 'streak-reminder', streak: String(streak) },
+      webpush: {
+        notification: {
+          icon:  '/logo-friendlyteaching.jpg',
+          badge: '/logo-friendlyteaching.jpg',
+          tag:   'streak-reminder',
+        },
+        fcmOptions: { link: clickUrl },
+      },
+    }));
+
+    let delivered = 0;
+    let pruned = 0;
     try {
-      const res = await fetch(`${appUrl}/api/notify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'streak_reminder',
-          to: userDoc.email,
-          studentName: userDoc.fullName ?? '',
-          currentStreak: progress.currentStreak ?? 0,
-          daysSincePractice: 2,
-          appUrl,
-        }),
+      const resp = await messaging.sendEach(messages);
+      const stalePaths: string[] = [];
+      resp.responses.forEach((r, i) => {
+        if (r.success) {
+          delivered += 1;
+          return;
+        }
+        const code = r.error?.code ?? '';
+        // Prune tokens the Firebase SDK marks as permanently invalid —
+        // keeping them would waste a message each day.
+        if (code === 'messaging/registration-token-not-registered'
+         || code === 'messaging/invalid-registration-token'
+         || code === 'messaging/invalid-argument') {
+          stalePaths.push(tokenEntries[i].id);
+        }
       });
-
-      if (!res.ok) {
-        const text = await res.text();
-        console.error('[streak-reminders] notify failed', uid, res.status, text);
-        results.push({ uid, status: 'error', reason: `notify_${res.status}` });
-        continue;
+      for (const id of stalePaths) {
+        await db.collection('users').doc(uid).collection('fcmTokens').doc(id).delete().catch(() => {});
+        pruned += 1;
       }
-
-      // Stamp AFTER a successful send. A failure above leaves the
-      // flag untouched so tomorrow's run (now at diff=3) still has a
-      // chance — the streak won't have expired yet.
-      await docSnap.ref.update({ streakReminderSentFor: target });
-      results.push({ uid, status: 'sent' });
     } catch (err) {
-      console.error('[streak-reminders] notify threw', uid, err);
-      results.push({ uid, status: 'error', reason: 'notify_threw' });
+      console.error('[streak-reminders] sendEach threw', uid, err);
+      results.push({ uid, status: 'error', reason: 'send_threw' });
+      continue;
     }
+
+    if (delivered === 0) {
+      // Every token failed. Leave streakReminderSentFor untouched so
+      // tomorrow (diff=3, still within the 3-day grace window) still
+      // has a chance to catch a freshly-registered device.
+      results.push({ uid, status: 'error', reason: 'all_tokens_failed', pruned });
+      continue;
+    }
+
+    // Stamp AFTER at least one successful delivery.
+    await docSnap.ref.update({ streakReminderSentFor: target });
+    results.push({ uid, status: 'sent', delivered, pruned });
   }
 
   const sent = results.filter((r) => r.status === 'sent').length;

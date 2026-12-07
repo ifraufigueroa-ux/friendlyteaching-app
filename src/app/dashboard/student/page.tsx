@@ -28,6 +28,7 @@ import { useWordOfDay } from '@/hooks/useWordOfDay';
 import { useTeacherMeetUrl } from '@/hooks/useTeacherMeetUrl';
 import { todayStr } from '@/types/practice';
 import StudentGamifiedBoard from '@/components/students/StudentGamifiedBoard';
+import { EnablePushBanner } from '@/components/notifications/EnablePushBanner';
 import BadgeUnlockToast from '@/components/gamification/BadgeUnlockToast';
 import DashboardWalkthrough, { DEFAULT_DASHBOARD_STEPS } from '@/components/students/DashboardWalkthrough';
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore';
@@ -203,6 +204,9 @@ export default function StudentDashboardPage() {
   return (
     <div className="min-h-dvh bg-grid">
       <div className="max-w-7xl mx-auto p-3 sm:p-5 md:p-8">
+
+        {/* ── Web Push opt-in (only when supported + not yet granted) ── */}
+        {uid && <EnablePushBanner uid={uid} />}
 
         {/* ── Live session banner ── */}
         {activeSessions.map((session) => (
