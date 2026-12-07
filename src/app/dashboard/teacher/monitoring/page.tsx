@@ -17,9 +17,9 @@
 
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Activity, X, Target, Flame, Zap, Clock, TrendingUp, TrendingDown, Minus, Search, GraduationCap, CheckCircle2, AlertCircle, ChevronDown, FileText, LogIn,
+  Activity, X, Target, Flame, Zap, Clock, TrendingUp, TrendingDown, Minus, Search, GraduationCap, CheckCircle2, AlertCircle, ChevronDown, FileText, LogIn, ArrowUpDown,
 } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
 import { useStudents } from '@/hooks/useStudents';
@@ -49,19 +49,100 @@ const CEFR_ORDER: PracticeLevel[] = ['A0', 'A1', 'A2', 'B1', 'B2', 'B2+', 'C1'];
 
 function pct(n: number) { return `${Math.round(n * 100)}%`; }
 
+// Sort options the teacher can pick from. Each option targets a metric
+// the row already computes — the rows report their numbers back up so
+// the parent can re-order the list without issuing extra queries.
+type SortKey = 'name' | 'streak' | 'xp' | 'acc' | 'last7' | 'lastActive';
+
+const SORT_LABELS: Record<SortKey, string> = {
+  name:       'Name (A → Z)',
+  streak:     'Streak (high → low)',
+  xp:         'Total XP (high → low)',
+  acc:        'Accuracy last 10 (high → low)',
+  last7:      'Sessions last 7d (high → low)',
+  lastActive: 'Last active (recent first)',
+};
+
+export interface RowMetrics {
+  streak:       number;
+  xp:           number;
+  acc10:        number;   // 0..1 — NaN when hasSessions === false
+  hasSessions:  boolean;
+  last7:        number;
+  daysAgo:      number;   // Infinity when the student has never practiced
+}
+
 export default function MonitoringPage() {
   const { students, loading: studentsLoading } = useStudents();
   const [search, setSearch] = useState('');
+  const [sortKey, setSortKey] = useState<SortKey>('name');
   const [openStudentId, setOpenStudentId] = useState<string | null>(null);
+
+  // Rows publish their derived metrics here so the parent can sort by
+  // them without duplicating the Firestore subscriptions. Students that
+  // haven't reported yet fall back to zeros / Infinity in the sort
+  // comparator — they bubble to the end in every "high → low" order.
+  const [metrics, setMetrics] = useState<Record<string, RowMetrics>>({});
+  const reportMetrics = useCallback((uid: string, m: RowMetrics) => {
+    setMetrics((prev) => {
+      const old = prev[uid];
+      if (old &&
+          old.streak === m.streak &&
+          old.xp === m.xp &&
+          old.acc10 === m.acc10 &&
+          old.hasSessions === m.hasSessions &&
+          old.last7 === m.last7 &&
+          old.daysAgo === m.daysAgo) {
+        return prev;
+      }
+      return { ...prev, [uid]: m };
+    });
+  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return students;
-    return students.filter((s) =>
-      s.fullName.toLowerCase().includes(q) ||
-      (s.email ?? '').toLowerCase().includes(q),
-    );
-  }, [students, search]);
+    const base = q
+      ? students.filter((s) =>
+          s.fullName.toLowerCase().includes(q) ||
+          (s.email ?? '').toLowerCase().includes(q),
+        )
+      : students;
+
+    const m = (uid: string): RowMetrics =>
+      metrics[uid] ?? { streak: 0, xp: 0, acc10: NaN, hasSessions: false, last7: 0, daysAgo: Infinity };
+
+    const sorted = [...base];
+    switch (sortKey) {
+      case 'name':
+        sorted.sort((a, b) => a.fullName.localeCompare(b.fullName, 'en', { sensitivity: 'base' }));
+        break;
+      case 'streak':
+        sorted.sort((a, b) => m(b.uid).streak - m(a.uid).streak);
+        break;
+      case 'xp':
+        sorted.sort((a, b) => m(b.uid).xp - m(a.uid).xp);
+        break;
+      case 'acc':
+        sorted.sort((a, b) => {
+          const A = m(a.uid), B = m(b.uid);
+          // Push students with no sessions to the bottom regardless of
+          // direction — an undefined accuracy isn't a 0%.
+          if (!A.hasSessions && !B.hasSessions) return 0;
+          if (!A.hasSessions) return 1;
+          if (!B.hasSessions) return -1;
+          return B.acc10 - A.acc10;
+        });
+        break;
+      case 'last7':
+        sorted.sort((a, b) => m(b.uid).last7 - m(a.uid).last7);
+        break;
+      case 'lastActive':
+        // Lower daysAgo first; Infinity (never practiced) lands at the end.
+        sorted.sort((a, b) => m(a.uid).daysAgo - m(b.uid).daysAgo);
+        break;
+    }
+    return sorted;
+  }, [students, search, sortKey, metrics]);
 
   const openStudent = useMemo(
     () => students.find((s) => s.uid === openStudentId) ?? null,
@@ -81,9 +162,9 @@ export default function MonitoringPage() {
           ]}
         />
 
-        {/* Search */}
-        <div className="mt-6 flex items-center gap-3">
-          <div className="relative flex-1 max-w-sm">
+        {/* Search + sort */}
+        <div className="mt-6 flex items-center gap-3 flex-wrap">
+          <div className="relative flex-1 min-w-[220px] max-w-sm">
             <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" strokeWidth={2.5} />
             <input
               value={search}
@@ -92,7 +173,21 @@ export default function MonitoringPage() {
               className="w-full pl-9 pr-3 py-2 border border-[#E5D9F2] rounded-xl text-sm bg-white focus:outline-none focus:border-[#9B7CB8]"
             />
           </div>
-          <span className="text-[11px] text-slate-500">{filtered.length} / {students.length} students</span>
+          <div className="relative inline-flex items-center gap-1.5">
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#5A3D7A]" strokeWidth={2.5} />
+            <label htmlFor="monitoring-sort" className="text-[10px] font-black uppercase tracking-widest text-slate-500">Sort by</label>
+            <select
+              id="monitoring-sort"
+              value={sortKey}
+              onChange={(e) => setSortKey(e.target.value as SortKey)}
+              className="text-xs font-semibold text-[#5A3D7A] bg-white border border-[#E5D9F2] rounded-xl px-2.5 py-2 pr-7 focus:outline-none focus:ring-2 focus:ring-[#C8A8DC]"
+            >
+              {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+                <option key={k} value={k}>{SORT_LABELS[k]}</option>
+              ))}
+            </select>
+          </div>
+          <span className="text-[11px] text-slate-500 ml-auto">{filtered.length} / {students.length} students</span>
         </div>
 
         {/* List */}
@@ -103,7 +198,12 @@ export default function MonitoringPage() {
             <p className="text-sm text-slate-500 text-center py-16">No students match that filter.</p>
           ) : (
             filtered.map((s) => (
-              <MonitoringRow key={s.uid} student={s} onOpen={() => setOpenStudentId(s.uid)} />
+              <MonitoringRow
+                key={s.uid}
+                student={s}
+                onOpen={() => setOpenStudentId(s.uid)}
+                onMetrics={reportMetrics}
+              />
             ))
           )}
         </div>
@@ -121,18 +221,41 @@ export default function MonitoringPage() {
 
 // ─── Row ─────────────────────────────────────────────────────────
 
-function MonitoringRow({ student, onOpen }: { student: FTUser; onOpen: () => void }) {
+function MonitoringRow({
+  student,
+  onOpen,
+  onMetrics,
+}: {
+  student:   FTUser;
+  onOpen:    () => void;
+  onMetrics: (uid: string, m: RowMetrics) => void;
+}) {
   const data = useStudentMonitoring(student.uid);
   const level = data.progress?.currentLevel ?? student.studentData?.level ?? '—';
   const streak = data.progress?.currentStreak ?? 0;
   const xp = data.progress?.totalXp ?? 0;
-  const acc10 = recentAccuracy(data.sessions, 10);
+  const hasSessions = data.sessions.length > 0;
+  const acc10Raw = recentAccuracy(data.sessions, 10);
   const trend = accuracyTrend(data.sessions, 5);
   const last7 = sessionsInWindow(data.sessions, 7);
   const daysAgo = daysSinceLastPractice(data.sessions);
   const placement = data.placement;
   const placementDone = placement?.status === 'completed';
   const [impersonating, setImpersonating] = useState(false);
+
+  // Push this row's derived numbers up so the page can sort the list.
+  // Guarded against infinite loops by `onMetrics` doing a shallow-equal
+  // short-circuit on the parent's side.
+  useEffect(() => {
+    onMetrics(student.uid, {
+      streak,
+      xp,
+      acc10: hasSessions ? acc10Raw : NaN,
+      hasSessions,
+      last7,
+      daysAgo,
+    });
+  }, [onMetrics, student.uid, streak, xp, acc10Raw, hasSessions, last7, daysAgo]);
 
   const Trend =
     trend === null ? Minus
@@ -192,16 +315,53 @@ function MonitoringRow({ student, onOpen }: { student: FTUser; onOpen: () => voi
           : <span className="inline-flex items-center gap-1 text-amber-600"><AlertCircle className="w-3 h-3" strokeWidth={2.5} /> No placement</span>}
       </div>
 
-      <Stat icon={<Flame className="w-3 h-3" strokeWidth={2.5} />} value={`${streak}d`}        label="streak" tone="orange" />
-      <Stat icon={<Zap   className="w-3 h-3" strokeWidth={2.5} />} value={xp.toLocaleString()}  label="XP"     tone="violet" />
-      <Stat icon={<Target className="w-3 h-3" strokeWidth={2.5} />} value={data.sessions.length === 0 ? '—' : pct(acc10)} label="acc10" tone="emerald" />
-      <Stat icon={<Trend className="w-3 h-3" strokeWidth={2.5} />} value={trend === null ? '—' : `${trend > 0 ? '+' : ''}${trend}pp`} label="trend" tone="slate" accent={trendColor} />
-      <Stat icon={<Clock className="w-3 h-3" strokeWidth={2.5} />} value={last7.toString()}    label="7d"     tone="sky" />
-      <Stat icon={<Clock className="w-3 h-3" strokeWidth={2.5} />} value={
-        daysAgo === Infinity ? '—'
-        : daysAgo === 0 ? 'today'
-        : `${daysAgo}d ago`
-      } label="last" tone="slate" />
+      <Stat
+        icon={<Flame className="w-3 h-3" strokeWidth={2.5} />}
+        value={`${streak}d`}
+        label="streak"
+        tone="orange"
+        tooltip="Current Daily Practice streak — consecutive days with at least one completed session."
+      />
+      <Stat
+        icon={<Zap className="w-3 h-3" strokeWidth={2.5} />}
+        value={xp.toLocaleString()}
+        label="XP"
+        tone="violet"
+        tooltip="Total experience points earned across every Daily Practice session, lifetime."
+      />
+      <Stat
+        icon={<Target className="w-3 h-3" strokeWidth={2.5} />}
+        value={hasSessions ? pct(acc10Raw) : '—'}
+        label="acc10"
+        tone="emerald"
+        tooltip="Average accuracy across the student's 10 most recent practice sessions."
+      />
+      <Stat
+        icon={<Trend className="w-3 h-3" strokeWidth={2.5} />}
+        value={trend === null ? '—' : `${trend > 0 ? '+' : ''}${trend}pp`}
+        label="trend"
+        tone="slate"
+        accent={trendColor}
+        tooltip="Accuracy trend in percentage points — average of the newest 5 sessions minus the previous 5. Positive = improving."
+      />
+      <Stat
+        icon={<Clock className="w-3 h-3" strokeWidth={2.5} />}
+        value={last7.toString()}
+        label="7d"
+        tone="sky"
+        tooltip="Number of Daily Practice sessions completed in the last 7 days."
+      />
+      <Stat
+        icon={<Clock className="w-3 h-3" strokeWidth={2.5} />}
+        value={
+          daysAgo === Infinity ? '—'
+          : daysAgo === 0 ? 'today'
+          : `${daysAgo}d ago`
+        }
+        label="last"
+        tone="slate"
+        tooltip="Days since the student's most recent Daily Practice session."
+      />
 
       <button
         type="button"
@@ -217,10 +377,11 @@ function MonitoringRow({ student, onOpen }: { student: FTUser; onOpen: () => voi
   );
 }
 
-function Stat({ icon, value, label, tone, accent }: {
+function Stat({ icon, value, label, tone, accent, tooltip }: {
   icon: React.ReactNode; value: string; label: string;
   tone: 'orange' | 'violet' | 'emerald' | 'sky' | 'slate';
   accent?: string;
+  tooltip?: string;
 }) {
   const palette = {
     orange:  'text-orange-600',
@@ -230,7 +391,10 @@ function Stat({ icon, value, label, tone, accent }: {
     slate:   'text-slate-500',
   }[tone];
   return (
-    <div className="hidden md:flex flex-col items-end min-w-[52px]">
+    <div
+      className="hidden md:flex flex-col items-end min-w-[52px] cursor-help"
+      title={tooltip ? `${label.toUpperCase()} — ${tooltip}` : undefined}
+    >
       <div className={`inline-flex items-center gap-1 text-xs font-bold ${accent ?? palette}`}>
         {icon}{value}
       </div>
