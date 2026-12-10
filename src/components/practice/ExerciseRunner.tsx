@@ -74,7 +74,21 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
   // the batch runs — ListenChooseBody falls back to SpeechSynthesis.
   const audiosByExerciseId = usePracticeAudios(unit.id);
   const bodyWrapRef = useRef<HTMLDivElement | null>(null);
-  const [idx, setIdx] = useState(0);
+  // Optional deep-link into a specific exercise for QA / teacher review.
+  // Accepts `?q=<exerciseId>` (preferred — stable across edits) or
+  // `?q=<1-based-index>`. Falls back to index 0 on anything else.
+  // Only read once on mount — subsequent navigation uses the local idx.
+  const initialIdx = useMemo(() => {
+    if (typeof window === 'undefined') return 0;
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (!q) return 0;
+    const byId = unit.exercises.findIndex(e => e.id === q);
+    if (byId >= 0) return byId;
+    const asNum = Number(q);
+    if (Number.isInteger(asNum) && asNum >= 1 && asNum <= unit.exercises.length) return asNum - 1;
+    return 0;
+  }, [unit.id, unit.exercises]);
+  const [idx, setIdx] = useState(initialIdx);
   const [verdict, setVerdict] = useState<Verdict>('pending');
   const [correctCount, setCorrectCount] = useState(0);
   const [combo, setCombo] = useState(0);        // consecutive correct in this run
