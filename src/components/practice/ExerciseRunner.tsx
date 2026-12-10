@@ -101,6 +101,28 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
   const [muted, setMutedState] = useState<boolean>(() => (typeof window === 'undefined' ? false : isMuted()));
   const [elapsed, setElapsed] = useState(0);    // seconds since the session started
 
+  // Restart the current unit in place — resets all local state so the
+  // student can retry without round-tripping the server. The "Practice
+  // again" button on the summary used to be a Next.js <Link> back to
+  // the SAME url the student was already on, which the router treated
+  // as a no-op (the runner stayed mounted with done=true, nothing
+  // happened). A student reported it on 2026-12-10 after getting 60%
+  // on Possessive 's · A1 and being told "¡Reintentá!".
+  function restart() {
+    setIdx(0);
+    setVerdict('pending');
+    setCorrectCount(0);
+    setCombo(0);
+    setBestCombo(0);
+    setMilestone(null);
+    setDone(false);
+    setSaving(false);
+    setShowXp(false);
+    setWrongAttempts([]);
+    setElapsed(0);
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   // Session timer — ticks every second while the runner is on-screen.
   useEffect(() => {
     if (done) return;
@@ -265,6 +287,7 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
         bestCombo={bestCombo}
         elapsedSec={elapsed}
         wrongAttempts={wrongAttempts}
+        onRestart={restart}
       />
     );
   }
@@ -938,7 +961,7 @@ function MatchPairsBody({
 // ── End-of-lesson summary ────────────────────────────────────
 
 function SummaryCard({
-  unit, correctCount, totalCount, xpEarned, bestCombo, elapsedSec, wrongAttempts,
+  unit, correctCount, totalCount, xpEarned, bestCombo, elapsedSec, wrongAttempts, onRestart,
 }: {
   unit:          PracticeUnit;
   correctCount:  number;
@@ -947,6 +970,7 @@ function SummaryCard({
   bestCombo:     number;
   elapsedSec:    number;
   wrongAttempts: WrongAttempt[];
+  onRestart:     () => void;
 }) {
   const accuracy = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
   const tone =
@@ -1013,13 +1037,14 @@ function SummaryCard({
         )}
 
         <div className="flex flex-col gap-2">
-          <Link
-            href={`/dashboard/student/practice/lesson/${unit.id}`}
+          <button
+            type="button"
+            onClick={onRestart}
             className="btn-game w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-fun font-bold uppercase tracking-wider"
           >
             <RotateCcw className="w-4 h-4" strokeWidth={2.5} />
             Practice again
-          </Link>
+          </button>
           <Link
             href="/dashboard/student/practice"
             className="btn-game btn-game--ghost w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-sm font-fun font-bold"
