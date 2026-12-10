@@ -908,7 +908,7 @@ function AssignedMaterialList({
       <div className="bg-[#FAFAFF] border border-[#F0E5FF] rounded-2xl py-10 text-center">
         <Inbox className="w-7 h-7 text-[#C8A8DC] mx-auto mb-2.5" strokeWidth={1.8} />
         <p className="text-sm font-semibold text-[#5A3D7A]">Nada asignado todavía.</p>
-        <p className="text-xs text-gray-400 mt-1">Asigná una lección desde la pestaña <span className="font-semibold">Assign Lesson</span> del sidebar o desde las class notes.</p>
+        <p className="text-xs text-gray-400 mt-1">Asigna una lección desde la pestaña <span className="font-semibold">Assign Lesson</span> del sidebar o desde las class notes.</p>
       </div>
     );
   }

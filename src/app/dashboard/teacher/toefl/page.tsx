@@ -1769,7 +1769,7 @@ function ReviewModal({
 
           {assignment.status === 'completed' && !assignment.recordings?.some(r => r.aiScore != null) && (
             <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-800">
-              El estudiante ya subió las grabaciones. Grading corriendo en background — refrescá en un minuto.
+              El estudiante ya subió las grabaciones. Grading corriendo en background — refresca en un minuto.
             </div>
           )}
 

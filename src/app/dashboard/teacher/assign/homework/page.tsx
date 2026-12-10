@@ -50,7 +50,7 @@ export default function AssignHomeworkPage() {
       <div className="p-6">
         <TopBar
           title="Assign Homework"
-          subtitle="Elegí el tipo de tarea y asignala con fecha de entrega."
+          subtitle="Elige el tipo de tarea y asígnala con fecha de entrega."
           breadcrumbs={[
             { label: 'Dashboard', href: '/dashboard' },
             { label: 'Assignments', href: '/dashboard/teacher/assign' },
@@ -93,7 +93,7 @@ export default function AssignHomeworkPage() {
               iconColor="text-[#5A3D7A]"
               iconBg="bg-[#F0E5FF]"
               title="Lección de la Librería"
-              blurb="Asigná una lección FT como tarea de casa. Queda enlazada al profile del alumno."
+              blurb="Asigna una lección FT como tarea de casa. Queda enlazada al profile del alumno."
               cta="Elegir lección"
               onClick={() => setOpenModal('library')}
             />
@@ -465,8 +465,8 @@ function CustomHomeworkModal({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!title.trim())        { setError('Poné un título corto.'); return; }
-    if (picker.picked.size === 0) { setError('Elegí al menos un estudiante.'); return; }
+    if (!title.trim())        { setError('Pon un título corto.'); return; }
+    if (picker.picked.size === 0) { setError('Elige al menos un estudiante.'); return; }
     const due = new Date(dueDate);
     if (Number.isNaN(due.getTime())) { setError('Fecha inválida.'); return; }
 
@@ -565,8 +565,8 @@ function ExternalHomeworkModal({
     setError(null);
     const normalised = normaliseUrl(url);
     if (!normalised)              { setError('Pegá una URL válida.'); return; }
-    if (!title.trim())            { setError('Poné un título corto.'); return; }
-    if (picker.picked.size === 0) { setError('Elegí al menos un estudiante.'); return; }
+    if (!title.trim())            { setError('Pon un título corto.'); return; }
+    if (picker.picked.size === 0) { setError('Elige al menos un estudiante.'); return; }
     const due = new Date(dueDate);
     if (Number.isNaN(due.getTime())) { setError('Fecha inválida.'); return; }
 
@@ -684,7 +684,7 @@ function HtmlHomeworkModal({
     const okExt  = /\.html?$/i.test(f.name);
     const okMime = f.type === 'text/html' || f.type === '' || f.type === 'application/xhtml+xml';
     if (!okExt && !okMime) {
-      setError('Elegí un archivo .html o .htm.');
+      setError('Elige un archivo .html o .htm.');
       return;
     }
     if (f.size > MAX_HTML_BYTES) {
@@ -703,8 +703,8 @@ function HtmlHomeworkModal({
     e.preventDefault();
     setError(null);
     if (!file)                    { setError('Subí un archivo HTML.'); return; }
-    if (!title.trim())            { setError('Poné un título corto.'); return; }
-    if (picker.picked.size === 0) { setError('Elegí al menos un estudiante.'); return; }
+    if (!title.trim())            { setError('Pon un título corto.'); return; }
+    if (picker.picked.size === 0) { setError('Elige al menos un estudiante.'); return; }
     const due = new Date(dueDate);
     if (Number.isNaN(due.getTime())) { setError('Fecha inválida.'); return; }
 
@@ -744,7 +744,7 @@ function HtmlHomeworkModal({
       onClose();
     } catch (err) {
       console.error('[assign-html-hw] upload failed', err);
-      setError('No pudimos subir el archivo. Reintentá en un momento.');
+      setError('No pudimos subir el archivo. Inténtalo de nuevo en un momento.');
       setUploading(false);
     } finally {
       setSaving(false);
@@ -859,8 +859,8 @@ function LibraryHomeworkModal({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!selectedLesson)         { setError('Elegí una lección.'); return; }
-    if (picker.picked.size === 0) { setError('Elegí al menos un estudiante.'); return; }
+    if (!selectedLesson)         { setError('Elige una lección.'); return; }
+    if (picker.picked.size === 0) { setError('Elige al menos un estudiante.'); return; }
     const due = new Date(dueDate);
     if (Number.isNaN(due.getTime())) { setError('Fecha inválida.'); return; }
 
@@ -935,7 +935,7 @@ function LibraryHomeworkModal({
             <div className="sm:col-span-4">
               <label className="block text-xs font-semibold text-gray-600 mb-1">Nota para el alumno</label>
               <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2}
-                placeholder="ej. Terminá la lección antes del viernes."
+                placeholder="ej. Termina la lección antes del viernes."
                 className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C8A8DC] resize-none"
               />
             </div>

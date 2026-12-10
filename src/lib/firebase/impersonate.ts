@@ -29,7 +29,7 @@ export async function impersonateStudent(input: {
   studentId: string;
 }): Promise<{ studentName: string; studentEmail: string }> {
   const current = auth.currentUser;
-  if (!current) throw new Error('No teacher session — reinicia sesión y volvé a intentar.');
+  if (!current) throw new Error('No teacher session — reinicia sesión e intenta de nuevo.');
 
   // Capture the teacher's own email before we burn the session so the
   // banner can prefill the login page when they exit.

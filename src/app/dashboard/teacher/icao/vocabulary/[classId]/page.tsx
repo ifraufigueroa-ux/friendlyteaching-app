@@ -112,7 +112,7 @@ export default function IcaoVocabClassRunner() {
   }
 
   async function handleClearAudio() {
-    if (!confirm('¿Borrar el audio generado? Podés regenerarlo (consume tokens de ElevenLabs otra vez).')) return;
+    if (!confirm('¿Borrar el audio generado? Puedes regenerarlo (consume tokens de ElevenLabs otra vez).')) return;
     setAudioUrl('');
     try {
       await deleteIcaoClassAudio(teacherId, classId);

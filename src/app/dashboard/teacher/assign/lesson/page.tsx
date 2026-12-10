@@ -54,7 +54,7 @@ export default function AssignLessonPage() {
       <div className="p-6">
         <TopBar
           title="Assign Lesson"
-          subtitle="Elegí el tipo de material y asignalo a uno o varios alumnos."
+          subtitle="Elige el tipo de material y asígnalo a uno o varios alumnos."
           breadcrumbs={[
             { label: 'Dashboard', href: '/dashboard' },
             { label: 'Assignments', href: '/dashboard/teacher/assign' },

@@ -118,9 +118,9 @@ export default function InstallPrompt() {
     return (
       <PromptShell onDismiss={handleDismiss} title="Instalar en iPhone / iPad">
         <ol className="text-xs text-gray-600 mt-1 space-y-1 list-decimal pl-4">
-          <li>Tocá el botón <span className="font-bold">Compartir</span> abajo (el ícono <span className="inline-block">⬆︎</span>).</li>
-          <li>Seleccioná <span className="font-bold">"Añadir a pantalla de inicio"</span>.</li>
-          <li>Tocá <span className="font-bold">Añadir</span> arriba a la derecha.</li>
+          <li>Toca el botón <span className="font-bold">Compartir</span> abajo (el ícono <span className="inline-block">⬆︎</span>).</li>
+          <li>Selecciona <span className="font-bold">"Añadir a pantalla de inicio"</span>.</li>
+          <li>Toca <span className="font-bold">Añadir</span> arriba a la derecha.</li>
         </ol>
         <button
           onClick={handleDismiss}

@@ -484,7 +484,7 @@ export default function TranscriptClipEditor({ mode, teacherId, initial, onClose
     if (!source.trim())                      { setError(copy.errorNoSource); return; }
     if (!dialogue.trim())                    { setError(copy.errorNoDialogue); return; }
     if (regenTargets.size === 0) {
-      setError('Marcá al menos una slide para regenerar.');
+      setError('Marca al menos una slide para regenerar.');
       return;
     }
 
@@ -508,7 +508,7 @@ export default function TranscriptClipEditor({ mode, teacherId, initial, onClose
     setGenerating(null);
 
     if (genErr || freshSlides.length === 0) {
-      setError(`No se pudo generar el deck (${genMode}): ${genErr ?? 'sin slides'}. ${genMode === 'ai' ? 'Probá con Algoritmo.' : ''}`);
+      setError(`No se pudo generar el deck (${genMode}): ${genErr ?? 'sin slides'}. ${genMode === 'ai' ? 'Prueba con Algoritmo.' : ''}`);
       return;
     }
 
@@ -1028,7 +1028,7 @@ export default function TranscriptClipEditor({ mode, teacherId, initial, onClose
                   <div className="min-w-0">
                     <p className="text-xs text-[#E50914] font-semibold mb-0.5">🎬 Generar Full Deck CLT</p>
                     <p className="text-[11px] text-red-600/70 leading-relaxed">
-                      Marcá qué slides regenerar (las no marcadas quedan intactas). Tu <code className="bg-red-100 px-1 rounded">dialogue_game</code> y <code className="bg-red-100 px-1 rounded">comprehension</code> nunca se tocan.
+                      Marca qué slides regenerar (las no marcadas quedan intactas). Tu <code className="bg-red-100 px-1 rounded">dialogue_game</code> y <code className="bg-red-100 px-1 rounded">comprehension</code> nunca se tocan.
                     </p>
                   </div>
                   <div className="flex gap-2 shrink-0">

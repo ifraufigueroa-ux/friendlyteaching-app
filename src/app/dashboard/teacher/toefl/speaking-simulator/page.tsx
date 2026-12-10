@@ -361,7 +361,7 @@ export default function SpeakingSimulatorPage() {
                 :                              'bg-amber-50 border-amber-200 text-amber-800'
               }`}>
                 {micStatus === 'checking'    && '🎙 Verificando micrófono…'}
-                {micStatus === 'denied'      && '⚠ Micrófono bloqueado. Habilitá permisos y recargá la página.'}
+                {micStatus === 'denied'      && '⚠ Micrófono bloqueado. Habilita permisos y recarga la página.'}
                 {micStatus === 'unsupported' && '⚠ Tu navegador no soporta grabación. Usá Chrome/Edge/Firefox actualizado.'}
                 {micStatus === 'unknown'     && '⚠ Estado del micrófono desconocido.'}
               </div>

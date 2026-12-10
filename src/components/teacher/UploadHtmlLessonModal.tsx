@@ -103,7 +103,7 @@ export default function UploadHtmlLessonModal({ teacherId, onClose }: Props) {
       router.push(`/dashboard/teacher/lessons/${id}/edit`);
     } catch (err) {
       console.error('[upload-html] createLessonFromHtml failed:', err);
-      setError('No se pudo crear la lección. Revisá la consola para más detalle.');
+      setError('No se pudo crear la lección. Revisa la consola para más detalle.');
       setSaving(false);
     }
   }
@@ -141,11 +141,11 @@ export default function UploadHtmlLessonModal({ teacherId, onClose }: Props) {
               {fileName ? (
                 <>
                   <p className="text-sm font-semibold text-[#5A3D7A]">{fileName}</p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Click o arrastrá otro archivo para reemplazar</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5">Click o arrastra otro archivo para reemplazar</p>
                 </>
               ) : (
                 <>
-                  <p className="text-sm font-semibold text-gray-700">Arrastrá un .html acá o hacé click</p>
+                  <p className="text-sm font-semibold text-gray-700">Arrastra un .html aquí o haz click</p>
                   <p className="text-[11px] text-gray-500 mt-0.5">Máx 2 MB · .html · .htm · .xhtml</p>
                 </>
               )}

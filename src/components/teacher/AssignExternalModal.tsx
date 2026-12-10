@@ -70,8 +70,8 @@ export default function AssignExternalModal({ teacherId, onClose, onSaved, locke
     setError(null);
     const normalised = normaliseUrl(url);
     if (!normalised)       { setError('Pegá una URL válida.');             return; }
-    if (!title.trim())     { setError('Poné un título corto para la asignación.'); return; }
-    if (picked.size === 0) { setError('Elegí al menos un estudiante.');    return; }
+    if (!title.trim())     { setError('Pon un título corto para la asignación.'); return; }
+    if (picked.size === 0) { setError('Elige al menos un estudiante.');    return; }
 
     setSaving(true);
     try {
@@ -97,7 +97,7 @@ export default function AssignExternalModal({ teacherId, onClose, onSaved, locke
       onClose();
     } catch (err) {
       console.error('[assign-external] failed:', err);
-      setError('No se pudo asignar. Revisá la consola para más detalle.');
+      setError('No se pudo asignar. Revisa la consola para más detalle.');
       setSaving(false);
       setProgress('');
     }

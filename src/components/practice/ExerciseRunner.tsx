@@ -1028,7 +1028,7 @@ function SummaryCard({
         )}
         {starsForAccuracy(accuracy / 100) < 2 && (
           <p className="mb-4 text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">
-            Necesitás al menos 2 estrellas (70%) para desbloquear la siguiente unidad. ¡Reintentá!
+            Necesitas al menos 2 estrellas (70%) para desbloquear la siguiente unidad. ¡Inténtalo de nuevo!
           </p>
         )}
 

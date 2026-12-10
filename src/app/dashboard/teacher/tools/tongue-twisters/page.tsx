@@ -399,7 +399,7 @@ export default function TongueTwistersPage() {
               Random Tongue Twisters
             </h1>
             <p className="text-sm text-[#5A3D7A]/70 max-w-lg mx-auto">
-              Sacá una carta al azar, escuchá el modelo con TTS y repetilo tres
+              Saca una carta al azar, escucha el modelo con TTS y repítelo tres
               veces seguido sin trabarte. Filtrá por sonido target para apuntar
               a /r-l/, /th/ o lo que estén trabajando.
             </p>

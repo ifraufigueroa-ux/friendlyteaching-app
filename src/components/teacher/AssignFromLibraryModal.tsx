@@ -82,8 +82,8 @@ export default function AssignFromLibraryModal({ teacherId, onClose, onSaved, lo
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!pickedLesson)             { setError('Elegí una lección.');          return; }
-    if (pickedStudents.size === 0) { setError('Elegí al menos un estudiante.'); return; }
+    if (!pickedLesson)             { setError('Elige una lección.');          return; }
+    if (pickedStudents.size === 0) { setError('Elige al menos un estudiante.'); return; }
     setSaving(true);
     try {
       setProgress(`Asignando a ${pickedStudents.size} estudiante${pickedStudents.size === 1 ? '' : 's'}…`);
@@ -108,7 +108,7 @@ export default function AssignFromLibraryModal({ teacherId, onClose, onSaved, lo
       onClose();
     } catch (err) {
       console.error('[assign-from-library] failed:', err);
-      setError('No se pudo asignar. Revisá la consola para más detalle.');
+      setError('No se pudo asignar. Revisa la consola para más detalle.');
       setSaving(false);
       setProgress('');
     }

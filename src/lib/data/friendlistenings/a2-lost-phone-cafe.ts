@@ -317,7 +317,7 @@ export const lessonA2LostPhoneCafe: FLLesson = {
           id:       'c3',
           chunk:    'Let me + verb',
           category: 'discourse-marker',
-          gloss:    'dejame + infinitivo (suave, servicial)',
+          gloss:    'déjame + infinitivo (suave, servicial)',
           example:  '"Let me check our lost-and-found box."',
           notice:   'Common when someone is about to help you. "Let me see", "let me check", "let me call". Softer than "I will check".',
         },

@@ -107,7 +107,7 @@ export default function LessonAssigneesModal({ lessonId, lessonTitle, teacherId,
             <div className="bg-[#FAFAFF] border border-[#F0E5FF] rounded-2xl py-10 text-center">
               <Inbox className="w-7 h-7 text-[#C8A8DC] mx-auto mb-2.5" strokeWidth={1.8} />
               <p className="text-sm font-semibold text-[#5A3D7A]">Todavía no la asignaste a nadie.</p>
-              <p className="text-xs text-gray-400 mt-1">Asignala desde <span className="font-semibold">Assign Lesson</span> o desde las class notes.</p>
+              <p className="text-xs text-gray-400 mt-1">Asígnala desde <span className="font-semibold">Assign Lesson</span> o desde las class notes.</p>
             </div>
           ) : (
             <ul className="space-y-2">

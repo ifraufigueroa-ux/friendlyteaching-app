@@ -351,7 +351,7 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
           id:       'c5',
           chunk:    'lead with X, not Y',
           category: 'discourse-marker',
-          gloss:    'Empezá por X, no por Y — fórmula de encuadre',
+          gloss:    'Empieza por X, no por Y — fórmula de encuadre',
           example:  '"When you brief them, lead with the strategy, not the legal analysis."',
           notice:   'A high-utility advice pattern. "Lead with the outcome, not the process." "Lead with what you\'ll do, not what you\'ve found." Perfect for briefing clients or partners who are short on time.',
         },

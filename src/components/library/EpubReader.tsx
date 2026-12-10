@@ -619,7 +619,7 @@ function DictionaryPopover({
         )}
         {state.entry && state.entry.found === false && (
           <p className="text-xs text-slate-500">
-            No encontramos esta palabra en el diccionario. Intentá con solo la raíz (sin plural o -ing).
+            No encontramos esta palabra en el diccionario. Inténtalo con solo la raíz (sin plural o -ing).
           </p>
         )}
         {state.entry && state.entry.found !== false && (state.entry.meanings ?? []).map((m, i) => (

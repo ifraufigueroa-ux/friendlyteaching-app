@@ -1513,7 +1513,7 @@ function PlacementWritingRunner({
       onComplete(result);
     } catch (err) {
       console.error('[placement-writing] error:', err);
-      setError('Error al calificar. Reintentá o pedile al docente que revise.');
+      setError('Error al calificar. Inténtalo de nuevo o pídele al docente que revise.');
       setSubmitting(false);
     }
   }
@@ -1541,7 +1541,7 @@ function PlacementWritingRunner({
           value={text}
           onChange={e => setText(e.target.value)}
           autoFocus
-          placeholder="Empezá a escribir…"
+          placeholder="Empieza a escribir…"
           spellCheck
           className="w-full min-h-[280px] px-4 py-3 rounded-xl border border-[#E8D5F0] text-sm text-[#2D1B4E] leading-relaxed focus:outline-none focus:border-[#9B7CB8] focus:ring-2 focus:ring-[#C8A8DC]/40 font-mono resize-y"
         />
@@ -1683,7 +1683,7 @@ function PlacementSpeakingRunner({
       }
     } catch (err) {
       console.error('[placement-speaking] error:', err);
-      setError('Error al procesar la grabación. Reintentá o salteá.');
+      setError('Error al procesar la grabación. Inténtalo de nuevo o sáltala.');
       setPhase('speak');
     }
   }
