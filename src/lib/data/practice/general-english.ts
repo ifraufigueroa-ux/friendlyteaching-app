@@ -46,7 +46,7 @@ const BASE_UNITS: PracticeUnit[] = [
       {
         id: 'a0-greetings-02',
         type: 'fill-blank',
-        prompt: 'Complete the sentence.',
+        prompt: 'Introduce yourself (you are Anna).',
         sentence: '___ name is Anna.',
         answers: ['my'],
       },
@@ -550,7 +550,6 @@ const BASE_UNITS: PracticeUnit[] = [
         prompt: 'Complete with a frequency adverb.',
         sentence: 'I ___ go to the gym on Mondays. (100% — every Monday)',
         answers: ['always'],
-        alts: [['allways']],
       },
       {
         id: 'a2-dr-06',
@@ -638,7 +637,7 @@ const BASE_UNITS: PracticeUnit[] = [
         prompt: 'Complete with the correct tense.',
         sentence: 'I ___ (never / try) sushi before.',
         answers: ['have never tried'],
-        alts: [['\'ve never tried', 'havent tried', "haven't tried"]],
+        alts: [["'ve never tried"]],
       },
       {
         id: 'b1-pp-04',
@@ -1117,7 +1116,7 @@ const BASE_UNITS: PracticeUnit[] = [
         ], correctIndex: 2 },
       { id: 'b2p-h-02', type: 'multiple-choice', prompt: 'Which phrase hedges a claim?',
         options: ['It is a fact that…', 'Clearly…', 'Obviously…', 'It tends to be the case that…'], correctIndex: 3 },
-      { id: 'b2p-h-03', type: 'fill-blank', prompt: 'Soften the opinion.',
+      { id: 'b2p-h-03', type: 'fill-blank', prompt: 'Soften the opinion using the modal WOULD + SAY.',
         sentence: '"I ___ ___ ___ a different approach might work better."',
         answers: ['would', 'say', 'that'] },
       { id: 'b2p-h-04', type: 'multiple-choice', prompt: 'Which is the most diplomatic rejection?',
@@ -1257,6 +1256,7 @@ const BASE_UNITS: PracticeUnit[] = [
         prompt: 'Fronted negative — complete the fixed expression.',
         sentence: 'Under no ___ should you share your password with anyone.',
         answers: ['circumstances'],
+        alts: [['conditions']],
       },
       {
         id: 'b2p-ic-10',

@@ -133,9 +133,9 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
     },
     exercises: [
       { id: 'a0-vfd-01', type: 'multiple-choice', prompt: 'A drink made from oranges is…', options: ['milk', 'tea', 'orange juice', 'coffee'], correctIndex: 2 },
-      { id: 'a0-vfd-02', type: 'fill-blank', prompt: 'Complete.', sentence: 'Can I have a glass of ___, please? (uncountable drink)', answers: ['water'] },
+      { id: 'a0-vfd-02', type: 'fill-blank', prompt: 'Complete (the clearest, no-sugar drink).', sentence: 'Can I have a glass of ___, please?', answers: ['water'] },
       { id: 'a0-vfd-03', type: 'multiple-choice', prompt: 'White, yellow outside, from a hen:', options: ['bread', 'egg', 'fish', 'meat'], correctIndex: 1 },
-      { id: 'a0-vfd-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'I eat ___ and butter for breakfast.', answers: ['bread'] },
+      { id: 'a0-vfd-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'I eat ___ and butter for breakfast.', answers: ['bread'], alts: [['toast']] },
       { id: 'a0-vfd-05', type: 'match-pairs', prompt: 'Match food with category.', pairs: [
         { left: 'chicken',   right: 'meat' },
         { left: 'apple',     right: 'fruit' },
@@ -145,7 +145,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
       { id: 'a0-vfd-06', type: 'multiple-choice', prompt: 'A hot drink with leaves:', options: ['coffee', 'juice', 'water', 'tea'], correctIndex: 3 },
       { id: 'a0-vfd-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'For lunch I have ___ (grain) with chicken.', answers: ['rice'] },
       { id: 'a0-vfd-08', type: 'multiple-choice', prompt: 'Which is uncountable? You can\'t say "a ___".', options: ['milk', 'apple', 'sandwich', 'banana'], correctIndex: 0 },
-      { id: 'a0-vfd-09', type: 'fill-blank', prompt: 'Complete.', sentence: 'Eat more fruit and ___ for your health.', answers: ['vegetables'] },
+      { id: 'a0-vfd-09', type: 'fill-blank', prompt: 'Complete.', sentence: 'Eat more fruit and ___ for your health.', answers: ['vegetables'], alts: [['veggies']] },
       { id: 'a0-vfd-10', type: 'multiple-choice', prompt: 'Which comes from the sea or a river?', options: ['chicken', 'fish', 'bread', 'cheese'], correctIndex: 1 },
     ],
   },
@@ -202,7 +202,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
     exercises: [
       { id: 'a1-vhr-01', type: 'multiple-choice', prompt: 'You cook food in the…', options: ['bathroom', 'bedroom', 'kitchen', 'garden'], correctIndex: 2 },
       { id: 'a1-vhr-02', type: 'multiple-choice', prompt: 'You sleep in the…', options: ['garage', 'kitchen', 'living room', 'bedroom'], correctIndex: 3 },
-      { id: 'a1-vhr-03', type: 'fill-blank', prompt: 'Complete.', sentence: 'The car is in the ___.', answers: ['garage'] },
+      { id: 'a1-vhr-03', type: 'fill-blank', prompt: 'Complete (the room at home where you park a car).', sentence: 'The car is in the ___.', answers: ['garage'] },
       { id: 'a1-vhr-04', type: 'multiple-choice', prompt: 'You wash your hands in the…', options: ['dining room', 'bathroom', 'kitchen', 'wardrobe'], correctIndex: 1 },
       { id: 'a1-vhr-05', type: 'match-pairs', prompt: 'Match room with activity.', pairs: [
         { left: 'bedroom',      right: 'sleep' },
@@ -213,7 +213,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
       { id: 'a1-vhr-06', type: 'multiple-choice', prompt: 'You keep food cold in the…', options: ['fridge', 'wardrobe', 'oven', 'shelf'], correctIndex: 0 },
       { id: 'a1-vhr-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'My clothes are in the ___. (closet)', answers: ['wardrobe'] },
       { id: 'a1-vhr-08', type: 'multiple-choice', prompt: 'You see yourself in a…', options: ['sink', 'oven', 'mirror', 'bed'], correctIndex: 2 },
-      { id: 'a1-vhr-09', type: 'fill-blank', prompt: 'Complete.', sentence: 'Books stand on a ___.', answers: ['shelf'] },
+      { id: 'a1-vhr-09', type: 'fill-blank', prompt: 'Complete (one horizontal board on a wall or inside a bookcase).', sentence: 'Books stand on a ___.', answers: ['shelf'], alts: [['bookshelf']] },
       { id: 'a1-vhr-10', type: 'multiple-choice', prompt: 'A sofa is in the…', options: ['kitchen', 'bathroom', 'garage', 'living room'], correctIndex: 3 },
     ],
   },
@@ -403,7 +403,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
       { id: 'a2-vt-01', type: 'multiple-choice', prompt: 'You need a ___ to enter another country.', options: ['ticket', 'passport', 'suitcase', 'gate'], correctIndex: 1 },
       { id: 'a2-vt-02', type: 'multiple-choice', prompt: 'The thing with wheels you carry your clothes in is a…', options: ['suitcase', 'boarding pass', 'platform', 'gate'], correctIndex: 0 },
       { id: 'a2-vt-03', type: 'fill-blank', prompt: 'Complete.', sentence: 'We\'re travelling ___ plane to Spain.', answers: ['by'] },
-      { id: 'a2-vt-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'The train leaves from ___ 7. (number)', answers: ['platform'] },
+      { id: 'a2-vt-04', type: 'fill-blank', prompt: 'Complete with the place at a train station (the raised area next to the track).', sentence: 'The train leaves from ___ 7.', answers: ['platform'] },
       { id: 'a2-vt-05', type: 'match-pairs', prompt: 'Match word with place.', pairs: [
         { left: 'gate',          right: 'airport' },
         { left: 'platform',      right: 'train station' },
@@ -411,7 +411,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
         { left: 'driver',        right: 'taxi' },
       ] },
       { id: 'a2-vt-06', type: 'multiple-choice', prompt: 'A 2-hour ___ means your flight is late.', options: ['check-in', 'gate', 'ticket', 'delay'], correctIndex: 3 },
-      { id: 'a2-vt-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'In the UK, the metro is called the ___.', answers: ['underground'] },
+      { id: 'a2-vt-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'In the UK, the metro is called the ___.', answers: ['underground'], alts: [['tube']] },
       { id: 'a2-vt-08', type: 'multiple-choice', prompt: 'Which is uncountable (no -s)?', options: ['suitcase', 'ticket', 'luggage', 'passport'], correctIndex: 2 },
       { id: 'a2-vt-09', type: 'fill-blank', prompt: 'Complete.', sentence: 'When you arrive at a hotel, you ___ ___.', answers: ['check', 'in'] },
       { id: 'a2-vt-10', type: 'multiple-choice', prompt: 'A ___ room has only one bed.', options: ['single', 'double', 'triple', 'family'], correctIndex: 0 },
