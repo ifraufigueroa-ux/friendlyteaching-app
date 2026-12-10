@@ -700,27 +700,69 @@ function FillBlankBody({
     handleCheck();
   }
 
+  // Per-blank placeholder derived from the expected word count — so a
+  // student instantly sees whether the slot wants ONE word or a short
+  // phrase. We count the longest candidate (answer + alts) so a blank
+  // that accepts "Is" (1 word) but also "was going" (2 words) hints at
+  // the wider surface.
+  function placeholderFor(i: number): string {
+    const primary = ex.answers[i] ?? '';
+    const altsForBlank = ex.alts?.[i] ?? [];
+    const candidates = [primary, ...altsForBlank].map(c => c.trim()).filter(Boolean);
+    if (candidates.length === 0) return '';
+    const counts = candidates.map(c => c.split(/\s+/).length);
+    const min = Math.min(...counts);
+    const max = Math.max(...counts);
+    if (min === max) return min === 1 ? '1 word' : `${min} words`;
+    return `${min}–${max} words`;
+  }
+
   return (
     <div className="space-y-5">
-      <div className="text-center text-xl md:text-2xl text-[#2D1B4E] font-semibold leading-relaxed">
+      {blankCount > 1 && (
+        <div className="text-center text-xs font-bold uppercase tracking-wider text-[#845ec2]/80">
+          Fill {blankCount} blanks — type one answer in each numbered box.
+        </div>
+      )}
+      <div
+        className={`text-center text-xl md:text-2xl text-[#2D1B4E] font-semibold leading-loose ${
+          blankCount > 1 ? 'pt-3' : ''
+        }`}
+      >
         {parts.map((p, i) => (
           <span key={i}>
             {p}
             {i < blankCount && (
-              <input
-                ref={el => { inputRefs.current[i] = el; }}
-                type="text"
-                value={vals[i]}
-                onChange={e => setVals(v => v.map((x, j) => j === i ? e.target.value : x))}
-                onKeyDown={e => handleKeyDown(e, i)}
-                disabled={locked}
-                autoFocus={i === 0}
-                className={`inline-block mx-1 min-w-[120px] px-2 py-0.5 text-center border-b-2 bg-transparent focus:outline-none ${
-                  !locked ? 'border-[#9474c4] focus:border-[#845ec2]'
-                  : verdict === 'correct' ? 'border-emerald-500 text-emerald-700'
-                  : 'border-rose-500 text-rose-700'
-                }`}
-              />
+              <span className="relative inline-block align-middle mx-1 my-1">
+                {blankCount > 1 && (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -top-3 -left-1 z-10 text-[10px] font-bold leading-none px-1.5 py-0.5 rounded-full shadow-sm ${
+                      !locked ? 'bg-[#845ec2] text-white'
+                      : verdict === 'correct' ? 'bg-emerald-500 text-white'
+                      : 'bg-rose-500 text-white'
+                    }`}
+                  >
+                    {i + 1}
+                  </span>
+                )}
+                <input
+                  ref={el => { inputRefs.current[i] = el; }}
+                  type="text"
+                  value={vals[i]}
+                  onChange={e => setVals(v => v.map((x, j) => j === i ? e.target.value : x))}
+                  onKeyDown={e => handleKeyDown(e, i)}
+                  disabled={locked}
+                  autoFocus={i === 0}
+                  placeholder={placeholderFor(i)}
+                  aria-label={blankCount > 1 ? `Blank ${i + 1} of ${blankCount}` : 'Blank'}
+                  className={`inline-block min-w-[110px] max-w-full px-3 py-1.5 text-center rounded-xl border-2 bg-white/70 focus:outline-none placeholder:text-[#9474c4]/50 placeholder:text-sm placeholder:font-normal placeholder:italic ${
+                    !locked ? 'border-[#9474c4]/60 focus:border-[#845ec2] focus:bg-white'
+                    : verdict === 'correct' ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                    : 'border-rose-500 bg-rose-50 text-rose-700'
+                  }`}
+                />
+              </span>
             )}
           </span>
         ))}
