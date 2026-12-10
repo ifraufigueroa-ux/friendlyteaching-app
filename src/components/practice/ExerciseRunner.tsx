@@ -739,19 +739,19 @@ function FillBlankBody({
         </div>
       )}
       <div
-        className={`text-center text-xl md:text-2xl text-[#2D1B4E] font-semibold leading-loose ${
-          blankCount > 1 ? 'pt-3' : ''
+        className={`text-center text-base md:text-xl text-[#2D1B4E] font-semibold leading-relaxed ${
+          blankCount > 1 ? 'pt-1.5' : ''
         }`}
       >
         {parts.map((p, i) => (
           <span key={i}>
             {p}
             {i < blankCount && (
-              <span className="relative inline-block align-middle mx-1 my-1">
+              <span className="relative inline-block align-baseline mx-0.5">
                 {blankCount > 1 && (
                   <span
                     aria-hidden="true"
-                    className={`absolute -top-3 -left-1 z-10 text-[10px] font-bold leading-none px-1.5 py-0.5 rounded-full shadow-sm ${
+                    className={`absolute -top-2 -left-0.5 z-10 text-[9px] font-bold leading-none px-1 py-[1px] rounded-full ${
                       !locked ? 'bg-[#845ec2] text-white'
                       : verdict === 'correct' ? 'bg-emerald-500 text-white'
                       : 'bg-rose-500 text-white'
@@ -770,10 +770,14 @@ function FillBlankBody({
                   autoFocus={i === 0}
                   placeholder={placeholderFor(i)}
                   aria-label={blankCount > 1 ? `Blank ${i + 1} of ${blankCount}` : 'Blank'}
-                  className={`inline-block min-w-[110px] max-w-full px-3 py-1.5 text-center rounded-xl border-2 bg-white/70 focus:outline-none placeholder:text-[#9474c4]/50 placeholder:text-sm placeholder:font-normal placeholder:italic ${
-                    !locked ? 'border-[#9474c4]/60 focus:border-[#845ec2] focus:bg-white'
-                    : verdict === 'correct' ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                    : 'border-rose-500 bg-rose-50 text-rose-700'
+                  autoCorrect="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  size={Math.max(6, (ex.answers[i] ?? '').length + 2)}
+                  className={`inline-block w-auto px-1 py-0 text-center border-b-2 bg-transparent focus:outline-none placeholder:text-[#9474c4]/45 placeholder:text-xs placeholder:font-normal placeholder:italic ${
+                    !locked ? 'border-[#845ec2] focus:border-[#5F3EA0]'
+                    : verdict === 'correct' ? 'border-emerald-500 text-emerald-700'
+                    : 'border-rose-500 text-rose-700'
                   }`}
                 />
               </span>
