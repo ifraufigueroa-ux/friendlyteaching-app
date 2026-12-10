@@ -165,7 +165,7 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     },
     exercises: [
       { id: 'a0-plu-01', type: 'multiple-choice', prompt: 'The plural of "baby" is:', options: ['babies', 'babyes', 'babys', 'baby'], correctIndex: 0 },
-      { id: 'a0-plu-02', type: 'fill-blank', prompt: 'Complete with the irregular plural of CHILD.', sentence: 'There are three ___ in my family.', answers: ['children'] },
+      { id: 'a0-plu-02', type: 'fill-blank', prompt: 'Complete (irregular plural).', sentence: 'There are three ___ in my family.', answers: ['children'] },
       { id: 'a0-plu-03', type: 'multiple-choice', prompt: 'The plural of "tomato" is:', options: ['tomatos', 'tomatoies', 'tomatoes', 'tomato'], correctIndex: 2 },
       { id: 'a0-plu-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'I brush my ___ twice a day.', answers: ['teeth'] },
       { id: 'a0-plu-05', type: 'multiple-choice', prompt: 'Which plural is CORRECT?', options: ['womans', 'women', 'woman', 'womens'], correctIndex: 1 },

@@ -1116,9 +1116,10 @@ const BASE_UNITS: PracticeUnit[] = [
         ], correctIndex: 2 },
       { id: 'b2p-h-02', type: 'multiple-choice', prompt: 'Which phrase hedges a claim?',
         options: ['It is a fact that…', 'Clearly…', 'Obviously…', 'It tends to be the case that…'], correctIndex: 3 },
-      { id: 'b2p-h-03', type: 'fill-blank', prompt: 'Soften the opinion using the modal WOULD + SAY.',
+      { id: 'b2p-h-03', type: 'fill-blank', prompt: 'Soften the opinion.',
         sentence: '"I ___ ___ ___ a different approach might work better."',
-        answers: ['would', 'say', 'that'] },
+        answers: ['would', 'say', 'that'],
+        alts: [[], ['think', 'feel', 'suggest'], []] },
       { id: 'b2p-h-04', type: 'multiple-choice', prompt: 'Which is the most diplomatic rejection?',
         options: [
           'I can see where you\'re coming from, but I\'m not sure it\'s the right fit.',
