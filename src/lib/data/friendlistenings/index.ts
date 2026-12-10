@@ -30,6 +30,7 @@ import { lessonB2AiAgentGoesRogue } from './b2-ai-agent-goes-rogue';
 import { lessonB2PlusDevSupplyChainAttack } from './b2plus-dev-supply-chain-attack';
 import { lessonB2PlusAiAgentBreachDebrief } from './b2plus-ai-agent-breach-debrief';
 import { lessonB2PlusVendorInvoiceFraud } from './b2plus-vendor-invoice-fraud';
+import { lessonB2PlusCabinCrewMedicalEmergency } from './b2plus-cabin-crew-medical-emergency';
 import { lessonC1LastPromotion } from './c1-last-promotion';
 import { lessonC1SalmonVaccineTrial } from './c1-salmon-vaccine-trial';
 
@@ -58,6 +59,7 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2PlusDevSupplyChainAttack,
   lessonB2PlusAiAgentBreachDebrief, // B2+: morning debrief after an AI-agent intrusion attempt · phrasal verbs + cleft/inversion grammar
   lessonB2PlusVendorInvoiceFraud,      // B2+: BEC / vendor-email compromise · 5 phrasal verbs anchored in vocab
+  lessonB2PlusCabinCrewMedicalEmergency, // B2+: cabin-crew debrief after in-flight medical divert · cleft + inversion + phrasal verbs
   lessonC1LastPromotion,
   lessonC1SalmonVaccineTrial,
 ];
