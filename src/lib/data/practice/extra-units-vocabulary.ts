@@ -68,8 +68,8 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
     exercises: [
       { id: 'a0-vbp-01', type: 'multiple-choice', prompt: 'You see with your…', options: ['ears', 'eyes', 'nose', 'mouth'], correctIndex: 1 },
       { id: 'a0-vbp-02', type: 'multiple-choice', prompt: 'You smell with your…', options: ['hair', 'teeth', 'knee', 'nose'], correctIndex: 3 },
-      { id: 'a0-vbp-03', type: 'fill-blank', prompt: 'Complete.', sentence: 'I have two ___ on my head. (plural of ear)', answers: ['ears'] },
-      { id: 'a0-vbp-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'The plural of "tooth" is ___.', answers: ['teeth'] },
+      { id: 'a0-vbp-03', type: 'fill-blank', prompt: 'Complete.', sentence: 'I have two ___ on my head. (plural — body parts used to listen)', answers: ['ears'] },
+      { id: 'a0-vbp-04', type: 'fill-blank', prompt: 'Complete (irregular plural).', sentence: 'I brush my ___ twice a day. (body parts in your mouth)', answers: ['teeth'] },
       { id: 'a0-vbp-05', type: 'multiple-choice', prompt: 'You walk with your…', options: ['legs', 'arms', 'hands', 'teeth'], correctIndex: 0 },
       { id: 'a0-vbp-06', type: 'match-pairs', prompt: 'Match body part with function.', pairs: [
         { left: 'eyes',   right: 'to see' },
@@ -211,7 +211,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
         { left: 'living room',  right: 'watch TV' },
       ] },
       { id: 'a1-vhr-06', type: 'multiple-choice', prompt: 'You keep food cold in the…', options: ['fridge', 'wardrobe', 'oven', 'shelf'], correctIndex: 0 },
-      { id: 'a1-vhr-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'My clothes are in the ___. (closet)', answers: ['wardrobe'] },
+      { id: 'a1-vhr-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'My clothes are in the ___. (furniture for hanging clothes)', answers: ['wardrobe'], alts: [['closet']] },
       { id: 'a1-vhr-08', type: 'multiple-choice', prompt: 'You see yourself in a…', options: ['sink', 'oven', 'mirror', 'bed'], correctIndex: 2 },
       { id: 'a1-vhr-09', type: 'fill-blank', prompt: 'Complete (one horizontal board on a wall or inside a bookcase).', sentence: 'Books stand on a ___.', answers: ['shelf'], alts: [['bookshelf']] },
       { id: 'a1-vhr-10', type: 'multiple-choice', prompt: 'A sofa is in the…', options: ['kitchen', 'bathroom', 'garage', 'living room'], correctIndex: 3 },
@@ -733,7 +733,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
       { id: 'c1-vac-07', type: 'multiple-choice', prompt: 'The plural of "phenomenon" is…', options: ['phenomenons', 'phenomena', 'phenomens', 'phenomenas'], correctIndex: 1 },
       { id: 'c1-vac-08', type: 'fill-blank', prompt: 'Complete.', sentence: 'The researcher adopts a theoretical ___ based on Vygotsky. (= set of principles)', answers: ['framework'] },
       { id: 'c1-vac-09', type: 'multiple-choice', prompt: '"The problem is inherent in the design" means the problem is…', options: ['Part of the design itself', 'Easy to fix', 'Caused by the user', 'New'], correctIndex: 0 },
-      { id: 'c1-vac-10', type: 'fill-blank', prompt: 'Complete (plural).', sentence: 'The study was evaluated against three ___. (standard: criterion)', answers: ['criteria'] },
+      { id: 'c1-vac-10', type: 'fill-blank', prompt: 'Complete (irregular plural from Greek).', sentence: 'The study was evaluated against three ___. (standards used to judge academic work)', answers: ['criteria'] },
     ],
   },
 

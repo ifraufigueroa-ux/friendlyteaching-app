@@ -441,8 +441,8 @@ const BASE_UNITS: PracticeUnit[] = [
       {
         id: 'a2-ps-04',
         type: 'fill-blank',
-        prompt: 'Make a negative with "do not" or "does not".',
-        sentence: 'I ___ eat meat.',
+        prompt: 'Make a negative. (contracted or full form accepted)',
+        sentence: 'I ___ eat meat. (I / not)',
         answers: ["don't"],
         alts: [['do not']],
       },
@@ -550,6 +550,7 @@ const BASE_UNITS: PracticeUnit[] = [
         prompt: 'Complete with a frequency adverb.',
         sentence: 'I ___ go to the gym on Mondays. (100% — every Monday)',
         answers: ['always'],
+        alts: [['without fail']],
       },
       {
         id: 'a2-dr-06',
@@ -585,6 +586,7 @@ const BASE_UNITS: PracticeUnit[] = [
         prompt: 'Complete with a frequency adverb (0% — not any day).',
         sentence: "I'm vegetarian. I ___ eat fish.",
         answers: ['never'],
+        alts: [['not once']],
       },
       {
         id: 'a2-dr-10',
@@ -871,8 +873,8 @@ const BASE_UNITS: PracticeUnit[] = [
         options: ['One', 'Four', 'Three', 'Two'], correctIndex: 3 },
       { id: 'a1-hg-06', type: 'multiple-choice', prompt: 'Which question is correct?',
         options: ['Have you got a pen?', 'Do you got a pen?', 'Are you got a pen?', 'Got you a pen?'], correctIndex: 0 },
-      { id: 'a1-hg-07', type: 'fill-blank', prompt: 'Make it negative. Use contraction "haven\'t" OR full form "have not".',
-        sentence: 'I ___ ___ any money.',
+      { id: 'a1-hg-07', type: 'fill-blank', prompt: 'Make it negative. (contracted or full form accepted)',
+        sentence: 'I ___ ___ any money. (negative of "have got")',
         answers: ["haven't", 'got'],
         alts: [['have not'], []] },
       { id: 'a1-hg-08', type: 'multiple-choice', prompt: 'Pick the natural short answer to "Has she got a dog?"',
@@ -1139,7 +1141,7 @@ const BASE_UNITS: PracticeUnit[] = [
         ] },
       { id: 'b2p-h-07', type: 'fill-blank', prompt: 'Soften a stat.',
         sentence: 'Sales are ___ down about ten percent.',
-        answers: ['roughly'], alts: [['around', 'about']] },
+        answers: ['roughly'] },
       { id: 'b2p-h-08', type: 'multiple-choice', prompt: 'Which replaces "you\'re wrong" diplomatically?',
         options: [
           '"You\'re wrong."',

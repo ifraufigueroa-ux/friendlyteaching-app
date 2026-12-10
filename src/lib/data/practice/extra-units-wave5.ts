@@ -87,7 +87,7 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       ] },
       { id: 'a0-vfp-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'My ___ is my mother\'s mother.', answers: ['grandmother'], alts: [['grandma']] },
       { id: 'a0-vfp-05', type: 'multiple-choice', prompt: 'A woman\'s male partner (married) is her…', options: ['brother', 'husband', 'son', 'father'], correctIndex: 1 },
-      { id: 'a0-vfp-06', type: 'fill-blank', prompt: 'Complete.', sentence: 'They have two ___: a boy and a girl. (plural of "child")', answers: ['children'] },
+      { id: 'a0-vfp-06', type: 'fill-blank', prompt: 'Complete (irregular plural).', sentence: 'They have two ___: a boy and a girl.', answers: ['children'] },
       // Audit 2026-11-30 — original match used descriptors ("old man",
       // "adult man", "young boy", "anyone close to you") that an A0
       // student hasn't been taught. Rewritten as a formal ↔ informal
@@ -234,7 +234,7 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       { id: 'a2-vhf-04', type: 'multiple-choice', prompt: '"I\'m sick" and "I\'m ___" mean almost the same thing.', options: ['hungry', 'tired', 'thirsty', 'ill'], correctIndex: 3 },
       { id: 'a2-vhf-05', type: 'fill-blank', prompt: 'Complete (collocation).', sentence: 'My temperature is 39. I have a ___.', answers: ['fever'] },
       { id: 'a2-vhf-06', type: 'multiple-choice', prompt: 'The opposite of "I feel worse" is…', options: ['I feel well', 'I feel better', 'I feel sick', 'I feel bad'], correctIndex: 1 },
-      { id: 'a2-vhf-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'My throat hurts when I speak. I have a sore ___.', answers: ['throat'] },
+      { id: 'a2-vhf-07', type: 'fill-blank', prompt: 'Complete.', sentence: 'It hurts when I speak and I can\'t swallow easily. I have a sore ___. (the part of the body between mouth and lungs)', answers: ['throat'] },
       { id: 'a2-vhf-08', type: 'multiple-choice', prompt: 'You just ate a big lunch. You feel…', options: ['full', 'hungry', 'thirsty', 'tired'], correctIndex: 0 },
       { id: 'a2-vhf-09', type: 'fill-blank',      prompt: 'Complete (small illness in your belly area).', sentence: 'I ate too much pizza. Now I have a ___.', answers: ['stomachache'], alts: [['stomach ache']] },
       { id: 'a2-vhf-10', type: 'multiple-choice', prompt: '"I have a cold" means you probably…', options: ['need a warmer jacket', 'are hungry', 'have a runny nose and sneeze a lot', 'just finished exercise'], correctIndex: 2 },
