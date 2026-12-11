@@ -3,10 +3,18 @@
 // plus a per-topic picker modal let the teacher curate exactly which
 // subset of topics the deck draws from. Preferences persist in
 // localStorage so the setup survives reloads.
+//
+// 2026-12-11: visual refresh toward the StudentGamifiedBoard palette
+// (lavender/FT purple, game-card hero, Fraunces italic subtext) and a
+// physical-deck mechanic lifted from the IELTS Cue Cards runner:
+// stacked deck on a sticky right sidebar, a "Draw 5 Cards" action
+// that deals cards face-down in a fan with a bounce animation, and
+// a click-to-reveal flip 3D on the picked one. The per-category card
+// colors from RANDOM_TOPIC_CATEGORY_META are preserved intact.
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
+import { Crown, Target, Sparkles } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
 import FullscreenButton from '@/components/ui/FullscreenButton';
 import { useStudents } from '@/hooks/useStudents';
@@ -24,9 +32,11 @@ import {
 // category string; now we store multi-select state as JSON.
 const LS_CATS    = 'rt-sim:selectedCategories:v2';
 const LS_DISA    = 'rt-sim:disabledTopicIds:v1';
-// Remember the last student the teacher practiced with so coming
-// back to the page doesn't ask for a selection again.
 const LS_STUDENT = 'rt-sim:lastStudentId:v1';
+
+// How many cards the deck deals in one draw. Matches the IELTS Cue
+// Cards runner. Capped by pool size automatically.
+const DRAW_SIZE = 5;
 
 // ── Card view ─────────────────────────────────────────────────────────
 // Face-down: coloured gradient by category, "TOPIC" label + big emoji.
@@ -77,33 +87,33 @@ function TopicCard({
 
         {/* ── Face-up ───────────────────────────────────────────────── */}
         <div
-          className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FEFEFD] to-[#E6F0ED] shadow-2xl border-2 border-[#5EAEA8]/40 overflow-hidden p-7 flex flex-col"
+          className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FEFEFD] to-[#F3EEFC] shadow-2xl border-2 border-[#845ec2]/30 overflow-hidden p-7 flex flex-col"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
           <div className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${meta.gradient}`} />
-          <div className="absolute top-4 left-5 text-[10px] font-bold uppercase tracking-widest text-[#0F766E]/50 inline-flex items-center gap-1.5">
+          <div className="absolute top-4 left-5 text-[10px] font-bold uppercase tracking-widest text-[#845ec2]/60 inline-flex items-center gap-1.5">
             <span>{meta.icon}</span>
             <span>{topic.category}</span>
           </div>
           <div className="absolute top-4 right-5 text-[10px] font-bold uppercase tracking-widest inline-flex items-center gap-1.5">
-            <span className="text-[#0F766E]/50">Random topic</span>
+            <span className="text-[#845ec2]/60">Random topic</span>
           </div>
 
           <div className="flex-1 flex flex-col justify-center mt-4">
             <div className={`${small ? 'text-4xl' : 'text-6xl'} mb-3`}>{topic.emoji}</div>
-            <h2 className={`${small ? 'text-sm' : 'text-2xl md:text-[26px]'} font-bold text-[#0D2A2E] mb-5 leading-tight font-serif`}>
+            <h2 className={`${small ? 'text-sm' : 'text-2xl md:text-[26px]'} font-bold text-[#4b3869] mb-5 leading-tight font-serif`}>
               {topic.topic}
             </h2>
             {!small && (
               <>
-                <p className="font-serif italic text-[13px] text-[#0F766E]/70 mb-2 tracking-wide">Follow-ups</p>
+                <p className="font-serif italic text-[13px] text-[#845ec2]/80 mb-2 tracking-wide">Follow-ups</p>
                 <ul className="space-y-2">
                   {topic.followUps.map((q, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <span className={`flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br ${meta.gradient} text-white text-[11px] font-bold flex items-center justify-center mt-0.5`}>
                         {i + 1}
                       </span>
-                      <p className="text-[#0D2A2E] text-[15px] leading-snug pt-0.5">{q}</p>
+                      <p className="text-[#4b3869] text-[15px] leading-snug pt-0.5">{q}</p>
                     </li>
                   ))}
                 </ul>
@@ -133,8 +143,6 @@ export default function RandomTopicsPage() {
   // Multi-select de categorías. Set vacío = "todas" (default). Set no
   // vacío = solo esas categorías. Persistido en localStorage.
   const [selectedCats, setSelectedCats] = useState<Set<RandomTopicCategory>>(new Set());
-  // Topics individualmente apagados dentro del pool filtrado. Permite
-  // excluir prompts específicos sin tocar toda la categoría.
   const [disabledIds, setDisabledIds] = useState<Set<string>>(new Set());
   const [showPicker, setShowPicker] = useState(false);
 
@@ -142,6 +150,13 @@ export default function RandomTopicsPage() {
   const [practiced, setPracticed] = useState(0);
   const [deckSeed, setDeckSeed] = useState(0);
   const [rollKey, setRollKey] = useState(0); // forces reveal animation on re-roll
+
+  // Deck mechanic — the 5 cards dealt face-down for the teacher to pick
+  // from. null = no draw yet; empty arrays never render because we
+  // reset to null on return-to-deck / pick. Bumped drawKey triggers
+  // the deal-in CSS animation even when the same ids come up.
+  const [drawnFive, setDrawnFive] = useState<string[] | null>(null);
+  const [drawKey, setDrawKey]     = useState(0);
 
   // Student the teacher is practicing with. The hook subscribes to that
   // student's practicedIds doc; `sessionActive` gates the deck so the
@@ -218,16 +233,23 @@ export default function RandomTopicsPage() {
     return basePool.filter(t => !practicedIds.has(t.id));
   }, [basePool, sessionActive, practicedIds]);
 
-  // Shuffled indices into `pool` — kept stable while the pool doesn't change
-  // so cards don't jump around every time we open a topic.
+  // Shuffled indices into `pool` — kept stable while the pool doesn't
+  // change so the deck doesn't reshuffle every render.
   const shuffled = useMemo(
     () => shuffleIndices(pool.length),
     [pool, deckSeed],
   );
 
   const picked = pickedId ? RANDOM_TOPICS.find(t => t.id === pickedId) ?? null : null;
-
   const counts = useMemo(() => randomTopicCounts(), []);
+
+  // Topics the teacher can still draw (the unpracticed-only pool,
+  // ordered by the current shuffle). Separate from `pool` so the
+  // sidebar always shows the deck count the deal will draw from.
+  const availableTopics = useMemo(
+    () => shuffled.map(i => pool[i]).filter(Boolean),
+    [shuffled, pool],
+  );
 
   function toggleCategory(cat: RandomTopicCategory) {
     setSelectedCats(prev => {
@@ -248,6 +270,7 @@ export default function RandomTopicsPage() {
   function pickCard(topic: RandomTopic) {
     setPickedId(topic.id);
     setRollKey(k => k + 1);
+    setDrawnFive(null); // picking from the drawn fan returns remaining cards to the deck
   }
 
   function pickRandom() {
@@ -258,27 +281,43 @@ export default function RandomTopicsPage() {
     pickCard(next);
   }
 
+  function pickFromDrawn(topicId: string) {
+    const t = RANDOM_TOPICS.find(x => x.id === topicId);
+    if (t) pickCard(t);
+  }
+
   function backToDeck() {
     setPickedId(null);
+    setDrawnFive(null);
     setDeckSeed(s => s + 1); // reshuffle so the next draw isn't visually obvious
+  }
+
+  function drawFive() {
+    if (availableTopics.length === 0) return;
+    const ids = availableTopics.slice(0, Math.min(DRAW_SIZE, availableTopics.length)).map(t => t.id);
+    setDrawnFive(ids);
+    setDrawKey(k => k + 1);
+    setPickedId(null);
+  }
+
+  function returnDrawnToDeck() {
+    setDrawnFive(null);
+    setDeckSeed(s => s + 1);
+  }
+
+  function shuffleDeckOnly() {
+    setDeckSeed(s => s + 1);
   }
 
   function markDoneAndDraw() {
     setPracticed(n => n + 1);
-    // Persist the practiced topic for the current student. We fire the
-    // write without awaiting so the UI advances immediately, but we
-    // surface failures (permission/offline) via a visible banner so
-    // the teacher never thinks a card was saved when it wasn't.
     if (picked && sessionActive && studentId) {
       const topicLabel = picked.topic;
       void markPracticed(picked.id).then(ok => {
         if (ok) setSaveError(null);
-        else    setSaveError(`Couldn't save "${topicLabel}". Check your connection and try again.`);
+        else    setSaveError(`No se pudo guardar "${topicLabel}". Revisa la conexión e inténtalo de nuevo.`);
       });
     }
-    // After exclusion the pool shrinks by one, so if that leaves zero we
-    // go back to the deck so the "deck complete" banner surfaces instead
-    // of trying to draw from an empty set.
     const remaining = picked ? pool.filter(t => t.id !== picked.id) : pool;
     if (remaining.length === 0) {
       backToDeck();
@@ -314,46 +353,16 @@ export default function RandomTopicsPage() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#EEF4F2] text-[#0D2A2E]">
-      {/* ── Ambient background — beefed up so the glass TopBar has vivid
-          color behind it to blur through. Two overlapping wide blobs of
-          purple and gold anchored to the top of the page + a rotating
-          conic sweep add depth without noise. ───────────────────────────── */}
+    <div className="min-h-screen relative overflow-hidden bg-grid text-[#4b3869]">
+      {/* Soft warm glow anchored to the hero so the sketchbook grid has
+          a hint of color depth instead of reading as a flat ruled page. */}
       <div
         aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-[0.05]"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(15,118,110,1) 1px, transparent 1px),' +
-            'linear-gradient(90deg, rgba(15,118,110,1) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-          maskImage: 'radial-gradient(circle at 50% 30%, black 40%, transparent 90%)',
-          WebkitMaskImage: 'radial-gradient(circle at 50% 30%, black 40%, transparent 90%)',
-        }}
-      />
-      {/* Wide radial glows — pulled up so the top half of the page has
-          real color for the header glassmorphism to filter. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-x-0 top-0 h-80 pointer-events-none"
         style={{
           background:
-            'radial-gradient(70rem 45rem at 50% -5%, rgba(20,184,166,0.55) 0%, transparent 60%),' +
-            'radial-gradient(50rem 32rem at 8% 8%, rgba(245,158,11,0.35) 0%, transparent 65%),' +
-            'radial-gradient(50rem 32rem at 92% 12%, rgba(100,116,139,0.35) 0%, transparent 65%),' +
-            'radial-gradient(45rem 30rem at 15% 92%, rgba(245,158,11,0.20) 0%, transparent 60%)',
-        }}
-      />
-      {/* Dedicated glow band sitting exactly behind the TopBar so the
-          glass reads as a translucent panel instead of a flat white card. */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-72 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(35rem 18rem at 20% 40%, rgba(245,158,11,0.5) 0%, transparent 65%),' +
-            'radial-gradient(35rem 18rem at 80% 40%, rgba(20,184,166,0.55) 0%, transparent 65%),' +
-            'radial-gradient(28rem 14rem at 50% 55%, rgba(245,158,11,0.28) 0%, transparent 70%)',
+            'radial-gradient(40rem 22rem at 50% 0%, rgba(229,217,242,0.55) 0%, transparent 65%),' +
+            'radial-gradient(28rem 18rem at 18% 8%, rgba(252,246,230,0.55) 0%, transparent 70%)',
         }}
       />
 
@@ -367,21 +376,6 @@ export default function RandomTopicsPage() {
             { label: 'Tools', href: '/dashboard/teacher/tools' },
             { label: 'Random Topic Simulator' },
           ]}
-          leading={
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#F59E0B]/40 to-[#14B8A6]/40 blur-md" />
-              <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-white/70 shadow-lg shadow-[#14B8A6]/30">
-                <Image
-                  src="/logo-friendlyteaching.jpg"
-                  alt="FriendlyTeaching"
-                  width={44}
-                  height={44}
-                  className="object-cover w-full h-full"
-                  priority
-                />
-              </div>
-            </div>
-          }
           actions={
             <div className="flex items-center gap-3">
               <select
@@ -389,15 +383,12 @@ export default function RandomTopicsPage() {
                 onChange={(e) => {
                   const next = e.target.value || null;
                   setStudentId(next);
-                  // Switching student always ends the current session so
-                  // the teacher explicitly decides new vs. resume for the
-                  // new one.
                   setSessionActive(false);
                   setPracticed(0);
                   setSaveError(null);
                   backToDeck();
                 }}
-                className="text-xs font-semibold px-3 py-1.5 rounded-full border border-[#5EAEA8] bg-white text-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/30"
+                className="text-xs font-semibold px-3 py-1.5 rounded-full border border-[#e5d9f2] bg-white text-[#4b3869] focus:outline-none focus:ring-2 focus:ring-[#845ec2]/30"
               >
                 <option value="">Select student…</option>
                 {students.map(s => (
@@ -406,41 +397,66 @@ export default function RandomTopicsPage() {
                   </option>
                 ))}
               </select>
-              <span className="text-xs text-gray-500 hidden sm:inline">
-                Practiced: <strong className="text-[#0F766E]">{practiced}</strong>
-              </span>
+
+              {/* Practiced pill — XP-style like StudentGamifiedBoard */}
+              <div className="hidden sm:flex items-center gap-2 bg-[#f3eefc] pl-2 pr-3 py-1.5 rounded-2xl border border-[#e5d9f2] shadow-sm">
+                <div className="w-7 h-7 rounded-lg bg-[#845ec2] text-white flex items-center justify-center flex-shrink-0">
+                  <Target className="w-3.5 h-3.5" strokeWidth={2.5} />
+                </div>
+                <div className="flex flex-col items-start leading-none">
+                  <span className="text-[10px] font-bold text-[#9474c4] uppercase tracking-wider">Practiced</span>
+                  <span className="text-xs font-extrabold text-[#4b3869] leading-none mt-0.5">
+                    {practiced}
+                  </span>
+                </div>
+              </div>
             </div>
           }
         />
 
         <div className="max-w-6xl mx-auto mt-8">
 
-          {/* ── Hero ──────────────────────────────────────────────────── */}
-          <div className="text-center mb-6 space-y-3">
-            <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.35em] text-[#0F766E] bg-[#DBEEEE] border border-[#5EAEA8]/60 px-3 py-1.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] animate-pulse" />
-              Speaking Roulette
-            </span>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-[#0D2A2E] leading-tight tracking-tight">
-              Random Topic Simulator
-            </h1>
-            <p className="font-serif italic text-base text-[#0F766E]/70 max-w-xl mx-auto leading-relaxed">
-              Draw a random card and start the conversation. Every topic comes
-              with 3 follow-ups to keep things moving.
-            </p>
+          {/* ── Hero · game-card style ────────────────────────────────── */}
+          <div
+            className="rounded-3xl p-5 sm:p-6 md:p-8 relative overflow-hidden mb-6 shadow-sm border border-[#e5d9f2]/60"
+            style={{ background: 'linear-gradient(to right, #ffffff, #fcfbfe, #f3eefc)' }}
+          >
+            <div
+              className="absolute -right-6 -bottom-6 w-40 h-40 rounded-full pointer-events-none"
+              style={{ background: 'rgba(236, 227, 247, 0.55)', filter: 'blur(32px)' }}
+            />
+            <div
+              className="absolute -left-10 -top-10 w-32 h-32 rounded-full pointer-events-none"
+              style={{ background: 'rgba(252, 246, 230, 0.7)', filter: 'blur(28px)' }}
+            />
+
+            <div className="relative z-10 text-center space-y-3 max-w-2xl mx-auto">
+              <div className="inline-flex items-center gap-2 bg-[#e5d9f2]/80 px-3 py-1 rounded-full text-[#4b3869] text-xs font-extrabold">
+                <Crown className="w-3.5 h-3.5 text-amber-500" strokeWidth={2.25} />
+                <span>Speaking Roulette · {RANDOM_TOPICS.length} topics</span>
+              </div>
+              <h1 className="font-fun text-3xl md:text-4xl font-bold text-[#4b3869] tracking-tight">
+                Random Topic Simulator
+              </h1>
+              <p
+                className="font-serif italic text-base text-[#5a4a6e] leading-relaxed"
+                style={{ fontVariationSettings: '"SOFT" 50' }}
+              >
+                Draw a card from the deck and start the conversation. Every topic
+                comes with 3 follow-ups to keep things moving.
+              </p>
+            </div>
           </div>
 
           {/* ── Category filter chips (multi-select) ──────────────────── */}
-          {/* Set vacío = "All" implícito. Chips individuales toggleables.
-              Un botón al final abre el picker fino por topic. */}
           <div className="max-w-3xl mx-auto mb-3">
             <div className="flex flex-wrap justify-center gap-2">
               <button
                 onClick={selectAllCategories}
                 className={`text-xs font-bold px-3.5 py-1.5 rounded-full border transition-all ${
                   selectedCats.size === 0
-                    ? 'bg-[#0F766E] text-white border-transparent shadow'
-                    : 'bg-white text-[#0F766E] border-[#CDE4E3] hover:border-[#5EAEA8]'
+                    ? 'bg-[#845ec2] text-white border-transparent shadow'
+                    : 'bg-white text-[#4b3869] border-[#e5d9f2] hover:border-[#845ec2]'
                 }`}
               >
                 All · {RANDOM_TOPICS.length - disabledIds.size}
@@ -448,8 +464,6 @@ export default function RandomTopicsPage() {
               {RANDOM_TOPIC_CATEGORIES.map(cat => {
                 const meta = RANDOM_TOPIC_CATEGORY_META[cat];
                 const active = selectedCats.has(cat);
-                // Si no se seleccionaron categorías explícitamente, todas
-                // están "implícitamente activas" — las mostramos neutras.
                 return (
                   <button
                     key={cat}
@@ -457,7 +471,7 @@ export default function RandomTopicsPage() {
                     className={`text-xs font-bold px-3.5 py-1.5 rounded-full border transition-all inline-flex items-center gap-1.5 ${
                       active
                         ? `${meta.chipBg} ${meta.chipText} border-transparent shadow`
-                        : 'bg-white text-[#0F766E] border-[#CDE4E3] hover:border-[#5EAEA8]'
+                        : 'bg-white text-[#4b3869] border-[#e5d9f2] hover:border-[#845ec2]'
                     }`}
                     aria-pressed={active}
                   >
@@ -468,17 +482,17 @@ export default function RandomTopicsPage() {
                 );
               })}
             </div>
-            <div className="flex justify-center gap-3 mt-3 text-[11px] text-[#0F766E]/70">
+            <div className="flex justify-center gap-3 mt-3 text-[11px] text-[#845ec2]/80">
               <button
                 onClick={() => setShowPicker(true)}
-                className="font-semibold hover:text-[#0F766E] underline decoration-dotted"
+                className="font-semibold hover:text-[#4b3869] underline decoration-dotted"
               >
                 🎯 Choose topics ({pool.length} in the deck)
               </button>
               {disabledIds.size > 0 && (
                 <button
                   onClick={resetAllTopics}
-                  className="font-semibold hover:text-[#0F766E] underline decoration-dotted"
+                  className="font-semibold hover:text-[#4b3869] underline decoration-dotted"
                 >
                   Re-enable the {disabledIds.size} excluded
                 </button>
@@ -489,40 +503,37 @@ export default function RandomTopicsPage() {
           <div className="mb-6" />
 
           {/* ── Session bar ───────────────────────────────────────────── */}
-          {/* Gates the deck: the teacher must pick a student and start
-              or resume a session before the deck becomes interactive.
-              This is also where "¡mazo completo!" surfaces. */}
           {!sessionActive ? (
             <div className="max-w-xl mx-auto mb-6">
               {!studentId ? (
-                <div className="text-center bg-white/80 backdrop-blur rounded-2xl border border-[#CDE4E3] px-6 py-5 shadow-sm">
-                  <p className="text-sm text-[#0F766E]/80 mb-2">
+                <div className="text-center bg-white/90 backdrop-blur rounded-2xl border border-[#e5d9f2] px-6 py-5 shadow-sm">
+                  <p className="text-sm text-[#4b3869] mb-2">
                     Pick a student above to begin.
                   </p>
-                  <p className="text-[11px] text-[#0F766E]/60">
-                    We save which cue cards they&apos;ve already done so they don&apos;t repeat in future classes.
+                  <p className="text-[11px] text-[#9474c4]">
+                    We save which topics they&apos;ve already done so they don&apos;t repeat in future classes.
                   </p>
                 </div>
               ) : progressLoading ? (
-                <div className="text-center text-[#0F766E]/60 text-xs py-6">
+                <div className="text-center text-[#9474c4] text-xs py-6">
                   Loading progress for {activeStudent?.fullName ?? '…'}…
                 </div>
               ) : (
-                <div className="bg-white/90 backdrop-blur rounded-2xl border border-[#CDE4E3] px-6 py-5 shadow-sm">
-                  <p className="font-serif italic text-[13px] text-[#0F766E]/70 mb-1 text-center tracking-wide">
+                <div className="bg-white/95 backdrop-blur rounded-2xl border border-[#e5d9f2] px-6 py-5 shadow-sm">
+                  <p className="font-serif italic text-[13px] text-[#845ec2] mb-1 text-center tracking-wide">
                     Session
                   </p>
-                  <p className="text-sm text-[#0D2A2E] mb-4 text-center">
+                  <p className="text-sm text-[#4b3869] mb-4 text-center">
                     <strong>{activeStudent?.fullName ?? 'Student'}</strong>
                     {progressExists && practicedIds.size > 0 && (
-                      <> · already practiced <strong>{practicedIds.size}</strong> cue card{practicedIds.size === 1 ? '' : 's'}</>
+                      <> · ya ha practicado <strong>{practicedIds.size}</strong> {practicedIds.size === 1 ? 'tema' : 'temas'}</>
                     )}
                   </p>
                   <div className="flex flex-wrap gap-2 justify-center">
                     {practicedIds.size > 0 && (
                       <button
                         onClick={resumeSession}
-                        className="px-5 py-2.5 bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-white rounded-full text-sm font-bold shadow-lg shadow-[#0F766E]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95"
+                        className="px-5 py-2.5 bg-gradient-to-r from-[#845ec2] to-[#a67dd4] text-white rounded-full text-sm font-bold shadow-lg shadow-[#845ec2]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95"
                       >
                         ▶ Resume
                       </button>
@@ -532,8 +543,8 @@ export default function RandomTopicsPage() {
                         onClick={() => (practicedIds.size > 0 ? setConfirmReset(true) : startNewSession())}
                         className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all active:scale-95 ${
                           practicedIds.size > 0
-                            ? 'bg-white border-2 border-[#5EAEA8] text-[#0F766E] hover:bg-[#DBEEEE]'
-                            : 'bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-white shadow-lg shadow-[#0F766E]/25 hover:shadow-xl hover:-translate-y-0.5'
+                            ? 'bg-white border-2 border-[#e5d9f2] text-[#4b3869] hover:bg-[#f3eefc] hover:border-[#845ec2]'
+                            : 'bg-gradient-to-r from-[#845ec2] to-[#a67dd4] text-white shadow-lg shadow-[#845ec2]/25 hover:shadow-xl hover:-translate-y-0.5'
                         }`}
                       >
                         + New Session
@@ -541,19 +552,19 @@ export default function RandomTopicsPage() {
                     ) : (
                       <div className="flex gap-2 items-center bg-rose-50 border border-rose-200 rounded-full pl-4 pr-1 py-1">
                         <span className="text-xs text-rose-700 font-semibold">
-                          Reset the {practicedIds.size} practiced?
+                          ¿Resetear los {practicedIds.size} practicados?
                         </span>
                         <button
                           onClick={startNewSession}
                           className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-full text-xs font-bold"
                         >
-                          Yes, reset
+                          Sí, resetear
                         </button>
                         <button
                           onClick={() => setConfirmReset(false)}
                           className="px-3 py-1.5 text-rose-700 hover:bg-rose-100 rounded-full text-xs font-bold"
                         >
-                          Cancel
+                          Cancelar
                         </button>
                       </div>
                     )}
@@ -562,9 +573,9 @@ export default function RandomTopicsPage() {
               )}
             </div>
           ) : (
-            <div className="max-w-xl mx-auto mb-6 flex items-center justify-between gap-3 bg-[#DBEEEE]/70 border border-[#5EAEA8]/60 rounded-full px-4 py-2">
-              <span className="text-xs text-[#0F766E]">
-                Session with <strong>{activeStudent?.fullName ?? 'Student'}</strong>
+            <div className="max-w-xl mx-auto mb-6 flex items-center justify-between gap-3 bg-[#f3eefc] border border-[#e5d9f2] rounded-full px-4 py-2">
+              <span className="text-xs text-[#4b3869]">
+                Sesión con <strong>{activeStudent?.fullName ?? 'Student'}</strong>
                 {' · '}
                 <strong>{pool.length}</strong> left
                 {' · '}
@@ -572,7 +583,7 @@ export default function RandomTopicsPage() {
               </span>
               <button
                 onClick={endSession}
-                className="text-[11px] font-bold text-[#0F766E] hover:underline"
+                className="text-[11px] font-bold text-[#845ec2] hover:text-[#4b3869] hover:underline"
               >
                 End session
               </button>
@@ -580,10 +591,6 @@ export default function RandomTopicsPage() {
           )}
 
           {/* ── Save error banner ─────────────────────────────────────── */}
-          {/* Surfaces a failed Firestore write (permission/offline) so the
-              teacher doesn't trust the "practiced count" that didn't
-              actually persist. Auto-dismissed on the next successful
-              save, End Session, or student switch. */}
           {saveError && (
             <div className="max-w-xl mx-auto mb-4 bg-rose-50 border-2 border-rose-200 rounded-2xl px-5 py-3 flex items-start gap-3">
               <span className="text-rose-600 text-lg leading-none mt-0.5">⚠️</span>
@@ -605,99 +612,217 @@ export default function RandomTopicsPage() {
           {sessionActive && pool.length === 0 && basePool.length > 0 && (
             <div className="max-w-xl mx-auto mb-6 bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-6 py-5 text-center">
               <p className="text-sm font-bold text-emerald-900 mb-1">
-                🎉 Deck complete!
+                🎉 ¡Mazo completo!
               </p>
               <p className="text-xs text-emerald-700 mb-3">
-                {activeStudent?.fullName ?? 'The student'} has practiced all {practicedIds.size} cue cards in the deck. Reset the cycle to start over.
+                {activeStudent?.fullName ?? 'La alumna o alumno'} ya practicó los {practicedIds.size} temas del mazo. Resetea el ciclo para empezar otra ronda.
               </p>
               <button
                 onClick={startNewSession}
                 className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-sm font-bold active:scale-95"
               >
-                Reset cycle
+                Resetear ciclo
               </button>
             </div>
           )}
 
-          {/* ── Deck vs. picked card ──────────────────────────────────── */}
-          {/* Deck is hidden when a student is selected but no session is
-              active yet, so the teacher commits to New vs. Resume before
-              any card gets drawn (and potentially marked). Without a
-              student, the deck runs free (no persistence). */}
-          {studentId && !sessionActive ? null : !picked ? (
+          {/* ── Main deck layout ──────────────────────────────────────── */}
+          {/* Deck hidden until the session is active (if a student is
+              chosen). Without a student it runs free (no persistence). */}
+          {studentId && !sessionActive ? null : (
             <div className="space-y-6">
-              <div className="flex justify-center gap-3">
-                <button
-                  onClick={pickRandom}
-                  className="px-6 py-3 bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-white rounded-full text-sm font-bold shadow-lg shadow-[#0F766E]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95 inline-flex items-center gap-2"
-                >
-                  🎲 Pick random
-                </button>
-                <button
-                  onClick={() => setDeckSeed(s => s + 1)}
-                  className="px-6 py-3 bg-white border-2 border-[#5EAEA8] text-[#0F766E] rounded-full text-sm font-bold hover:bg-[#DBEEEE] active:scale-95"
-                >
-                  🔀 Shuffle
-                </button>
-              </div>
-
-              {pool.length === 0 ? (
-                <div className="text-center text-gray-400 text-sm py-12">
-                  No topics in this category yet.
-                </div>
-              ) : (
-                <div className="flex flex-wrap justify-center gap-3 pt-2">
-                  {shuffled.map((poolIdx, deckPos) => (
-                    <div
-                      key={`${pool[poolIdx].id}-${deckPos}`}
-                      style={{
-                        transform: `rotate(${(deckPos - (shuffled.length - 1) / 2) * 1.4}deg)`,
-                      }}
-                      className="transition-transform"
-                    >
-                      <TopicCard
-                        topic={pool[poolIdx]}
-                        flipped={false}
-                        onClick={() => pickCard(pool[poolIdx])}
-                        small
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center gap-6" key={`picked-${rollKey}`}>
+              {/* Keyframes for the deal-in bounce and the deck bump. Kept
+                  inline so this page stays a single file like the IELTS
+                  Cue Cards runner it mirrors. */}
               <style>{`
+                @keyframes rtCardDealIn {
+                  0%   { opacity: 0; transform: translate(260px, -40px) rotate(55deg) scale(0.55); }
+                  55%  { opacity: 1; transform: translate(-6px,  6px) rotate(-6deg)  scale(1.03); }
+                  100% { opacity: 1; transform: translate(0, 0)        rotate(0)      scale(1);    }
+                }
+                @keyframes rtDeckBump {
+                  0%   { transform: translate(0, 0) scale(1); }
+                  25%  { transform: translate(-4px, 2px) scale(0.97); }
+                  60%  { transform: translate(2px, -2px) scale(1.02); }
+                  100% { transform: translate(0, 0) scale(1); }
+                }
                 @keyframes rtRevealIn {
                   0%   { opacity: 0; transform: translateY(14px) scale(0.96); }
                   60%  { opacity: 1; transform: translateY(0)    scale(1.02); }
                   100% { opacity: 1; transform: translateY(0)    scale(1);    }
                 }
               `}</style>
-              <div style={{ animation: 'rtRevealIn 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both' }}>
-                <TopicCard topic={picked} flipped />
-              </div>
 
-              <div className="flex flex-wrap gap-2 justify-center">
-                <button
-                  onClick={markDoneAndDraw}
-                  className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full text-sm font-bold shadow active:scale-95"
-                >
-                  ✓ Done · draw next
-                </button>
-                <button
-                  onClick={pickRandom}
-                  className="px-5 py-2.5 bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-white rounded-full text-sm font-bold shadow-lg shadow-[#0F766E]/25 hover:shadow-xl active:scale-95"
-                >
-                  🔀 Skip · another random
-                </button>
-                <button
-                  onClick={backToDeck}
-                  className="px-4 py-2.5 bg-white border-2 border-[#5EAEA8] text-[#0F766E] rounded-full text-sm font-bold hover:bg-[#DBEEEE] active:scale-95"
-                >
-                  ← Back to deck
-                </button>
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_17rem] gap-6">
+                {/* ── Center: picked card · drawn fan · empty state ──── */}
+                <div className="min-h-[24rem] flex flex-col items-center justify-center gap-4">
+                  {picked ? (
+                    <div className="flex flex-col items-center gap-6" key={`picked-${rollKey}`}>
+                      <div style={{ animation: 'rtRevealIn 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both' }}>
+                        <TopicCard topic={picked} flipped />
+                      </div>
+
+                      <div className="flex flex-wrap gap-2 justify-center">
+                        <button
+                          onClick={markDoneAndDraw}
+                          className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full text-sm font-bold shadow active:scale-95"
+                        >
+                          ✓ Done · draw next
+                        </button>
+                        <button
+                          onClick={pickRandom}
+                          className="px-5 py-2.5 bg-gradient-to-r from-[#845ec2] to-[#a67dd4] text-white rounded-full text-sm font-bold shadow-lg shadow-[#845ec2]/25 hover:shadow-xl active:scale-95"
+                        >
+                          🔀 Skip · another random
+                        </button>
+                        <button
+                          onClick={backToDeck}
+                          className="px-4 py-2.5 bg-white border-2 border-[#e5d9f2] text-[#4b3869] rounded-full text-sm font-bold hover:bg-[#f3eefc] hover:border-[#845ec2] active:scale-95"
+                        >
+                          ← Back to deck
+                        </button>
+                      </div>
+                    </div>
+                  ) : drawnFive && drawnFive.length > 0 ? (
+                    <>
+                      <div className="text-center">
+                        <p className="text-[#4b3869] font-serif font-bold text-xl">Pick a card</p>
+                        <p className="text-[#9474c4] text-sm mt-1">
+                          Tap any of the {drawnFive.length} face-down cards.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap justify-center gap-3 pt-2" key={`deal-${drawKey}`}>
+                        {drawnFive.map((topicId, pos) => {
+                          const t = RANDOM_TOPICS.find(x => x.id === topicId);
+                          if (!t) return null;
+                          return (
+                            <div
+                              key={`${drawKey}-${topicId}-${pos}`}
+                              style={{
+                                transform: `rotate(${(pos - (drawnFive!.length - 1) / 2) * 4}deg)`,
+                                animation: `rtCardDealIn 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both`,
+                                animationDelay: `${pos * 110}ms`,
+                              }}
+                              className="transition-transform"
+                            >
+                              <TopicCard
+                                topic={t}
+                                flipped={false}
+                                onClick={() => pickFromDrawn(topicId)}
+                                small
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="flex gap-2 justify-center pt-2 flex-wrap">
+                        <button
+                          onClick={pickRandom}
+                          className="px-4 py-2 bg-gradient-to-r from-[#845ec2] to-[#a67dd4] text-white rounded-full text-xs font-bold shadow active:scale-95"
+                        >
+                          🎲 Pick a random one
+                        </button>
+                        <button
+                          onClick={returnDrawnToDeck}
+                          className="px-4 py-2 bg-white border-2 border-[#e5d9f2] text-[#4b3869] rounded-full text-xs font-bold hover:bg-[#f3eefc] hover:border-[#845ec2] active:scale-95"
+                        >
+                          ↩ Return to deck
+                        </button>
+                      </div>
+                    </>
+                  ) : availableTopics.length > 0 ? (
+                    <div className="text-center space-y-3 py-10 max-w-sm">
+                      <div className="text-6xl mb-2">🎴</div>
+                      <p className="text-[#4b3869] font-serif font-bold text-xl">El mazo está listo</p>
+                      <p className="text-[#9474c4] text-sm">
+                        Toca <strong className="text-[#845ec2]">Draw {Math.min(DRAW_SIZE, availableTopics.length)} Cards</strong> en el mazo de la derecha para empezar.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="w-full max-w-lg mx-auto bg-white rounded-2xl shadow-md shadow-[#e5d9f2]/40 border border-[#e5d9f2] p-6 text-center space-y-4">
+                      <div className="text-5xl">🎉</div>
+                      <p className="text-[#4b3869] font-serif font-bold text-lg">Mazo vacío</p>
+                      <p className="text-sm text-[#9474c4]">
+                        No hay topics en las categorías seleccionadas. Elige más categorías o resetea los exclusos.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* ── Right: stacked face-down deck + actions ──────────── */}
+                <aside className="lg:sticky lg:top-6 lg:self-start">
+                  <div className="bg-white rounded-2xl shadow-md shadow-[#e5d9f2]/40 border border-[#e5d9f2] p-5 space-y-4">
+                    <div className="text-center">
+                      <p className="text-[10px] font-black text-[#845ec2] uppercase tracking-[0.25em]">Deck</p>
+                      <p className="text-xs text-[#9474c4] mt-0.5 tabular-nums">
+                        {availableTopics.length} of {basePool.length} available
+                      </p>
+                    </div>
+
+                    <div
+                      className="relative w-40 h-56 mx-auto"
+                      key={`deck-${drawKey}`}
+                      style={drawKey > 0 ? { animation: 'rtDeckBump 420ms ease-out both' } : undefined}
+                    >
+                      {availableTopics.length === 0 ? (
+                        <div className="absolute inset-0 rounded-2xl border-2 border-dashed border-[#e5d9f2] flex items-center justify-center text-[#9474c4] text-xs text-center p-3">
+                          Deck empty.<br/>Ajusta categorías.
+                        </div>
+                      ) : (
+                        availableTopics
+                          .slice(0, Math.min(4, availableTopics.length))
+                          .map((t, i, arr) => {
+                            const depth = i;
+                            const topCard = depth === 0;
+                            return (
+                              <div
+                                key={`deck-${t.id}-${depth}`}
+                                className="absolute inset-0"
+                                style={{
+                                  transform: `translate(${(arr.length - 1 - depth) * 3}px, ${(arr.length - 1 - depth) * -3}px) rotate(${(arr.length - 1 - depth) * 1.5 - 1}deg)`,
+                                  zIndex: 10 - depth,
+                                }}
+                              >
+                                <TopicCard
+                                  topic={t}
+                                  flipped={false}
+                                  onClick={topCard ? drawFive : undefined}
+                                  small
+                                />
+                              </div>
+                            );
+                          })
+                      )}
+                    </div>
+
+                    <div className="space-y-2">
+                      <button
+                        onClick={drawFive}
+                        disabled={availableTopics.length === 0 || drawnFive != null}
+                        className="w-full px-4 py-2.5 bg-gradient-to-r from-[#845ec2] to-[#a67dd4] text-white rounded-full text-sm font-bold shadow-lg shadow-[#845ec2]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-lg"
+                      >
+                        🎴 Draw {Math.min(DRAW_SIZE, availableTopics.length)} Cards
+                      </button>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={shuffleDeckOnly}
+                          disabled={availableTopics.length === 0}
+                          className="flex-1 px-3 py-2 bg-white border-2 border-[#e5d9f2] text-[#4b3869] rounded-full text-xs font-bold hover:bg-[#f3eefc] hover:border-[#845ec2] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          🔀 Shuffle
+                        </button>
+                        <button
+                          onClick={pickRandom}
+                          disabled={pool.length === 0}
+                          className="flex-1 px-3 py-2 bg-[#f3eefc] text-[#4b3869] border-2 border-[#e5d9f2] rounded-full text-xs font-bold hover:bg-[#e5d9f2] active:scale-95 inline-flex items-center justify-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
+                          <Sparkles className="w-3 h-3" strokeWidth={2.5} />
+                          Random
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
               </div>
             </div>
           )}
@@ -769,7 +894,7 @@ function TopicPickerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D2A2E]/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4b3869]/60 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -777,10 +902,10 @@ function TopicPickerModal({
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#CDE4E3] bg-gradient-to-r from-[#DBEEEE] to-[#FEFEFD] flex items-center gap-3">
+        <div className="px-6 py-4 border-b border-[#e5d9f2] bg-gradient-to-r from-[#f3eefc] to-[#FEFEFD] flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <h2 className="font-serif text-xl font-bold text-[#0D2A2E]">🎯 Choose topics</h2>
-            <p className="text-[11px] text-[#0F766E]/70 mt-0.5">
+            <h2 className="font-serif text-xl font-bold text-[#4b3869]">🎯 Choose topics</h2>
+            <p className="text-[11px] text-[#9474c4] mt-0.5">
               {totalEnabled} active · {disabledIds.size} excluded · {RANDOM_TOPICS.length} total
             </p>
           </div>
@@ -789,18 +914,18 @@ function TopicPickerModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search topic…"
-            className="text-xs px-3 py-1.5 rounded-full border border-[#5EAEA8] bg-white/80 text-[#0D2A2E] placeholder:text-[#0F766E]/40 focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/30 w-40"
+            className="text-xs px-3 py-1.5 rounded-full border border-[#e5d9f2] bg-white/80 text-[#4b3869] placeholder:text-[#9474c4]/50 focus:outline-none focus:ring-2 focus:ring-[#845ec2]/30 w-40"
           />
           <button
             onClick={onResetAll}
             disabled={disabledIds.size === 0}
-            className="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-[#5EAEA8] text-[#0F766E] hover:bg-[#DBEEEE] disabled:opacity-40 disabled:cursor-not-allowed"
+            className="text-xs font-bold px-3 py-1.5 rounded-full bg-white border border-[#e5d9f2] text-[#4b3869] hover:bg-[#f3eefc] hover:border-[#845ec2] disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Reset
           </button>
           <button
             onClick={onClose}
-            className="text-xs font-bold px-4 py-1.5 rounded-full bg-[#0F766E] text-white hover:bg-[#0D2A2E]"
+            className="text-xs font-bold px-4 py-1.5 rounded-full bg-[#845ec2] text-white hover:bg-[#6b4c9a]"
           >
             Done
           </button>
@@ -817,7 +942,7 @@ function TopicPickerModal({
             return (
               <section key={cat}>
                 <header className="flex items-center justify-between mb-2">
-                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#0F766E] inline-flex items-center gap-2">
+                  <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[#4b3869] inline-flex items-center gap-2">
                     <span className={`inline-flex w-6 h-6 rounded-full ${meta.chipBg} ${meta.chipText} items-center justify-center text-[11px]`}>
                       {meta.icon}
                     </span>
@@ -849,14 +974,14 @@ function TopicPickerModal({
                     const disabled = disabledIds.has(t.id);
                     return (
                       <li key={t.id}>
-                        <label className={`flex items-start gap-2 p-2 rounded-lg hover:bg-[#DBEEEE]/50 cursor-pointer ${disabled ? 'opacity-45' : ''}`}>
+                        <label className={`flex items-start gap-2 p-2 rounded-lg hover:bg-[#f3eefc] cursor-pointer ${disabled ? 'opacity-45' : ''}`}>
                           <input
                             type="checkbox"
                             checked={!disabled}
                             onChange={() => onToggleTopic(t.id)}
-                            className="mt-1 w-4 h-4 accent-[#0F766E]"
+                            className="mt-1 w-4 h-4 accent-[#845ec2]"
                           />
-                          <span className="text-sm leading-snug flex-1 min-w-0 text-[#0D2A2E]">
+                          <span className="text-sm leading-snug flex-1 min-w-0 text-[#4b3869]">
                             <span className="mr-1.5">{t.emoji}</span>
                             {t.topic}
                           </span>
