@@ -103,7 +103,10 @@ export default function UploadHtmlLessonModal({ teacherId, onClose }: Props) {
       router.push(`/dashboard/teacher/lessons/${id}/edit`);
     } catch (err) {
       console.error('[upload-html] createLessonFromHtml failed:', err);
-      setError('No se pudo crear la lección. Revisa la consola para más detalle.');
+      const rawMsg = (err as { message?: string; code?: string })?.message
+                   || (err as { code?: string })?.code
+                   || String(err);
+      setError(`No se pudo crear la lección: ${rawMsg}`);
       setSaving(false);
     }
   }
@@ -146,7 +149,7 @@ export default function UploadHtmlLessonModal({ teacherId, onClose }: Props) {
               ) : (
                 <>
                   <p className="text-sm font-semibold text-gray-700">Arrastra un .html aquí o haz click</p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Máx 2 MB · .html · .htm · .xhtml</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5">Máx 10 MB · .html · .htm · .xhtml</p>
                 </>
               )}
               <input
@@ -210,7 +213,7 @@ export default function UploadHtmlLessonModal({ teacherId, onClose }: Props) {
                 placeholder="ej. OACI.V1"
                 className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C8A8DC] uppercase"
               />
-              <p className="text-[10px] text-gray-400 mt-1">Se auto-genera si lo dejás vacío.</p>
+              <p className="text-[10px] text-gray-400 mt-1">Se auto-genera si lo dejas en blanco.</p>
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-600 mb-1">Nivel</label>

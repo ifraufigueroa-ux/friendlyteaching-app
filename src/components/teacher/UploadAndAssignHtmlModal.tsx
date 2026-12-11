@@ -166,7 +166,13 @@ export default function UploadAndAssignHtmlModal({ teacherId, onClose, onSaved, 
       onClose();
     } catch (err) {
       console.error('[upload-and-assign] failed:', err);
-      setError('No se pudo crear o asignar la lección. Revisa la consola para más detalle.');
+      // Expose the real error to the teacher. Earlier version said
+      // "Revisa la consola" which was useless outside DevTools — a
+      // teacher reported being stuck on this with no diagnostic info.
+      const rawMsg = (err as { message?: string; code?: string })?.message
+                   || (err as { code?: string })?.code
+                   || String(err);
+      setError(`No se pudo crear o asignar la lección: ${rawMsg}`);
       setSaving(false);
       setProgress('');
     }
@@ -214,7 +220,7 @@ export default function UploadAndAssignHtmlModal({ teacherId, onClose, onSaved, 
               ) : (
                 <>
                   <p className="text-sm font-semibold text-gray-700">Arrastra un .html aquí o haz click</p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">Máx 2 MB · .html · .htm · .xhtml</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5">Máx 10 MB · .html · .htm · .xhtml</p>
                 </>
               )}
               <input
@@ -271,7 +277,7 @@ export default function UploadAndAssignHtmlModal({ teacherId, onClose, onSaved, 
                 <input
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  placeholder="Se auto-genera si lo dejás vacío"
+                  placeholder="Se auto-genera si lo dejas en blanco"
                   className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C8A8DC] uppercase"
                 />
               </div>
