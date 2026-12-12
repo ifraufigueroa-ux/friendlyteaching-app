@@ -90,7 +90,11 @@ function unescape(str) {
 function parseUnits() {
   const src = loadUnitSources();
   const units = [];
-  const unitBlocks = src.split(/\n {2}\{\n {4}id:\s*'/).slice(1);
+  // \r?\n handles both Unix (\n) and Windows (\r\n) line endings —
+  // several data files (notably extra-units-listening.ts) were
+  // authored on Windows and the old \n-only pattern silently
+  // dropped their 110 listen-choose items from every audit + bake.
+  const unitBlocks = src.split(/\r?\n {2}\{\r?\n {4}id:\s*'/).slice(1);
   for (const block of unitBlocks) {
     const idEnd = block.indexOf("'");
     const unitId = block.slice(0, idEnd);

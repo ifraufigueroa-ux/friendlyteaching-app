@@ -2,6 +2,23 @@
 
 import { useEffect, useState } from 'react';
 
+// Shared hook for pages that want to adapt their UI while the browser
+// is in fullscreen mode (e.g. hiding the top bar on tool pages so the
+// canvas has the whole screen). Returns true while
+// document.fullscreenElement is non-null and updates on the native
+// 'fullscreenchange' event.
+export function useIsFullscreen(): boolean {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const sync = () => setIsFullscreen(!!document.fullscreenElement);
+    sync();
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+  return isFullscreen;
+}
+
 type Variant = 'floating' | 'inline';
 
 interface Props {

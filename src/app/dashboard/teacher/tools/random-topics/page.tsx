@@ -16,7 +16,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Crown, Target, Sparkles } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
-import FullscreenButton from '@/components/ui/FullscreenButton';
+import FullscreenButton, { useIsFullscreen } from '@/components/ui/FullscreenButton';
 import { useStudents } from '@/hooks/useStudents';
 import { useRandomTopicProgress } from '@/hooks/useRandomTopicProgress';
 import {
@@ -140,6 +140,10 @@ function shuffleIndices(n: number): number[] {
 // ── Page ──────────────────────────────────────────────────────────────
 
 export default function RandomTopicsPage() {
+  // Hide the breadcrumb/TopBar strip when the browser is in fullscreen
+  // so the deck has the whole canvas (teacher ask, 2026-12-12).
+  const isFullscreen = useIsFullscreen();
+
   // Multi-select de categorías. Set vacío = "todas" (default). Set no
   // vacío = solo esas categorías. Persistido en localStorage.
   const [selectedCats, setSelectedCats] = useState<Set<RandomTopicCategory>>(new Set());
@@ -368,51 +372,53 @@ export default function RandomTopicsPage() {
 
       <div className="relative z-10 p-6">
         <FullscreenButton />
-        <TopBar
-          title="Random Topic Simulator"
-          subtitle={`Conversation topic roulette · ${RANDOM_TOPICS.length} topics · follow-ups included`}
-          breadcrumbs={[
-            { label: 'Dashboard', href: '/dashboard' },
-            { label: 'Tools', href: '/dashboard/teacher/tools' },
-            { label: 'Random Topic Simulator' },
-          ]}
-          actions={
-            <div className="flex items-center gap-3">
-              <select
-                value={studentId ?? ''}
-                onChange={(e) => {
-                  const next = e.target.value || null;
-                  setStudentId(next);
-                  setSessionActive(false);
-                  setPracticed(0);
-                  setSaveError(null);
-                  backToDeck();
-                }}
-                className="text-xs font-semibold px-3 py-1.5 rounded-full border border-[#e5d9f2] bg-white text-[#4b3869] focus:outline-none focus:ring-2 focus:ring-[#845ec2]/30"
-              >
-                <option value="">Select student…</option>
-                {students.map(s => (
-                  <option key={s.uid} value={s.uid}>
-                    {s.fullName || s.email}
-                  </option>
-                ))}
-              </select>
+        {!isFullscreen && (
+          <TopBar
+            title="Random Topic Simulator"
+            subtitle={`Conversation topic roulette · ${RANDOM_TOPICS.length} topics · follow-ups included`}
+            breadcrumbs={[
+              { label: 'Dashboard', href: '/dashboard' },
+              { label: 'Tools', href: '/dashboard/teacher/tools' },
+              { label: 'Random Topic Simulator' },
+            ]}
+            actions={
+              <div className="flex items-center gap-3">
+                <select
+                  value={studentId ?? ''}
+                  onChange={(e) => {
+                    const next = e.target.value || null;
+                    setStudentId(next);
+                    setSessionActive(false);
+                    setPracticed(0);
+                    setSaveError(null);
+                    backToDeck();
+                  }}
+                  className="text-xs font-semibold px-3 py-1.5 rounded-full border border-[#e5d9f2] bg-white text-[#4b3869] focus:outline-none focus:ring-2 focus:ring-[#845ec2]/30"
+                >
+                  <option value="">Select student…</option>
+                  {students.map(s => (
+                    <option key={s.uid} value={s.uid}>
+                      {s.fullName || s.email}
+                    </option>
+                  ))}
+                </select>
 
-              {/* Practiced pill — XP-style like StudentGamifiedBoard */}
-              <div className="hidden sm:flex items-center gap-2 bg-[#f3eefc] pl-2 pr-3 py-1.5 rounded-2xl border border-[#e5d9f2] shadow-sm">
-                <div className="w-7 h-7 rounded-lg bg-[#845ec2] text-white flex items-center justify-center flex-shrink-0">
-                  <Target className="w-3.5 h-3.5" strokeWidth={2.5} />
-                </div>
-                <div className="flex flex-col items-start leading-none">
-                  <span className="text-[10px] font-bold text-[#9474c4] uppercase tracking-wider">Practiced</span>
-                  <span className="text-xs font-extrabold text-[#4b3869] leading-none mt-0.5">
-                    {practiced}
-                  </span>
+                {/* Practiced pill — XP-style like StudentGamifiedBoard */}
+                <div className="hidden sm:flex items-center gap-2 bg-[#f3eefc] pl-2 pr-3 py-1.5 rounded-2xl border border-[#e5d9f2] shadow-sm">
+                  <div className="w-7 h-7 rounded-lg bg-[#845ec2] text-white flex items-center justify-center flex-shrink-0">
+                    <Target className="w-3.5 h-3.5" strokeWidth={2.5} />
+                  </div>
+                  <div className="flex flex-col items-start leading-none">
+                    <span className="text-[10px] font-bold text-[#9474c4] uppercase tracking-wider">Practiced</span>
+                    <span className="text-xs font-extrabold text-[#4b3869] leading-none mt-0.5">
+                      {practiced}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          }
-        />
+            }
+          />
+        )}
 
         <div className="max-w-6xl mx-auto mt-8">
 

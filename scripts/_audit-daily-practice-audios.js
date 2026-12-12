@@ -90,7 +90,8 @@ function unescape(str) {
 function parseUnits() {
   const src = loadUnitSources();
   const units = [];
-  const unitBlocks = src.split(/\n {2}\{\n {4}id:\s*'/).slice(1);
+  // Accepts both Unix and Windows line endings — see generate-practice-audios.js
+  const unitBlocks = src.split(/\r?\n {2}\{\r?\n {4}id:\s*'/).slice(1);
   for (const block of unitBlocks) {
     const idEnd = block.indexOf("'");
     const unitId = block.slice(0, idEnd);
