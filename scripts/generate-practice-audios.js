@@ -44,7 +44,15 @@ const ONLY_UNIT = unitFlagIdx >= 0 ? args[unitFlagIdx + 1] : null;
 const kindFlagIdx = args.indexOf('--kind');
 const ONLY_KIND = kindFlagIdx >= 0 ? args[kindFlagIdx + 1] : null; // 'listen-choose' | 'pronunciation'
 
-const DEFAULT_VOICE = 'EXAVITQu4vr4xnSDxMaL'; // Sarah — warm, neutral US female
+// Default voice: Rachel (21m00Tcm4TlvDq8ikWAM) — calm reflective US
+// female, flagged as "top-tier natural delivery" across the B2/B2+
+// Friendlistenings audit (2026-12-01). Replaces Sarah
+// (EXAVITQu4vr4xnSDxMaL), which was the previous default and turned
+// out to be the main source of teacher reports that the Daily
+// Practice clips sounded synthetic (audit 2026-12-12). Override per
+// exercise with `voiceId: '…'` in the data file when a specific item
+// wants a different voice.
+const DEFAULT_VOICE = '21m00Tcm4TlvDq8ikWAM'; // Rachel — calm natural US female
 const MODEL_ID = 'eleven_multilingual_v2';
 
 function loadServiceAccount() {
