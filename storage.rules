@@ -93,6 +93,27 @@ service firebase.storage {
       allow delete: if isAuthenticated() && request.auth.uid == teacherId;
     }
 
+    // ── Heavy inline-lesson HTML offload ──────────────────────────────────────
+    // When a teacher creates a lesson whose HTML body is larger than the
+    // inline Firestore threshold (see HTML_INLINE_MAX_BYTES in
+    // src/hooks/useLessons.ts), useLessons.ts offloads the body to
+    // lessons-html/{teacherId}/{lessonRefId}.html and stores a
+    // hostedHtmlUrl pointer on the lesson doc. The runtime fetches that
+    // URL at render time, still passing through the sanitiser. Same
+    // uid-namespaced shape as the homework attachments — the only
+    // difference is the 20 MB ceiling, because these pages routinely
+    // carry base64-embedded audio (e.g. TOEFL Master Class ~8 MB).
+    // Read is open: the download URL itself carries an access token,
+    // so anyone with the hostedHtmlUrl can fetch the body.
+    match /lessons-html/{teacherId}/{fileName} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+        && request.auth.uid == teacherId
+        && request.resource.size < 20 * 1024 * 1024
+        && request.resource.contentType == 'text/html';
+      allow delete: if isAuthenticated() && request.auth.uid == teacherId;
+    }
+
     // ── Block everything else ─────────────────────────────────────────────────
     match /{allPaths=**} {
       allow read, write: if false;
