@@ -122,7 +122,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      intro:     'For most of the twentieth century, the default response to a predator taking livestock was to remove the predator. Non-lethal deterrents — guardian dogs, llamas, fencing, lights — were niche, and typically dismissed as impractical at scale. Over the last two decades that consensus has reversed: the peer-reviewed literature now puts trained guardian dogs at the centre of evidence-based protection programmes, and a handful of long-running field studies have reframed the whole conversation from "control the predator" to "change the pasture\'s risk profile". Today\'s interview is with Sofía, a wildlife ecologist whose Patagonian programme has done exactly that against puma depredation. Peer-reviewed sources at the bottom of this card.',
+      intro:     'For most of the twentieth century, the default response to a predator taking livestock was to remove the predator. Over the last two decades that consensus has reversed — trained guardian dogs now sit at the centre of evidence-based protection, and the conversation has shifted from "control the predator" to "change the pasture\'s risk profile". Today you\'ll hear Sofía, a wildlife ecologist, on her Patagonian programme against puma depredation. Sources below.',
       hookEmoji: '🐕',
       openQuestions: [
         { id: 'li1', prompt: 'What\'s your instinct when a predator threatens livestock — remove the predator, or re-engineer the conditions around the livestock? Why?' },
