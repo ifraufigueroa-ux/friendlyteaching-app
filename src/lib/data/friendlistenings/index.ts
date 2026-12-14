@@ -32,9 +32,9 @@ import { lessonB2PlusDevSupplyChainAttack } from './b2plus-dev-supply-chain-atta
 import { lessonB2PlusAiAgentBreachDebrief } from './b2plus-ai-agent-breach-debrief';
 import { lessonB2PlusVendorInvoiceFraud } from './b2plus-vendor-invoice-fraud';
 import { lessonB2PlusCabinCrewMedicalEmergency } from './b2plus-cabin-crew-medical-emergency';
-import { lessonB2PlusLivestockGuardianDogs } from './b2plus-livestock-guardian-dogs';
 import { lessonC1LastPromotion } from './c1-last-promotion';
 import { lessonC1SalmonVaccineTrial } from './c1-salmon-vaccine-trial';
+import { lessonC1LivestockGuardianDogs } from './c1-livestock-guardian-dogs';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -63,9 +63,9 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2PlusAiAgentBreachDebrief, // B2+: morning debrief after an AI-agent intrusion attempt · phrasal verbs + cleft/inversion grammar
   lessonB2PlusVendorInvoiceFraud,      // B2+: BEC / vendor-email compromise · 5 phrasal verbs anchored in vocab
   lessonB2PlusCabinCrewMedicalEmergency, // B2+: cabin-crew debrief after in-flight medical divert · cleft + inversion + phrasal verbs
-  lessonB2PlusLivestockGuardianDogs,     // B2+: wildlife ecologist interview on cutting puma depredation with guardian dogs · research-backed · reduced relative + it/wh-cleft + "not until" inversion + hedged quantification
   lessonC1LastPromotion,
   lessonC1SalmonVaccineTrial,
+  lessonC1LivestockGuardianDogs, // C1: wildlife ecologist on cutting puma depredation with LGDs · research-backed (sources block in lead-in) · reduced relative + it-cleft + "not until" inversion + "insofar as" + academic citation hedging
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {

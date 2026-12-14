@@ -317,9 +317,10 @@ function StepBody({ step, ...p }: StepProps & { step: FLStep }) {
 
 // ─── Step bodies ─────────────────────────────────────────────
 
-function LeadInBody({ step, state, setState }: StepProps & { step: FLStepLeadIn }) {
+function LeadInBody({ step, state, setState, lesson }: StepProps & { step: FLStepLeadIn }) {
   const setText = (id: string, text: string) =>
     setState(s => ({ ...s, openText: { ...s.openText, [id]: text } }));
+  const refs = lesson.references ?? [];
   return (
     <div className="space-y-5">
       <Prose>{step.intro}</Prose>
@@ -343,6 +344,48 @@ function LeadInBody({ step, state, setState }: StepProps & { step: FLStepLeadIn 
       <Tip>
         No right answers here — this step just warms your brain up for what's coming.
       </Tip>
+      {refs.length > 0 && (
+        <details className="group rounded-2xl border border-[#E8D8F5] bg-white px-4 py-3 open:py-4 open:shadow-sm transition-shadow">
+          <summary className="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-[#4A2060] select-none">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden>📚</span>
+              Sources & references
+              <span className="inline-flex items-center justify-center min-w-6 h-5 px-1.5 text-[11px] font-bold rounded-full bg-[#F3E9FC] text-[#4A2060]">
+                {refs.length}
+              </span>
+            </span>
+            <span
+              aria-hidden
+              className="text-[#9B72B8] text-base leading-none transition-transform group-open:rotate-180"
+            >
+              ⌄
+            </span>
+          </summary>
+          <ol className="mt-3 space-y-3 text-[13px] text-[#2E2A33] leading-relaxed list-decimal pl-5 marker:text-[#9B72B8] marker:font-semibold">
+            {refs.map((r, i) => (
+              <li key={i}>
+                <span>{r.citation}</span>
+                {r.url && (
+                  <>
+                    {' '}
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[#9B72B8] underline decoration-dotted underline-offset-2 hover:text-[#4A2060] break-all"
+                    >
+                      ↗ link
+                    </a>
+                  </>
+                )}
+                {r.note && (
+                  <div className="mt-1 text-[12px] italic text-[#7A7387]">{r.note}</div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </div>
   );
 }

@@ -185,6 +185,16 @@ export interface FLAudio {
   speed?:      number;
 }
 
+// Research-article or source citation. Shown as a collapsible
+// "Sources & references" block at the end of the lead-in step so
+// teachers and curious students can trace where the content came
+// from without cluttering the main hero.
+export interface FLReference {
+  citation:   string;                 // "Coppinger, R. & Coppinger, L. (2001). Dogs… Scribner."
+  url?:       string;                 // DOI / publisher URL / open-access landing page
+  note?:      string;                 // one-line relevance note ("Established the critical bonding window")
+}
+
 export interface FLLesson {
   id:            string;              // "b2-solo-backpacker"
   title:         string;              // "Off the beaten path"
@@ -202,4 +212,7 @@ export interface FLLesson {
   steps:         FLStep[];            // 8 ordered steps
   tags?:         string[];            // e.g. ['travel', 'past-narratives']
   createdAt:     string;              // ISO
+  /** Optional source list. Rendered as a collapsible block at the end
+   *  of the lead-in step for research-backed lessons. */
+  references?:   FLReference[];
 }
