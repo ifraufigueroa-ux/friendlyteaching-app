@@ -448,8 +448,9 @@ export default function RandomTopicsPage() {
                 className="font-serif italic text-base text-[#5a4a6e] leading-relaxed"
                 style={{ fontVariationSettings: '"SOFT" 50' }}
               >
-                Draw a card from the deck and start the conversation. Every topic
-                comes with 3 follow-ups to keep things moving.
+                Speaking Roulette — every day, it is a new conversation. Draw a
+                card from the deck and choose a topic. Conversate about your life
+                and improve!
               </p>
             </div>
           </div>
