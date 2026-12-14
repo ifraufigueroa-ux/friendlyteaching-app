@@ -113,7 +113,10 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
       ],
     },
     exercises: [
-      { id: 'a0-art-01', type: 'multiple-choice', prompt: 'Pick the correct article.', options: ['option b or c', 'an apple', 'the apple (specific)', 'a apple'], correctIndex: 0 },
+      // fixedOrder: option 0 ("option b or c") references positions by
+      // letter and breaks under the per-session runtime shuffle. Keep
+      // the pedagogical intent (multi-correct) by pinning the order.
+      { id: 'a0-art-01', type: 'multiple-choice', prompt: 'Pick the correct article.', options: ['option b or c', 'an apple', 'the apple (specific)', 'a apple'], correctIndex: 0, fixedOrder: true },
       { id: 'a0-art-02', type: 'fill-blank', prompt: 'Complete.', sentence: 'I have ___ cat and ___ orange dog.', answers: ['a', 'an'] },
       { id: 'a0-art-03', type: 'fill-blank', prompt: 'Complete with THE or a/an.', sentence: 'There is ___ man at the door. ___ man wants to speak with you.', answers: ['a', 'The'] },
       { id: 'a0-art-04', type: 'multiple-choice', prompt: 'Which is correct?', options: ['an university', 'uns university', 'the university (any)', 'a university'], correctIndex: 3, explain: '"University" starts with a "yoo" sound → "a".' },
@@ -879,7 +882,9 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
       { id: 'b2p-cs-06', type: 'fill-blank', prompt: 'Complete (it-cleft).', sentence: "It ___ my brother ___ broke the window, not me.", answers: ['was', 'who'] },
       { id: 'b2p-cs-07', type: 'multiple-choice', prompt: 'Which sentence focuses on the OBJECT?', options: ['The car was she bought.', 'She bought the car.', 'The car was bought.', 'It was the car that she bought.'], correctIndex: 3 },
       { id: 'b2p-cs-08', type: 'fill-blank', prompt: 'Complete the what-cleft.', sentence: "What really matters ___ honesty.", answers: ['is'] },
-      { id: 'b2p-cs-09', type: 'multiple-choice', prompt: 'Cleft version of "I need more time":', options: ['I more time need.', 'What I need is more time.', 'Both b and c.', 'It is more time I need.'], correctIndex: 2 },
+      // fixedOrder: option "Both b and c." references positions by letter
+      // and would drift under the runtime option-shuffle.
+      { id: 'b2p-cs-09', type: 'multiple-choice', prompt: 'Cleft version of "I need more time":', options: ['I more time need.', 'What I need is more time.', 'Both b and c.', 'It is more time I need.'], correctIndex: 2, fixedOrder: true },
       { id: 'b2p-cs-10', type: 'fill-blank', prompt: 'Complete the it-cleft focusing on when/where.', sentence: "It was ___ our trip to Chile ___ everything changed.", answers: ['on', 'that'] },
     ],
   },
@@ -922,7 +927,10 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
       { id: 'b2p-pc-06', type: 'fill-blank', prompt: 'Complete.', sentence: "___ about the delay, the customers complained. (past participle of 'inform')", answers: ['Informed'] },
       { id: 'b2p-pc-07', type: 'multiple-choice', prompt: 'Reduce: "When I was asked about it, I lied."', options: ['When being asked, I lied.', 'Asking about it, I lied.', 'Asked about it, I lied.', 'Having been asked, I had lied.'], correctIndex: 2 },
       { id: 'b2p-pc-08', type: 'fill-blank', prompt: 'Complete.', sentence: "___ (live) in Lima for a decade, she speaks Spanish fluently.", answers: ['Having lived'] },
-      { id: 'b2p-pc-09', type: 'multiple-choice', prompt: 'Participle clauses are MOST useful because they…', options: ['all of the above', 'compress two clauses into one', 'avoid repeating the subject', 'make writing more academic'], correctIndex: 0 },
+      // fixedOrder: "all of the above" only reads as "all of the above"
+      // when the other three options stay above it. Runtime shuffle
+      // would move it anywhere, breaking the self-referential phrase.
+      { id: 'b2p-pc-09', type: 'multiple-choice', prompt: 'Participle clauses are MOST useful because they…', options: ['all of the above', 'compress two clauses into one', 'avoid repeating the subject', 'make writing more academic'], correctIndex: 0, fixedOrder: true },
       { id: 'b2p-pc-10', type: 'fill-blank', prompt: 'Complete.', sentence: "___ (discover) the truth, he decided to speak up.", answers: ['Having discovered'] },
     ],
   },

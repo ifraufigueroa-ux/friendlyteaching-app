@@ -578,7 +578,10 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
       { id: 'b1-rcd-06', type: 'fill-blank', prompt: 'Complete.', sentence: 'This is the restaurant ___ we had dinner last night.', answers: ['where'] },
       { id: 'b1-rcd-07', type: 'multiple-choice', prompt: 'When can we OMIT the relative pronoun?', options: ['Always.', 'Never.', 'When it is the object of the verb in the clause.', 'When it is the subject.'], correctIndex: 2 },
       { id: 'b1-rcd-08', type: 'fill-blank', prompt: 'Complete.', sentence: 'That\'s the man ___ wallet I found.', answers: ['whose'] },
-      { id: 'b1-rcd-09', type: 'multiple-choice', prompt: 'Pick the natural sentence.', options: ["The movie which I watched was boring.", "The movie I watched was boring.", "The movie that I watched was boring.", "All of the above."], correctIndex: 3 },
+      // fixedOrder: "All of the above." needs the other options to stay
+      // above it. Runtime shuffle would place it anywhere, breaking the
+      // self-referential phrase.
+      { id: 'b1-rcd-09', type: 'multiple-choice', prompt: 'Pick the natural sentence.', options: ["The movie which I watched was boring.", "The movie I watched was boring.", "The movie that I watched was boring.", "All of the above."], correctIndex: 3, fixedOrder: true },
       { id: 'b1-rcd-10', type: 'fill-blank', prompt: 'Complete with a pronoun.', sentence: "The pen ___ is on the table is mine.", answers: ['that'], alts: [['which']] },
     ],
   },
@@ -848,7 +851,9 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
       { id: 'b2p-no-06', type: 'fill-blank', prompt: 'Noun of "enthusiastic".', sentence: "Her ___ for the project was clear.", answers: ['enthusiasm'] },
       { id: 'b2p-no-07', type: 'multiple-choice', prompt: 'Nominalization is MOST useful when you want to:', options: ["make writing more casual", "describe a dialogue", "compress multiple clauses into one phrase", "add emotion"], correctIndex: 2 },
       { id: 'b2p-no-08', type: 'fill-blank', prompt: 'Noun of "intervene".', sentence: "Early medical ___ saved his life.", answers: ['intervention'] },
-      { id: 'b2p-no-09', type: 'multiple-choice', prompt: 'Which pair is CORRECT?', options: ["consider → consideration", "arrive → arrivement", "happy → happiness", "both a and c"], correctIndex: 3 },
+      // fixedOrder: "both a and c" references the position of options a
+      // and c by letter. Runtime shuffle would scramble those positions.
+      { id: 'b2p-no-09', type: 'multiple-choice', prompt: 'Which pair is CORRECT?', options: ["consider → consideration", "arrive → arrivement", "happy → happiness", "both a and c"], correctIndex: 3, fixedOrder: true },
       { id: 'b2p-no-10', type: 'fill-blank', prompt: 'Noun of "fail".', sentence: "The ___ of the system to boot is a known bug.", answers: ['failure'] },
     ],
   },
