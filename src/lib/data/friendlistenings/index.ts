@@ -35,6 +35,9 @@ import { lessonB2PlusCabinCrewMedicalEmergency } from './b2plus-cabin-crew-medic
 import { lessonC1LastPromotion } from './c1-last-promotion';
 import { lessonC1SalmonVaccineTrial } from './c1-salmon-vaccine-trial';
 import { lessonC1LivestockGuardianDogs } from './c1-livestock-guardian-dogs';
+import { lessonB2PlusDualPricingNationalParks } from './b2plus-dual-pricing-national-parks';
+import { lessonB2PlusFourDayWorkWeek } from './b2plus-four-day-work-week';
+import { lessonB2PlusCashlessSociety } from './b2plus-cashless-society';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -66,6 +69,9 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonC1LastPromotion,
   lessonC1SalmonVaccineTrial,
   lessonC1LivestockGuardianDogs, // C1: wildlife ecologist on cutting puma depredation with LGDs · research-backed (sources block in lead-in) · reduced relative + it-cleft + "not until" inversion + "insofar as" + academic citation hedging
+  lessonB2PlusDualPricingNationalParks, // B2+: Chilean economist vs. US tourist on dual-pricing at Torres del Paine · critical-thinking debate · concede-then-pivot + push back on framing + "insofar as" + nominalisation + bounded concession
+  lessonB2PlusFourDayWorkWeek,          // B2+: labour economist vs. sceptical reporter on 4-day week pilots · evidence-based · hedged quantification + calibrated three-way summary + push back on framing
+  lessonB2PlusCashlessSociety,          // B2+: digital-inclusion researcher on cashless-society blind spots · distributional ethics · reframe the word + narrow vs close the gap + rank your arguments + design-criterion closer
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {
