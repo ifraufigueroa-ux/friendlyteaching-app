@@ -23,6 +23,7 @@ export type VocabCategory =
   | 'coordinators'
   | 'sentence-openers'
   | 'academic-collocations'
+  | 'describing-trends'
   // Everyday family (General English pool, CEFR-levelled)
   | 'everyday-verbs'
   | 'everyday-adjectives'

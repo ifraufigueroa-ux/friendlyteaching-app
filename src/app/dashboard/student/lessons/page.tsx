@@ -15,7 +15,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '@/lib/firebase/config';
-import { BookMarked, BookOpen, Link2, Clapperboard, Music, Check, Clock, Inbox, Search, Headphones, PenLine, LayoutGrid, List as ListIcon, ArrowRight, ChevronDown } from 'lucide-react';
+import { BookMarked, BookOpen, Link2, Clapperboard, Music, Check, Clock, Inbox, Search, Headphones, PenLine, LayoutGrid, List as ListIcon, ArrowRight, ChevronDown, Calendar } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useStudentAssignments } from '@/hooks/useStudentAssignments';
 import { useStudentMovieLessons } from '@/hooks/useMovieLessons';
@@ -89,9 +89,30 @@ interface CardShellProps {
   pct?: number | null;
   notes?: string;
   variant?: 'grid' | 'list';
+  assignedAtMs?: number;
 }
 
-function CardShell({ href, externalUrl, title, code, level, badgeIcon, badgeLabel, isStarted, isCompleted, pct, notes, variant = 'grid' }: CardShellProps) {
+// Shows "Dec 15 2026" style or "Today / Yesterday / N days ago" for recent
+// assignments — teacher ask on 2026-12-15 so the student can see when a
+// piece of material landed without opening the assignment doc.
+function formatAssignedAt(ms: number | undefined): string | null {
+  if (!ms || !Number.isFinite(ms) || ms <= 0) return null;
+  const d = new Date(ms);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const that = new Date(d); that.setHours(0, 0, 0, 0);
+  const days = Math.round((today.getTime() - that.getTime()) / 86_400_000);
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  if (days > 1 && days < 7) return `${days} days ago`;
+  const sameYear = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString('en-US', sameYear
+    ? { month: 'short', day: 'numeric' }
+    : { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function CardShell({ href, externalUrl, title, code, level, badgeIcon, badgeLabel, isStarted, isCompleted, pct, notes, variant = 'grid', assignedAtMs }: CardShellProps) {
+  const assignedLabel = formatAssignedAt(assignedAtMs);
   const levelColor = LEVEL_COLORS[level ?? ''] ?? 'bg-gray-100 text-gray-600';
   const accent = isCompleted ? 'bg-green-400' : isStarted ? 'bg-amber-400' : externalUrl ? 'bg-sky-300' : 'bg-[#C8A8DC]';
   const statusLabel = isCompleted ? 'Completed' : isStarted ? 'In progress' : externalUrl ? 'External' : 'New';
@@ -114,6 +135,12 @@ function CardShell({ href, externalUrl, title, code, level, badgeIcon, badgeLabe
               {badgeLabel}{code ? ` · ${code}` : ''}
             </p>
             <p className="text-sm font-bold text-[#5A3D7A] truncate leading-tight">{title}</p>
+            {assignedLabel && (
+              <p className="text-[10px] text-gray-500 font-medium inline-flex items-center gap-1 mt-0.5">
+                <Calendar className="w-2.5 h-2.5" strokeWidth={2.25} />
+                Assigned {assignedLabel}
+              </p>
+            )}
             {notes && <p className="text-[10px] text-gray-500 italic truncate">{notes}</p>}
           </div>
           {pct != null && !isCompleted && (
@@ -167,6 +194,12 @@ function CardShell({ href, externalUrl, title, code, level, badgeIcon, badgeLabe
             <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0 ${levelColor}`}>{level}</span>
           )}
         </div>
+        {assignedLabel && (
+          <p className="text-[9px] text-gray-500 font-medium inline-flex items-center gap-1 mb-1.5">
+            <Calendar className="w-2.5 h-2.5" strokeWidth={2.25} />
+            Assigned {assignedLabel}
+          </p>
+        )}
         {notes && (
           <p className="text-[10px] text-gray-500 italic line-clamp-2 mb-2">{notes}</p>
         )}
@@ -602,6 +635,7 @@ export default function StudentLessonsPage() {
                               isStarted={c.isStarted}
                               isCompleted={c.isCompleted}
                               pct={null}
+                              assignedAtMs={c.assignedAtMs}
                             />
                           ))}
                         </div>
@@ -638,6 +672,7 @@ export default function StudentLessonsPage() {
                       isStarted={c.isStarted}
                       isCompleted={c.isCompleted}
                       pct={pct}
+                      assignedAtMs={c.assignedAtMs}
                     />
                   );
                 })}
@@ -664,6 +699,7 @@ export default function StudentLessonsPage() {
                       isStarted={c.isStarted}
                       isCompleted={c.isCompleted}
                       pct={pct}
+                      assignedAtMs={c.assignedAtMs}
                     />
                   );
                 })}

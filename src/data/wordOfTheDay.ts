@@ -209,6 +209,16 @@ const ZPD: Record<string, readonly string[]> = {
  *  so an A0 learner never gets "serendipity" and a C1 learner isn't
  *  stuck re-practising A2 words. Falls back to the full pool when no
  *  level is passed (login page, hydration-lag, teacher accounts). */
+/** Case-insensitive lookup by exact word string. Used by the WOD
+ *  history view (2026-12-15) so a past submission can re-surface its
+ *  meaning, example and tip — the submission doc only stores the
+ *  word string, not the full entry. Returns undefined for words that
+ *  aren't in the catalogue any more. */
+export function findWordEntry(word: string): WordEntry | undefined {
+  const needle = word.trim().toLowerCase();
+  return WORDS.find((w) => w.word.toLowerCase() === needle);
+}
+
 export function getWordOfTheDay(level?: string | null): WordEntry {
   const allowed = level ? ZPD[level] : undefined;
   const pool =

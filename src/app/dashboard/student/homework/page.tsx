@@ -1,6 +1,6 @@
 // FriendlyTeaching.cl — Student Homework Page
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   GraduationCap,
@@ -101,17 +101,48 @@ export default function StudentHomeworkPage() {
     }
   };
 
-  // Saves the current textarea as a draft without changing status.
-  // The student can close the modal and reopen it later with their
-  // text still there. Does nothing if the textarea is empty — no
-  // point creating a draft that would just erase itself.
+  // Debounced autosave — Guillermo reported losing progress on
+  // 2026-12-15. Replacing manual-save-button with autosave-on-change
+  // so a power cut or browser crash never loses work the student
+  // already typed. Still exposes a Save button but it's now
+  // immediate/confirmation only — the server already has the text.
+  const autosaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastSavedText = useRef<string>('');
+  useEffect(() => {
+    if (!activeHw) return;
+    const trimmed = answer.trim();
+    if (!trimmed) return;
+    if (trimmed === lastSavedText.current) return;
+    if (autosaveTimer.current) clearTimeout(autosaveTimer.current);
+    autosaveTimer.current = setTimeout(async () => {
+      try {
+        await saveHomeworkDraft(activeHw.id, { textAnswer: answer });
+        lastSavedText.current = trimmed;
+        setJustSavedAt(Date.now());
+      } catch (err) {
+        console.warn('[homework autosave] failed:', (err as Error).message);
+      }
+    }, 1200);
+    return () => {
+      if (autosaveTimer.current) clearTimeout(autosaveTimer.current);
+    };
+  }, [answer, activeHw]);
+  // Reset the "last saved" cache when the student opens a different
+  // homework — we don't want to skip the first autosave on a new one.
+  useEffect(() => { lastSavedText.current = ''; }, [activeHw?.id]);
+
+  // Manual Save still works — now it just flushes the debounce and
+  // gives the student instant confirmation. The server has usually
+  // already saved what's in the textarea by the time they click it.
   const handleSaveDraft = async () => {
     if (!activeHw || savingDraft) return;
     const trimmed = answer.trim();
     if (!trimmed) return;
     setSavingDraft(true);
     try {
+      if (autosaveTimer.current) { clearTimeout(autosaveTimer.current); autosaveTimer.current = null; }
       await saveHomeworkDraft(activeHw.id, { textAnswer: answer });
+      lastSavedText.current = trimmed;
       setJustSavedAt(Date.now());
     } finally {
       setSavingDraft(false);
@@ -343,7 +374,7 @@ export default function StudentHomeworkPage() {
                 placeholder="Write your answer here…"
               />
               <p className="text-[11px] text-gray-400 mt-1">
-                Use <strong>Save progress</strong> to keep your work safe and come back later. <strong>Submit</strong> sends it to your teacher for review.
+                Your progress <strong>saves automatically</strong> as you type — no need to press anything. <strong>Submit</strong> sends it to your teacher for review.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2 mt-4">
