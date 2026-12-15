@@ -510,11 +510,16 @@ const BASE_UNITS: PracticeUnit[] = [
     description: 'Hear and distinguish common A2 sounds that trip Spanish speakers up.',
     icon: '👂',
     exercises: [
+      // Rule (2026-12-15): minimal-pair listen-choose MUST put the
+      // target word inside a full sentence. Bare words through TTS
+      // read as robotic and students can't rely on prosody to
+      // disambiguate /ɪ/ vs /iː/. Keep the four options the same so
+      // the pedagogical point (short-i vs long-i, etc.) is unchanged.
       {
         id: 'a2-dr-01',
         type: 'listen-choose',
-        prompt: 'Which word did you hear?',
-        audioScript: 'ship',
+        prompt: 'Which word did you hear in the sentence?',
+        audioScript: 'The small ship is in the harbour.',
         options: ['ship', 'sheep', 'cheap', 'chip'],
         correctIndex: 0,
         explain: 'Short /ɪ/ in "ship" vs. long /iː/ in "sheep".',
@@ -522,10 +527,11 @@ const BASE_UNITS: PracticeUnit[] = [
       {
         id: 'a2-dr-02',
         type: 'listen-choose',
-        prompt: 'Which word did you hear?',
-        audioScript: 'sheep',
+        prompt: 'Which word did you hear in the sentence?',
+        audioScript: 'The sheep are eating grass in the field.',
         options: ['ship', 'shape', 'sheep', 'shop'],
         correctIndex: 2,
+        explain: 'Long /iː/ in "sheep" (sounds like "ee"); short /ɪ/ in "ship".',
       },
       {
         id: 'a2-dr-03',
@@ -536,12 +542,16 @@ const BASE_UNITS: PracticeUnit[] = [
         correctIndex: 1,
       },
       {
+        // Options were previously ['leaves','lives in','loves','lives'] —
+        // 'lives in' was a verb+preposition (not a clean verb) and
+        // 'lives' appeared twice in effect. Cleaned to four single-word
+        // verbs so the minimal-pair point (/ɪ/ vs /iː/) stays sharp.
         id: 'a2-dr-04',
         type: 'listen-choose',
         prompt: 'Which verb did you hear?',
         audioScript: 'He lives near the station.',
-        options: ['leaves', 'lives in', 'loves', 'lives'],
-        correctIndex: 3,
+        options: ['leaves', 'laughs', 'lives', 'loves'],
+        correctIndex: 2,
         explain: '/ɪ/ (lives) vs. /iː/ (leaves) — a very common A2 confusion.',
       },
       {
@@ -575,10 +585,11 @@ const BASE_UNITS: PracticeUnit[] = [
       {
         id: 'a2-dr-08',
         type: 'listen-choose',
-        prompt: 'Did the speaker say "men" or "man"?',
-        audioScript: 'The man is waiting outside.',
+        prompt: 'Which word did you hear in the sentence?',
+        audioScript: 'The tall man is waiting outside the shop.',
         options: ['man', 'men', 'main', 'mine'],
         correctIndex: 0,
+        explain: '/æ/ in "man" vs. /ɛ/ in "men" — tiny vowel shift, big meaning change.',
       },
       {
         id: 'a2-dr-09',
