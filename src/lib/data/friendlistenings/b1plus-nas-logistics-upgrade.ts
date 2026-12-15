@@ -258,14 +258,15 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
         {
           kind: 'mcq',
           id: 'd2',
-          prompt: 'Out of those portals, how many actually push Ryan\'s team a real-time reschedule alert today?',
+          prompt: 'How does Ryan\'s team typically find out about a reschedule today?',
           options: [
-            { id: 'a', text: 'All six retailer portals send real-time push alerts within just a few seconds' },
-            { id: 'b', text: 'Two of them email the team — eventually' },
-            { id: 'c', text: 'None — the drivers always find out first' },
-            { id: 'd', text: 'Only Target and Walmart, via SMS' },
+            { id: 'a', text: 'Every retailer portal sends them a real-time push alert within just a few seconds' },
+            { id: 'b', text: 'Two of the portals email the team — eventually; for the other four, the driver finds out on-site' },
+            { id: 'c', text: 'Dispatch always hears before the driver does' },
+            { id: 'd', text: 'Only Target and Walmart notify them, via SMS' },
           ],
           correct: 'b',
+          explain: 'No portal pushes real-time alerts today — two email eventually, and for the remaining four, Ryan\'s team only learns about the reschedule when the driver is already at the dock "burning the clock".',
         },
         {
           kind:     'gap-fill',
@@ -310,7 +311,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           id: 'd7',
           prompt: 'What cutover window does Ryan agree to?',
           options: [
-            { id: 'a', text: 'A full Saturday-Sunday window, back live by Monday 5 AM' },
+            { id: 'a', text: 'Dispatch quiet from Saturday noon, back live by Monday 5 AM' },
             { id: 'b', text: 'A weeknight between 10 PM and 4 AM, back live by sunrise the next day sharply' },
             { id: 'c', text: 'The week after Thanksgiving' },
             { id: 'd', text: 'There is no downtime allowed' },
