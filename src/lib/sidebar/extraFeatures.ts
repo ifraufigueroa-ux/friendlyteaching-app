@@ -13,7 +13,7 @@
 //      no further changes.
 
 import type { LucideIcon } from 'lucide-react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Gamepad2 } from 'lucide-react';
 
 export interface ExtraSidebarFeature {
   /** Stable slug — never rename once published; it's what Firestore stores. */
@@ -47,6 +47,16 @@ export const EXTRA_SIDEBAR_FEATURES: ExtraSidebarFeature[] = [
     iconColor:   'text-purple-600',
     description: 'Spaced-repetition vocab review (IELTS Academic + General English pools, FSRS-scheduled, with a fill-in-the-blank follow-up on each session).',
     insertAfter: '/dashboard/student/practice',
+  },
+  {
+    id:          'arcade',
+    label:       'Maze Arcade',
+    href:        '/dashboard/student/arcade',
+    icon:        Gamepad2,
+    iconBg:      'bg-pink-100',
+    iconColor:   'text-pink-600',
+    description: 'A ninja-cat maze game. The student picks a content source (a Daily Practice unit, a whole CEFR level, or a vocab deck) and a difficulty (small / medium / large). Correct answers earn XP (routed through the SRS side-channel, so streaks and daily missions stay untouched).',
+    insertAfter: '/dashboard/student/review',
   },
   // ─── Add future extras here (ETA speaking simulator, custom …) ───
 ];
