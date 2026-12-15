@@ -29,8 +29,8 @@ export const VOCAB_POOLS: Record<VocabPoolId, VocabPool> = {
   },
   'ielts-academic': {
     id:      'ielts-academic',
-    label:   'IELTS Academic',
-    tagline: 'Linking adverbs, subordinators, academic collocations and sentence openers — the band-7-and-up moves for Writing and Speaking.',
+    label:   'Academic English',
+    tagline: 'Linking adverbs, subordinators, academic collocations and sentence openers — the advanced register moves for Writing and Speaking.',
     emoji:   '📘',
     accent:  '#845ec2',
     items:   IELTS_ACADEMIC_VOCAB,
