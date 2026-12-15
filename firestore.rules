@@ -261,6 +261,19 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ── Vocab review session history ──────────────────────────
+    // One doc per completed session under
+    // vocabReviewSessions/{studentId}/sessions/{sessionId}. The
+    // runner writes it at the end of the summary step; teachers can
+    // read to coach / spot-check. Rules are strict: only the owner
+    // writes, and docs are append-only (no update / delete).
+    match /vocabReviewSessions/{studentId}/sessions/{sessionId} {
+      allow read:   if isOwner(studentId) || isTeacher();
+      allow create: if isOwner(studentId);
+      allow update: if false;
+      allow delete: if false;
+    }
+
     // ── Word of the Day Submissions ───────────────────────────
     // Students submit daily examples; teachers can review all.
     match /wordOfDaySubmissions/{subId} {

@@ -63,3 +63,22 @@ export interface VocabProgressDoc extends VocabCardState {
   itemId:        string;
   updatedAt:     string;              // ISO datetime
 }
+
+// ─── Session history ──────────────────────────────────────────────
+// Persisted at vocabReviewSessions/{uid}/sessions/{sessionId}.
+// One document per completed session so a student can see "yesterday
+// I did 12 cards in IELTS Academic → Linking adverbs, 8/10 blanks".
+
+export interface VocabSessionDoc {
+  id:              string;              // auto-id
+  poolId:          string;              // 'general-english' | 'ielts-academic'
+  poolLabel:       string;              // snapshot — survives pool renames
+  category:        'all' | string;      // the VocabCategory the student picked, or 'all'
+  categoryLabel:   string;              // snapshot
+  startedAt:       string;              // ISO
+  finishedAt:      string;              // ISO
+  itemIds:         string[];            // items actually reviewed in this session
+  cardsReviewed:   number;              // itemIds.length (denormalised for queries)
+  blanksAttempted: number;              // 0 if the student skipped the fill-blank phase
+  blanksCorrect:   number;
+}
