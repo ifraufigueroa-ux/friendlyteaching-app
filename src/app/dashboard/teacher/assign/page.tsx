@@ -16,6 +16,9 @@ import {
   ClipboardList,
   Upload,
   CheckCircle2,
+  LayoutGrid,
+  User2,
+  Puzzle,
 } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
 
@@ -41,6 +44,14 @@ const HOMEWORK_TONE: LaneTone = {
   accent: '#E58900',
   chipBg: 'bg-white/70',
   chipText: 'text-[#7A4A00]',
+};
+
+const EXTRAS_TONE: LaneTone = {
+  tileBg: 'bg-gradient-to-br from-[#D2F1E0] via-[#B5E5C9] to-[#8CD1A8]',
+  tileText: 'text-[#0F5B36]',
+  accent: '#0F7A4F',
+  chipBg: 'bg-white/70',
+  chipText: 'text-[#0F5B36]',
 };
 
 function LaneTile({
@@ -124,7 +135,7 @@ export default function AssignmentsHubPage() {
           ]}
         />
 
-        <div className="max-w-5xl mx-auto mt-8 grid gap-5 md:grid-cols-2">
+        <div className="max-w-6xl mx-auto mt-8 grid gap-5 md:grid-cols-3">
           <LaneTile
             href="/dashboard/teacher/assign/lesson"
             title="Assign Lesson"
@@ -151,11 +162,25 @@ export default function AssignmentsHubPage() {
             tone={HOMEWORK_TONE}
             cta="Set homework"
           />
+          <LaneTile
+            href="/dashboard/teacher/assign/extras"
+            title="Assign Extra Sidebar Functions"
+            blurb="Toggle specialised tools in a single student's sidebar — like the vocab Review (SRS) or, soon, the ETA Chile speaking simulator. Nothing shows up until you enable it here."
+            Icon={LayoutGrid}
+            highlights={[
+              { Icon: Puzzle, label: 'Per-feature toggle' },
+              { Icon: User2,  label: 'Per-student' },
+              { Icon: Sparkles, label: 'Live in sidebar' },
+            ]}
+            tone={EXTRAS_TONE}
+            cta="Pick a student"
+          />
         </div>
 
-        <p className="max-w-5xl mx-auto mt-6 text-xs text-gray-400 text-center">
+        <p className="max-w-6xl mx-auto mt-6 text-xs text-gray-400 text-center">
           Tip: use <strong className="text-[#5A3D7A]">Assign Lesson</strong> for material you expect them to engage with in or before class.
-          Use <strong className="text-[#7A4A00]">Assign Homework</strong> when there's something they must submit back for you to review.
+          Use <strong className="text-[#7A4A00]">Assign Homework</strong> when there&rsquo;s something they must submit back.
+          Use <strong className="text-[#0F5B36]">Assign Extra Sidebar Functions</strong> to turn on specialised tools for a specific student.
         </p>
       </div>
     </div>

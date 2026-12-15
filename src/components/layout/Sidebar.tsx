@@ -26,7 +26,6 @@ import {
   Calendar,
   CalendarPlus,
   Flame,
-  Sparkles,
   Trophy,
   ExternalLink,
   Smartphone,
@@ -61,6 +60,8 @@ import { useCoworkChatUnread } from '@/hooks/useCoworkChatUnread';
 import { useCoworkChatSound } from '@/hooks/useCoworkChatSound';
 import { useNewLeadsCount } from '@/hooks/useNewLeadsCount';
 import { useStudentWeeklyIelts } from '@/hooks/useWeeklyIelts';
+import { useStudentExtraFeatures } from '@/hooks/useStudentExtraFeatures';
+import { EXTRA_SIDEBAR_FEATURES } from '@/lib/sidebar/extraFeatures';
 import { useBillingAlerts } from '@/hooks/useBillingAlerts';
 
 // ── Types ─────────────────────────────────────────────────────
@@ -178,7 +179,9 @@ const STUDENT_NAV: NavItem[] = [
   { type: 'link', href: '/dashboard/student',             icon: Home,         label: 'Dashboard',           iconBg: 'bg-violet-100',  iconColor: 'text-violet-600', iconImg: '/sidebar-icons/panel-principal.png' },
   { type: 'group', label: 'Learning' },
   { type: 'link', href: '/dashboard/student/practice',          icon: Flame,        label: 'Daily Practice',      iconBg: 'bg-orange-100',  iconColor: 'text-orange-600' },
-  { type: 'link', href: '/dashboard/student/review',            icon: Sparkles,     label: 'Review (SRS)',        iconBg: 'bg-purple-100',  iconColor: 'text-purple-600' },
+  // Vocab Review (SRS) is now an opt-in extra — teachers enable it per
+  // student at /dashboard/teacher/assign/extras. It lands here via the
+  // injection logic in studentNavWithWeeklyIelts below.
   { type: 'link', href: '/dashboard/student/word-of-the-day',   icon: PenTool,      label: 'Word of the Day',     iconBg: 'bg-fuchsia-100', iconColor: 'text-fuchsia-600' },
   { type: 'link', href: '/dashboard/student/lessons',           icon: BookOpen,     label: 'My Lessons',          iconBg: 'bg-violet-100',  iconColor: 'text-violet-600' },
   { type: 'link', href: '/dashboard/student/library',           icon: BookMarked,   label: 'Library',             iconBg: 'bg-rose-100',    iconColor: 'text-rose-600' },
@@ -203,6 +206,7 @@ function studentNavWithWeeklyIelts(
   hasAssignment: boolean,
   shortcuts: NavLink[],
   showInstall: boolean,
+  extraFeatureIds: Set<string>,
 ): NavItem[] {
   const base: NavItem[] = [];
   for (const item of STUDENT_NAV) {
@@ -216,6 +220,23 @@ function studentNavWithWeeklyIelts(
         iconBg: 'bg-rose-100',
         iconColor: 'text-rose-600',
       });
+    }
+    // Inject per-student extras that anchor on this entry. The teacher
+    // enables them at /dashboard/teacher/assign/extras; nothing lands
+    // here if the uid has no entry in studentExtraFeatures.
+    if (item.type === 'link') {
+      for (const feat of EXTRA_SIDEBAR_FEATURES) {
+        if (feat.insertAfter === item.href && extraFeatureIds.has(feat.id)) {
+          base.push({
+            type:      'link',
+            href:      feat.href,
+            icon:      feat.icon,
+            label:     feat.label,
+            iconBg:    feat.iconBg,
+            iconColor: feat.iconColor,
+          });
+        }
+      }
     }
   }
   if (shortcuts.length > 0) {
@@ -353,6 +374,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   // has an active assignment for them. Hook runs for everyone but
   // bails fast when the uid is not a student.
   const { assignment: weeklyIeltsAssignment } = useStudentWeeklyIelts(role === 'student' ? uid : '');
+  const { enabled: extraFeatureIds } = useStudentExtraFeatures(role === 'student' ? uid : null);
 
   // Each student may have per-platform URLs set by their teacher under
   // studentData.platformLinks. Empty / missing links fall back to the
@@ -382,7 +404,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const nav =
     role === 'teacher'   ? TEACHER_NAV
   : role === 'corporate' ? CORPORATE_NAV
-                         : studentNavWithWeeklyIelts(!!weeklyIeltsAssignment, studentShortcuts, !isStandalone);
+                         : studentNavWithWeeklyIelts(!!weeklyIeltsAssignment, studentShortcuts, !isStandalone, extraFeatureIds);
 
   // Collapsible sidebar — student role only. Teacher and corporate
   // navs carry enough signal density that an icon-only view would

@@ -261,6 +261,19 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ── Per-student extra sidebar features ────────────────────
+    // Teacher-managed opt-in toggles that decide which "extra" tools
+    // appear in a specific student's sidebar (e.g. the vocab Review
+    // SRS, or — later — an ETA Chile speaking simulator). The
+    // student reads their own doc to know what to render; only a
+    // teacher can write.
+    match /studentExtraFeatures/{studentId} {
+      allow read:   if isOwner(studentId) || isTeacher();
+      allow create: if isTeacher();
+      allow update: if isTeacher();
+      allow delete: if false;
+    }
+
     // ── Vocab review session history ──────────────────────────
     // One doc per completed session under
     // vocabReviewSessions/{studentId}/sessions/{sessionId}. The
