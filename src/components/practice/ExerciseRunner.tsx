@@ -426,7 +426,11 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
                     : 'Correct answer:'}
                 </p>
                 {verdict === 'wrong' && correctAnswer && (
-                  <p className="font-semibold text-base text-rose-900 leading-tight mt-0.5 truncate">
+                  // Long answers (3+ words) must wrap onto multiple
+                  // lines — the previous `truncate` dropped them with
+                  // an ellipsis so the student never saw the full
+                  // phrase. Reported 2026-12-15 by Pablo.
+                  <p className="font-semibold text-base text-rose-900 leading-snug mt-0.5 break-words">
                     {correctAnswer}
                   </p>
                 )}
