@@ -219,7 +219,15 @@ export function findWordEntry(word: string): WordEntry | undefined {
   return WORDS.find((w) => w.word.toLowerCase() === needle);
 }
 
-export function getWordOfTheDay(level?: string | null): WordEntry {
+export function getWordOfTheDay(
+  level?: string | null,
+  /** Words the student has already submitted — case-insensitive. The
+   *  rotator picks the first word in the deterministic daily sequence
+   *  that isn't in this set, so students stop seeing "Accomplish" come
+   *  back on day 15 when they already wrote a sentence for it on day 1.
+   *  Teacher ask on 2026-12-15 — Guillermo saw "Accomplish" twice. */
+  alreadySubmitted?: readonly string[],
+): WordEntry {
   const allowed = level ? ZPD[level] : undefined;
   const pool =
     allowed && allowed.length > 0
@@ -237,5 +245,17 @@ export function getWordOfTheDay(level?: string | null): WordEntry {
     new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() /
       (1000 * 60 * 60 * 24),
   );
-  return base[dayIndex % base.length];
+  const startIdx = dayIndex % base.length;
+
+  // Walk forward from today's deterministic slot until we find a word
+  // the student hasn't submitted yet. If every word in the ZPD is used
+  // up, fall back to the original slot (cycle restarts — better than
+  // crashing or returning undefined).
+  const seen = new Set((alreadySubmitted ?? []).map(w => w.toLowerCase()));
+  if (seen.size === 0) return base[startIdx];
+  for (let k = 0; k < base.length; k++) {
+    const candidate = base[(startIdx + k) % base.length];
+    if (!seen.has(candidate.word.toLowerCase())) return candidate;
+  }
+  return base[startIdx];
 }

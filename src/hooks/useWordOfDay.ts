@@ -126,9 +126,21 @@ export function useWordOfDay(studentId: string | undefined) {
   // listener's query, and into the streak calculation so all three roll
   // over together at local midnight on a long-lived tab.
   const today = useLocalDateStr();
-  const wordOfDay = useMemo<WordEntry>(() => getWordOfTheDay(level), [level, today]);
   const [todaySubmission, setTodaySubmission] = useState<WordSubmission | null>(null);
   const [recentSubmissions, setRecentSubmissions] = useState<WordSubmission[]>([]);
+  // The rotator skips words the student has already submitted — otherwise
+  // a ZPD pool of ~15-20 words wraps every couple of weeks and the same
+  // word reappears (Guillermo saw "Accomplish" twice, 14 days apart).
+  // Feeds off the recent-submissions listener below; empty on first load
+  // so the rotator falls back to the deterministic daily slot.
+  const alreadySubmittedWords = useMemo<string[]>(
+    () => recentSubmissions.map((s) => s.word),
+    [recentSubmissions],
+  );
+  const wordOfDay = useMemo<WordEntry>(
+    () => getWordOfTheDay(level, alreadySubmittedWords),
+    [level, today, alreadySubmittedWords],
+  );
   const [wordStreak, setWordStreak] = useState(0);
   const [loading, setLoading] = useState(true);
 
