@@ -248,6 +248,16 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ── Vocab audio bindings (SRS review) ─────────────────────
+    // One doc per vocab item id, carrying the hosted MP3 URL of the
+    // item's example sentence (baked by scripts/bake-vocab-audios).
+    // Any authenticated user can read so flashcards can play audio;
+    // only admin-level scripts write (no client write path).
+    match /vocabAudios/{itemId} {
+      allow read:  if isAuthenticated();
+      allow write: if false;
+    }
+
     // ── Vocab review (FSRS) progress ──────────────────────────
     // One doc per student at vocabReviewProgress/{uid}. `cards` is
     // a map keyed by vocab item id (see src/lib/data/vocab/) with

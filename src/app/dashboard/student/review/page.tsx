@@ -12,14 +12,16 @@
 
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Sparkles, Flame, Target, CheckCircle2, XCircle, ChevronRight, RotateCcw, Cloud } from 'lucide-react';
+import { ArrowLeft, Sparkles, Flame, Target, CheckCircle2, XCircle, ChevronRight, RotateCcw, Cloud, Volume2 } from 'lucide-react';
 import { auth } from '@/lib/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useVocabReview } from '@/hooks/useVocabReview';
 import { useVocabSessionHistory } from '@/hooks/useVocabSessionHistory';
 import { useStudentCefrLevel, VOCAB_POOL_LEVELS } from '@/hooks/useStudentCefrLevel';
+import { useVocabAudios } from '@/hooks/useVocabAudios';
+import { awardBonusXp } from '@/lib/gamification/awardBonusXp';
 import { buildFillBlank, type FillBlankQuestion } from '@/lib/vocab/fillBlank';
 import { VOCAB_POOLS, POOL_IDS, categoriesInPool, findVocabItem, type VocabPool, type VocabPoolId } from '@/lib/data/vocab';
 import type { VocabCardState, VocabCategory, VocabCefrLevel, VocabItem, VocabRating } from '@/types/vocab';
@@ -46,6 +48,33 @@ const CATEGORY_ACCENT: Record<VocabCategory, string> = {
   'everyday-adjectives':   '#7BC67E',
   'common-idioms':         '#E87BAD',
 };
+
+// ─── Audio button (plays an item's example audio) ──────────────
+function AudioButton({ src, size = 'sm' }: { src: string | undefined; size?: 'sm' | 'md' }) {
+  const [playing, setPlaying] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  if (!src) return null;
+  function play() {
+    if (!src) return;
+    if (!audio.current) audio.current = new Audio(src);
+    else { audio.current.pause(); audio.current.currentTime = 0; audio.current.src = src; }
+    audio.current.onended = () => setPlaying(false);
+    setPlaying(true);
+    audio.current.play().catch(() => setPlaying(false));
+  }
+  const dim = size === 'md' ? 'w-9 h-9' : 'w-7 h-7';
+  return (
+    <button
+      type="button"
+      onClick={(e) => { e.stopPropagation(); play(); }}
+      className={`${dim} inline-flex items-center justify-center rounded-full bg-[#f3eefc] text-[#845ec2] hover:bg-[#e5d9f2] hover:text-[#4b3869] transition-all shadow-sm border border-[#e5d9f2] ${playing ? 'animate-pulse' : ''}`}
+      title="Listen in context"
+      aria-label="Listen in context"
+    >
+      <Volume2 className={size === 'md' ? 'w-4 h-4' : 'w-3.5 h-3.5'} strokeWidth={2.4} />
+    </button>
+  );
+}
 
 const RATING_META: Array<{ rating: VocabRating; label: string; sub: string; bg: string; border: string; key: string }> = [
   { rating: 1, label: 'Again', sub: 'forgot',       bg: '#FDE2E2', border: '#E25A5A', key: '1' },
@@ -207,6 +236,10 @@ export default function VocabReviewPage() {
               blanksCorrect,
               ...(levelFilter ? { cefrLevel: levelFilter } : {}),
             });
+            // Session-completion XP bonus: 2 per blank right + 5 for
+            // finishing. Still side-channel — no streak / mission bump.
+            const bonus = blanksCorrect * 2 + 5;
+            void awardBonusXp(uid, bonus);
             setRecorded(true);
           }}
           onDone={resetSession}
@@ -591,6 +624,9 @@ function FlashcardRunner({ uid, pool, category, cefrLevel, onCardReviewed, onFin
     }
   }, [loading, queue, frozenQueue, pool.items]);
 
+  // Prefetch audio URLs for every item we may render in this session.
+  const audios = useVocabAudios(frozenQueue ? frozenQueue.map(it => it.id) : []);
+
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
@@ -600,6 +636,10 @@ function FlashcardRunner({ uid, pool, category, cefrLevel, onCardReviewed, onFin
     if (!cur) return;
     await rate(cur.id, r);
     onCardReviewed(cur.id);
+    // Side-channel XP — tops up level only, no streak / mission bump.
+    // Again=0 (effort but wrong), Hard=1, Good=2, Easy=3.
+    const xp = r === 1 ? 0 : r === 2 ? 1 : r === 3 ? 2 : 3;
+    if (xp > 0) { void awardBonusXp(uid, xp); }
     setFlipped(false);
     setIdx(i => i + 1);
   }
@@ -684,7 +724,7 @@ function FlashcardRunner({ uid, pool, category, cefrLevel, onCardReviewed, onFin
       ) : (
         <>
           <Progress idx={idx} total={total} />
-          <Card item={cur} flipped={flipped} onFlip={() => setFlipped(f => !f)} state={cards[cur.id]} />
+          <Card item={cur} flipped={flipped} onFlip={() => setFlipped(f => !f)} state={cards[cur.id]} audioUrl={audios[cur.id]} />
           <RatingBar disabled={!flipped} onRate={handleRate} />
           <p className="text-[12px] text-[#7A7387] text-center mt-6">
             Space / Enter → flip · 1·2·3·4 → rate once flipped
@@ -710,8 +750,8 @@ function Progress({ idx, total }: { idx: number; total: number }) {
   );
 }
 
-function Card({ item, flipped, onFlip, state }: {
-  item: VocabItem; flipped: boolean; onFlip: () => void; state: VocabCardState | undefined;
+function Card({ item, flipped, onFlip, state, audioUrl }: {
+  item: VocabItem; flipped: boolean; onFlip: () => void; state: VocabCardState | undefined; audioUrl?: string;
 }) {
   const accent = CATEGORY_ACCENT[item.category];
   const isNew = !state;
@@ -755,7 +795,10 @@ function Card({ item, flipped, onFlip, state }: {
             <p className="text-sm text-[#5A3D7A] italic">{item.translationEs}</p>
           </div>
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#9B72B8]">Example</div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#9B72B8]">Example</div>
+              <AudioButton src={audioUrl} />
+            </div>
             <p className="text-sm text-[#2E2A33] italic leading-relaxed">&ldquo;{item.example}&rdquo;</p>
           </div>
           {item.usageNote && (
@@ -804,6 +847,10 @@ function FillBlankRunner({ pool, sessionItemIds, onFinish, onSkip }: {
     if (!items.length) return [];
     return buildFillBlank(items, pool.items, { count: Math.min(10, items.length) });
   }, [sessionItemIds, pool.items]);
+
+  // Prefetch audio for the items the student will see — but only play
+  // after they've answered, so the audio never gives away the blank.
+  const audios = useVocabAudios(questions.map(q => q.itemId));
 
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -913,12 +960,15 @@ function FillBlankRunner({ pool, sessionItemIds, onFinish, onSkip }: {
         </div>
 
         {feedback && (
-          <div className={`mt-4 p-3 rounded-2xl text-center text-sm font-bold ${
+          <div className={`mt-4 p-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-3 ${
             feedback === 'correct' ? 'bg-[#EAF7EB] text-[#1e5c22]' : 'bg-[#FDE2E2] text-[#9c2e5c]'
           }`}>
-            {feedback === 'correct'
-              ? 'Nice — that one sticks.'
-              : <>Not quite. The sentence wanted <b>{cur.options[cur.correctIdx]}</b>.</>}
+            <span>
+              {feedback === 'correct'
+                ? 'Nice — that one sticks.'
+                : <>Not quite. The sentence wanted <b>{cur.options[cur.correctIdx]}</b>.</>}
+            </span>
+            <AudioButton src={audios[cur.itemId]} />
           </div>
         )}
 

@@ -19,7 +19,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Activity, X, Target, Flame, Zap, Clock, TrendingUp, TrendingDown, Minus, Search, GraduationCap, CheckCircle2, AlertCircle, ChevronDown, FileText, LogIn, ArrowUpDown,
+  Activity, X, Target, Flame, Zap, Clock, TrendingUp, TrendingDown, Minus, Search, GraduationCap, CheckCircle2, AlertCircle, ChevronDown, FileText, LogIn, ArrowUpDown, Sparkles,
 } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
 import { useStudents } from '@/hooks/useStudents';
@@ -33,6 +33,12 @@ import { DPP_QUESTIONS } from '@/lib/data/practice/placement-questions';
 import type { DPPQuestion } from '@/types/daily-practice-placement';
 import type { FTUser } from '@/types/firebase';
 import type { PracticeLevel } from '@/types/practice';
+import { useStudentExtraFeatures } from '@/hooks/useStudentExtraFeatures';
+import { useVocabSessionHistory } from '@/hooks/useVocabSessionHistory';
+import { onSnapshot, doc, type DocumentSnapshot, type DocumentData } from 'firebase/firestore';
+import { db } from '@/lib/firebase/config';
+import type { VocabCardState } from '@/types/vocab';
+import { ALL_VOCAB_ITEMS } from '@/lib/data/vocab';
 
 const LEVEL_PILL: Record<string, string> = {
   A0: 'bg-slate-100 text-slate-700 border-slate-200',
@@ -558,9 +564,134 @@ function DetailDrawer({ student, onClose }: { student: FTUser; onClose: () => vo
               </div>
             )}
           </section>
+
+          <VocabReviewPanel studentId={student.uid} />
         </div>
       </div>
     </div>
+  );
+}
+
+// ─── Vocab Review (SRS) panel ────────────────────────────────────
+// Only renders when the student has the vocab-review extra feature
+// enabled through /dashboard/teacher/assign/extras. Shows the data
+// the teacher needs to coach: streak, cards due, mastered, lifetime
+// cards reviewed, blank accuracy, and the three most-recent sessions.
+
+function VocabReviewPanel({ studentId }: { studentId: string }) {
+  const { enabled } = useStudentExtraFeatures(studentId);
+  const isOn = enabled.has('vocab-review');
+  const history = useVocabSessionHistory(isOn ? studentId : null);
+  const [cards, setCards] = useState<Record<string, VocabCardState>>({});
+  useEffect(() => {
+    if (!isOn) return;
+    const ref = doc(db, 'vocabReviewProgress', studentId);
+    return onSnapshot(ref, (snap: DocumentSnapshot<DocumentData>) => {
+      const data = snap.exists() ? (snap.data() as { cards?: Record<string, VocabCardState> }) : {};
+      setCards(data.cards ?? {});
+    });
+  }, [isOn, studentId]);
+
+  if (!isOn) {
+    return (
+      <section className="bg-white rounded-2xl border border-[#E5D9F2] p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-black uppercase tracking-widest text-[#5A3D7A] inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" strokeWidth={2.5} /> Vocab Review (SRS)
+          </h3>
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
+            Not enabled
+          </span>
+        </div>
+        <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+          Enable this extra for the student at{' '}
+          <span className="font-mono text-[#845ec2]">/dashboard/teacher/assign/extras</span>{' '}
+          to see FSRS progress here.
+        </p>
+      </section>
+    );
+  }
+
+  // Compute due / new / mastered live.
+  const now = Date.now();
+  let dueCount = 0, newCount = 0, masteredCount = 0;
+  for (const it of ALL_VOCAB_ITEMS) {
+    const st = cards[it.id];
+    if (!st) newCount++;
+    else if (new Date(st.due).getTime() <= now) dueCount++;
+    else if (st.state === 2 && st.stability > 7) masteredCount++;
+  }
+  const accPct = history.totalBlanks > 0
+    ? Math.round((history.totalCorrect * 100) / history.totalBlanks)
+    : null;
+  const recent = history.sessions.slice(0, 3);
+
+  return (
+    <section className="bg-white rounded-2xl border border-[#E5D9F2] p-4">
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="text-xs font-black uppercase tracking-widest text-[#5A3D7A] inline-flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5" strokeWidth={2.5} /> Vocab Review (SRS)
+        </h3>
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Enabled
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+        <Tile label="Streak"       value={`${history.streakDays}d`}                 tone="orange"  />
+        <Tile label="Cards due"    value={String(dueCount)}                         tone="violet"  />
+        <Tile label="Mastered"     value={String(masteredCount)}                    tone="emerald" />
+        <Tile label="Lifetime cards" value={history.totalCards.toLocaleString()}    tone="sky"     />
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 mb-3">
+        <div className="bg-[#FBF8FF] rounded-xl border border-[#E5D9F2] p-2.5">
+          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Blank accuracy</p>
+          <p className="text-base font-extrabold text-[#4b3869] mt-0.5">
+            {accPct === null ? '—' : `${accPct}%`}
+            {history.totalBlanks > 0 && (
+              <span className="text-[10px] font-bold text-slate-400 ml-1">
+                ({history.totalCorrect}/{history.totalBlanks})
+              </span>
+            )}
+          </p>
+        </div>
+        <div className="bg-[#FBF8FF] rounded-xl border border-[#E5D9F2] p-2.5">
+          <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Still new</p>
+          <p className="text-base font-extrabold text-[#4b3869] mt-0.5">{newCount}</p>
+        </div>
+      </div>
+
+      <div>
+        <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5">Recent sessions</p>
+        {history.loading ? (
+          <p className="text-[11px] text-slate-400 italic">Loading…</p>
+        ) : recent.length === 0 ? (
+          <p className="text-[11px] text-slate-400 italic">No sessions yet — student hasn&rsquo;t opened the deck.</p>
+        ) : (
+          <ul className="space-y-1">
+            {recent.map((s) => {
+              const d = new Date(s.finishedAt);
+              const when = d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+              return (
+                <li key={s.id} className="flex items-center gap-2 text-xs py-1 border-b border-slate-50">
+                  <span className="text-[10px] text-slate-400 w-28 flex-shrink-0">{when}</span>
+                  <span className="flex-1 min-w-0 truncate text-slate-700 text-[11px]">
+                    {s.poolLabel} · {s.categoryLabel}{s.cefrLevel ? ` · ${s.cefrLevel}` : ''}
+                  </span>
+                  <span className="text-[10px] text-slate-500 w-14 text-right">{s.cardsReviewed} cards</span>
+                  {s.blanksAttempted > 0 && (
+                    <span className="text-[10px] text-[#845ec2] w-14 text-right font-bold">
+                      {s.blanksCorrect}/{s.blanksAttempted} ✓
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </section>
   );
 }
 
