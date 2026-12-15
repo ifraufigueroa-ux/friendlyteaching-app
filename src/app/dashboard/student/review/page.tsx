@@ -14,7 +14,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Sparkles, Flame, Target, CheckCircle2, XCircle, ChevronRight, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Sparkles, Flame, Target, CheckCircle2, XCircle, ChevronRight, RotateCcw, Cloud } from 'lucide-react';
 import { auth } from '@/lib/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useVocabReview } from '@/hooks/useVocabReview';
@@ -84,7 +84,7 @@ export default function VocabReviewPage() {
       <Shell>
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="w-full max-w-sm bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-8 text-center">
-            <h1 className="font-serif text-2xl font-bold text-[#2D1B4E] mb-2">Sign in to review</h1>
+            <h1 className="font-fun text-2xl font-bold text-[#4b3869] mb-2">Sign in to review</h1>
             <p className="text-sm text-gray-500 mb-6">
               Sign in as a student to build long-term retention of your vocab.
             </p>
@@ -222,7 +222,7 @@ function HeroCard({ title, subtitle, emoji, gradient }: {
       <div className="relative z-10 text-white">
         <div className="flex items-center gap-2 mb-2">
           {emoji ? <span className="text-2xl md:text-3xl">{emoji}</span> : <Sparkles className="w-6 h-6" strokeWidth={2.3} />}
-          <h1 className="font-serif text-2xl md:text-3xl font-bold tracking-tight">{title}</h1>
+          <h1 className="font-fun text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">{title}</h1>
         </div>
         <p className="font-serif italic text-sm md:text-base opacity-90 leading-relaxed">{subtitle}</p>
       </div>
@@ -250,7 +250,7 @@ function PoolSelect({ history, onPick }: {
       <div className="mt-6">
         <div className="flex items-center gap-2 mb-3 px-1">
           <Target className="w-4 h-4 text-[#5A3D7A]" strokeWidth={2.4} />
-          <h2 className="font-serif text-lg md:text-xl font-bold text-[#2D1B4E]">Pick a deck</h2>
+          <h2 className="font-fun text-xl md:text-2xl font-bold text-[#4b3869]">Pick a deck</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {POOL_IDS.map((pid) => {
@@ -269,7 +269,7 @@ function PoolSelect({ history, onPick }: {
                   >
                     {p.emoji}
                   </span>
-                  <h3 className="font-serif text-xl font-bold text-[#2D1B4E]">{p.label}</h3>
+                  <h3 className="font-fun text-xl font-bold text-[#4b3869]">{p.label}</h3>
                 </div>
                 <p className="text-sm text-[#5A4A6E] leading-relaxed mb-3">{p.tagline}</p>
                 <div className="flex items-center justify-between text-xs text-[#7A7387]">
@@ -302,7 +302,12 @@ function HistoryCard({ history }: { history: ReturnType<typeof useVocabSessionHi
         <Stat label="Blanks"      value={history.totalCorrect} suffix={`/${history.totalBlanks || 0}`} accent="#7BC67E" icon={<Target className="w-3.5 h-3.5" />} />
       </div>
       <div>
-        <div className="text-[10px] font-bold uppercase tracking-wider text-[#7A7387] mb-2">Recent sessions</div>
+        <div className="flex items-center justify-between mb-2">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#7A7387]">Recent sessions</div>
+          <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#7BC67E]">
+            <Cloud className="w-3 h-3" strokeWidth={2.4} /> Your progress · auto-saved
+          </div>
+        </div>
         {recent.length === 0 ? (
           <p className="text-xs text-[#7A7387] italic">No sessions yet — pick a deck below to start one.</p>
         ) : (
@@ -311,7 +316,7 @@ function HistoryCard({ history }: { history: ReturnType<typeof useVocabSessionHi
               <li key={s.id} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#845ec2]" />
-                  <span className="font-semibold text-[#2D1B4E] truncate">{s.poolLabel}</span>
+                  <span className="font-semibold text-[#4b3869] truncate">{s.poolLabel}</span>
                   <span className="text-[#7A7387] truncate">· {s.categoryLabel}</span>
                 </div>
                 <span className="text-[#7A7387] whitespace-nowrap">
@@ -333,7 +338,7 @@ function Stat({ label, value, suffix, accent, icon }: { label: string; value: nu
       <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider" style={{ color: accent }}>
         {icon}{label}
       </div>
-      <div className="text-xl font-extrabold text-[#2D1B4E] leading-tight mt-0.5">
+      <div className="text-xl font-extrabold text-[#4b3869] leading-tight mt-0.5">
         {value}{suffix ? <span className="text-sm font-bold text-[#7A7387]">{suffix}</span> : null}
       </div>
     </div>
@@ -378,7 +383,7 @@ function CategorySelect({ pool, uid, onBack, onStart }: {
         gradient={gradient}
       />
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-serif text-lg md:text-xl font-bold text-[#2D1B4E]">Choose a category</h2>
+        <h2 className="font-fun text-xl md:text-2xl font-bold text-[#4b3869]">Choose a category</h2>
         <button
           type="button"
           onClick={onBack}
@@ -424,7 +429,7 @@ function CategoryTile({ label, accent, counts, onClick }: {
       className="text-left bg-white rounded-2xl p-4 md:p-5 shadow-sm border-2 border-[#E8D5F0] hover:shadow-md hover:border-[#9B72B8] active:scale-[0.98] transition-all flex flex-col gap-3"
     >
       <div className="flex items-center justify-between">
-        <h3 className="font-serif text-base md:text-lg font-bold text-[#2D1B4E] leading-tight">{label}</h3>
+        <h3 className="font-fun text-base md:text-lg font-bold text-[#4b3869] leading-tight">{label}</h3>
         <span className="text-[10px] font-extrabold uppercase tracking-wider text-white px-2 py-0.5 rounded-full" style={{ background: accent }}>
           {counts.total}
         </span>
@@ -445,7 +450,7 @@ function TileStat({ label, value, accent }: { label: string; value: number; acce
   return (
     <div className="rounded-lg bg-[#FAF8FD] border border-[#EBE2F5] py-1.5">
       <div className="text-[9px] font-bold uppercase tracking-wider" style={{ color: accent }}>{label}</div>
-      <div className="text-sm font-extrabold text-[#2D1B4E] leading-none mt-0.5">{value}</div>
+      <div className="text-sm font-extrabold text-[#4b3869] leading-none mt-0.5">{value}</div>
     </div>
   );
 }
@@ -519,7 +524,7 @@ function FlashcardRunner({ uid, pool, category, onCardReviewed, onFinishFlashcar
       <div className="mb-4 flex items-center justify-between">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-wider text-[#845ec2]">{pool.label}</div>
-          <h2 className="font-serif text-xl md:text-2xl font-bold text-[#2D1B4E] leading-tight">
+          <h2 className="font-fun text-xl md:text-2xl font-bold text-[#4b3869] leading-tight">
             {category ? CATEGORY_LABEL[category] : 'All categories'}
           </h2>
         </div>
@@ -541,7 +546,7 @@ function FlashcardRunner({ uid, pool, category, onCardReviewed, onFinishFlashcar
       {done ? (
         <div className="bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-8 text-center">
           <div className="text-5xl mb-3">🎯</div>
-          <h3 className="font-serif text-xl font-bold text-[#2D1B4E] mb-2">Deck complete for now</h3>
+          <h3 className="font-fun text-xl font-bold text-[#4b3869] mb-2">Deck complete for now</h3>
           <p className="text-sm text-[#7A7387] mb-6 leading-relaxed">
             {total === 0
               ? 'Nothing due in this slice yet — pick another category or come back tomorrow.'
@@ -624,7 +629,7 @@ function Card({ item, flipped, onFlip, state }: {
 
       {!flipped ? (
         <div className="flex-1 flex flex-col items-center justify-center text-center">
-          <p className="font-serif text-3xl md:text-4xl font-bold text-[#2D1B4E] leading-tight">{item.term}</p>
+          <p className="font-fun text-3xl md:text-4xl font-bold text-[#4b3869] leading-tight">{item.term}</p>
           <p className="mt-2 text-[12px] text-[#7A7387] italic">{item.pos}</p>
           <p className="mt-6 text-[11px] text-[#5A3D7A]/60 uppercase tracking-wider font-bold">Tap or press Space to flip</p>
         </div>
@@ -698,7 +703,7 @@ function FillBlankRunner({ pool, sessionItemIds, onFinish, onSkip }: {
     return (
       <div className="bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-8 text-center">
         <div className="text-5xl mb-3">📝</div>
-        <h3 className="font-serif text-xl font-bold text-[#2D1B4E] mb-2">No fill-blank this round</h3>
+        <h3 className="font-fun text-xl font-bold text-[#4b3869] mb-2">No fill-blank this round</h3>
         <p className="text-sm text-[#7A7387] mb-6 leading-relaxed">
           None of the items you reviewed had a sentence we can blank cleanly — that happens sometimes with
           multi-slot patterns. Jump to the summary and we&rsquo;ll log the session.
@@ -743,7 +748,7 @@ function FillBlankRunner({ pool, sessionItemIds, onFinish, onSkip }: {
       <div className="mb-4 flex items-center justify-between">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-wider text-[#845ec2]">{pool.label} · Fill the blank</div>
-          <h2 className="font-serif text-xl md:text-2xl font-bold text-[#2D1B4E] leading-tight">Put it to work</h2>
+          <h2 className="font-fun text-xl md:text-2xl font-bold text-[#4b3869] leading-tight">Put it to work</h2>
         </div>
         <button
           type="button"
@@ -763,7 +768,7 @@ function FillBlankRunner({ pool, sessionItemIds, onFinish, onSkip }: {
       </div>
 
       <div className="bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-6 md:p-8">
-        <p className="font-serif text-lg md:text-xl text-[#2D1B4E] leading-relaxed">
+        <p className="text-base md:text-lg text-[#4b3869] leading-relaxed font-medium">
           {front}
           <span className="inline-block px-2 py-0.5 mx-1 rounded-md border-b-2 border-[#9B72B8] bg-[#F3E9FC] font-bold text-[#4A2060] text-base align-baseline">
             {picked === null ? '______' : cur.options[cur.correctIdx]}
@@ -777,7 +782,7 @@ function FillBlankRunner({ pool, sessionItemIds, onFinish, onSkip }: {
             const isPicked  = picked === i;
             const show      = picked !== null;
             const base = 'text-left px-4 py-3 rounded-2xl border-2 text-sm font-semibold transition-all';
-            let cls = `${base} bg-white border-[#E8D5F0] text-[#2D1B4E] hover:border-[#9B72B8]`;
+            let cls = `${base} bg-white border-[#E8D5F0] text-[#4b3869] hover:border-[#9B72B8]`;
             if (show) {
               if (isCorrect) cls = `${base} bg-[#EAF7EB] border-[#7BC67E] text-[#1e5c22]`;
               else if (isPicked) cls = `${base} bg-[#FDE2E2] border-[#E25A5A] text-[#9c2e5c]`;
@@ -863,7 +868,7 @@ function SummaryScreen({ pool, category, sessionItemIds, sessionStartedAt, blank
           </div>
           <p className="text-sm text-[#5A4A6E] leading-relaxed">
             {recorded
-              ? 'Saved to your history. Come back tomorrow — the forgetting curve only bends with repetition.'
+              ? 'Saved to your personal history. Come back tomorrow — the forgetting curve only bends with repetition.'
               : 'Saving your session…'}
           </p>
         </div>
