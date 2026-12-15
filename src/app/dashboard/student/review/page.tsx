@@ -19,9 +19,10 @@ import { auth } from '@/lib/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useVocabReview } from '@/hooks/useVocabReview';
 import { useVocabSessionHistory } from '@/hooks/useVocabSessionHistory';
+import { useStudentCefrLevel, VOCAB_POOL_LEVELS } from '@/hooks/useStudentCefrLevel';
 import { buildFillBlank, type FillBlankQuestion } from '@/lib/vocab/fillBlank';
 import { VOCAB_POOLS, POOL_IDS, categoriesInPool, findVocabItem, type VocabPool, type VocabPoolId } from '@/lib/data/vocab';
-import type { VocabCardState, VocabCategory, VocabItem, VocabRating } from '@/types/vocab';
+import type { VocabCardState, VocabCategory, VocabCefrLevel, VocabItem, VocabRating } from '@/types/vocab';
 
 const CATEGORY_LABEL: Record<VocabCategory, string> = {
   'lexical-repertoire':    'Lexical repertoire',
@@ -30,6 +31,9 @@ const CATEGORY_LABEL: Record<VocabCategory, string> = {
   'coordinators':          'Coordinators',
   'sentence-openers':      'Sentence openers',
   'academic-collocations': 'Academic collocations',
+  'everyday-verbs':        'Everyday verbs',
+  'everyday-adjectives':   'Everyday adjectives',
+  'common-idioms':         'Common idioms',
 };
 const CATEGORY_ACCENT: Record<VocabCategory, string> = {
   'lexical-repertoire':    '#845ec2',
@@ -38,6 +42,9 @@ const CATEGORY_ACCENT: Record<VocabCategory, string> = {
   'coordinators':          '#F4A261',
   'sentence-openers':      '#7BC67E',
   'academic-collocations': '#B48EAD',
+  'everyday-verbs':        '#F4A261',
+  'everyday-adjectives':   '#7BC67E',
+  'common-idioms':         '#E87BAD',
 };
 
 const RATING_META: Array<{ rating: VocabRating; label: string; sub: string; bg: string; border: string; key: string }> = [
@@ -58,6 +65,18 @@ export default function VocabReviewPage() {
   const [poolId, setPoolId] = useState<VocabPoolId | null>(null);
   const [category, setCategory] = useState<VocabCategory | null>(null);
 
+  // Student level from Daily Practice (or the forced-level script).
+  // Only applied when the chosen pool actually declares cefrLevel on
+  // its items (General English). `levelOverride` lets the student
+  // temporarily switch levels without touching their Daily Practice
+  // placement.
+  const { poolLevel: autoLevel, rawLevel, wasClamped } = useStudentCefrLevel(uid || null);
+  const [levelOverride, setLevelOverride] = useState<VocabCefrLevel | null>(null);
+  const effectiveLevel: VocabCefrLevel = levelOverride ?? autoLevel;
+  // Only pass a cefrLevel filter down when the pool uses it.
+  const levelFilter: VocabCefrLevel | null =
+    poolId === 'general-english' ? effectiveLevel : null;
+
   // Session bookkeeping.
   const [sessionItemIds, setSessionItemIds] = useState<string[]>([]);
   const [sessionStartedAt, setSessionStartedAt] = useState<string>('');
@@ -70,6 +89,7 @@ export default function VocabReviewPage() {
   function resetSession() {
     setPoolId(null);
     setCategory(null);
+    setLevelOverride(null);
     setSessionItemIds([]);
     setSessionStartedAt('');
     setBlanksCorrect(0);
@@ -107,7 +127,10 @@ export default function VocabReviewPage() {
       {step === 'pool-select' && (
         <PoolSelect
           history={history}
-          onPick={(p) => { setPoolId(p); setStep('category-select'); }}
+          autoLevel={autoLevel}
+          rawLevel={rawLevel}
+          wasClamped={wasClamped}
+          onPick={(p) => { setPoolId(p); setLevelOverride(null); setStep('category-select'); }}
         />
       )}
 
@@ -115,6 +138,10 @@ export default function VocabReviewPage() {
         <CategorySelect
           pool={pool}
           uid={uid}
+          cefrLevel={levelFilter}
+          levelOverride={levelOverride}
+          onLevelOverride={setLevelOverride}
+          autoLevel={autoLevel}
           onBack={() => setStep('pool-select')}
           onStart={(cat) => {
             setCategory(cat);
@@ -130,10 +157,11 @@ export default function VocabReviewPage() {
 
       {step === 'flashcards' && pool && uid && (
         <FlashcardRunner
-          key={`${pool.id}:${category ?? 'all'}:${sessionStartedAt}`}
+          key={`${pool.id}:${category ?? 'all'}:${levelFilter ?? 'nolvl'}:${sessionStartedAt}`}
           uid={uid}
           pool={pool}
           category={category}
+          cefrLevel={levelFilter}
           onCardReviewed={(itemId) => {
             setSessionItemIds((cur) => (cur.includes(itemId) ? cur : [...cur, itemId]));
           }}
@@ -177,6 +205,7 @@ export default function VocabReviewPage() {
               cardsReviewed:   sessionItemIds.length,
               blanksAttempted,
               blanksCorrect,
+              ...(levelFilter ? { cefrLevel: levelFilter } : {}),
             });
             setRecorded(true);
           }}
@@ -232,8 +261,11 @@ function HeroCard({ title, subtitle, emoji, gradient }: {
 
 // ─── Step 1 · Pool select ────────────────────────────────────────
 
-function PoolSelect({ history, onPick }: {
+function PoolSelect({ history, autoLevel, rawLevel, wasClamped, onPick }: {
   history: ReturnType<typeof useVocabSessionHistory>;
+  autoLevel: VocabCefrLevel;
+  rawLevel: string | null;
+  wasClamped: boolean;
   onPick: (p: VocabPoolId) => void;
 }) {
   return (
@@ -255,6 +287,8 @@ function PoolSelect({ history, onPick }: {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {POOL_IDS.map((pid) => {
             const p = VOCAB_POOLS[pid];
+            const isLevelled = p.id === 'general-english';
+            const levelItems = isLevelled ? p.items.filter(it => it.cefrLevel === autoLevel).length : 0;
             return (
               <button
                 key={p.id}
@@ -272,8 +306,24 @@ function PoolSelect({ history, onPick }: {
                   <h3 className="font-fun text-xl font-bold text-[#4b3869]">{p.label}</h3>
                 </div>
                 <p className="font-serif italic text-sm text-[#5a4a6e] leading-relaxed mb-3">{p.tagline}</p>
+                {isLevelled && (
+                  <div className="mb-3 flex items-center gap-2 flex-wrap">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2 py-1 rounded-full bg-[#f3eefc] text-[#845ec2]">
+                      Your level · {autoLevel}
+                    </span>
+                    {wasClamped && rawLevel && (
+                      <span className="text-[10px] text-[#9474c4] italic">
+                        (from {rawLevel} in Daily Practice)
+                      </span>
+                    )}
+                  </div>
+                )}
                 <div className="flex items-center justify-between text-xs text-[#7A7387]">
-                  <span>{p.items.length} items · {categoriesInPool(p.id).length} categories</span>
+                  <span>
+                    {isLevelled
+                      ? <>{levelItems} items at {autoLevel} · {p.items.length} total</>
+                      : <>{p.items.length} items · {categoriesInPool(p.id).length} categories</>}
+                  </span>
                   <ChevronRight className="w-4 h-4 text-[#9B72B8]" />
                 </div>
               </button>
@@ -365,9 +415,13 @@ function Stat({ label, value, suffix, accent, icon }: { label: string; value: nu
 
 // ─── Step 2 · Category select ────────────────────────────────────
 
-function CategorySelect({ pool, uid, onBack, onStart }: {
+function CategorySelect({ pool, uid, cefrLevel, levelOverride, onLevelOverride, autoLevel, onBack, onStart }: {
   pool: VocabPool;
   uid: string;
+  cefrLevel: VocabCefrLevel | null;
+  levelOverride: VocabCefrLevel | null;
+  onLevelOverride: (lvl: VocabCefrLevel | null) => void;
+  autoLevel: VocabCefrLevel;
   onBack: () => void;
   onStart: (cat: VocabCategory | null) => void;
 }) {
@@ -377,9 +431,14 @@ function CategorySelect({ pool, uid, onBack, onStart }: {
   const { cards } = useVocabReview(uid, { category: null });
   const now = new Date();
   const cats = categoriesInPool(pool.id);
+  const isLevelled = pool.id === 'general-english';
 
   function countsFor(cat: VocabCategory | null) {
-    const items = cat ? pool.items.filter(i => i.category === cat) : pool.items;
+    let items = cat ? pool.items.filter(i => i.category === cat) : pool.items;
+    // Scope by CEFR level only when the pool is levelled.
+    if (isLevelled && cefrLevel) {
+      items = items.filter(i => !i.cefrLevel || i.cefrLevel === cefrLevel);
+    }
     let due = 0, fresh = 0, mastered = 0;
     for (const it of items) {
       const st = cards[it.id];
@@ -410,6 +469,37 @@ function CategorySelect({ pool, uid, onBack, onStart }: {
           ← Change deck
         </button>
       </div>
+
+      {isLevelled && (
+        <div className="mb-4 rounded-2xl bg-white border border-[#E8D5F0] px-4 py-3 shadow-sm flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#845ec2]">Level</span>
+            {VOCAB_POOL_LEVELS.map(lvl => {
+              const active = cefrLevel === lvl;
+              return (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => onLevelOverride(lvl === autoLevel ? null : lvl)}
+                  className="text-xs font-extrabold px-3 py-1 rounded-full transition-all"
+                  style={{
+                    background: active ? '#845ec2' : '#faf7fd',
+                    color:      active ? 'white' : '#4b3869',
+                    border:     `2px solid ${active ? '#845ec2' : '#e5d9f2'}`,
+                  }}
+                >
+                  {lvl}
+                </button>
+              );
+            })}
+          </div>
+          <div className="text-[11px] text-[#9474c4]">
+            {levelOverride
+              ? <>Override · <button type="button" onClick={() => onLevelOverride(null)} className="underline font-bold hover:text-[#845ec2]">back to your level ({autoLevel})</button></>
+              : <>Matched to your Daily Practice level</>}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* "All" tile first */}
@@ -475,18 +565,19 @@ function TileStat({ label, value, accent }: { label: string; value: number; acce
 
 // ─── Step 3 · Flashcard runner ───────────────────────────────────
 
-function FlashcardRunner({ uid, pool, category, onCardReviewed, onFinishFlashcards, onBack }: {
+function FlashcardRunner({ uid, pool, category, cefrLevel, onCardReviewed, onFinishFlashcards, onBack }: {
   uid: string;
   pool: VocabPool;
   category: VocabCategory | null;
+  cefrLevel: VocabCefrLevel | null;
   onCardReviewed: (itemId: string) => void;
   onFinishFlashcards: () => void;
   onBack: () => void;
 }) {
-  // Filter the pool to the chosen category. We pass the filter into
-  // useVocabReview so the queue is naturally scoped.
+  // Filter the pool to the chosen category + level. We pass the filter
+  // into useVocabReview so the queue is naturally scoped.
   const { loading, queue, dueCount, newCount, masteredCount, cards, rate } =
-    useVocabReview(uid, { category });
+    useVocabReview(uid, { category, cefrLevel });
 
   // Local to this session: freeze the queue at mount so items added
   // mid-session (by another tab) don't reshuffle under the student.
@@ -541,7 +632,9 @@ function FlashcardRunner({ uid, pool, category, onCardReviewed, onFinishFlashcar
     <>
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#845ec2]">{pool.label}</div>
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#845ec2]">
+            {pool.label}{cefrLevel ? <> · <span className="text-[#4b3869]">{cefrLevel}</span></> : null}
+          </div>
           <h2 className="font-fun text-xl md:text-2xl font-bold text-[#4b3869] leading-tight">
             {category ? CATEGORY_LABEL[category] : 'All categories'}
           </h2>

@@ -11,16 +11,28 @@ export type VocabPos =
 
 export type VocabBand = 6 | 7 | 8 | 9;
 
-// Semantic categories for the first wave. Keep in sync with the pool
-// author rule: every item carries one category so the UI can filter and
-// so FSRS exposure can be weighted (e.g. "give me linking adverbs only").
+// Semantic categories. Different pools surface different subsets —
+// Academic English uses the "linking/subordinators/…" family; the
+// General English pool uses the "everyday-*" family. UI reads the
+// categories actually present in a pool via categoriesInPool().
 export type VocabCategory =
+  // Academic family
   | 'lexical-repertoire'
   | 'linking-adverbs'
   | 'subordinators'
   | 'coordinators'
   | 'sentence-openers'
-  | 'academic-collocations';
+  | 'academic-collocations'
+  // Everyday family (General English pool, CEFR-levelled)
+  | 'everyday-verbs'
+  | 'everyday-adjectives'
+  | 'common-idioms';
+
+// CEFR levels used to tag items in the General English pool. Items in
+// Academic English leave this undefined (they're band-6+ by design).
+// A0 and A1 students fall back to A2 at render time; B2+ and C1
+// students fall back to B2 — the pool only goes A2 → B2 for now.
+export type VocabCefrLevel = 'A2' | 'B1' | 'B2';
 
 export interface VocabItem {
   id:            string;              // stable slug, e.g. 'ielts-la-nevertheless'
@@ -32,7 +44,10 @@ export interface VocabItem {
   translationEs: string;              // neutral LatAm Spanish
   example:       string;              // IELTS-essay-flavoured sentence
   usageNote?:    string;              // register / pitfall / collocation note
-  // Wave 2 will add `cloze?: string`, `audioUrl?: string`,
+  /** CEFR level — only set on pools that filter by level (General
+   *  English). Academic English leaves this undefined. */
+  cefrLevel?:    VocabCefrLevel;
+  // Future waves will add `cloze?: string`, `audioUrl?: string`,
   // `relatedIds?: string[]` without touching anything above.
 }
 
@@ -81,4 +96,7 @@ export interface VocabSessionDoc {
   cardsReviewed:   number;              // itemIds.length (denormalised for queries)
   blanksAttempted: number;              // 0 if the student skipped the fill-blank phase
   blanksCorrect:   number;
+  /** Snapshot of the CEFR level the session ran at (only present when
+   *  the pool filters by level — e.g. General English). */
+  cefrLevel?:      VocabCefrLevel;
 }

@@ -20,7 +20,7 @@ import {
 import { db } from '@/lib/firebase/config';
 import { nextState, isDue } from '@/lib/vocab/fsrs';
 import { ALL_VOCAB_ITEMS, findVocabItem } from '@/lib/data/vocab';
-import type { VocabCardState, VocabRating, VocabItem, VocabCategory } from '@/types/vocab';
+import type { VocabCardState, VocabRating, VocabItem, VocabCategory, VocabCefrLevel } from '@/types/vocab';
 
 const COLLECTION = 'vocabReviewProgress';
 
@@ -32,6 +32,14 @@ interface ProgressDoc {
 export interface UseVocabReviewOptions {
   /** Filter the pool to one category (null = all). */
   category?: VocabCategory | null;
+  /** Filter to one CEFR level (null = don't filter). Only items whose
+   *  cefrLevel exactly matches survive — items without cefrLevel are
+   *  kept regardless so Academic English (unlevelled) still works. */
+  cefrLevel?: VocabCefrLevel | null;
+  /** When present, limits the pool to items whose id starts with this
+   *  prefix. Used to scope a review session to a single pool when the
+   *  hook is pointed at the global ALL_VOCAB_ITEMS set. */
+  poolIdPrefix?: string | null;
   /** New-item introduction rate — never introduce more than this many
    *  brand-new items per session, to protect the spaced schedule. */
   maxNewPerSession?: number;
@@ -52,7 +60,7 @@ export function useVocabReview(
   studentId: string | null,
   opts: UseVocabReviewOptions = {},
 ): UseVocabReviewResult {
-  const { category = null, maxNewPerSession = 15 } = opts;
+  const { category = null, cefrLevel = null, poolIdPrefix = null, maxNewPerSession = 15 } = opts;
 
   const [cards, setCards] = useState<Record<string, VocabCardState>>({});
   const [loading, setLoading] = useState(true);
@@ -80,11 +88,16 @@ export function useVocabReview(
     return unsub;
   }, [studentId]);
 
-  // Pool (optionally filtered by category).
+  // Pool, successively narrowed by (optional) id prefix → category →
+  // CEFR level. CEFR filter is a no-op on items that don't carry
+  // cefrLevel, so Academic English (unlevelled) always survives.
   const pool = useMemo(() => {
-    if (!category) return ALL_VOCAB_ITEMS;
-    return ALL_VOCAB_ITEMS.filter(it => it.category === category);
-  }, [category]);
+    let out = ALL_VOCAB_ITEMS as VocabItem[];
+    if (poolIdPrefix) out = out.filter(it => it.id.startsWith(poolIdPrefix));
+    if (category)    out = out.filter(it => it.category === category);
+    if (cefrLevel)   out = out.filter(it => !it.cefrLevel || it.cefrLevel === cefrLevel);
+    return out;
+  }, [category, cefrLevel, poolIdPrefix]);
 
   // Classify every item into due / new / future.
   const { queue, dueCount, newCount, masteredCount } = useMemo(() => {
