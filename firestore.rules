@@ -248,6 +248,19 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ── Vocab review (FSRS) progress ──────────────────────────
+    // One doc per student at vocabReviewProgress/{uid}. `cards` is
+    // a map keyed by vocab item id (see src/lib/data/vocab/) with
+    // the FSRS state the useVocabReview hook reads and writes.
+    // Teachers can read a student's deck to spot-check progress /
+    // coach — they never write.
+    match /vocabReviewProgress/{studentId} {
+      allow read:   if isOwner(studentId) || isTeacher();
+      allow create: if isOwner(studentId);
+      allow update: if isOwner(studentId);
+      allow delete: if false;
+    }
+
     // ── Word of the Day Submissions ───────────────────────────
     // Students submit daily examples; teachers can review all.
     match /wordOfDaySubmissions/{subId} {
