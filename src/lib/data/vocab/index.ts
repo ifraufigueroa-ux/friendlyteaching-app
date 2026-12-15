@@ -4,10 +4,10 @@
 // slot in here without any downstream change.
 
 import type { VocabItem, VocabCategory } from '@/types/vocab';
-import { IELTS_ACADEMIC_VOCAB } from './ielts-academic';
+import { ACADEMIC_ENGLISH_VOCAB } from './academic-english';
 import { GENERAL_ENGLISH_VOCAB } from './general-english';
 
-export type VocabPoolId = 'ielts-academic' | 'general-english';
+export type VocabPoolId = 'academic-english' | 'general-english';
 
 export interface VocabPool {
   id:          VocabPoolId;
@@ -27,17 +27,17 @@ export const VOCAB_POOLS: Record<VocabPoolId, VocabPool> = {
     accent:  '#F4A261',
     items:   GENERAL_ENGLISH_VOCAB,
   },
-  'ielts-academic': {
-    id:      'ielts-academic',
+  'academic-english': {
+    id:      'academic-english',
     label:   'Academic English',
     tagline: 'Linking adverbs, subordinators, academic collocations and sentence openers — the advanced register moves for Writing and Speaking.',
     emoji:   '📘',
     accent:  '#845ec2',
-    items:   IELTS_ACADEMIC_VOCAB,
+    items:   ACADEMIC_ENGLISH_VOCAB,
   },
 };
 
-export const POOL_IDS: VocabPoolId[] = ['general-english', 'ielts-academic'];
+export const POOL_IDS: VocabPoolId[] = ['general-english', 'academic-english'];
 
 export const ALL_VOCAB_ITEMS: VocabItem[] = POOL_IDS.flatMap(id => VOCAB_POOLS[id].items);
 
@@ -59,4 +59,4 @@ export function categoriesInPool(poolId: VocabPoolId): VocabCategory[] {
   return out;
 }
 
-export { IELTS_ACADEMIC_VOCAB, GENERAL_ENGLISH_VOCAB };
+export { ACADEMIC_ENGLISH_VOCAB, GENERAL_ENGLISH_VOCAB };

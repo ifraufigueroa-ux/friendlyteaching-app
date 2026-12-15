@@ -12,7 +12,7 @@
 
 import type { VocabItem } from '@/types/vocab';
 
-export const IELTS_ACADEMIC_VOCAB: VocabItem[] = [
+export const ACADEMIC_ENGLISH_VOCAB: VocabItem[] = [
   // ─── 1 · Lexical repertoire ─────────────────────────────────────
   { id: 'ielts-lex-phenomenon',        term: 'phenomenon',       pos: 'noun',      category: 'lexical-repertoire', band: 6, defEn: 'a fact or event that is observed to exist or happen', translationEs: 'un fenómeno', example: 'Urban heat islands are a well-documented phenomenon in dense cities.', usageNote: 'Plural: phenomena. Favour over "thing" in academic writing.' },
   { id: 'ielts-lex-implication',       term: 'implication',      pos: 'noun',      category: 'lexical-repertoire', band: 7, defEn: 'a conclusion that can be drawn from something though not explicitly stated', translationEs: 'una implicación / consecuencia', example: 'The policy has far-reaching implications for low-income families.', usageNote: 'Collocation: "far-reaching / serious / broader implications".' },

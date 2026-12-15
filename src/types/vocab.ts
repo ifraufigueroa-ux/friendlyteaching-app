@@ -71,7 +71,7 @@ export interface VocabProgressDoc extends VocabCardState {
 
 export interface VocabSessionDoc {
   id:              string;              // auto-id
-  poolId:          string;              // 'general-english' | 'ielts-academic'
+  poolId:          string;              // 'general-english' | 'academic-english'
   poolLabel:       string;              // snapshot — survives pool renames
   category:        'all' | string;      // the VocabCategory the student picked, or 'all'
   categoryLabel:   string;              // snapshot

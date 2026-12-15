@@ -271,7 +271,7 @@ function PoolSelect({ history, onPick }: {
                   </span>
                   <h3 className="font-fun text-xl font-bold text-[#4b3869]">{p.label}</h3>
                 </div>
-                <p className="text-sm text-[#5A4A6E] leading-relaxed mb-3">{p.tagline}</p>
+                <p className="font-serif italic text-sm text-[#5a4a6e] leading-relaxed mb-3">{p.tagline}</p>
                 <div className="flex items-center justify-between text-xs text-[#7A7387]">
                   <span>{p.items.length} items · {categoriesInPool(p.id).length} categories</span>
                   <ChevronRight className="w-4 h-4 text-[#9B72B8]" />
@@ -293,7 +293,8 @@ function HistoryCard({ history }: { history: ReturnType<typeof useVocabSessionHi
       </div>
     );
   }
-  const recent = history.sessions.slice(0, 3);
+  const latest = history.sessions.slice(0, 2);
+  const older = history.sessions.slice(2);
   return (
     <div className="rounded-2xl bg-white border border-[#E8D5F0] p-4 md:p-5 shadow-sm">
       <div className="grid grid-cols-3 gap-2 mb-4">
@@ -308,27 +309,44 @@ function HistoryCard({ history }: { history: ReturnType<typeof useVocabSessionHi
             <Cloud className="w-3 h-3" strokeWidth={2.4} /> Your progress · auto-saved
           </div>
         </div>
-        {recent.length === 0 ? (
+        {latest.length === 0 ? (
           <p className="text-xs text-[#7A7387] italic">No sessions yet — pick a deck below to start one.</p>
         ) : (
-          <ul className="space-y-1.5">
-            {recent.map(s => (
-              <li key={s.id} className="flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#845ec2]" />
-                  <span className="font-semibold text-[#4b3869] truncate">{s.poolLabel}</span>
-                  <span className="text-[#7A7387] truncate">· {s.categoryLabel}</span>
-                </div>
-                <span className="text-[#7A7387] whitespace-nowrap">
-                  {s.cardsReviewed} card{s.cardsReviewed === 1 ? '' : 's'}
-                  {s.blanksAttempted ? ` · ${s.blanksCorrect}/${s.blanksAttempted}` : ''}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="space-y-1.5">
+              {latest.map(s => <SessionRow key={s.id} s={s} />)}
+            </ul>
+            {older.length > 0 && (
+              <details className="group mt-2">
+                <summary className="cursor-pointer list-none inline-flex items-center gap-1 text-[11px] font-bold text-[#845ec2] hover:text-[#4b3869] select-none">
+                  <ChevronRight className="w-3 h-3 transition-transform group-open:rotate-90" strokeWidth={2.6} />
+                  Show {older.length} earlier session{older.length === 1 ? '' : 's'}
+                </summary>
+                <ul className="mt-2 space-y-1.5 pl-4 border-l border-[#e5d9f2]">
+                  {older.map(s => <SessionRow key={s.id} s={s} />)}
+                </ul>
+              </details>
+            )}
+          </>
         )}
       </div>
     </div>
+  );
+}
+
+function SessionRow({ s }: { s: import('@/types/vocab').VocabSessionDoc }) {
+  return (
+    <li className="flex items-center justify-between text-xs">
+      <div className="flex items-center gap-2 min-w-0">
+        <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#845ec2]" />
+        <span className="font-semibold text-[#4b3869] truncate">{s.poolLabel}</span>
+        <span className="text-[#7A7387] truncate">· {s.categoryLabel}</span>
+      </div>
+      <span className="text-[#7A7387] whitespace-nowrap">
+        {s.cardsReviewed} card{s.cardsReviewed === 1 ? '' : 's'}
+        {s.blanksAttempted ? ` · ${s.blanksCorrect}/${s.blanksAttempted}` : ''}
+      </span>
+    </li>
   );
 }
 
