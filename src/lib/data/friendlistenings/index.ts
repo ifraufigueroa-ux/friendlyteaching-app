@@ -38,6 +38,8 @@ import { lessonC1LivestockGuardianDogs } from './c1-livestock-guardian-dogs';
 import { lessonB2PlusDualPricingNationalParks } from './b2plus-dual-pricing-national-parks';
 import { lessonB2PlusFourDayWorkWeek } from './b2plus-four-day-work-week';
 import { lessonB2PlusCashlessSociety } from './b2plus-cashless-society';
+import { lessonB2PlusDeextinctionMammoth } from './b2plus-deextinction-mammoth';
+import { lessonB2PlusAIDiagnosisDoctor } from './b2plus-ai-diagnosis-doctor';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -72,6 +74,8 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2PlusDualPricingNationalParks, // B2+: Chilean economist vs. US tourist on dual-pricing at Torres del Paine · critical-thinking debate · concede-then-pivot + push back on framing + "insofar as" + nominalisation + bounded concession
   lessonB2PlusFourDayWorkWeek,          // B2+: labour economist vs. sceptical reporter on 4-day week pilots · evidence-based · hedged quantification + calibrated three-way summary + push back on framing
   lessonB2PlusCashlessSociety,          // B2+: digital-inclusion researcher on cashless-society blind spots · distributional ethics · reframe the word + narrow vs close the gap + rank your arguments + design-criterion closer
+  lessonB2PlusDeextinctionMammoth,      // B2+: conservation biologist vs bioethicist on Colossal mammoth programme · opportunity-cost debate · granted on + challenge counterfactual + argue in the other direction + "insofar as X, past that line Z" + let-me-shift pivot
+  lessonB2PlusAIDiagnosisDoctor,        // B2+: ED physician on AI-vs-clinician disagreement and liability · symmetric trap + dissolve false binary + "clinician-in-the-loop" + call out the pretence + bounded concession
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {
