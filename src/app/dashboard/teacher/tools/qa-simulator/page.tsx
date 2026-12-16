@@ -127,6 +127,54 @@ export default function QASimulatorIndexPage() {
               </div>
             </Link>
 
+            {/* Random Topic Simulator · A2 — same roulette mechanic, but
+                the pool is calibrated for elementary learners. Short
+                follow-ups, concrete prompts, and a level chip (A2 / A2+
+                / A2→B1) so the teacher can keep the deck safe or push
+                a student toward B1. */}
+            <Link
+              href="/dashboard/teacher/tools/random-topics-a2"
+              className="group relative flex flex-col gap-4 p-6 rounded-2xl bg-white border border-[#E8D5F0] hover:border-transparent hover:shadow-xl shadow-emerald-200/40 transition-all duration-200 overflow-hidden"
+            >
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#10B981] to-[#34D399] opacity-0 group-hover:opacity-100 transition-opacity" />
+
+              <div className="flex items-start justify-between">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#10B981] to-[#34D399] flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200">
+                  🎴
+                </div>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  A2 · A2→B1
+                </span>
+              </div>
+
+              <div className="flex-1">
+                <p className="font-bold text-[#2D1B4E] text-base mb-1 group-hover:text-emerald-700 transition-colors">
+                  Random Topic Simulator · A2
+                </p>
+                <p className="text-[11px] font-semibold text-emerald-600 mb-1.5">Mazo con flip 3D · follow-ups A2 · filtro por nivel</p>
+                <p className="text-xs text-gray-500 leading-relaxed line-clamp-3">
+                  Misma ruleta de temas pero calibrada para elementary.
+                  Follow-ups cortos (≤ 6 palabras), topics concretos
+                  (rutinas, familia, pasado simple), y un filtro
+                  A2 / A2+ / A2→B1 para estirar hacia B1 cuando quieras.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1">
+                {['Life', 'Food', 'Fun', 'Travel', 'Health', 'Relationships'].map(c => (
+                  <span key={c} className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                    {c}
+                  </span>
+                ))}
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-400">+2</span>
+              </div>
+
+              <div className="flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:text-emerald-800 mt-auto transition-colors">
+                <span>Abrir mazo A2</span>
+                <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+              </div>
+            </Link>
+
             {/* A1-A2+ Speaking Simulator — 3 partes calibradas para elementary:
                 Interview, cue card (45s prep + 90s speak), y Focus Q&A por
                 gramática (presente / pasado / futuro / preferencias /

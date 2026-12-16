@@ -145,6 +145,7 @@ const TEACHER_NAV: NavItem[] = [
   { type: 'link', href: '/dashboard/teacher/tools/qa-simulator',  icon: MessageSquare,  label: 'Q&A Simulator',    iconBg: 'bg-sky-100',      iconColor: 'text-sky-700' },
   { type: 'link', href: '/dashboard/teacher/tools/tongue-twisters', icon: Smile,        label: 'Tongue Twisters',  iconBg: 'bg-orange-100',   iconColor: 'text-orange-600' },
   { type: 'link', href: '/dashboard/teacher/tools/random-topics', icon: Shuffle,        label: 'Random Topics',    iconBg: 'bg-fuchsia-100',  iconColor: 'text-fuchsia-600' },
+  { type: 'link', href: '/dashboard/teacher/tools/random-topics-a2', icon: Shuffle,     label: 'Random Topics · A2', iconBg: 'bg-emerald-100',  iconColor: 'text-emerald-600' },
 
   { type: 'group', label: 'Teaching flow',   icon: FolderKanban, iconBg: 'bg-amber-100',   iconColor: 'text-amber-600' },
   { type: 'link', href: '/dashboard/teacher/cowork',          icon: GraduationCap, label: 'Co-Work',            iconBg: 'bg-fuchsia-100', iconColor: 'text-fuchsia-600', iconImg: '/sidebar-icons/co-work.png' },
