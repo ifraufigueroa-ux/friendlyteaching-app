@@ -435,18 +435,17 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
 
   return (
     <>
-      <HudBar lives={lives} qIdx={qIdx} total={questions.length} correctCount={correctCount} />
-
-      {currentQuestion && (
-        <QuestionBar q={currentQuestion} feedback={feedback} />
-      )}
-
       {currentQuestion && (
         <MazeStage
           maze={maze}
           question={currentQuestion}
           facing={facing}
           moveTick={moveTick}
+          lives={lives}
+          qIdx={qIdx}
+          total={questions.length}
+          correctCount={correctCount}
+          feedback={feedback}
         />
       )}
 
@@ -459,19 +458,23 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
 
 // ─── Maze stage — responsive container + fullscreen toggle ─────────
 //
-// Wraps the renderer in a div that CAN be fullscreen'd. We intentionally
-// don't lock an aspect ratio on the wrapper — the SVG inside uses a
-// viewBox so it auto-scales to whatever container it gets, landscape OR
-// portrait. The wrapper reserves roughly all the vertical space that's
-// left under the HUD and question bar via dynamic viewport units.
+// Wraps the HUD, question banner AND renderer in a single div that can
+// be fullscreen'd. HUD and question banner live inside this wrapper so
+// they stay visible when requestFullscreen fires — otherwise only the
+// maze would show and the student would lose the prompt.
 
 function MazeStage({
-  maze, question, facing, moveTick,
+  maze, question, facing, moveTick, lives, qIdx, total, correctCount, feedback,
 }: {
   maze: Maze;
   question: ArcadeQuestion;
   facing: 'left' | 'right';
   moveTick: number;
+  lives: number;
+  qIdx: number;
+  total: number;
+  correctCount: number;
+  feedback: 'right' | 'wrong' | null;
 }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [isFs, setIsFs] = useState(false);
@@ -497,56 +500,114 @@ function MazeStage({
   return (
     <div
       ref={stageRef}
-      className="relative bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-3 md:p-5 mt-3"
+      className="relative rounded-3xl bg-grid flex flex-col"
       style={{
-        // Fill the available vertical space under HUD + question bar.
-        // dvh beats vh on mobile browsers whose URL bar hides/shows.
-        minHeight: isFs ? '100dvh' : 'min(72dvh, 820px)',
+        // Fill the available vertical space. dvh beats vh on mobile
+        // browsers whose URL bar hides/shows.
+        minHeight: isFs ? '100dvh' : 'min(78dvh, 880px)',
+        padding: isFs ? '16px 24px 24px' : '12px',
       }}
     >
+      {/* Fullscreen toggle sits at the top-right of the stage so it
+          travels into fullscreen along with it. */}
       <button
         type="button"
         onClick={toggleFs}
         aria-label={isFs ? 'Exit fullscreen' : 'Enter fullscreen'}
         title={isFs ? 'Exit fullscreen' : 'Fullscreen'}
-        className="absolute top-3 right-3 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white text-[#5A3D7A] border-2 border-[#E8D5F0] shadow-sm hover:bg-[#F3E9FC] transition-colors"
+        className="absolute top-3 right-3 z-20 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white text-[#5A3D7A] border-2 border-[#E8D5F0] shadow-md hover:bg-[#F3E9FC] transition-colors"
       >
         {isFs ? <Minimize2 className="w-4 h-4" strokeWidth={2.5} /> : <Maximize2 className="w-4 h-4" strokeWidth={2.5} />}
       </button>
-      <MazeRenderer maze={maze} question={question} facing={facing} moveTick={moveTick} />
+
+      {/* HUD and question banner live INSIDE the stage so fullscreen
+          shows them too. HUD is the thin row on top; question is the
+          FT-branded hero banner below it. */}
+      <HudBar lives={lives} qIdx={qIdx} total={total} correctCount={correctCount} />
+      <QuestionBar q={question} feedback={feedback} />
+
+      {/* Maze canvas — flex-1 so it eats the remaining vertical space
+          and lets the SVG fill its slot via viewBox. */}
+      <div className="flex-1 min-h-0 rounded-3xl shadow-md border-2 border-[#E8D5F0] overflow-hidden p-2 md:p-3 bg-white">
+        <MazeRenderer maze={maze} question={question} facing={facing} moveTick={moveTick} />
+      </div>
     </div>
   );
 }
 
 function HudBar({ lives, qIdx, total, correctCount }: { lives: number; qIdx: number; total: number; correctCount: number }) {
+  // Bigger pill-shaped HUD with chrome that matches the Daily Practice
+  // stat tiles — white game-card over the bg-grid so it reads as part
+  // of the gamified board, not a thin status line.
   return (
     <div className="flex items-center justify-between gap-3 mb-3">
-      <div className="flex gap-1">
-        {Array.from({ length: STARTING_LIVES }).map((_, i) => (
-          <Heart
-            key={i}
-            className="w-5 h-5"
-            fill={i < lives ? '#E87BAD' : 'none'}
-            stroke={i < lives ? '#E87BAD' : '#9474c4'}
-            strokeWidth={2.2}
-          />
-        ))}
+      <div className="inline-flex items-center gap-2 game-card rounded-full px-4 py-2">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#9474c4]">Lives</span>
+        <div className="flex gap-1">
+          {Array.from({ length: STARTING_LIVES }).map((_, i) => (
+            <Heart
+              key={i}
+              className={`w-5 h-5 transition-transform ${i < lives ? 'animate-pulse' : ''}`}
+              fill={i < lives ? '#E87BAD' : 'none'}
+              stroke={i < lives ? '#E87BAD' : '#D9C9F0'}
+              strokeWidth={2.2}
+            />
+          ))}
+        </div>
       </div>
-      <div className="flex items-center gap-4 text-xs font-bold text-[#4b3869]">
-        <span className="inline-flex items-center gap-1"><Target className="w-3.5 h-3.5" /> {correctCount}</span>
-        <span className="inline-flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" /> {qIdx + 1} / {total}</span>
+      <div className="inline-flex items-center gap-3 game-card rounded-full px-4 py-2 text-sm font-bold text-[#4b3869]">
+        <span className="inline-flex items-center gap-1.5">
+          <Target className="w-4 h-4 text-emerald-500" strokeWidth={2.4} />
+          <span className="font-fun">{correctCount}</span>
+          <span className="text-[10px] text-[#9474c4] uppercase tracking-wider">right</span>
+        </span>
+        <span className="w-px h-4 bg-[#E8D5F0]" />
+        <span className="inline-flex items-center gap-1.5">
+          <Sparkles className="w-4 h-4 text-[#845ec2]" strokeWidth={2.4} />
+          <span className="font-fun">{qIdx + 1}/{total}</span>
+        </span>
       </div>
     </div>
   );
 }
 
 function QuestionBar({ q, feedback }: { q: ArcadeQuestion; feedback: 'right' | 'wrong' | null }) {
-  const bg = feedback === 'right' ? '#EAF7EB' : feedback === 'wrong' ? '#FDE2E2' : 'white';
-  const border = feedback === 'right' ? '#7BC67E' : feedback === 'wrong' ? '#E25A5A' : '#E8D5F0';
+  // Full-blooded FT hero chrome for the question — dark purple → pink
+  // gradient when idle, green/red washes on feedback. Fraunces italic
+  // serif for the prompt itself (same move as the Hero in SetupScreen
+  // and the SRS review cards), so the question reads as a headline the
+  // student can't miss on their way into the maze.
+  const gradient =
+    feedback === 'right' ? 'linear-gradient(135deg, #0e5033 0%, #157a4e 50%, #7BC67E 115%)' :
+    feedback === 'wrong' ? 'linear-gradient(135deg, #5a1b1b 0%, #a53030 50%, #FFB4B4 115%)' :
+                           'linear-gradient(135deg, #2D1B4E 0%, #5A3D7A 55%, #E87BAD 120%)';
   return (
-    <div className="rounded-3xl shadow-sm border-2 p-4 text-center transition-colors" style={{ background: bg, borderColor: border }}>
-      <div className="text-[10px] font-bold uppercase tracking-wider text-[#845ec2] mb-1">{q.sourceLabel ?? 'Question'}</div>
-      <p className="font-fun text-base md:text-lg font-bold text-[#4b3869] leading-tight">{q.prompt}</p>
+    <div
+      className="relative rounded-3xl overflow-hidden mb-3 shadow-lg border-2 border-white/40 transition-colors"
+      style={{ background: gradient }}
+    >
+      {/* Soft bloom in the corner, same move as the HeroCard */}
+      <div
+        className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full pointer-events-none"
+        style={{ background: 'rgba(255,255,255,0.22)', filter: 'blur(36px)' }}
+      />
+      <div className="relative z-10 px-5 py-4 md:px-7 md:py-5 text-center text-white">
+        <div className="inline-flex items-center gap-1.5 bg-white/18 backdrop-blur-sm text-[11px] font-black uppercase tracking-[0.22em] px-3 py-1 rounded-full mb-2 border border-white/30">
+          <Sparkles className="w-3 h-3" strokeWidth={2.6} />
+          {q.sourceLabel ?? 'Question'}
+        </div>
+        <p className="font-serif italic text-xl md:text-2xl lg:text-3xl font-semibold leading-tight tracking-tight drop-shadow-sm">
+          {q.prompt}
+        </p>
+        {feedback === 'right' && (
+          <p className="font-fun text-sm mt-2 text-emerald-100">¡Correct! Onto the next…</p>
+        )}
+        {feedback === 'wrong' && (
+          <p className="font-fun text-sm mt-2 text-rose-100">
+            {q.explain ? q.explain : 'Not quite — regenerating the maze.'}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
@@ -574,12 +635,15 @@ function MazeRenderer({
   const PAD = 14;
 
   // Wall paths
+  // Floor = deep FT purple (`#5A3D7A`); walls = soft pink
+  // (`#FBE7F1` / stroke `#E87BAD`) so the maze reads as a FT-branded
+  // night scene instead of the flat pale canvas the first pass had.
   const walls: React.ReactNode[] = [];
   for (let y = 0; y < maze.rows; y++) {
     for (let x = 0; x < maze.cols; x++) {
       const c = maze.cells[y][x];
       const x0 = x * CELL, y0 = y * CELL;
-      const strokeProps = { stroke: '#4b3869', strokeWidth: 5, strokeLinecap: 'round' as const };
+      const strokeProps = { stroke: '#FBE7F1', strokeWidth: 7, strokeLinecap: 'round' as const };
       if (c.walls.top)    walls.push(<line key={`t${x},${y}`} x1={x0} y1={y0} x2={x0 + CELL} y2={y0} {...strokeProps} />);
       if (c.walls.left)   walls.push(<line key={`l${x},${y}`} x1={x0} y1={y0} x2={x0} y2={y0 + CELL} {...strokeProps} />);
       if (c.walls.right)  walls.push(<line key={`r${x},${y}`} x1={x0 + CELL} y1={y0} x2={x0 + CELL} y2={y0 + CELL} {...strokeProps} />);
@@ -629,31 +693,73 @@ function MazeRenderer({
         preserveAspectRatio="xMidYMid meet"
         style={{ maxHeight: '100%', display: 'block' }}
       >
-        {/* Floor */}
-        <rect x={-PAD} y={-PAD} width={W + PAD * 2} height={H + PAD * 2} rx={28} fill="#FBF8FF" />
+        {/* Floor — deep FT purple so the pastel answer tiles pop and
+            the hero gradient (used in HudBar + QuestionBar) stays
+            continuous with the maze canvas. */}
+        <defs>
+          <radialGradient id="arcadeFloor" cx="50%" cy="38%" r="75%">
+            <stop offset="0%"  stopColor="#6B4A8F" />
+            <stop offset="100%" stopColor="#3D2659" />
+          </radialGradient>
+          <filter id="arcadeTileShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="2.5" floodColor="#1a0b35" floodOpacity="0.45" />
+          </filter>
+        </defs>
+        <rect x={-PAD} y={-PAD} width={W + PAD * 2} height={H + PAD * 2} rx={28} fill="url(#arcadeFloor)" />
 
-        {/* Answer tiles in the corners — larger text + option snippet */}
+        {/* Answer tiles — bigger letter, wrapped option text via
+            foreignObject so long option strings don't overflow the
+            tile. Drop shadow lifts the pastel off the dark floor. */}
         {maze.answerTiles.map(({ pos, optionIdx }) => {
-          const fill = ['#FBE7F1', '#FCF7D8', '#E6F6F9', '#EAF7EB'][optionIdx];
+          const fill   = ['#FBE7F1', '#FCF7D8', '#E6F6F9', '#EAF7EB'][optionIdx];
+          const border = ['#E87BAD', '#D4B14A', '#5FB4CF', '#7BC67E'][optionIdx];
           const letter = String.fromCharCode(65 + optionIdx); // A B C D
-          const snippet = (question.options[optionIdx] ?? '').slice(0, 22);
+          const option = question.options[optionIdx] ?? '';
+          const tileX  = pos.x * CELL + 6;
+          const tileY  = pos.y * CELL + 6;
+          const tileSz = CELL - 12;
           return (
-            <g key={`tile-${optionIdx}`}>
+            <g key={`tile-${optionIdx}`} filter="url(#arcadeTileShadow)">
               <rect
-                x={pos.x * CELL + 8} y={pos.y * CELL + 8}
-                width={CELL - 16} height={CELL - 16}
-                rx={18} fill={fill} stroke="#9474c4" strokeWidth={3}
+                x={tileX} y={tileY}
+                width={tileSz} height={tileSz}
+                rx={18} fill={fill} stroke={border} strokeWidth={3.5}
               />
+              {/* Letter — top half of the tile */}
               <text
-                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.38}
+                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.30}
                 textAnchor="middle" dominantBaseline="central"
-                fontSize={26} fontWeight={900} fill="#4b3869"
+                fontSize={34} fontWeight={900} fill="#4b3869"
               >{letter}</text>
-              <text
-                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.72}
-                textAnchor="middle" dominantBaseline="central"
-                fontSize={14} fontWeight={700} fill="#5a4a6e"
-              >{snippet}</text>
+              {/* Option snippet — wrapped HTML in bottom half */}
+              <foreignObject
+                x={tileX + 4}
+                y={pos.y * CELL + CELL * 0.48}
+                width={tileSz - 8}
+                height={CELL * 0.48}
+              >
+                <div
+                  // @ts-expect-error xmlns is valid on div inside foreignObject
+                  xmlns="http://www.w3.org/1999/xhtml"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '0 4px',
+                    color: '#4b3869',
+                    fontWeight: 700,
+                    fontSize: 15,
+                    lineHeight: 1.1,
+                    textAlign: 'center',
+                    overflow: 'hidden',
+                    wordBreak: 'break-word',
+                  }}
+                >
+                  {option}
+                </div>
+              </foreignObject>
             </g>
           );
         })}
