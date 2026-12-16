@@ -9,12 +9,15 @@
 
 export type ArcadeDifficulty = 'small' | 'medium' | 'large';
 
-/** Grid dimensions per difficulty tier. Chosen so a 7×7 fits on a
- *  phone and a 13×10 fills a tablet comfortably. */
+/** Grid dimensions per difficulty tier. Bumped 2026-12-15 — the
+ *  original 7×7 / 10×8 / 13×10 felt too small on desktop and the
+ *  ninja-cat's hops were barely visible. New set is roughly 1.6×
+ *  larger across the board, while still fitting on a phone at the
+ *  small tier (SVG scales to 100% width). */
 export const ARCADE_GRID: Record<ArcadeDifficulty, { cols: number; rows: number; skeletons: number }> = {
-  small:  { cols:  7, rows:  7, skeletons: 2 },
-  medium: { cols: 10, rows:  8, skeletons: 3 },
-  large:  { cols: 13, rows: 10, skeletons: 4 },
+  small:  { cols:  9, rows:  9, skeletons: 2 },
+  medium: { cols: 13, rows: 10, skeletons: 3 },
+  large:  { cols: 17, rows: 13, skeletons: 5 },
 };
 
 /** A single question the arcade will serve. Always exactly 4 options

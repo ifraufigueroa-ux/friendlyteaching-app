@@ -13,7 +13,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Heart, Target, Sparkles, Trophy, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Heart, Target, Sparkles, Trophy, RotateCcw, Maximize2, Minimize2 } from 'lucide-react';
 import { auth } from '@/lib/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
@@ -74,8 +74,9 @@ export default function ArcadePage() {
     );
   }
 
+  const playing = phase === 'playing' || phase === 'answering';
   return (
-    <Shell>
+    <Shell wide={playing}>
       {phase === 'setup' && <SetupScreen onStart={startGame} />}
       {(phase === 'playing' || phase === 'answering' || phase === 'won' || phase === 'lost') && source && (
         <GameRunner
@@ -94,11 +95,14 @@ export default function ArcadePage() {
 
 // ─── Shell ────────────────────────────────────────────────────────
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
+  // Setup/end screens stay at max-w-5xl (readable form chrome).
+  // Gameplay goes to max-w-screen-2xl so the maze can use the whole
+  // display — the renderer scales via viewBox + container bounds.
   return (
     <div className="min-h-screen bg-grid">
-      <div className="max-w-5xl mx-auto px-4 py-6 md:py-10">
-        <div className="mb-5">
+      <div className={`${wide ? 'max-w-screen-2xl' : 'max-w-5xl'} mx-auto px-3 md:px-6 py-4 md:py-6`}>
+        <div className="mb-3">
           <Link href="/dashboard/student" className="inline-flex items-center gap-1.5 text-sm text-[#5A3D7A]/80 hover:text-[#4A2060] font-semibold">
             <ArrowLeft className="w-3.5 h-3.5" /> Dashboard
           </Link>
@@ -308,6 +312,12 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
   const [skeletonHits, setSkeletonHits] = useState(0);
   const [startedAt] = useState(() => new Date().toISOString());
   const [feedback, setFeedback] = useState<'right' | 'wrong' | null>(null);
+  // Facing direction + a monotonically-increasing move tick drive the
+  // sprite's squash-stretch keyframe: the renderer flips the cat left
+  // when facing: 'left', and retriggers the one-shot "hop" animation
+  // every time moveTick changes.
+  const [facing, setFacing] = useState<'left' | 'right'>('right');
+  const [moveTick, setMoveTick] = useState(0);
   const savedRef = useRef(false);
 
   const currentQuestion = questions[qIdx];
@@ -351,6 +361,12 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
       if (e.key === 'ArrowRight' || e.key === 'd') dir = 'right';
       if (!dir) return;
       e.preventDefault();
+      // Remember which way the sprite should face; the renderer flips
+      // the cat horizontally for 'left'. Bump a move tick so the one-
+      // shot "hop" keyframe re-triggers on every step.
+      if (dir === 'left') setFacing('left');
+      else if (dir === 'right') setFacing('right');
+      setMoveTick((t) => t + 1);
       setMaze((m) => {
         if (!canMove(m, m.cat, dir!)) return m;
         const newCat = moved(m.cat, dir!);
@@ -425,14 +441,80 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
         <QuestionBar q={currentQuestion} feedback={feedback} />
       )}
 
-      <div className="bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-3 md:p-5 mt-3">
-        {currentQuestion && <MazeRenderer maze={maze} question={currentQuestion} />}
-      </div>
+      {currentQuestion && (
+        <MazeStage
+          maze={maze}
+          question={currentQuestion}
+          facing={facing}
+          moveTick={moveTick}
+        />
+      )}
 
       <p className="text-center text-[11px] text-[#7A7387] mt-3">
         Move with arrow keys or WASD. Pick up the right answer tile. Skeletons chase on tick.
       </p>
     </>
+  );
+}
+
+// ─── Maze stage — responsive container + fullscreen toggle ─────────
+//
+// Wraps the renderer in a div that CAN be fullscreen'd. We intentionally
+// don't lock an aspect ratio on the wrapper — the SVG inside uses a
+// viewBox so it auto-scales to whatever container it gets, landscape OR
+// portrait. The wrapper reserves roughly all the vertical space that's
+// left under the HUD and question bar via dynamic viewport units.
+
+function MazeStage({
+  maze, question, facing, moveTick,
+}: {
+  maze: Maze;
+  question: ArcadeQuestion;
+  facing: 'left' | 'right';
+  moveTick: number;
+}) {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [isFs, setIsFs] = useState(false);
+
+  useEffect(() => {
+    function onFsChange() {
+      setIsFs(document.fullscreenElement === stageRef.current);
+    }
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  function toggleFs() {
+    const el = stageRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => undefined);
+    } else {
+      void el.requestFullscreen().catch(() => undefined);
+    }
+  }
+
+  return (
+    <div
+      ref={stageRef}
+      className="relative bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-3 md:p-5 mt-3"
+      style={{
+        // Fill the available vertical space under HUD + question bar.
+        // dvh beats vh on mobile browsers whose URL bar hides/shows.
+        minHeight: isFs ? '100dvh' : 'min(72dvh, 820px)',
+      }}
+    >
+      <button
+        type="button"
+        onClick={toggleFs}
+        aria-label={isFs ? 'Exit fullscreen' : 'Enter fullscreen'}
+        title={isFs ? 'Exit fullscreen' : 'Fullscreen'}
+        className="absolute top-3 right-3 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white text-[#5A3D7A] border-2 border-[#E8D5F0] shadow-sm hover:bg-[#F3E9FC] transition-colors"
+      >
+        {isFs ? <Minimize2 className="w-4 h-4" strokeWidth={2.5} /> : <Maximize2 className="w-4 h-4" strokeWidth={2.5} />}
+      </button>
+      <MazeRenderer maze={maze} question={question} facing={facing} moveTick={moveTick} />
+    </div>
   );
 }
 
@@ -470,11 +552,26 @@ function QuestionBar({ q, feedback }: { q: ArcadeQuestion; feedback: 'right' | '
 }
 
 // ─── Maze renderer ────────────────────────────────────────────────
+//
+// Virtual coordinate system — every cell is CELL=100 units in viewBox
+// space; the SVG then scales to fill its parent box via `width=100%
+// height=100% preserveAspectRatio="xMidYMid meet"`. Sprites use SVG
+// <image> with a CSS transform-origin at their centre so idle-bob and
+// hop keyframes read correctly.
 
-function MazeRenderer({ maze, question }: { maze: Maze; question: ArcadeQuestion }) {
-  const CELL = 44;
+const CELL = 100;
+
+function MazeRenderer({
+  maze, question, facing, moveTick,
+}: {
+  maze: Maze;
+  question: ArcadeQuestion;
+  facing: 'left' | 'right';
+  moveTick: number;
+}) {
   const W = maze.cols * CELL;
   const H = maze.rows * CELL;
+  const PAD = 14;
 
   // Wall paths
   const walls: React.ReactNode[] = [];
@@ -482,7 +579,7 @@ function MazeRenderer({ maze, question }: { maze: Maze; question: ArcadeQuestion
     for (let x = 0; x < maze.cols; x++) {
       const c = maze.cells[y][x];
       const x0 = x * CELL, y0 = y * CELL;
-      const strokeProps = { stroke: '#4b3869', strokeWidth: 2.5, strokeLinecap: 'round' as const };
+      const strokeProps = { stroke: '#4b3869', strokeWidth: 5, strokeLinecap: 'round' as const };
       if (c.walls.top)    walls.push(<line key={`t${x},${y}`} x1={x0} y1={y0} x2={x0 + CELL} y2={y0} {...strokeProps} />);
       if (c.walls.left)   walls.push(<line key={`l${x},${y}`} x1={x0} y1={y0} x2={x0} y2={y0 + CELL} {...strokeProps} />);
       if (c.walls.right)  walls.push(<line key={`r${x},${y}`} x1={x0 + CELL} y1={y0} x2={x0 + CELL} y2={y0 + CELL} {...strokeProps} />);
@@ -490,33 +587,73 @@ function MazeRenderer({ maze, question }: { maze: Maze; question: ArcadeQuestion
     }
   }
 
-  return (
-    <div className="flex justify-center overflow-x-auto">
-      <svg width={W} height={H} viewBox={`-6 -6 ${W + 12} ${H + 12}`} style={{ maxWidth: '100%', height: 'auto' }}>
-        {/* Floor */}
-        <rect x={-6} y={-6} width={W + 12} height={H + 12} rx={16} fill="#FBF8FF" />
+  // Sprite box = ~82% of a cell, centred. Separate consts so the
+  // keyframes below stay honest.
+  const SPRITE = Math.round(CELL * 0.82);
+  const SPRITE_OFFSET = (CELL - SPRITE) / 2;
 
-        {/* Answer tiles in the corners */}
+  return (
+    <div className="w-full h-full flex items-center justify-center" style={{ minHeight: 0 }}>
+      <style>{`
+        @keyframes arcade-cat-idle {
+          0%, 100% { transform: translateY(0) scale(1, 1); }
+          50%      { transform: translateY(-4px) scale(1.02, 0.98); }
+        }
+        @keyframes arcade-cat-hop {
+          0%   { transform: translateY(0) scale(1, 1); }
+          40%  { transform: translateY(-10px) scale(0.92, 1.1); }
+          70%  { transform: translateY(2px) scale(1.08, 0.9); }
+          100% { transform: translateY(0) scale(1, 1); }
+        }
+        @keyframes arcade-skeleton-sway {
+          0%, 100% { transform: translateY(0) rotate(-3deg); }
+          50%      { transform: translateY(-3px) rotate(3deg); }
+        }
+        .arcade-cat {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: arcade-cat-idle 1.8s ease-in-out infinite;
+        }
+        .arcade-cat[data-moving="1"] {
+          animation: arcade-cat-hop 280ms cubic-bezier(.34,1.56,.64,1);
+        }
+        .arcade-skeleton {
+          transform-box: fill-box;
+          transform-origin: center bottom;
+          animation: arcade-skeleton-sway 2.4s ease-in-out infinite;
+        }
+      `}</style>
+      <svg
+        viewBox={`${-PAD} ${-PAD} ${W + PAD * 2} ${H + PAD * 2}`}
+        width="100%" height="100%"
+        preserveAspectRatio="xMidYMid meet"
+        style={{ maxHeight: '100%', display: 'block' }}
+      >
+        {/* Floor */}
+        <rect x={-PAD} y={-PAD} width={W + PAD * 2} height={H + PAD * 2} rx={28} fill="#FBF8FF" />
+
+        {/* Answer tiles in the corners — larger text + option snippet */}
         {maze.answerTiles.map(({ pos, optionIdx }) => {
           const fill = ['#FBE7F1', '#FCF7D8', '#E6F6F9', '#EAF7EB'][optionIdx];
           const letter = String.fromCharCode(65 + optionIdx); // A B C D
+          const snippet = (question.options[optionIdx] ?? '').slice(0, 22);
           return (
             <g key={`tile-${optionIdx}`}>
               <rect
-                x={pos.x * CELL + 4} y={pos.y * CELL + 4}
-                width={CELL - 8} height={CELL - 8}
-                rx={10} fill={fill} stroke="#9474c4" strokeWidth={1.8}
+                x={pos.x * CELL + 8} y={pos.y * CELL + 8}
+                width={CELL - 16} height={CELL - 16}
+                rx={18} fill={fill} stroke="#9474c4" strokeWidth={3}
               />
               <text
-                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL / 2 - 4}
+                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.38}
                 textAnchor="middle" dominantBaseline="central"
-                fontSize={11} fontWeight={900} fill="#4b3869"
+                fontSize={26} fontWeight={900} fill="#4b3869"
               >{letter}</text>
               <text
-                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL / 2 + 10}
+                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.72}
                 textAnchor="middle" dominantBaseline="central"
-                fontSize={8} fontWeight={700} fill="#5a4a6e"
-              >{(question.options[optionIdx] ?? '').slice(0, 10)}</text>
+                fontSize={14} fontWeight={700} fill="#5a4a6e"
+              >{snippet}</text>
             </g>
           );
         })}
@@ -524,24 +661,43 @@ function MazeRenderer({ maze, question }: { maze: Maze; question: ArcadeQuestion
         {/* Walls */}
         {walls}
 
-        {/* Skeletons */}
+        {/* Skeletons — image sprite, swaying idle animation */}
         {maze.skeletons.map((s, i) => (
-          <text
-            key={i}
-            x={s.x * CELL + CELL / 2}
-            y={s.y * CELL + CELL / 2}
-            textAnchor="middle" dominantBaseline="central"
-            fontSize={22}
-          >💀</text>
+          <image
+            key={`sk-${i}`}
+            className="arcade-skeleton"
+            href="/arcade/skeleton.png"
+            x={s.x * CELL + SPRITE_OFFSET}
+            y={s.y * CELL + SPRITE_OFFSET}
+            width={SPRITE}
+            height={SPRITE}
+            style={{
+              transition: 'x 220ms cubic-bezier(.34,1.56,.64,1), y 220ms cubic-bezier(.34,1.56,.64,1)',
+              animationDelay: `${i * 0.3}s`,
+            }}
+          />
         ))}
 
-        {/* Cat */}
-        <text
-          x={maze.cat.x * CELL + CELL / 2}
-          y={maze.cat.y * CELL + CELL / 2}
-          textAnchor="middle" dominantBaseline="central"
-          fontSize={24}
-        >🥷</text>
+        {/* Cat — image sprite, hops on moveTick, flips with facing */}
+        <image
+          className="arcade-cat"
+          data-moving={moveTick > 0 ? '1' : undefined}
+          /* key on moveTick to restart the hop animation each step */
+          key={`cat-${moveTick}`}
+          href="/arcade/cat.png"
+          x={maze.cat.x * CELL + SPRITE_OFFSET}
+          y={maze.cat.y * CELL + SPRITE_OFFSET}
+          width={SPRITE}
+          height={SPRITE}
+          style={{
+            transition: 'x 220ms cubic-bezier(.34,1.56,.64,1), y 220ms cubic-bezier(.34,1.56,.64,1)',
+            // Horizontal flip when facing left. Combined with keyframe
+            // via `transform-box: fill-box` so hop/idle still work.
+            transform: facing === 'left' ? 'scaleX(-1)' : undefined,
+            transformBox: 'fill-box',
+            transformOrigin: 'center',
+          }}
+        />
       </svg>
     </div>
   );
