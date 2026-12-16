@@ -114,12 +114,12 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      intro:     'Most of the world\'s most-visited national parks — Galápagos, Machu Picchu, Serengeti, Rapa Nui, Torres del Paine — charge foreigners several times what nationals pay. It\'s standard practice and perfectly legal. It\'s also the kind of policy that reads as common sense from one side of the gate and as discrimination from the other. Today you\'ll hear a short café exchange between an American visitor who just paid five times the Chilean rate at Torres del Paine, and a Chilean economist who helped design the fee structure. Neither of them is trying to win. Peer-reviewed sources at the bottom of this card.',
+      intro:     'Many famous national parks — Galápagos, Machu Picchu, Torres del Paine — charge foreigners several times more than locals. It\'s legal and common. Today you\'ll hear an American tourist and the Chilean economist who helped design the fee argue about it over coffee.',
       hookEmoji: '🏔️',
       openQuestions: [
-        { id: 'li1', prompt: 'You\'ve travelled abroad and been charged a visibly higher rate than locals at an attraction. What was your honest first reaction — and how long did it last?' },
-        { id: 'li2', prompt: 'Is there a principled difference between a park charging foreigners more and a restaurant doing the same thing? If yes, what makes the park acceptable?' },
-        { id: 'li3', prompt: 'If a system is both widely used and ethically contested, does that tell you something about the system, or something about the critics?', hint: 'A good C1 move is to resist resolving this too quickly. The point is to notice where your intuition pushes back and name why.' },
+        { id: 'li1', prompt: 'Have you ever paid more than a local for something while travelling? How did it feel?' },
+        { id: 'li2', prompt: 'Is it fair for a park to charge foreigners more? Why or why not?' },
+        { id: 'li3', prompt: 'A policy can be common AND controversial at the same time. Does that make it a good policy or a bad one?', hint: 'No need to decide right away. Just notice where you agree and where you don\'t.' },
       ],
     },
 
