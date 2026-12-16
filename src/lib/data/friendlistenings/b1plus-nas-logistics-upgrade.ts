@@ -260,8 +260,8 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           id: 'd2',
           prompt: 'How does Ryan\'s team typically find out about a reschedule today?',
           options: [
-            { id: 'a', text: 'Every retailer portal sends them a real-time push alert within just a few seconds' },
-            { id: 'b', text: 'Two of the portals email the team — eventually; for the other four, the driver finds out on-site' },
+            { id: 'a', text: 'Every retailer portal sends them a real-time push alert within seconds of any receiver\'s schedule change' },
+            { id: 'b', text: 'Two portals email eventually; for the other four, the driver finds out on-site' },
             { id: 'c', text: 'Dispatch always hears before the driver does' },
             { id: 'd', text: 'Only Target and Walmart notify them, via SMS' },
           ],
@@ -321,9 +321,9 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
         {
           kind:    'true-false',
           id:      'd8',
-          prompt:  'Dev will deliver the one-page summary for Ryan\'s CFO by end of Wednesday.',
-          correct: 'F',
-          explain: 'Ryan asks for Wednesday; Dev commits to "end of Tuesday" — one day earlier.',
+          prompt:  'Dev commits to delivering the one-pager one day before Ryan\'s requested deadline.',
+          correct: 'T',
+          explain: 'Ryan asks for Wednesday; Dev responds "You\'ll have it by end of Tuesday" — one day earlier than requested.',
         },
       ],
     },
