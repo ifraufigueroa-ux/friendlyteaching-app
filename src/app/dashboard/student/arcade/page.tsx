@@ -531,6 +531,57 @@ function MazeStage({
       <div className="flex-1 min-h-0 rounded-3xl shadow-md border-2 border-[#E8D5F0] overflow-hidden p-2 md:p-3 bg-white">
         <MazeRenderer maze={maze} question={question} facing={facing} moveTick={moveTick} />
       </div>
+
+      {/* Options legend — the corner tiles only show the letter now;
+          this panel carries the full option text in a comfortable size
+          so long options can't ever get truncated. Grid wraps 2×2 on
+          narrow screens, 4-across on tablet+. */}
+      <OptionsLegend options={question.options} />
+    </div>
+  );
+}
+
+// ─── Options legend (below the maze) ────────────────────────────
+//
+// The old design crammed the option text inside each tiny corner
+// tile, which worked for 2-3 words but truncated anything longer
+// ("I have been to the gym in 2026" became "been to the gym last").
+// We split responsibilities: the tile = the big letter A/B/C/D (the
+// visual target in the maze), and this panel carries the full text
+// in a readable size. Each pill reuses the tile's fill + border so a
+// student glances at "A" in the maze and the "A" pill in the legend
+// and sees the same colour.
+
+function OptionsLegend({ options }: { options: readonly string[] }) {
+  const palette = [
+    { fill: '#FBE7F1', border: '#E87BAD', letterBg: '#E87BAD' },
+    { fill: '#FCF7D8', border: '#D4B14A', letterBg: '#D4B14A' },
+    { fill: '#E6F6F9', border: '#5FB4CF', letterBg: '#5FB4CF' },
+    { fill: '#EAF7EB', border: '#7BC67E', letterBg: '#7BC67E' },
+  ];
+  return (
+    <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-2">
+      {options.map((opt, i) => {
+        const p = palette[i];
+        const letter = String.fromCharCode(65 + i);
+        return (
+          <div
+            key={`legend-${i}`}
+            className="flex items-center gap-2 rounded-2xl px-3 py-2 border-2 shadow-sm"
+            style={{ background: p.fill, borderColor: p.border }}
+          >
+            <span
+              className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-xl text-white font-fun font-black text-base shadow-sm"
+              style={{ background: p.letterBg }}
+            >
+              {letter}
+            </span>
+            <span className="text-sm font-semibold text-[#4b3869] leading-snug">
+              {opt}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -707,29 +758,18 @@ function MazeRenderer({
         </defs>
         <rect x={-PAD} y={-PAD} width={W + PAD * 2} height={H + PAD * 2} rx={28} fill="url(#arcadeFloor)" />
 
-        {/* Answer tiles — each tile uses a foreignObject so the
-            option text can auto-shrink to fit. The letter stays SVG
-            text (it never overflows). Font-size scales with option
-            length so short options read big and long ones never
-            spill out of the rounded tile — bug caught 2026-12-16
-            when "A spontaneous decision made on the spot" overflowed
-            the pink tile. */}
+        {/* Answer tiles — ONLY the letter now (A/B/C/D). Full text
+            lives in the OptionsLegend panel below the maze, so long
+            options can't ever truncate inside the tile. The pastel
+            fill + border still colour-codes the tile against its
+            legend pill so the student maps "A in maze" ↔ "A pill". */}
         {maze.answerTiles.map(({ pos, optionIdx }) => {
           const fill   = ['#FBE7F1', '#FCF7D8', '#E6F6F9', '#EAF7EB'][optionIdx];
           const border = ['#E87BAD', '#D4B14A', '#5FB4CF', '#7BC67E'][optionIdx];
           const letter = String.fromCharCode(65 + optionIdx); // A B C D
-          const option = question.options[optionIdx] ?? '';
           const tileX  = pos.x * CELL + 6;
           const tileY  = pos.y * CELL + 6;
           const tileSz = CELL - 12;
-          // Font sizing: >60 chars = 10px, >40 = 11.5, >25 = 13, else 15.
-          // Capped so there's always room for 3 lines inside the lower
-          // ~50% of the tile.
-          const len = option.length;
-          const optionFontPx =
-            len > 60 ? 10 :
-            len > 40 ? 11.5 :
-            len > 25 ? 13 : 15;
           return (
             <g key={`tile-${optionIdx}`} filter="url(#arcadeTileShadow)">
               <rect
@@ -737,47 +777,11 @@ function MazeRenderer({
                 width={tileSz} height={tileSz}
                 rx={18} fill={fill} stroke={border} strokeWidth={3.5}
               />
-              {/* Letter — top portion of the tile */}
               <text
-                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.26}
+                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL / 2}
                 textAnchor="middle" dominantBaseline="central"
-                fontSize={30} fontWeight={900} fill="#4b3869"
+                fontSize={52} fontWeight={900} fill="#4b3869"
               >{letter}</text>
-              {/* Option text — wrapped HTML in bottom portion, with
-                  WebKit line-clamp to hard-cap at 3 lines and ellipsis
-                  the rest. The outer foreignObject clips too. */}
-              <foreignObject
-                x={tileX + 3}
-                y={pos.y * CELL + CELL * 0.42}
-                width={tileSz - 6}
-                height={CELL * 0.55}
-              >
-                <div
-                  // @ts-expect-error xmlns is valid on div inside foreignObject
-                  xmlns="http://www.w3.org/1999/xhtml"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    display: '-webkit-box',
-                    WebkitBoxOrient: 'vertical',
-                    WebkitLineClamp: 3,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '2px 4px',
-                    color: '#4b3869',
-                    fontWeight: 700,
-                    fontSize: optionFontPx,
-                    lineHeight: 1.12,
-                    textAlign: 'center',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    wordBreak: 'break-word',
-                    boxSizing: 'border-box',
-                  }}
-                >
-                  {option}
-                </div>
-              </foreignObject>
             </g>
           );
         })}
