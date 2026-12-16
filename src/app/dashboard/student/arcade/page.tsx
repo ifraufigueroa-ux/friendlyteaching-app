@@ -28,7 +28,7 @@ import { ARCADE_GRID, type ArcadeDifficulty, type ArcadeSource, type ArcadeQuest
 
 const QUESTIONS_PER_RUN = 8;
 const STARTING_LIVES = 3;
-const SKELETON_STEP_MS = 650;
+const SKELETON_STEP_MS = 820;
 
 // ─── Entry point ─────────────────────────────────────────────────
 

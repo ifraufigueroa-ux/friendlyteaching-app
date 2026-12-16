@@ -25,12 +25,17 @@ export interface Cell {
 
 export interface Pos { x: number; y: number }
 
+/** Skeletons carry a `prev` pointer so skeletonStep can avoid
+ *  back-and-forth oscillation — the main complaint teacher had with
+ *  v1 ("repetitive pattern that constantly blocks answers"). */
+export interface Skeleton extends Pos { prev?: Pos }
+
 export interface Maze {
   cols: number;
   rows: number;
   cells: Cell[][];      // cells[y][x]
   cat: Pos;
-  skeletons: Pos[];
+  skeletons: Skeleton[];
   answerTiles: { pos: Pos; optionIdx: 0 | 1 | 2 | 3 }[];
 }
 
@@ -116,17 +121,20 @@ export function generateMaze(difficulty: ArcadeDifficulty): Maze {
   ];
   const answerTiles = corners.map((pos, i) => ({ pos, optionIdx: i as 0 | 1 | 2 | 3 }));
 
-  // Place skeletons away from cat and corners
+  // Place skeletons so they don't clump (min 3-cell Manhattan apart),
+  // don't camp corner answer tiles (min 3 from any corner), and spawn
+  // at least 4 from the cat.
   const taken = new Set<string>([key(cat), ...corners.map(key)]);
-  const skeletons: Pos[] = [];
-  let guard = 200;
+  const skeletons: Skeleton[] = [];
+  let guard = 400;
   while (skeletons.length < nSkeletons && guard-- > 0) {
     const sx = Math.floor(Math.random() * cols);
     const sy = Math.floor(Math.random() * rows);
     const k = key({ x: sx, y: sy });
     if (taken.has(k)) continue;
-    // Keep skeletons at least 2 cells from cat at spawn
-    if (Math.abs(sx - cat.x) + Math.abs(sy - cat.y) < 3) continue;
+    if (manhattan(sx, sy, cat.x, cat.y) < 4) continue;
+    if (corners.some((c) => manhattan(sx, sy, c.x, c.y) < 3)) continue;
+    if (skeletons.some((s) => manhattan(sx, sy, s.x, s.y) < 3)) continue;
     skeletons.push({ x: sx, y: sy });
     taken.add(k);
   }
@@ -135,6 +143,7 @@ export function generateMaze(difficulty: ArcadeDifficulty): Maze {
 }
 
 const key = (p: Pos) => `${p.x},${p.y}`;
+const manhattan = (ax: number, ay: number, bx: number, by: number) => Math.abs(ax - bx) + Math.abs(ay - by);
 
 export function canMove(maze: Maze, from: Pos, dir: 'top' | 'right' | 'bottom' | 'left'): boolean {
   return !maze.cells[from.y][from.x].walls[dir];
@@ -147,19 +156,41 @@ export function moved(from: Pos, dir: 'top' | 'right' | 'bottom' | 'left'): Pos 
   return { x: from.x + 1, y: from.y };
 }
 
-/** Random-walk step: a skeleton picks a random open direction,
- *  preferring NOT to stay still. If walled in, it stays. */
-export function skeletonStep(maze: Maze, from: Pos): Pos {
+/** Skeleton patrol step. Three-tier filter so skeletons feel
+ *  purposeful, not random, and never camp an answer tile:
+ *    1. Never step ONTO an answer tile (tile cell stays safe).
+ *    2. Never step back onto the cell we just came from, so they
+ *       actually explore corridors instead of oscillating in a
+ *       two-cell loop.
+ *    3. If (1)+(2) leaves nothing, relax (2); if still nothing,
+ *       relax (1) too and just take any open direction. If truly
+ *       walled in, stay. */
+export function skeletonStep(maze: Maze, sk: Skeleton): Skeleton {
   const dirs: ('top' | 'right' | 'bottom' | 'left')[] = ['top', 'right', 'bottom', 'left'];
-  const open = dirs.filter((d) => canMove(maze, from, d));
-  if (!open.length) return from;
-  const d = open[Math.floor(Math.random() * open.length)];
-  return moved(from, d);
+  const open = dirs.filter((d) => canMove(maze, sk, d));
+  if (!open.length) return { x: sk.x, y: sk.y, prev: sk.prev };
+
+  const answerSet = new Set(maze.answerTiles.map((t) => key(t.pos)));
+  const scored = open.map((d) => {
+    const n = moved(sk, d);
+    return {
+      next: n,
+      ontoAnswer: answerSet.has(key(n)),
+      backtrack: !!sk.prev && sk.prev.x === n.x && sk.prev.y === n.y,
+    };
+  });
+
+  let pool = scored.filter((s) => !s.ontoAnswer && !s.backtrack);
+  if (!pool.length) pool = scored.filter((s) => !s.ontoAnswer);
+  if (!pool.length) pool = scored;
+
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  return { x: pick.next.x, y: pick.next.y, prev: { x: sk.x, y: sk.y } };
 }
 
 /** Collision check — did any skeleton end up on the cat, or did the
  *  cat walk onto a skeleton? */
-export function catTouchesSkeleton(cat: Pos, skeletons: Pos[]): boolean {
+export function catTouchesSkeleton(cat: Pos, skeletons: Skeleton[]): boolean {
   return skeletons.some((s) => s.x === cat.x && s.y === cat.y);
 }
 
