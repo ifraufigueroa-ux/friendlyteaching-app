@@ -38,6 +38,19 @@ service firebase.storage {
       allow read, write: if true;
     }
 
+    // ── ATC Interview recordings (student answers) ──────────────────────────
+    // Path shape: audio/atc-interview/{studentUid}/{file}
+    // Students write their own uid folder; everyone authenticated reads
+    // so the audio tag + Whisper server-side fetch both work.
+    match /audio/atc-interview/{studentUid}/{fileName} {
+      allow read:  if isAuthenticated();
+      allow write: if request.auth != null
+        && request.auth.uid == studentUid
+        && request.resource.size < 30 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*');
+      allow delete: if false;
+    }
+
     // ── Images (for cover, free_text, image_label slides) ────────────────────
     match /images/{fileName} {
       allow read: if isAuthenticated();

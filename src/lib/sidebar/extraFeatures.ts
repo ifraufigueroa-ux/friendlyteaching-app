@@ -13,7 +13,7 @@
 //      no further changes.
 
 import type { LucideIcon } from 'lucide-react';
-import { Sparkles, Gamepad2 } from 'lucide-react';
+import { Sparkles, Gamepad2, Plane } from 'lucide-react';
 
 export interface ExtraSidebarFeature {
   /** Stable slug — never rename once published; it's what Firestore stores. */
@@ -61,6 +61,16 @@ export const EXTRA_SIDEBAR_FEATURES: ExtraSidebarFeature[] = [
     // '/dashboard/student/review') silently drops the link and the
     // student never sees it even though the teacher turned it on.
     // Johnny Test bug 2026-12-15.
+    insertAfter: '/dashboard/student/practice',
+  },
+  {
+    id:          'interview-atc',
+    label:       'ATC Interview',
+    href:        '/dashboard/student/interview-atc',
+    icon:        Plane,
+    iconBg:      'bg-sky-100',
+    iconColor:   'text-sky-600',
+    description: 'Interview-prep para DGAC · ATC. 22 preguntas típicas en 4 bloques (Personal / Experience / Technical / Situational). El estudiante graba su respuesta, Whisper la transcribe, Claude la califica (0-5 + rubric + feedback en español) y todo queda en el historial para que lo revises.',
     insertAfter: '/dashboard/student/practice',
   },
   // ─── Add future extras here (ETA speaking simulator, custom …) ───

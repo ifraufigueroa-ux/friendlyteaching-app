@@ -282,6 +282,22 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ── ATC Interview rehearsal responses ─────────────────────
+    // Each recorded answer lands at
+    // atcInterviewResponses/{studentId}/responses/{autoId} with the
+    // audioUrl, Whisper transcript, Claude grading (score 0-5 +
+    // rubric + feedback) and the question snapshot. Students own
+    // their own; teachers read for review. Updates are allowed by
+    // the student because the pipeline writes the doc immediately
+    // after upload and then patches in the transcript and grading
+    // as each stage completes. No delete.
+    match /atcInterviewResponses/{studentId}/responses/{responseId} {
+      allow read:   if isOwner(studentId) || isTeacher();
+      allow create: if isOwner(studentId);
+      allow update: if isOwner(studentId);
+      allow delete: if false;
+    }
+
     // ── Per-student extra sidebar features ────────────────────
     // Teacher-managed opt-in toggles that decide which "extra" tools
     // appear in a specific student's sidebar (e.g. the vocab Review
