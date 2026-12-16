@@ -408,9 +408,9 @@ export const lessonC1LastPromotion: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
-      intro:        'Think of a hard conversation you\'ve had — or one you still need to have. Record 90 seconds of it as if you were opening it right now.',
+      intro:        'Think of a hard conversation you\'ve had — or one you still need to have. Roleplay with your teacher: open that conversation out loud, as if it were happening right now.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds opening a hard conversation. The listener can be a colleague, a friend, a family member — anyone. Use at least 3 of the chunks from this lesson: "I\'m not going to beat around the bush", "Cards on the table", "I\'d be lying if I said…", "It came down to…", "With the benefit of hindsight…", "The story I was telling myself…". Lean into hedging and vulnerability — this register rewards honesty, not polish.',
+      prompt:       'Roleplay a hard conversation with your teacher — about 90 seconds of talking. Your teacher will play the other person (colleague, friend, family member — you pick). Use at least 3 of the chunks from this lesson: "I\'m not going to beat around the bush", "Cards on the table", "I\'d be lying if I said…", "It came down to…", "With the benefit of hindsight…", "The story I was telling myself…". Lean into hedging and vulnerability — this register rewards honesty, not polish.',
       targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
       minSeconds:   90,
     },
