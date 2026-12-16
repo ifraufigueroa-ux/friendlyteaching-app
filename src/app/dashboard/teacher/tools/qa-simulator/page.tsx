@@ -175,6 +175,52 @@ export default function QASimulatorIndexPage() {
               </div>
             </Link>
 
+            {/* DGAC · ATC Interview — fixed-pool rehearsal for Air Traffic
+                Controller candidates at Chile's DGAC. 22 questions across
+                four blocks (Personal / Experience / Technical / Situational),
+                each with a skeleton (open / body / close) + useful chunks. */}
+            <Link
+              href="/dashboard/teacher/tools/interview-atc"
+              className="group relative flex flex-col gap-4 p-6 rounded-2xl bg-white border border-[#E8D5F0] hover:border-transparent hover:shadow-xl shadow-sky-200/40 transition-all duration-200 overflow-hidden"
+            >
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0284C7] to-[#06B6D4] opacity-0 group-hover:opacity-100 transition-opacity" />
+
+              <div className="flex items-start justify-between">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0284C7] to-[#06B6D4] flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform duration-200">
+                  🗼
+                </div>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                  DGAC · 22 questions
+                </span>
+              </div>
+
+              <div className="flex-1">
+                <p className="font-bold text-[#2D1B4E] text-base mb-1 group-hover:text-sky-700 transition-colors">
+                  ATC Interview Simulator
+                </p>
+                <p className="text-[11px] font-semibold text-sky-600 mb-1.5">Interview-prep para DGAC · skeleton + chunks por pregunta</p>
+                <p className="text-xs text-gray-500 leading-relaxed line-clamp-3">
+                  22 preguntas típicas de entrevista para controlador aéreo en la
+                  DGAC, en 4 bloques: Personal, Experience, Technical y
+                  Situational. Cada pregunta trae su skeleton (open / body / close)
+                  y frases útiles en inglés.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1">
+                {['Personal', 'Experience', 'Technical', 'Situational'].map(c => (
+                  <span key={c} className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                    {c}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1 text-xs font-semibold text-sky-700 group-hover:text-sky-900 mt-auto transition-colors">
+                <span>Start rehearsal</span>
+                <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+              </div>
+            </Link>
+
             {/* A1-A2+ Speaking Simulator — 3 partes calibradas para elementary:
                 Interview, cue card (45s prep + 90s speak), y Focus Q&A por
                 gramática (presente / pasado / futuro / preferencias /
