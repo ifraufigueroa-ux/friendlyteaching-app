@@ -707,9 +707,13 @@ function MazeRenderer({
         </defs>
         <rect x={-PAD} y={-PAD} width={W + PAD * 2} height={H + PAD * 2} rx={28} fill="url(#arcadeFloor)" />
 
-        {/* Answer tiles — bigger letter, wrapped option text via
-            foreignObject so long option strings don't overflow the
-            tile. Drop shadow lifts the pastel off the dark floor. */}
+        {/* Answer tiles — each tile uses a foreignObject so the
+            option text can auto-shrink to fit. The letter stays SVG
+            text (it never overflows). Font-size scales with option
+            length so short options read big and long ones never
+            spill out of the rounded tile — bug caught 2026-12-16
+            when "A spontaneous decision made on the spot" overflowed
+            the pink tile. */}
         {maze.answerTiles.map(({ pos, optionIdx }) => {
           const fill   = ['#FBE7F1', '#FCF7D8', '#E6F6F9', '#EAF7EB'][optionIdx];
           const border = ['#E87BAD', '#D4B14A', '#5FB4CF', '#7BC67E'][optionIdx];
@@ -718,6 +722,14 @@ function MazeRenderer({
           const tileX  = pos.x * CELL + 6;
           const tileY  = pos.y * CELL + 6;
           const tileSz = CELL - 12;
+          // Font sizing: >60 chars = 10px, >40 = 11.5, >25 = 13, else 15.
+          // Capped so there's always room for 3 lines inside the lower
+          // ~50% of the tile.
+          const len = option.length;
+          const optionFontPx =
+            len > 60 ? 10 :
+            len > 40 ? 11.5 :
+            len > 25 ? 13 : 15;
           return (
             <g key={`tile-${optionIdx}`} filter="url(#arcadeTileShadow)">
               <rect
@@ -725,18 +737,20 @@ function MazeRenderer({
                 width={tileSz} height={tileSz}
                 rx={18} fill={fill} stroke={border} strokeWidth={3.5}
               />
-              {/* Letter — top half of the tile */}
+              {/* Letter — top portion of the tile */}
               <text
-                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.30}
+                x={pos.x * CELL + CELL / 2} y={pos.y * CELL + CELL * 0.26}
                 textAnchor="middle" dominantBaseline="central"
-                fontSize={34} fontWeight={900} fill="#4b3869"
+                fontSize={30} fontWeight={900} fill="#4b3869"
               >{letter}</text>
-              {/* Option snippet — wrapped HTML in bottom half */}
+              {/* Option text — wrapped HTML in bottom portion, with
+                  WebKit line-clamp to hard-cap at 3 lines and ellipsis
+                  the rest. The outer foreignObject clips too. */}
               <foreignObject
-                x={tileX + 4}
-                y={pos.y * CELL + CELL * 0.48}
-                width={tileSz - 8}
-                height={CELL * 0.48}
+                x={tileX + 3}
+                y={pos.y * CELL + CELL * 0.42}
+                width={tileSz - 6}
+                height={CELL * 0.55}
               >
                 <div
                   // @ts-expect-error xmlns is valid on div inside foreignObject
@@ -744,17 +758,21 @@ function MazeRenderer({
                   style={{
                     width: '100%',
                     height: '100%',
-                    display: 'flex',
+                    display: '-webkit-box',
+                    WebkitBoxOrient: 'vertical',
+                    WebkitLineClamp: 3,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '0 4px',
+                    padding: '2px 4px',
                     color: '#4b3869',
                     fontWeight: 700,
-                    fontSize: 15,
-                    lineHeight: 1.1,
+                    fontSize: optionFontPx,
+                    lineHeight: 1.12,
                     textAlign: 'center',
                     overflow: 'hidden',
+                    textOverflow: 'ellipsis',
                     wordBreak: 'break-word',
+                    boxSizing: 'border-box',
                   }}
                 >
                   {option}
