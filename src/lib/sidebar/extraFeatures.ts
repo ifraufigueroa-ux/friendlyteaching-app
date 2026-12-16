@@ -56,7 +56,12 @@ export const EXTRA_SIDEBAR_FEATURES: ExtraSidebarFeature[] = [
     iconBg:      'bg-pink-100',
     iconColor:   'text-pink-600',
     description: 'A ninja-cat maze game. The student picks a content source (a Daily Practice unit, a whole CEFR level, or a vocab deck) and a difficulty (small / medium / large). Correct answers earn XP (routed through the SRS side-channel, so streaks and daily missions stay untouched).',
-    insertAfter: '/dashboard/student/review',
+    // Anchor on a BASE STUDENT_NAV route — the sidebar inserter only
+    // scans base nav items, so anchoring on another extra (e.g.
+    // '/dashboard/student/review') silently drops the link and the
+    // student never sees it even though the teacher turned it on.
+    // Johnny Test bug 2026-12-15.
+    insertAfter: '/dashboard/student/practice',
   },
   // ─── Add future extras here (ETA speaking simulator, custom …) ───
 ];
