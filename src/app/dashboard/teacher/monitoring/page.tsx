@@ -35,6 +35,7 @@ import type { FTUser } from '@/types/firebase';
 import type { PracticeLevel } from '@/types/practice';
 import { useStudentExtraFeatures } from '@/hooks/useStudentExtraFeatures';
 import { useVocabSessionHistory } from '@/hooks/useVocabSessionHistory';
+import { useAtcInterviewResponses } from '@/hooks/useAtcInterviewResponses';
 import { onSnapshot, doc, type DocumentSnapshot, type DocumentData } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { VocabCardState } from '@/types/vocab';
@@ -566,10 +567,205 @@ function DetailDrawer({ student, onClose }: { student: FTUser; onClose: () => vo
           </section>
 
           <VocabReviewPanel studentId={student.uid} />
+
+          <AtcInterviewMonitoringPanel studentId={student.uid} />
         </div>
       </div>
     </div>
   );
+}
+
+// ─── ATC Interview monitoring panel ──────────────────────────────
+// Only renders when the student has the 'interview-atc' extra feature
+// enabled. Reuses useAtcInterviewResponses (the same hook the student
+// page uses) so the teacher sees every attempt the student has made —
+// score, rubric, transcript, audio player, strengths, improvements.
+// Temporary / in-session surface; a more permanent review hub can be
+// built later.
+
+function AtcInterviewMonitoringPanel({ studentId }: { studentId: string }) {
+  const { enabled } = useStudentExtraFeatures(studentId);
+  const isOn = enabled.has('interview-atc');
+  const { rows, loading } = useAtcInterviewResponses(isOn ? studentId : null, 30);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+
+  if (!isOn) {
+    return (
+      <section className="bg-white rounded-2xl border border-[#E5D9F2] p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-black uppercase tracking-widest text-sky-700 inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" strokeWidth={2.5} /> ATC Interview
+          </h3>
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
+            Not enabled
+          </span>
+        </div>
+        <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+          Enable this extra for the student at{' '}
+          <span className="font-mono text-[#845ec2]">/dashboard/teacher/assign/extras</span>{' '}
+          to see their interview rehearsals, auto-grading and audio here.
+        </p>
+      </section>
+    );
+  }
+
+  const totalAttempts = rows.length;
+  const graded = rows.filter(r => typeof r.score === 'number');
+  const avgScore = graded.length
+    ? Math.round((graded.reduce((s, r) => s + (r.score ?? 0), 0) / graded.length) * 10) / 10
+    : null;
+  const uniqueQuestions = new Set(rows.map(r => r.questionId)).size;
+  const lastAttempt = rows[0];
+
+  return (
+    <section className="bg-white rounded-2xl border border-[#E5D9F2] p-4">
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="text-xs font-black uppercase tracking-widest text-sky-700 inline-flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5" strokeWidth={2.5} /> ATC Interview
+        </h3>
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Enabled
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+        <Tile label="Attempts"      value={String(totalAttempts)}                   tone="sky"     />
+        <Tile label="Avg score"     value={avgScore != null ? `${avgScore}/5` : '—'} tone="violet"  />
+        <Tile label="Questions hit" value={`${uniqueQuestions}/22`}                  tone="emerald" />
+        <Tile label="Last"          value={lastAttempt?.createdAt ? formatMonitoringDate(lastAttempt.createdAt) : '—'} tone="orange" />
+      </div>
+
+      {loading && rows.length === 0 && (
+        <p className="text-[11px] text-slate-500 italic">Cargando historial…</p>
+      )}
+
+      {!loading && rows.length === 0 && (
+        <p className="text-[11px] text-slate-500 italic">
+          El estudiante todavía no ha grabado ninguna respuesta.
+        </p>
+      )}
+
+      {rows.length > 0 && (
+        <ul className="space-y-1.5">
+          {rows.slice(0, 15).map(r => {
+            const isOpen = expanded.has(r.id);
+            const score = r.score;
+            const scoreBg =
+              score == null  ? 'bg-slate-200 text-slate-600' :
+              score >= 4     ? 'bg-emerald-500 text-white'    :
+              score >= 3     ? 'bg-sky-500 text-white'         :
+              score >= 2     ? 'bg-amber-500 text-white'       :
+                               'bg-rose-500 text-white';
+            return (
+              <li key={r.id} className="rounded-xl border border-slate-200 bg-slate-50/60">
+                <button
+                  type="button"
+                  onClick={() => setExpanded(prev => {
+                    const next = new Set(prev);
+                    if (next.has(r.id)) next.delete(r.id); else next.add(r.id);
+                    return next;
+                  })}
+                  className="w-full flex items-center gap-2 px-2.5 py-2 text-left hover:bg-slate-100 rounded-xl transition-colors"
+                >
+                  <span className={`flex-shrink-0 w-10 h-9 rounded-lg ${scoreBg} inline-flex items-center justify-center font-fun font-black text-xs`}>
+                    {score != null ? `${score}/5` : '…'}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[11px] font-bold text-slate-700 truncate">{r.question}</p>
+                    <p className="text-[10px] text-slate-500 font-mono">
+                      {r.block} · {r.durationSec}s · {r.createdAt ? formatMonitoringDate(r.createdAt) : '—'}
+                    </p>
+                  </div>
+                  <span className="text-[10px] text-slate-400">{isOpen ? '▲' : '▼'}</span>
+                </button>
+
+                {isOpen && (
+                  <div className="px-3 pb-3 pt-1 space-y-2">
+                    {r.audioUrl && (
+                      <audio controls src={r.audioUrl} className="w-full h-7" preload="none" />
+                    )}
+
+                    {r.transcript && (
+                      <div className="rounded-lg bg-white border border-slate-200 p-2">
+                        <p className="text-[9px] font-black uppercase tracking-wider text-slate-500 mb-0.5">Transcripción</p>
+                        <p className="text-[11px] italic text-slate-700 leading-snug">&ldquo;{r.transcript}&rdquo;</p>
+                      </div>
+                    )}
+
+                    {r.feedback && (
+                      <div className="rounded-lg bg-[#f3eefc] border border-[#e5d9f2] p-2">
+                        <p className="text-[9px] font-black uppercase tracking-wider text-[#845ec2] mb-0.5">Feedback IA</p>
+                        <p className="text-[11px] text-[#4b3869] leading-snug">{r.feedback}</p>
+                      </div>
+                    )}
+
+                    {r.rubric && (
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {([
+                          ['fluency',     'Fluency'],
+                          ['content',     'Content'],
+                          ['languageUse', 'Language'],
+                          ['coverage',    'Coverage'],
+                        ] as const).map(([k, lbl]) => (
+                          <div key={k} className="rounded bg-white border border-slate-200 text-center py-1">
+                            <p className="text-[8px] font-bold text-slate-500 uppercase tracking-wider">{lbl}</p>
+                            <p className="font-fun text-xs font-bold text-sky-700">{r.rubric![k]}/5</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {(r.strengths?.length || r.improvements?.length) ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        {r.strengths?.length ? (
+                          <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-2">
+                            <p className="text-[9px] font-black uppercase tracking-wider text-emerald-700 mb-0.5">Puntos sólidos</p>
+                            <ul className="text-[11px] text-emerald-900 space-y-0.5">
+                              {r.strengths.map((s, i) => <li key={i}>· {s}</li>)}
+                            </ul>
+                          </div>
+                        ) : null}
+                        {r.improvements?.length ? (
+                          <div className="rounded-lg bg-amber-50 border border-amber-200 p-2">
+                            <p className="text-[9px] font-black uppercase tracking-wider text-amber-700 mb-0.5">A trabajar</p>
+                            <ul className="text-[11px] text-amber-900 space-y-0.5">
+                              {r.improvements.map((s, i) => <li key={i}>· {s}</li>)}
+                            </ul>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    {r.aiError && (
+                      <p className="text-[10px] text-rose-600">⚠ {r.aiError}</p>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {rows.length > 15 && (
+        <p className="text-[10px] text-slate-400 italic text-center mt-2">
+          Mostrando los últimos 15 intentos ({rows.length} en total).
+        </p>
+      )}
+    </section>
+  );
+}
+
+function formatMonitoringDate(ts: { toDate?: () => Date } | undefined): string {
+  if (!ts?.toDate) return '—';
+  const d = ts.toDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+  const that  = new Date(d); that.setHours(0,0,0,0);
+  const days  = Math.round((today.getTime() - that.getTime()) / 86_400_000);
+  if (days === 0) return `hoy ${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;
+  if (days === 1) return 'ayer';
+  if (days < 7)   return `hace ${days}d`;
+  return d.toLocaleDateString('es-CL', { month: 'short', day: 'numeric' });
 }
 
 // ─── Vocab Review (SRS) panel ────────────────────────────────────
