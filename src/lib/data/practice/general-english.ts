@@ -1033,7 +1033,7 @@ const BASE_UNITS: PracticeUnit[] = [
         options: [
           'He suggested me to go.',
           'He suggested me going.',
-          'He suggested that I going.',
+          'He suggested me go.',
           'He suggested going.',
         ], correctIndex: 3 },
       { id: 'b1-rs-09', type: 'multiple-choice', prompt: 'Report the order: "Close the door!" he said.',
