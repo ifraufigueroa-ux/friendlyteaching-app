@@ -13,7 +13,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Heart, Target, Sparkles, Trophy, RotateCcw, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowLeft, Heart, Target, Sparkles, Trophy, RotateCcw, Maximize2, Minimize2, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { auth } from '@/lib/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
@@ -350,6 +350,45 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
     return () => window.clearInterval(id);
   }, [phase, nextQuestion, setPhase]);
 
+  // Single move handler — shared by keyboard, swipe and on-screen
+  // d-pad. useCallback keeps the ref stable so the touch/keyboard
+  // effects don't re-attach on every render.
+  const handleMove = useCallback((dir: 'top' | 'right' | 'bottom' | 'left') => {
+    if (phase !== 'playing') return;
+    if (!currentQuestion) return;
+    if (dir === 'left')  setFacing('left');
+    else if (dir === 'right') setFacing('right');
+    setMoveTick((t) => t + 1);
+    setMaze((m) => {
+      if (!canMove(m, m.cat, dir)) return m;
+      const newCat = moved(m.cat, dir);
+      const nextMaze = { ...m, cat: newCat };
+      if (catTouchesSkeleton(newCat, m.skeletons)) {
+        setLives((l) => Math.max(0, l - 1));
+        setSkeletonHits((h) => h + 1);
+        setFeedback('wrong');
+        setPhase('answering');
+        window.setTimeout(nextQuestion, 900);
+        return nextMaze;
+      }
+      const picked = catOnAnswerTile(newCat, m.answerTiles);
+      if (picked !== null) {
+        const isRight = picked === currentQuestion.correctIdx;
+        if (isRight) {
+          setCorrectCount((c) => c + 1);
+          setFeedback('right');
+          void awardBonusXp(uid, 3);
+        } else {
+          setLives((l) => Math.max(0, l - 1));
+          setFeedback('wrong');
+        }
+        setPhase('answering');
+        window.setTimeout(nextQuestion, 1100);
+      }
+      return nextMaze;
+    });
+  }, [phase, currentQuestion, nextQuestion, setPhase, uid]);
+
   // Keyboard controls
   useEffect(() => {
     if (phase !== 'playing') return;
@@ -361,46 +400,11 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
       if (e.key === 'ArrowRight' || e.key === 'd') dir = 'right';
       if (!dir) return;
       e.preventDefault();
-      // Remember which way the sprite should face; the renderer flips
-      // the cat horizontally for 'left'. Bump a move tick so the one-
-      // shot "hop" keyframe re-triggers on every step.
-      if (dir === 'left') setFacing('left');
-      else if (dir === 'right') setFacing('right');
-      setMoveTick((t) => t + 1);
-      setMaze((m) => {
-        if (!canMove(m, m.cat, dir!)) return m;
-        const newCat = moved(m.cat, dir!);
-        const nextMaze = { ...m, cat: newCat };
-        // Did we hit a skeleton?
-        if (catTouchesSkeleton(newCat, m.skeletons)) {
-          setLives((l) => Math.max(0, l - 1));
-          setSkeletonHits((h) => h + 1);
-          setFeedback('wrong');
-          setPhase('answering');
-          window.setTimeout(nextQuestion, 900);
-          return nextMaze;
-        }
-        // Did we land on an answer tile?
-        const picked = catOnAnswerTile(newCat, m.answerTiles);
-        if (picked !== null) {
-          const isRight = picked === currentQuestion.correctIdx;
-          if (isRight) {
-            setCorrectCount((c) => c + 1);
-            setFeedback('right');
-            void awardBonusXp(uid, 3);
-          } else {
-            setLives((l) => Math.max(0, l - 1));
-            setFeedback('wrong');
-          }
-          setPhase('answering');
-          window.setTimeout(nextQuestion, 1100);
-        }
-        return nextMaze;
-      });
+      handleMove(dir);
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, currentQuestion, nextQuestion, setPhase, uid]);
+  }, [phase, handleMove]);
 
   // Game-over conditions
   useEffect(() => {
@@ -446,11 +450,14 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
           total={questions.length}
           correctCount={correctCount}
           feedback={feedback}
+          onMove={handleMove}
         />
       )}
 
       <p className="text-center text-[11px] text-[#7A7387] mt-3">
-        Move with arrow keys or WASD. Pick up the right answer tile. Skeletons chase on tick.
+        <span className="hidden sm:inline">Move with arrow keys or WASD, or swipe on the maze.</span>
+        <span className="sm:hidden">Swipe inside the maze — or use the arrows below.</span>
+        {' '}Pick up the right answer tile. Skeletons chase on tick.
       </p>
     </>
   );
@@ -464,7 +471,7 @@ function GameRunner({ uid, source, difficulty, questions, phase, setPhase, onPla
 // maze would show and the student would lose the prompt.
 
 function MazeStage({
-  maze, question, facing, moveTick, lives, qIdx, total, correctCount, feedback,
+  maze, question, facing, moveTick, lives, qIdx, total, correctCount, feedback, onMove,
 }: {
   maze: Maze;
   question: ArcadeQuestion;
@@ -475,9 +482,16 @@ function MazeStage({
   total: number;
   correctCount: number;
   feedback: 'right' | 'wrong' | null;
+  onMove: (dir: 'top' | 'right' | 'bottom' | 'left') => void;
 }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [isFs, setIsFs] = useState(false);
+  // Swipe detection — threshold in px for a gesture to count.
+  // Anything smaller is treated as a tap (ignored). We lock the
+  // dominant axis once per gesture so a diagonal doesn't fire two
+  // directions at once.
+  const SWIPE_MIN = 30;
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     function onFsChange() {
@@ -486,6 +500,26 @@ function MazeStage({
     document.addEventListener('fullscreenchange', onFsChange);
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
+
+  function onTouchStart(e: React.TouchEvent) {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  }
+  function onTouchEnd(e: React.TouchEvent) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    const ax = Math.abs(dx);
+    const ay = Math.abs(dy);
+    if (Math.max(ax, ay) < SWIPE_MIN) return;      // tap, not a swipe
+    if (ax > ay) onMove(dx > 0 ? 'right' : 'left');
+    else         onMove(dy > 0 ? 'bottom' : 'top');
+  }
 
   function toggleFs() {
     const el = stageRef.current;
@@ -527,16 +561,58 @@ function MazeStage({
       <QuestionBar q={question} feedback={feedback} />
 
       {/* Maze canvas — flex-1 so it eats the remaining vertical space
-          and lets the SVG fill its slot via viewBox. */}
-      <div className="flex-1 min-h-0 rounded-3xl shadow-md border-2 border-[#E8D5F0] overflow-hidden p-2 md:p-3 bg-white">
+          and lets the SVG fill its slot via viewBox. Touch handlers
+          here capture swipe gestures on mobile; `touchAction: 'none'`
+          disables the browser's own pull-to-refresh / horizontal
+          navigation while the student is playing. */}
+      <div
+        className="flex-1 min-h-0 rounded-3xl shadow-md border-2 border-[#E8D5F0] overflow-hidden p-2 md:p-3 bg-white"
+        style={{ touchAction: 'none' }}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
         <MazeRenderer maze={maze} question={question} facing={facing} moveTick={moveTick} />
       </div>
+
+      {/* On-screen D-Pad for mobile. Shown on narrow screens only;
+          desktop keeps relying on arrow keys / WASD + swipe, which
+          are enough. Buttons are chunky (56×56 target area) so they
+          work with a thumb without accidental taps. */}
+      <DPad className="sm:hidden mt-3" onMove={onMove} />
 
       {/* Options legend — the corner tiles only show the letter now;
           this panel carries the full option text in a comfortable size
           so long options can't ever get truncated. Grid wraps 2×2 on
           narrow screens, 4-across on tablet+. */}
       <OptionsLegend options={question.options} />
+    </div>
+  );
+}
+
+// ─── On-screen D-Pad (mobile) ───────────────────────────────────
+// Four-arrow cross centred under the maze. Uses the shared onMove
+// handler so keyboard, swipe and d-pad all go through the same code
+// path. Button size is comfortably over the 44px touch-target
+// minimum. Hidden on sm+ via the parent's className.
+
+function DPad({ className, onMove }: {
+  className?: string;
+  onMove: (dir: 'top' | 'right' | 'bottom' | 'left') => void;
+}) {
+  const btn = 'inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white border-2 border-[#E8D5F0] text-[#5A3D7A] shadow-md active:scale-95 active:bg-[#F3E9FC] transition-transform select-none';
+  return (
+    <div className={`${className ?? ''} flex justify-center`}>
+      <div className="inline-grid grid-cols-3 gap-2" style={{ touchAction: 'manipulation' }}>
+        <div />
+        <button type="button" aria-label="Move up"    onClick={() => onMove('top')}    className={btn}><ChevronUp    className="w-6 h-6" strokeWidth={2.75} /></button>
+        <div />
+        <button type="button" aria-label="Move left"  onClick={() => onMove('left')}   className={btn}><ChevronLeft  className="w-6 h-6" strokeWidth={2.75} /></button>
+        <div />
+        <button type="button" aria-label="Move right" onClick={() => onMove('right')}  className={btn}><ChevronRight className="w-6 h-6" strokeWidth={2.75} /></button>
+        <div />
+        <button type="button" aria-label="Move down"  onClick={() => onMove('bottom')} className={btn}><ChevronDown  className="w-6 h-6" strokeWidth={2.75} /></button>
+        <div />
+      </div>
     </div>
   );
 }

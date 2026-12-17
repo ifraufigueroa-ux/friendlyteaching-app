@@ -10,6 +10,21 @@ import { PRACTICE_UNITS } from '@/lib/data/practice/general-english';
 import { VOCAB_POOLS, type VocabPoolId } from '@/lib/data/vocab';
 import { buildFillBlank } from '@/lib/vocab/fillBlank';
 
+// Arcade QuestionBar can read ~140 chars of prompt comfortably on
+// mobile; reading-comprehension items that run to several sentences
+// saturate the UI and turn the game into a wall of text. Anything
+// above this ceiling (including the longest single option) is
+// filtered OUT of the arcade — the regular Daily Practice runner
+// stays the right place for long reading tasks.
+const MAX_PROMPT_CHARS = 140;
+const MAX_OPTION_CHARS = 60;
+
+function isArcadeFriendly(prompt: string, options: readonly string[]): boolean {
+  if (prompt.length > MAX_PROMPT_CHARS) return false;
+  if (options.some((o) => o.length > MAX_OPTION_CHARS)) return false;
+  return true;
+}
+
 const SHUFFLED = <T,>(a: T[]): T[] => {
   const out = [...a];
   for (let i = out.length - 1; i > 0; i--) {
@@ -60,6 +75,8 @@ export function buildArcadeQuestions(
     for (const u of matching) {
       for (const ex of u.exercises) {
         if (ex.type === 'multiple-choice' && Array.isArray(ex.options) && ex.options.length >= 2) {
+          const prompt = (ex as { prompt?: string }).prompt ?? '';
+          if (!isArcadeFriendly(prompt, ex.options as string[])) continue;
           mcqs.push({ ex, unit: u });
         }
       }
@@ -91,13 +108,15 @@ export function buildArcadeQuestions(
     if (source.cefrLevel) items = items.filter((it) => !it.cefrLevel || it.cefrLevel === source.cefrLevel);
     const candidate = SHUFFLED(items).slice(0, count * 2);  // oversample — some won't blank cleanly
     const blanks = buildFillBlank(candidate, pool.items, { count });
-    return blanks.map((b) => ({
-      id:          b.itemId,
-      prompt:      b.sentence,
-      options:     b.options as [string, string, string, string],
-      correctIdx:  b.correctIdx as 0 | 1 | 2 | 3,
-      sourceLabel: pool.label + (source.cefrLevel ? ` · ${source.cefrLevel}` : ''),
-    }));
+    return blanks
+      .filter((b) => isArcadeFriendly(b.sentence, b.options))
+      .map((b) => ({
+        id:          b.itemId,
+        prompt:      b.sentence,
+        options:     b.options as [string, string, string, string],
+        correctIdx:  b.correctIdx as 0 | 1 | 2 | 3,
+        sourceLabel: pool.label + (source.cefrLevel ? ` · ${source.cefrLevel}` : ''),
+      }));
   }
 
   return [];
