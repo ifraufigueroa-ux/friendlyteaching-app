@@ -445,6 +445,22 @@ function stripBlanks(text: string): string {
   return text.replace(/\{\{blank\}\}/g, '___');
 }
 
+// Full lyric sanitiser for the value we persist to `song.lyrics`. Removes
+// `{{blank}}`, `[Music]`/`(x2)` stage directions, LRC `[mm:ss.xx]` tags,
+// and YouTube-transcript `0:42 ` line prefixes. Keeps whitespace tidy so
+// the LRC matcher and Translation game see the original sung text.
+function cleanLyricsForStorage(text: string): string {
+  return text
+    .replace(/\{\{blank\}\}/g, '___')
+    .replace(/\[\d{1,2}:\d{2}(?:[.:]\d{1,3})?\]/g, '')
+    .replace(/(^|\n)\s*\d{1,2}:\d{2}\s+/g, '$1')
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\(\s*(x\s*\d+|instrumental|chorus|verse|intro|outro|bridge)\s*\)/gi, '')
+    .split('\n').map(l => l.replace(/\s+$/, '')).join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 // Restore the teacher's blank positions after we know which word goes where.
 // The teacher's blanks already have {word, options}, but the raw dialogue
 // still needs its {{blank}} markers preserved. This is just an alias for
@@ -518,9 +534,10 @@ async function generateFullSongDeck(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         title, artist,
-        // AI gets clean lyrics without our authoring markers — it may
-        // re-insert its own blanks in slide 4, which we overwrite below.
-        lyrics: stripBlanks(lyricsWithBlanks),
+        // AI gets fully-clean lyrics: no blanks, no timestamps, no stage
+        // directions. Any of those leaking in produces the "0:42 I don't
+        // know who to trust" quote options we saw in the Linkin Park bug.
+        lyrics: cleanLyricsForStorage(lyricsWithBlanks),
         level,
         songData: { albumArt: song.albumArt ?? '', youtubeUrl: song.youtubeUrl },
       }),
@@ -919,13 +936,16 @@ export default function TranscriptClipEditor({ mode, teacherId, initial, onClose
     // Build the SongData + teacher-authored lyrics_game slide, then ask
     // the AI generator to produce the surrounding CLT deck and slot our
     // authored slide in at position 4.
+    // song.lyrics is the ORIGINAL sung text the Translation game + LRC
+    // matcher consume — strip the teacher's authoring markers, timestamps
+    // and stage directions before persisting. See [[friendlyrics-song-lyrics-contamination]].
     const song: SongData = {
       title:      title.trim(),
       artist:     source.trim(),
       albumArt:   initialSong?.albumArt ?? '',
       previewUrl: initialSong?.previewUrl,
       youtubeUrl: url.trim(),
-      lyrics:     dialogue.trim(),
+      lyrics:     cleanLyricsForStorage(dialogue),
     };
 
     // Clip metadata (with timings + start/end) is stored on clipData so the

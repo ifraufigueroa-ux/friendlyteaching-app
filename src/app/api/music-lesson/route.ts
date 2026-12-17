@@ -1,7 +1,7 @@
 // FriendlyTeaching.cl — Music Lesson Generator (10-slide Friendlyrics® format)
 // Strategy: try Claude AI first → fall back to algorithmic generator if unavailable.
 import { NextRequest, NextResponse } from 'next/server';
-import { generateMusicLessonAlgorithmically } from '@/lib/utils/musicLessonGenerator';
+import { generateMusicLessonAlgorithmically, stripLyricNoise } from '@/lib/utils/musicLessonGenerator';
 import type { Slide, LessonLevel } from '@/types/firebase';
 
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY ?? '';
@@ -23,7 +23,7 @@ SLIDE 1 — type: "song_cover"
 SLIDE 2 — type: "vocab_match"
 { type, title: "Key Vocabulary", phase: "pre", words: [ {word, translation: "English definition (NOT Spanish)", pronunciation: "/ˈIPA/", example: "line from song"} ] }
 HARD RULES for slide 2:
-- Word count: 6 for A0/A1, 6-7 for A2, 7 for B1, 7-8 for B1+/B2/C1.
+- Word count: 8 for A0/A1, 9 for A2, 10 for B1/B1+/B2/C1. These are MINIMUMS — ship fewer only when the song genuinely does not contain that many content words at the target level.
 - Pick COMPREHENSION GATEKEEPERS — words that, if the student doesn't know them, they will miss the meaning of the chorus or of a key line. Not "the longest words". Not showpiece vocabulary.
 - Prefer words that appear in the CHORUS or repeat across the song. Repetition = pedagogical value.
 - Content words only: nouns, verbs, adjectives, adverbs. Skip pronouns, articles, prepositions, and interjections ("oh", "yeah", "hey", "na").
@@ -36,23 +36,23 @@ HARD RULES for slide 2:
 - Balance: mix concrete + abstract, and include at least one "stretch" word above the target level.
 - translation field: a student-facing English definition, 6-14 words, no dictionary jargon ("(archaic)", "(transitive)"). Use "someone", "something", "a feeling of…" when it helps clarity. Do NOT translate to Spanish here (Spanish belongs in slide 8).
 - pronunciation: IPA phonemic form inside slashes, e.g. "/ˈbrəʊkən/". If unsure, omit rather than invent.
-- example: the ACTUAL lyric line from the song where the word appears, COPIED VERBATIM. Never paraphrase, never invent. If the word appears in multiple lines, pick the most emotionally central one.
+- example: the ACTUAL lyric line from the song where the word appears, COPIED VERBATIM — but STRIP any leading timestamp prefix (e.g. "0:42 ", "[01:23.45] "). The quote must be pure sung text, nothing else. Never paraphrase, never invent. If the word appears in multiple lines, pick the most emotionally central one.
 
 SLIDE 3 — type: "predictions"
 { type, title: "Before we start", phase: "pre",
-  prompt: "One short warm-up sentence that names the song once and hands the floor to the student. Model: 'Today we'll listen to \"{Title}\" by {Artist}. Before we press play, let's chat.' Must feel like a teacher opening a conversation, NOT like an oracle quiz.",
-  content: "Exactly 3 bullet points (use \\n• ) in the Friendlistening lead-in style — short, direct, conversational warm-up questions that invite the student to share a PERSONAL experience, OPINION or MEMORY related to the song's theme. Think of this as a 3-minute chat BEFORE pressing play.
-    1. PERSONAL EXPERIENCE keyed to the song's theme — e.g. 'Have you ever heard a song that felt like it was written about YOUR relationship?', 'What song got you through a hard week?', 'Tell us about a trip you remember through its soundtrack.'
-    2. OPINION about the ARTIST or the SONG's vibe — e.g. 'Have you heard other songs by {Artist}? What mood do they usually put you in?', 'Do you tend to like songs like this one, or do they feel too heavy?'
-    3. SIMPLE PREFERENCE / COMPARISON that invites 'Why?' — e.g. 'Do you prefer love songs in Spanish or in English? Which one hits harder?', 'When you need to get moving, do you reach for Spanish or English music?', 'Think of a song in Spanish with a similar vibe — which one came to mind, and why?'
+  prompt: "One short warm-up sentence that names the song once and invites the student to share their history with THE BAND. Model: 'Today we'll listen to \"{Title}\" by {Artist}. Before we press play, let's warm up — share a bit of your history with the band.' Must feel like a teacher opening a conversation, NOT like an oracle quiz.",
+  content: "Exactly 3 bullet points (use \\n• ) in the Friendlistening lead-in style — short, direct, conversational BEFORE-LISTENING questions that explore the student's relationship with THE ARTIST, then let them predict the song from the TITLE alone. Think of this as a 3-minute chat BEFORE pressing play.
+    1. DISCOVERY — when and how they first met the band. E.g. 'When did you first hear {Artist}? Tell us the moment — the song, the place, who put it on.'
+    2. DEPTH + FAVOURITES — have they seen {Artist} live, which other songs of theirs do they keep going back to. E.g. 'Have you seen {Artist} live, or would you want to? Which of their other songs do you keep going back to, and why?'
+    3. TITLE-ONLY PREDICTION — from the TITLE alone (never the lyrics), what do they think the song will be about. E.g. 'Just from the title \"{Title}\", what do you think this song will be about? Picture the scene and describe it.'
 }
 HARD RULES for slide 3:
 - VOICE: warm, conversational, like a teacher opening the class. NOT literary, NOT academic, NOT an oracle demanding predictions.
-- 'Have you ever…?', 'Do you prefer…?', 'What's a song that…?' are PREFERRED stems — the Friendlistening lead-in uses them on purpose. The old ban on yes/no stems is LIFTED here: 'Have you ever…' naturally opens into a story, 'Do you prefer X or Y, and why?' naturally opens into an opinion.
-- NEVER ask about vocabulary, grammar, or specific lines of the lyrics — the student has NOT heard the song yet.
-- Keep each bullet under 22 words. Short beats clever here.
-- Reference {Title} at most ONCE across the three bullets (it already appears in the prompt). Over-naming the song makes the slide read as filler.
-- Every bullet should be answerable in 15-20 seconds of speech — this is a warm-up, not a monologue.
+- This is BEFORE-LISTENING: the three bullets MUST be (1) DISCOVERY, (2) LIVE / FAVOURITES, (3) TITLE-ONLY PREDICTION. No substituting generic mood questions for one of these.
+- NEVER ask about lyrics, vocabulary, grammar or specific lines — the student has NOT heard the song yet. Bullet 3 may reference the TITLE but not any lyric content.
+- Name {Artist} in bullets 1 AND 2 (the band is the whole point), and name {Title} in bullet 3. These are allowed and encouraged — they anchor the warm-up.
+- Keep each bullet under 28 words. Short beats clever here.
+- Every bullet should be answerable in 20-30 seconds of speech — this is a warm-up, not a monologue.
 - Adapt vocabulary to CEFR (A0/A1 present tense + concrete nouns; A2/B1 allow past tense; B1+/B2/C1 can go for hypotheticals and comparisons).
 
 SLIDE 4 — type: "lyrics_game"
@@ -86,6 +86,8 @@ SLIDE 5 — type: "listening_quiz"
 }
 HARD RULES for slide 5:
 - Focus on INTERPRETATION and UNDERSTANDING of what the lyrics MEAN — the message, the feelings, the metaphors, the narrator's perspective. Do NOT ask trivia about which word appears in which line.
+- EVERY option text AND the correctAnswer MUST be short, clean prose — a paraphrase, a feeling label, a one-line interpretation. NEVER raw lyric lines prefixed with timestamps ("0:42 of this deceit…") and NEVER options that are just a single word. If you quote a lyric fragment inside a question stem, strip any leading time marker first.
+- Every question has exactly 4 options (a/b/c/d). The 3 distractors must be plausible readings, each 4+ words long, each distinct from the others.
 - Cover a variety of angles across the 6 questions. Good stems include:
     · "What is the singer really saying when they sing '{brief quote from the lyrics}'?"
     · "How does the narrator seem to feel in the {first verse / chorus / bridge}?"
@@ -122,16 +124,18 @@ SLIDE 7 — type: "language_practice"
 { type, title: "Let's Practice!", phase: "while",
   content: "short instruction",
   practiceItems: [
-    { type: "unscramble", prompt: "word1 / word2 / word3 / word4 / word5", answer: "The correct sentence" },
-    { type: "match_halves", prompt: "First half of a lyric line", answer: "Correct second half", options: ["Correct second half", "wrong1", "wrong2", "wrong3"] },
-    { type: "unscramble", prompt: "another / scrambled / sentence", answer: "Another correct sentence" },
-    { type: "match_halves", prompt: "Another lyric first half", answer: "Correct continuation", options: ["Correct continuation", "wrong1", "wrong2", "wrong3"] }
+    { type: "unscramble",   prompt: "word1 / word2 / word3 / word4 / word5", answer: "The correct sentence" },
+    { type: "match_halves", prompt: "First half of a lyric line",            answer: "Correct second half", options: ["Correct second half", "wrong1", "wrong2", "wrong3"] },
+    { type: "unscramble",   prompt: "another / scrambled / sentence",         answer: "Another correct sentence" },
+    { type: "match_halves", prompt: "Another lyric first half",               answer: "Correct continuation", options: ["Correct continuation", "wrong1", "wrong2", "wrong3"] },
+    { type: "unscramble",   prompt: "third / scrambled / lyric / line",       answer: "A third correct sentence" },
+    { type: "match_halves", prompt: "Third lyric first half",                 answer: "Third continuation", options: ["Third continuation", "wrong1", "wrong2", "wrong3"] }
   ]
 }
 HARD RULES for slide 7:
-- Exactly 4 items, in the order shown above (unscramble → match_halves → unscramble → match_halves).
-- Every "answer" (for unscramble) and every "prompt + answer" pair (for match_halves) MUST be a VERBATIM lyric line from the lyrics. Do not paraphrase, translate, or invent.
-- Pick 4 DIFFERENT lyric lines. Draw from at least TWO different sections — e.g. one chorus line + verse lines, or verse + bridge. Never reuse the same line across items.
+- Exactly 6 items, alternating in this order: unscramble → match_halves → unscramble → match_halves → unscramble → match_halves. Six is deliberate — it matches Friendlistenings' controlled-practice density.
+- Every "answer" (for unscramble) and every "prompt + answer" pair (for match_halves) MUST be a VERBATIM lyric line from the lyrics. Do not paraphrase, translate, or invent. STRIP any timestamp prefix ("0:42 ", "[00:42] ") from lyric lines before copying.
+- Pick 6 DIFFERENT lyric lines. Draw from at least THREE different sections — e.g. two chorus lines + two verse lines + one bridge + one outro. Never reuse the same line across items.
 - unscramble prompt: take the answer, split on spaces, and join with " / " (space-slash-space). Do NOT change casing or punctuation.
 - match_halves: split the lyric line at (or near) the halfway word. "prompt" is the first half; "answer" is the second half — both are substrings of the same line. options must contain the correct second half + 3 distractors that are the SECOND HALVES of DIFFERENT lyric lines (never from the same line as the answer, never from a chorus repeat of the same line). Distractors should be within ±2 words of the correct answer's length so they don't stand out.
 - Line length by CEFR: A0/A1 → answers of 4-6 words; A2 → 5-7; B1 → 6-9; B1+/B2/C1 → 7-11.
@@ -139,14 +143,15 @@ HARD RULES for slide 7:
 - All lyrics referenced must appear character-for-character in the lyrics block above.
 
 SLIDE 8 — type: "translation_game"
-{ type, title: "Translate It!", phase: "post",
-  translationText: "The ENGLISH original text (chorus or hook — 4-8 lines, COPIED VERBATIM from the lyrics)",
+{ type, title: "¡Traduce el coro!", phase: "post",
+  translationText: "The ENGLISH original text (chorus or hook — 4-8 lines, COPIED VERBATIM from the lyrics, with any timestamp prefix stripped)",
   content: "La TRADUCCIÓN al ESPAÑOL del mismo texto — misma cantidad de líneas, mismo orden. Reemplaza 5-7 palabras significativas con {{blank}}. Ver reglas duras abajo.",
   blanksData: [ {word: "palabra_española_reemplazada", options: ["correcta", "distractor1_es", "distractor2_es", "distractor3_es"]} ]
 }
 HARD RULES for slide 8:
+- THIS IS THE BILINGUAL SLIDE. translationText MUST be ENGLISH (the original lyric, chorus or hook). content MUST be SPANISH (Latin American, idiomatic). If both sides come out in English, the slide is BROKEN — regenerate the Spanish side before returning.
 - Translate into IDIOMATIC Latin American Spanish — not word-for-word. Preserve meaning, mood and rhyme scheme when possible; drop filler ("oh", "yeah") that only exists to fill music.
-- translationText MUST be the verbatim English lyrics (chorus or hook) — never invent lines.
+- translationText MUST be the verbatim English lyrics (chorus or hook) with any leading timestamps/stage directions stripped — never invent lines.
 - content MUST have the same number of lines as translationText, in the same order, so the student can compare line by line.
 - Pick blanks that are GUESSABLE from context — content words (nouns, verbs, adjectives) that a learner recognises after Slide 2 vocab, NOT function words ("de", "que", "y", "la").
 - blanksData items appear in the SAME ORDER as {{blank}} markers in content.
@@ -228,10 +233,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
   }
 
-  const { title, artist, lyrics, level, songData } = body;
-  if (!title || !artist || !lyrics) {
+  const { title, artist, lyrics: rawLyrics, level, songData } = body;
+  if (!title || !artist || !rawLyrics) {
     return NextResponse.json({ error: 'title, artist and lyrics required' }, { status: 400 });
   }
+
+  // Belt-and-braces sanitation at the API boundary. Clients may still send
+  // timestamp-prefixed or `{{blank}}`-littered lyrics; strip them here so
+  // every slide the AI or algorithmic path produces reads clean sung text.
+  const lyrics = stripLyricNoise(rawLyrics);
 
   const aiSlides = await generateWithAI(title, artist, lyrics, level);
   if (aiSlides) {

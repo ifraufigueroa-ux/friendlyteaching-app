@@ -1,0 +1,598 @@
+{
+  "lessonId": "xReG1plZ2X1KtPZf6aQs",
+  "collection": "musicLessons",
+  "capturedAt": "2026-12-17T21:04:51.327Z",
+  "note": "linkin-park-fix-2026-12-17",
+  "data": {
+    "teacherId": "upRMjey4VSg4bAgGzLWn2SlcFg82",
+    "level": "B1",
+    "title": "Linkin Park – From The Inside",
+    "publishStatus": "draft",
+    "assignedTo": [],
+    "createdAt": {
+      "_seconds": 1797535022,
+      "_nanoseconds": 21000000
+    },
+    "song": {
+      "title": "From The Inside",
+      "artist": "Linkin Park",
+      "albumArt": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Bnq7cBhusdo&list=RDBnq7cBhusdo&start_radio=1",
+      "lyrics": "I don't know who to trust, no surprise\nEveryone {{blank}} so far away from me\nHeavy thoughts sift through dust and the lies\nTrying not to {{blank}}, but I'm so tired of this deceit\nEvery time I try to make myself get back up on my feet\nAll I ever {{blank}} about is this\nAll the tiring time between\nAnd how trying to put my {{blank}} in you\nJust takes so much out of me\nTake everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nTension is {{blank}} inside, steadily\nEveryone feels so far away from me\nHeavy {{blank}} forcing their way out of me\nTrying not to break, but I'm so tired of this deceit\n{{blank}} time I try to make myself get back up on my feet\nAll I ever think about is this\nAll the {{blank}} time between\nAnd how trying to put my trust in you\nJust {{blank}} so much out of me\nTake everything from the inside\nAnd throw it all {{blank}}\n'Cause I swear for the last time\nI won't trust {{blank}} with you\nI won't waste myself on you\nYou\nYou\n{{blank}} myself on you\nYou\nYou\nI'll take everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nEverything from the {{blank}}\nAnd just throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you"
+    },
+    "slides": [
+      {
+        "subtitle": "Let's learn English through music!",
+        "type": "song_cover",
+        "title": "From The Inside by Linkin Park",
+        "songData": {
+          "title": "From The Inside",
+          "artist": "Linkin Park",
+          "albumArt": "",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Bnq7cBhusdo&list=RDBnq7cBhusdo&start_radio=1",
+          "lyrics": "I don't know who to trust, no surprise\nEveryone {{blank}} so far away from me\nHeavy thoughts sift through dust and the lies\nTrying not to {{blank}}, but I'm so tired of this deceit\nEvery time I try to make myself get back up on my feet\nAll I ever {{blank}} about is this\nAll the tiring time between\nAnd how trying to put my {{blank}} in you\nJust takes so much out of me\nTake everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nTension is {{blank}} inside, steadily\nEveryone feels so far away from me\nHeavy {{blank}} forcing their way out of me\nTrying not to break, but I'm so tired of this deceit\n{{blank}} time I try to make myself get back up on my feet\nAll I ever think about is this\nAll the {{blank}} time between\nAnd how trying to put my trust in you\nJust {{blank}} so much out of me\nTake everything from the inside\nAnd throw it all {{blank}}\n'Cause I swear for the last time\nI won't trust {{blank}} with you\nI won't waste myself on you\nYou\nYou\n{{blank}} myself on you\nYou\nYou\nI'll take everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nEverything from the {{blank}}\nAnd just throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you"
+        },
+        "phase": "pre",
+        "id": "song-cover"
+      },
+      {
+        "title": "Key Vocabulary",
+        "phase": "pre",
+        "words": [
+          {
+            "translation": "— look it up! —",
+            "word": "myself",
+            "example": "0:42 of this deceit every time I try to make myself get back up on my feet all I ever think about is this all the tiring time"
+          },
+          {
+            "word": "trust",
+            "translation": "— look it up! —",
+            "example": "0:27 I don't know who to trust no surprise everyone feels so far away from me"
+          },
+          {
+            "translation": "— look it up! —",
+            "word": "trying",
+            "example": "0:35 Heavy thoughts sift through ___ and the lies trying not to break but I'm so tired"
+          },
+          {
+            "example": "0:57 Take everything from the inside and throw it all away cuz I swear for",
+            "word": "inside",
+            "translation": "— look it up! —"
+          },
+          {
+            "translation": "— look it up! —",
+            "example": "0:27 I don't know who to trust no surprise everyone feels so far away from me",
+            "word": "everyone"
+          },
+          {
+            "example": "0:35 Heavy thoughts sift through ___ and the lies trying not to break but I'm so tired",
+            "word": "thoughts",
+            "translation": "— look it up! —"
+          },
+          {
+            "example": "0:50 between and how trying to put my ___ in you just take so much out of me",
+            "word": "between",
+            "translation": "— look it up! —"
+          }
+        ],
+        "type": "vocab_match",
+        "id": "vocab-match"
+      },
+      {
+        "id": "predictions",
+        "prompt": "Before you press play — is \"From The Inside\" a song about leaving, or about coming back?",
+        "content": "• Just from the title \"From The Inside\", picture someone leaving or coming back. Describe it in your own words — who is there and what has just happened?\n• Linkin Park's songs tend to feel personal. Tell us about a song (theirs or someone else's) that felt like it was written for you.\n• Think of a song in Spanish that seems to share the mood of \"From The Inside\" — how would you describe the link to someone who only speaks English?",
+        "title": "Before You Listen...",
+        "phase": "pre",
+        "type": "predictions"
+      },
+      {
+        "type": "lyrics_game",
+        "title": "Fill in the Blanks!",
+        "phase": "while",
+        "content": "I don't know who to trust, no surprise\nEveryone {{blank}} so far away from me\nHeavy thoughts sift through dust and the lies\nTrying not to {{blank}}, but I'm so tired of this deceit\nEvery time I try to make myself get back up on my feet\nAll I ever {{blank}} about is this\nAll the tiring time between\nAnd how trying to put my {{blank}} in you\nJust takes so much out of me\nTake everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nTension is {{blank}} inside, steadily\nEveryone feels so far away from me\nHeavy {{blank}} forcing their way out of me\nTrying not to break, but I'm so tired of this deceit\n{{blank}} time I try to make myself get back up on my feet\nAll I ever think about is this\nAll the {{blank}} time between\nAnd how trying to put my trust in you\nJust {{blank}} so much out of me\nTake everything from the inside\nAnd throw it all {{blank}}\n'Cause I swear for the last time\nI won't trust {{blank}} with you\nI won't waste myself on you\nYou\nYou\n{{blank}} myself on you\nYou\nYou\nI'll take everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nEverything from the {{blank}}\nAnd just throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you",
+        "blanksData": [
+          {
+            "word": "feels",
+            "options": [
+              "feels",
+              "feet",
+              "heavy",
+              "don't"
+            ]
+          },
+          {
+            "word": "break",
+            "options": [
+              "break",
+              "make",
+              "take",
+              "brake"
+            ]
+          },
+          {
+            "word": "think",
+            "options": [
+              "tired",
+              "think",
+              "don't",
+              "heavy"
+            ]
+          },
+          {
+            "word": "trust",
+            "options": [
+              "trying",
+              "dust",
+              "last",
+              "trust"
+            ]
+          },
+          {
+            "word": "inside",
+            "options": [
+              "trying",
+              "deceit",
+              "don't",
+              "inside"
+            ]
+          },
+          {
+            "word": "'Cause",
+            "options": [
+              "don't",
+              "deceit",
+              "trying",
+              "'Cause"
+            ]
+          },
+          {
+            "word": "building",
+            "options": [
+              "everything",
+              "forcing",
+              "between",
+              "building"
+            ]
+          },
+          {
+            "word": "thoughts",
+            "options": [
+              "surprise",
+              "steadily",
+              "everyone",
+              "thoughts"
+            ]
+          },
+          {
+            "word": "Every",
+            "options": [
+              "Don't",
+              "Steadily",
+              "Heavy",
+              "Every"
+            ]
+          },
+          {
+            "word": "tiring",
+            "options": [
+              "forcing",
+              "everything",
+              "tiring",
+              "trying"
+            ]
+          },
+          {
+            "word": "takes",
+            "options": [
+              "take",
+              "tired",
+              "takes",
+              "lies"
+            ]
+          },
+          {
+            "word": "away",
+            "options": [
+              "sift",
+              "away",
+              "dust",
+              "know"
+            ]
+          },
+          {
+            "word": "myself",
+            "options": [
+              "deceit",
+              "trying",
+              "myself",
+              "make"
+            ]
+          },
+          {
+            "word": "Waste",
+            "options": [
+              "Waist",
+              "Last",
+              "Waste",
+              "Won't"
+            ]
+          },
+          {
+            "word": "inside",
+            "options": [
+              "inside",
+              "don't",
+              "trying",
+              "deceit"
+            ]
+          },
+          {
+            "word": "'Cause",
+            "options": [
+              "don't",
+              "'Cause",
+              "trying",
+              "deceit"
+            ]
+          },
+          {
+            "word": "inside",
+            "options": [
+              "inside",
+              "trying",
+              "don't",
+              "deceit"
+            ]
+          },
+          {
+            "word": "'Cause",
+            "options": [
+              "deceit",
+              "'Cause",
+              "don't",
+              "trying"
+            ]
+          }
+        ],
+        "songData": {
+          "title": "From The Inside",
+          "artist": "Linkin Park",
+          "albumArt": "",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Bnq7cBhusdo&list=RDBnq7cBhusdo&start_radio=1",
+          "lyrics": "I don't know who to trust, no surprise\nEveryone {{blank}} so far away from me\nHeavy thoughts sift through dust and the lies\nTrying not to {{blank}}, but I'm so tired of this deceit\nEvery time I try to make myself get back up on my feet\nAll I ever {{blank}} about is this\nAll the tiring time between\nAnd how trying to put my {{blank}} in you\nJust takes so much out of me\nTake everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nTension is {{blank}} inside, steadily\nEveryone feels so far away from me\nHeavy {{blank}} forcing their way out of me\nTrying not to break, but I'm so tired of this deceit\n{{blank}} time I try to make myself get back up on my feet\nAll I ever think about is this\nAll the {{blank}} time between\nAnd how trying to put my trust in you\nJust {{blank}} so much out of me\nTake everything from the inside\nAnd throw it all {{blank}}\n'Cause I swear for the last time\nI won't trust {{blank}} with you\nI won't waste myself on you\nYou\nYou\n{{blank}} myself on you\nYou\nYou\nI'll take everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nEverything from the {{blank}}\nAnd just throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you"
+        },
+        "clipData": {
+          "title": "From The Inside",
+          "source": "Linkin Park",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Bnq7cBhusdo&list=RDBnq7cBhusdo&start_radio=1",
+          "dialogue": "I don't know who to trust, no surprise\nEveryone {{blank}} so far away from me\nHeavy thoughts sift through dust and the lies\nTrying not to {{blank}}, but I'm so tired of this deceit\nEvery time I try to make myself get back up on my feet\nAll I ever {{blank}} about is this\nAll the tiring time between\nAnd how trying to put my {{blank}} in you\nJust takes so much out of me\nTake everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nTension is {{blank}} inside, steadily\nEveryone feels so far away from me\nHeavy {{blank}} forcing their way out of me\nTrying not to break, but I'm so tired of this deceit\n{{blank}} time I try to make myself get back up on my feet\nAll I ever think about is this\nAll the {{blank}} time between\nAnd how trying to put my trust in you\nJust {{blank}} so much out of me\nTake everything from the inside\nAnd throw it all {{blank}}\n'Cause I swear for the last time\nI won't trust {{blank}} with you\nI won't waste myself on you\nYou\nYou\n{{blank}} myself on you\nYou\nYou\nI'll take everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nEverything from the {{blank}}\nAnd just throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you",
+          "timings": [
+            24,
+            29,
+            32,
+            37,
+            41,
+            44,
+            47,
+            48,
+            51,
+            53,
+            58,
+            61,
+            65,
+            69,
+            74,
+            77,
+            83,
+            86,
+            90,
+            92,
+            94,
+            96,
+            98,
+            103,
+            107,
+            111,
+            118,
+            122,
+            124,
+            126,
+            130,
+            132,
+            134,
+            141,
+            145,
+            148,
+            152,
+            156,
+            160,
+            164
+          ],
+          "captionsSource": "manual"
+        }
+      },
+      {
+        "questions": [
+          {
+            "correctAnswer": "0:27 I don't know who to trust no surprise everyone feels so far away from me",
+            "options": [
+              {
+                "isCorrect": false,
+                "id": "a",
+                "text": "0:35 Heavy thoughts sift through ___ and the lies trying not to break but I'm so tired"
+              },
+              {
+                "text": "0:57 Take everything from the inside and throw it all away cuz I swear for",
+                "id": "b",
+                "isCorrect": false
+              },
+              {
+                "id": "c",
+                "isCorrect": false,
+                "text": "1:06 the ___ time I won't trust myself with you tension is Building inside"
+              },
+              {
+                "text": "0:27 I don't know who to trust no surprise everyone feels so far away from me",
+                "isCorrect": true,
+                "id": "d"
+              }
+            ],
+            "question": "Which line best sets the mood at the beginning of \"From The Inside\"?"
+          },
+          {
+            "correctAnswer": "0:50 between and how trying to put my ___ in you just take so much out of me",
+            "question": "Which lyric suggests what the narrator is feeling early on?",
+            "options": [
+              {
+                "text": "0:50 between and how trying to put my ___ in you just take so much out of me",
+                "isCorrect": true,
+                "id": "a"
+              },
+              {
+                "isCorrect": false,
+                "text": "1:41 take ___ from the inside and throw it",
+                "id": "b"
+              },
+              {
+                "isCorrect": false,
+                "id": "c",
+                "text": "2:01 I will waste myself on"
+              },
+              {
+                "id": "d",
+                "isCorrect": false,
+                "text": "1:47 all away cuz I swear for the last time I"
+              }
+            ]
+          },
+          {
+            "options": [
+              {
+                "text": "2:36 everything from the inside and just throw it all",
+                "isCorrect": false,
+                "id": "a"
+              },
+              {
+                "id": "b",
+                "text": "1:16 stead everyone feels so far away from me heavy thoughts forcing their way out of",
+                "isCorrect": true
+              },
+              {
+                "text": "2:41 away cuz I swear for the last ___ I will trust myself with",
+                "isCorrect": false,
+                "id": "c"
+              },
+              {
+                "id": "d",
+                "isCorrect": false,
+                "text": "2:17 on take everything from the inside and throw it"
+              }
+            ],
+            "correctAnswer": "1:16 stead everyone feels so far away from me heavy thoughts forcing their way out of",
+            "question": "Which line most likely captures the main idea of the song?"
+          },
+          {
+            "options": [
+              {
+                "isCorrect": true,
+                "id": "a",
+                "text": "1:53 ___ trust myself with you"
+              }
+            ],
+            "question": "Which lyric points to a turning point in the story?",
+            "correctAnswer": "1:53 ___ trust myself with you"
+          },
+          {
+            "options": [
+              {
+                "id": "a",
+                "text": "2:25 all away cuz I swear for the the last ___ I will trust myself with you",
+                "isCorrect": true
+              }
+            ],
+            "correctAnswer": "2:25 all away cuz I swear for the the last ___ I will trust myself with you",
+            "question": "Which line best shows how the narrator feels by the end?"
+          },
+          {
+            "options": [
+              {
+                "text": "nature and adventure",
+                "id": "a",
+                "isCorrect": false
+              },
+              {
+                "text": "historical events",
+                "isCorrect": false,
+                "id": "b"
+              },
+              {
+                "isCorrect": false,
+                "text": "scientific discoveries",
+                "id": "c"
+              },
+              {
+                "text": "music, dont, trust",
+                "isCorrect": true,
+                "id": "d"
+              }
+            ],
+            "question": "Overall, \"From The Inside\" by Linkin Park is mainly about:",
+            "correctAnswer": "music, dont, trust"
+          }
+        ],
+        "type": "listening_quiz",
+        "id": "listening-quiz",
+        "phase": "while",
+        "title": "Comprehension Check"
+      },
+      {
+        "phase": "while",
+        "type": "language_focus",
+        "title": "Language Focus: Modal verbs (can / will / would)",
+        "words": [
+          {
+            "translation": "Modal verbs (can / will / would)",
+            "example": "Pattern: won't trust",
+            "word": "1:06 the ___ time I won't trust myself with you tension is Building inside"
+          },
+          {
+            "word": "2:01 I will waste myself on",
+            "example": "Pattern: will waste",
+            "translation": "Modal verbs (can / will / would)"
+          }
+        ],
+        "content": "In \"From The Inside\", the singer leans on modal verbs (can / will / would) to shape the story.\n\n• Modal verbs (can / will / would) → Modals (can, could, will, would, should…) are followed by the base verb. They express ability, future, advice or hypothetical ideas.\n\nListen for this pattern across the verses and the chorus.",
+        "id": "lang-focus"
+      },
+      {
+        "phase": "while",
+        "content": "Complete the activities below using lines from the song.",
+        "type": "language_practice",
+        "id": "lang-practice",
+        "title": "Let's Practice!",
+        "practiceItems": [
+          {
+            "type": "unscramble",
+            "prompt": "1:41 / inside / take / the / it / from / and / ___ / throw",
+            "answer": "1:41 take ___ from the inside and throw it"
+          },
+          {
+            "answer": "myself with you",
+            "prompt": "1:53 ___ trust",
+            "type": "match_halves",
+            "options": [
+              "myself with you",
+              "the sound of home",
+              "___",
+              "waste myself on"
+            ]
+          },
+          {
+            "type": "unscramble",
+            "prompt": "2:01 / will / waste / I / myself / on",
+            "answer": "2:01 I will waste myself on"
+          },
+          {
+            "options": [
+              "the inside and throw it",
+              "inside and throw it",
+              "and just throw it all",
+              "swear for the last time I"
+            ],
+            "type": "match_halves",
+            "answer": "swear for the last time I",
+            "prompt": "1:47 all away cuz I"
+          }
+        ]
+      },
+      {
+        "blanksData": [
+          {
+            "options": [
+              "music",
+              "much",
+              "dont",
+              "swear"
+            ],
+            "word": "music"
+          },
+          {
+            "word": "surprise",
+            "options": [
+              "surprise",
+              "dont",
+              "swear",
+              "feat"
+            ]
+          },
+          {
+            "options": [
+              "thoughts",
+              "sift",
+              "heavy",
+              "deceit"
+            ],
+            "word": "thoughts"
+          },
+          {
+            "options": [
+              "feet",
+              "wont",
+              "tired",
+              "last"
+            ],
+            "word": "feet"
+          },
+          {
+            "word": "trying",
+            "options": [
+              "away",
+              "swear",
+              "trying",
+              "lies"
+            ]
+          }
+        ],
+        "translationText": "0:03 [Music]\n0:11 [___]\n0:27 I don't know who to trust no surprise everyone feels so far away from me\n0:35 Heavy thoughts sift through ___ and the lies trying not to break but I'm so tired\n0:42 of this deceit every time I try to make myself get back up on my feet all I ever think about is this all the tiring time\n0:50 between and how trying to put my ___ in you just take so much out of me",
+        "songData": {
+          "title": "From The Inside",
+          "artist": "Linkin Park",
+          "albumArt": "",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Bnq7cBhusdo&list=RDBnq7cBhusdo&start_radio=1",
+          "lyrics": "I don't know who to trust, no surprise\nEveryone {{blank}} so far away from me\nHeavy thoughts sift through dust and the lies\nTrying not to {{blank}}, but I'm so tired of this deceit\nEvery time I try to make myself get back up on my feet\nAll I ever {{blank}} about is this\nAll the tiring time between\nAnd how trying to put my {{blank}} in you\nJust takes so much out of me\nTake everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nTension is {{blank}} inside, steadily\nEveryone feels so far away from me\nHeavy {{blank}} forcing their way out of me\nTrying not to break, but I'm so tired of this deceit\n{{blank}} time I try to make myself get back up on my feet\nAll I ever think about is this\nAll the {{blank}} time between\nAnd how trying to put my trust in you\nJust {{blank}} so much out of me\nTake everything from the inside\nAnd throw it all {{blank}}\n'Cause I swear for the last time\nI won't trust {{blank}} with you\nI won't waste myself on you\nYou\nYou\n{{blank}} myself on you\nYou\nYou\nI'll take everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nEverything from the {{blank}}\nAnd just throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you"
+        },
+        "type": "translation_game",
+        "title": "Complete the Chorus",
+        "content": "0:03 [{{blank}}]\n0:11 [___]\n0:27 I don't know who to trust no {{blank}} everyone feels so far away from me\n0:35 Heavy {{blank}} sift through ___ and the lies {{blank}} not to break but I'm so tired\n0:42 of this deceit every time I try to make myself get back up on my {{blank}} all I ever think about is this all the tiring time\n0:50 between and how trying to put my ___ in you just take so much out of me",
+        "id": "translation-game",
+        "phase": "post"
+      },
+      {
+        "title": "Wrap Up",
+        "phase": "post",
+        "type": "wrapup",
+        "prompt": "Now that \"From The Inside\" has finished — did it feel like leaving, or coming back?",
+        "id": "wrapup",
+        "content": "→ Describe the moment in \"From The Inside\" that stayed with you — the line, the sound, the image — and why.\n→ Compare your prediction from the start with what \"From The Inside\" actually turned out to be. Where were you right, and where did it take you somewhere else?\n→ Describe a journey of your own — real or imagined — that \"From The Inside\" by Linkin Park would fit as the soundtrack for."
+      },
+      {
+        "title": "¡Lección completada!",
+        "phase": "post",
+        "type": "friendlyrics_end",
+        "songData": {
+          "title": "From The Inside",
+          "artist": "Linkin Park",
+          "albumArt": "",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Bnq7cBhusdo&list=RDBnq7cBhusdo&start_radio=1",
+          "lyrics": "I don't know who to trust, no surprise\nEveryone {{blank}} so far away from me\nHeavy thoughts sift through dust and the lies\nTrying not to {{blank}}, but I'm so tired of this deceit\nEvery time I try to make myself get back up on my feet\nAll I ever {{blank}} about is this\nAll the tiring time between\nAnd how trying to put my {{blank}} in you\nJust takes so much out of me\nTake everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nTension is {{blank}} inside, steadily\nEveryone feels so far away from me\nHeavy {{blank}} forcing their way out of me\nTrying not to break, but I'm so tired of this deceit\n{{blank}} time I try to make myself get back up on my feet\nAll I ever think about is this\nAll the {{blank}} time between\nAnd how trying to put my trust in you\nJust {{blank}} so much out of me\nTake everything from the inside\nAnd throw it all {{blank}}\n'Cause I swear for the last time\nI won't trust {{blank}} with you\nI won't waste myself on you\nYou\nYou\n{{blank}} myself on you\nYou\nYou\nI'll take everything from the {{blank}}\nAnd throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you\nEverything from the {{blank}}\nAnd just throw it all away\n{{blank}} I swear for the last time\nI won't trust myself with you"
+        },
+        "id": "friendlyrics-end"
+      }
+    ],
+    "updatedAt": {
+      "_seconds": 1797538419,
+      "_nanoseconds": 609000000
+    }
+  }
+}

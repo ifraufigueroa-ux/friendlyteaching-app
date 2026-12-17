@@ -35,6 +35,28 @@ function stripBracketedDirectives(text: string): string {
   return text.replace(/\[[^\]]*\]/g, ' ').replace(/\([^)]*\)/g, ' ');
 }
 
+// Strip LRC-style `[mm:ss.xx]` prefixes AND plain `m:ss ` or `mm:ss ` line
+// prefixes that leak in when teachers paste a YouTube transcript directly.
+// Both leak into every downstream slide (vocab examples, quiz options,
+// match_halves answers) and make them unreadable. Also strip residual
+// `{{blank}}` markers in case lyrics got saved mid-authoring.
+export function stripLyricNoise(text: string): string {
+  return text
+    // [00:12.34] / [00:12] / [0:12.3]
+    .replace(/\[\d{1,2}:\d{2}(?:[.:]\d{1,3})?\]/g, '')
+    // Line-prefix 0:42 / 12:05 (optionally followed by space or tab)
+    .replace(/(^|\n)\s*\d{1,2}:\d{2}\s+/g, '$1')
+    // Residual {{blank}} markers from mid-authoring saves
+    .replace(/\{\{blank\}\}/g, '___')
+    // `[Music]`, `[Verse 1]`, `[Chorus]`, `(x2)`, `(instrumental)`
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\(\s*(x\s*\d+|instrumental|chorus|verse|intro|outro|bridge)\s*\)/gi, '')
+    // Trim trailing whitespace on each line + collapse 3+ blank lines to 2.
+    .split('\n').map(l => l.replace(/\s+$/, '')).join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function getContentWords(text: string): string[] {
   return stripBracketedDirectives(text)
     .split(/\s+/)
@@ -111,13 +133,13 @@ const A1_ALREADY_KNOWN = new Set([
 ]);
 
 const LEVEL_VOCAB_CFG: Record<string, { target: number; minLen: number; skipKnown: boolean }> = {
-  'A0':  { target: 6, minLen: 4, skipKnown: true  },
-  'A1':  { target: 6, minLen: 4, skipKnown: true  },
-  'A2':  { target: 6, minLen: 5, skipKnown: true  },
-  'B1':  { target: 7, minLen: 5, skipKnown: false },
-  'B1+': { target: 7, minLen: 5, skipKnown: false },
-  'B2':  { target: 8, minLen: 6, skipKnown: false },
-  'C1':  { target: 8, minLen: 6, skipKnown: false },
+  'A0':  { target: 8,  minLen: 4, skipKnown: true  },
+  'A1':  { target: 8,  minLen: 4, skipKnown: true  },
+  'A2':  { target: 9,  minLen: 5, skipKnown: true  },
+  'B1':  { target: 10, minLen: 5, skipKnown: false },
+  'B1+': { target: 10, minLen: 5, skipKnown: false },
+  'B2':  { target: 10, minLen: 6, skipKnown: false },
+  'C1':  { target: 10, minLen: 6, skipKnown: false },
 };
 
 // Trim a raw dictionary definition down to a student-friendly one-liner
@@ -487,38 +509,26 @@ function detectPredictionsSignals(title: string, lyrics: string): PredictionsSig
   };
 }
 
-// Bullet 1 — personal experience hook keyed to the song's mood. Matches
-// the Friendlistening lead-in voice (short, direct, invites a story).
-function bulletFromTitle(_title: string, _artist: string, sig: PredictionsSignals, _level: LessonLevel): string {
-  switch (sig.moodLabel) {
-    case 'romantic':      return `Have you ever heard a love song that felt like it was written about YOUR relationship?`;
-    case 'nocturnal':     return `What's a song you only play late at night? Why does it fit that hour?`;
-    case 'road / home':   return `Tell us about a trip you remember through its soundtrack — where were you going, and what was playing?`;
-    case 'heartbreak':    return `What song got you through a breakup — yours or a friend's?`;
-    case 'high-energy':   return `What song makes you move, even if you're tired? What does your body do first?`;
-    case 'spiritual':     return `Have you ever heard a song that felt bigger than music? Tell us about it.`;
-    case 'nostalgic':     return `Think of a song from when you were younger. What memory does it still unlock?`;
-    default:              return `What's one song that stuck with you this year? Why do you think it did?`;
-  }
+// Before-listening is BAND-centred: tap the student's experience with THIS
+// artist (discovery, live shows, other songs) and let them predict what the
+// song is about from its title alone. No lyric peeking — they haven't heard
+// the song yet.
+
+// Bullet 1 — discovery story: when did they first hear the band?
+function bulletBandDiscovery(artist: string, _level: LessonLevel): string {
+  return `When did you first discover ${artist}? Tell us the moment — the song, the place, who put it on.`;
 }
 
-// Bullet 2 — artist-focused opinion question, short and direct.
-function bulletFromArtist(artist: string, _sig: PredictionsSignals, _level: LessonLevel): string {
-  return `Have you heard other songs by ${artist}? What kind of mood do their songs usually put you in?`;
+// Bullet 2 — live / depth: have they seen them live, favourites, how deep they go.
+function bulletBandDepth(artist: string, _level: LessonLevel): string {
+  return `Have you seen ${artist} live, or would you want to? Which of their other songs do you keep going back to, and why?`;
 }
 
-// Bullet 3 — simple preference / comparison that invites "Why?"
-function bulletFromBridge(_title: string, sig: PredictionsSignals, _level: LessonLevel): string {
-  switch (sig.moodLabel) {
-    case 'romantic':      return `Do you prefer love songs in Spanish or in English? Which one hits harder, and why?`;
-    case 'road / home':   return `Is there a song in Spanish you'd call YOUR road song? What makes it that?`;
-    case 'heartbreak':    return `Do sad songs help you feel better, or make it worse? Give us an example.`;
-    case 'high-energy':   return `When you need to get moving — do you reach for Spanish or English music? Why?`;
-    case 'spiritual':     return `Can a song replace a prayer, in your opinion? Why or why not?`;
-    case 'nostalgic':     return `Do you ever avoid a song because it brings back too much? Which one, and why?`;
-    case 'nocturnal':     return `Do you listen with lyrics on, or do you prefer not to know what the song says? Why?`;
-    default:              return `Think of a song in Spanish that shares a similar vibe to what you're about to hear. Which one came to mind, and why?`;
-  }
+// Bullet 3 — title-only prediction: what will THIS song be about? Stays
+// safe — only the TITLE is referenced, never the lyrics they haven't heard.
+function bulletTitlePrediction(title: string, sig: PredictionsSignals, _level: LessonLevel): string {
+  const sceneHint = sig.sceneHint ?? 'a moment the singer wants us to sit with';
+  return `Just from the title "${title}", what do you think the song will be about? Picture ${sceneHint} and describe it to us.`;
 }
 
 // ─── Wrap Up bullet builders (post-listening) ─────────────────
@@ -603,16 +613,16 @@ function buildWrapupSlide(title: string, artist: string, lyrics: string, level: 
 function buildPredictionsSlide(title: string, artist: string, lyrics: string, level: LessonLevel): Slide {
   const sig = detectPredictionsSignals(title, lyrics);
 
-  // Short, warm invitation — mirrors the Friendlistening lead-in voice.
-  // Names the song once, then hands the floor to the student. The old
-  // oracle-style "Before you press play, what do you predict…" framing
-  // sounded academic; this one invites a conversation.
-  const prompt = `Today we'll listen to "${title}" by ${artist}. Before we press play, let's chat.`;
+  // Warm, band-centred opener. The student has NOT heard the song yet, so
+  // every bullet reaches for something they already own — their history
+  // with the artist and the hint the title gives — rather than guessing
+  // what's inside the lyrics.
+  const prompt = `Today we'll listen to "${title}" by ${artist}. Before we press play, let's warm up — share a bit of your history with the band.`;
 
   const bullets = [
-    bulletFromTitle(title, artist, sig, level),
-    bulletFromArtist(artist, sig, level),
-    bulletFromBridge(title, sig, level),
+    bulletBandDiscovery(artist, level),
+    bulletBandDepth(artist, level),
+    bulletTitlePrediction(title, sig, level),
   ];
 
   return {
@@ -955,33 +965,39 @@ function pickHalfDistractors(pool: string[], correct: string, halfIdx: number, n
   return shuffle(Array.from(new Set(options))).slice(0, need);
 }
 
+const PRACTICE_ITEM_COUNT = 6;
+
 function buildLanguagePractice(lyrics: string, level: LessonLevel): Slide {
   const cfg   = LEVEL_PRACTICE_CFG[level] ?? { minWords: 5, maxWords: 9 };
-  const picks = pickDiverseLines(lyrics, 4, cfg.minWords, cfg.maxWords);
+  const picks = pickDiverseLines(lyrics, PRACTICE_ITEM_COUNT, cfg.minWords, cfg.maxWords);
 
-  // Fallback: if the song is too short/uniform to yield 4 lines at the
-  // level's target length, relax the constraints one step at a time.
+  // Fallback: if the song is too short/uniform to yield enough lines at
+  // the level's target length, relax the constraints one step at a time.
   const filled: string[] = [...picks];
-  if (filled.length < 4) {
-    const relaxed = pickDiverseLines(lyrics, 4, Math.max(3, cfg.minWords - 2), cfg.maxWords + 3);
+  if (filled.length < PRACTICE_ITEM_COUNT) {
+    const relaxed = pickDiverseLines(lyrics, PRACTICE_ITEM_COUNT, Math.max(3, cfg.minWords - 2), cfg.maxWords + 3);
     for (const l of relaxed) {
-      if (filled.length >= 4) break;
+      if (filled.length >= PRACTICE_ITEM_COUNT) break;
       if (!filled.some(f => f.toLowerCase() === l.toLowerCase())) filled.push(l);
     }
   }
 
   // Absolute last-resort safety fillers so we never render an empty deck.
-  const safety = ['I feel alive tonight', 'Every day is a new song', 'The world is bright with sound', 'We sing until the sky turns blue'];
-  while (filled.length < 4) filled.push(safety[filled.length] ?? safety[0]);
+  const safety = [
+    'I feel alive tonight', 'Every day is a new song',
+    'The world is bright with sound', 'We sing until the sky turns blue',
+    'A quiet voice can start a fire', 'Memory keeps a seat for you',
+  ];
+  while (filled.length < PRACTICE_ITEM_COUNT) filled.push(safety[filled.length] ?? safety[0]);
 
   // Larger pool for building distractors — everything in the song that
-  // isn't garbage, not just the picked 4.
+  // isn't garbage, not just the picked lines.
   const distractorPool = lyrics.split('\n')
     .map(l => l.trim())
     .filter(l => l && !INTERJECTION_RE.test(l) && tokenizeLine(l).length >= 3);
 
   const items: PracticeItem[] = [];
-  filled.slice(0, 4).forEach((line, i) => {
+  filled.slice(0, PRACTICE_ITEM_COUNT).forEach((line, i) => {
     const toks = tokenizeLine(line);
     if (i % 2 === 0) {
       // Unscramble
@@ -1137,6 +1153,49 @@ const EN_ES: Record<string, { es: string; pos: POS }> = {
   quiet: { es: 'silencioso', pos: 'adj' }, loud: { es: 'ruidoso', pos: 'adj' },
   easy: { es: 'fácil', pos: 'adj' }, hard: { es: 'difícil', pos: 'adj' },
   crazy: { es: 'loco', pos: 'adj' }, tired: { es: 'cansado', pos: 'adj' },
+
+  // Alt-rock / angst additions — pulls Friendlyrics coverage above the
+  // 60% floor on darker songs (Linkin Park, early 2000s rock, emo pop).
+  trust: { es: 'confianza', pos: 'noun' }, deceit: { es: 'engaño', pos: 'noun' },
+  lies: { es: 'mentiras', pos: 'noun' },
+  thought: { es: 'pensamiento', pos: 'noun' }, thoughts: { es: 'pensamientos', pos: 'noun' },
+  dust: { es: 'polvo', pos: 'noun' }, surprise: { es: 'sorpresa', pos: 'noun' },
+  tension: { es: 'tensión', pos: 'noun' }, inside: { es: 'adentro', pos: 'adj' },
+  outside: { es: 'afuera', pos: 'adj' }, between: { es: 'entre', pos: 'adj' },
+  everything: { es: 'todo', pos: 'noun' }, nothing: { es: 'nada', pos: 'noun' },
+  everyone: { es: 'todos', pos: 'noun' }, someone: { es: 'alguien', pos: 'noun' },
+  myself: { es: 'yo mismo', pos: 'noun' }, yourself: { es: 'ti mismo', pos: 'noun' },
+  foot: { es: 'pie', pos: 'noun' },
+  // Verbs common in angsty lyrics
+  sift: { es: 'filtrar', pos: 'verb' }, swear: { es: 'jurar', pos: 'verb' },
+  waste: { es: 'desperdiciar', pos: 'verb' },
+  throw: { es: 'tirar', pos: 'verb' }, throwing: { es: 'tirando', pos: 'verb' },
+  build: { es: 'construir', pos: 'verb' }, building: { es: 'creciendo', pos: 'verb' },
+  force: { es: 'forzar', pos: 'verb' }, forcing: { es: 'forzando', pos: 'verb' },
+  try: { es: 'intentar', pos: 'verb' }, trying: { es: 'intentando', pos: 'verb' },
+  takes: { es: 'quita', pos: 'verb' }, gets: { es: 'consigue', pos: 'verb' },
+  fight: { es: 'pelear', pos: 'verb' }, hide: { es: 'esconderse', pos: 'verb' },
+  escape: { es: 'escapar', pos: 'verb' }, scream: { es: 'gritar', pos: 'verb' },
+  shout: { es: 'gritar', pos: 'verb' }, whisper: { es: 'susurrar', pos: 'verb' },
+  push: { es: 'empujar', pos: 'verb' }, pull: { es: 'tirar', pos: 'verb' },
+  fail: { es: 'fallar', pos: 'verb' }, drown: { es: 'ahogarse', pos: 'verb' },
+  fade: { es: 'desvanecerse', pos: 'verb' }, bleed: { es: 'sangrar', pos: 'verb' },
+  heal: { es: 'sanar', pos: 'verb' },
+  pray: { es: 'rezar', pos: 'verb' }, beg: { es: 'rogar', pos: 'verb' },
+  // Adjectives
+  tiring: { es: 'agotador', pos: 'adj' }, heavy: { es: 'pesado', pos: 'adj' },
+  empty: { es: 'vacío', pos: 'adj' }, numb: { es: 'entumecido', pos: 'adj' },
+  silent: { es: 'silencioso', pos: 'adj' },
+  crowded: { es: 'lleno', pos: 'adj' }, distant: { es: 'distante', pos: 'adj' },
+  honest: { es: 'honesto', pos: 'adj' }, fake: { es: 'falso', pos: 'adj' },
+  afraid: { es: 'asustado', pos: 'adj' }, scared: { es: 'asustado', pos: 'adj' },
+  hopeful: { es: 'esperanzado', pos: 'adj' }, hopeless: { es: 'desesperado', pos: 'adj' },
+  ready: { es: 'listo', pos: 'adj' }, awake: { es: 'despierto', pos: 'adj' },
+  asleep: { es: 'dormido', pos: 'adj' },
+  // Adverbs often sung as emphasis
+  steadily: { es: 'constantemente', pos: 'adj' },
+  slowly: { es: 'lentamente', pos: 'adj' }, quickly: { es: 'rápido', pos: 'adj' },
+  always: { es: 'siempre', pos: 'adj' }, never: { es: 'nunca', pos: 'adj' },
 };
 
 // Try MyMemory (free, no key, ~5000 chars/day/IP) for a real Spanish
@@ -1288,9 +1347,12 @@ async function buildTranslationGame(chorus: string, lyrics: string, level: Lesso
   let spanish: string | null = await translateWithMyMemory(englishChorus);
   let sourceCoverage = spanish ? spanishCoverage(spanish) : 0;
 
-  if (!spanish || sourceCoverage < 0.6) {
+  if (!spanish || sourceCoverage < 0.55) {
     const dict = translateWithDictionary(englishChorus);
-    if (dict.coverage >= 0.6 || !spanish) {
+    // Prefer dictionary even if below the strict floor when MyMemory gave
+    // us nothing — a partial Spanish translation still beats dropping the
+    // student into English-on-both-sides.
+    if (dict.coverage >= 0.4 || !spanish) {
       spanish = dict.translated;
       sourceCoverage = spanishCoverage(spanish);
     }
@@ -1300,7 +1362,9 @@ async function buildTranslationGame(chorus: string, lyrics: string, level: Lesso
   // Rather than mislabel English as Spanish, we build a chorus-completion
   // exercise where content and options stay in English but the title makes
   // it clear this is a chorus recognition task, not a translation one.
-  if (!spanish || sourceCoverage < 0.5) {
+  // Raised bar from 0.5 to 0.35 because a mostly-Spanish translation with
+  // a few English hold-outs is still useful; empty Spanish is not.
+  if (!spanish || sourceCoverage < 0.35) {
     const allWords = Array.from(new Set(getContentWords(lyrics)));
     const chorusLines = englishChorus.split('\n');
     const wordsToBlank: string[] = [];
@@ -1366,10 +1430,17 @@ async function buildTranslationGame(chorus: string, lyrics: string, level: Lesso
 export async function generateMusicLessonAlgorithmically(
   title: string,
   artist: string,
-  lyrics: string,
+  rawLyrics: string,
   level: LessonLevel,
   songData: { albumArt: string; previewUrl?: string; youtubeUrl?: string },
 ): Promise<Slide[]> {
+  // SANITISE FIRST. The lyrics may arrive with LRC timestamps (`[00:12.34]`),
+  // YouTube-transcript line prefixes (`0:42 `), stage directions (`[Music]`,
+  // `(x2)`) or leftover `{{blank}}` markers from a prior authoring save.
+  // Every slide downstream reads from this cleaned lyrics string, so
+  // stripping here is the single point where contamination dies.
+  const lyrics = stripLyricNoise(rawLyrics);
+
   const chorus = findChorus(lyrics);
   const verse = findVerse(lyrics, chorus);
   void verse; // used implicitly via lyrics
