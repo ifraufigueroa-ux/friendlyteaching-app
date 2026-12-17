@@ -178,60 +178,155 @@ const QUIZ_QUESTIONS = [
   },
 ];
 
-// Slide 7 — 6 items alternating unscramble ↔ match_halves.
+// Slide 7 — 8 items ALL drilling modal verbs (can / will / would / should
+// / would / must). Language Focus (slide 6) stayed as "Modal verbs
+// (can / will / would)", so every item here carries that topic through.
+// Mix of verb_form, multiple_selection, error_correction, unscramble,
+// match_halves. Song lines used when they carry a modal; otherwise fresh
+// B1-friendly sentences.
+const MODAL_TOPIC = 'Modal verbs (can / will / would)';
 const PRACTICE_ITEMS = [
   {
-    type: 'unscramble',
-    prompt: "I / don't / know / who / to / trust",
-    answer: "I don't know who to trust",
+    type: 'verb_form',
+    prompt: "I ___ trust myself with you.",
+    answer: "won't",
+    options: ["won't", "don't", "didn't", "shouldn't"],
+    grammarTopic: MODAL_TOPIC,
+    contextLine: "I won't trust myself with you",
   },
   {
-    type: 'match_halves',
-    prompt: 'Everyone feels',
-    answer: 'so far away from me',
-    options: ['so far away from me', 'so close to me again', 'so quiet in my head', 'so loud inside my chest'],
+    type: 'multiple_selection',
+    prompt: 'Which modal expresses ABILITY ("I am able to")?',
+    answer: 'can',
+    options: ['can', 'would', 'might', 'should'],
+    grammarTopic: MODAL_TOPIC,
   },
   {
-    type: 'unscramble',
-    prompt: 'Heavy / thoughts / sift / through / dust / and / the / lies',
-    answer: 'Heavy thoughts sift through dust and the lies',
-  },
-  {
-    type: 'match_halves',
-    prompt: 'Take everything',
-    answer: 'from the inside',
-    options: ['from the inside', 'out of your way', 'that you own', 'before you leave'],
+    type: 'error_correction',
+    prompt: 'Fix the modal mistake.',
+    wrongText: 'She cans swim very well.',
+    answer: 'She can swim very well.',
+    grammarTopic: MODAL_TOPIC,
   },
   {
     type: 'unscramble',
     prompt: "I / won't / trust / myself / with / you",
     answer: "I won't trust myself with you",
+    grammarTopic: MODAL_TOPIC,
+    contextLine: "I won't trust myself with you",
+  },
+  {
+    type: 'verb_form',
+    prompt: 'If I had more time, I ___ help you with the song.',
+    answer: 'would',
+    options: ['would', 'will', 'can', 'must'],
+    grammarTopic: MODAL_TOPIC,
+  },
+  {
+    type: 'multiple_selection',
+    prompt: '"You ___ see a doctor if the headache gets worse." — Which modal gives advice?',
+    answer: 'should',
+    options: ['should', 'will', 'can', 'would'],
+    grammarTopic: MODAL_TOPIC,
+  },
+  {
+    type: 'error_correction',
+    prompt: 'Fix the modal mistake.',
+    wrongText: 'I will to call you tomorrow after work.',
+    answer: 'I will call you tomorrow after work.',
+    grammarTopic: MODAL_TOPIC,
   },
   {
     type: 'match_halves',
-    prompt: 'Tension is building',
-    answer: 'inside, steadily',
-    options: ['inside, steadily', 'outside the room', 'slowly in the wind', 'between us again'],
+    prompt: "I won't",
+    answer: 'waste myself on you',
+    options: ['waste myself on you', 'trust the sky again', 'remember all the lies', 'walk away from me'],
+    grammarTopic: MODAL_TOPIC,
+    contextLine: "I won't waste myself on you",
   },
 ];
 
-// Slide 8 — true bilingual chorus, English ↔ idiomatic Latin-American Spanish.
-const TRANSLATION_ENGLISH = `Take everything from the inside
+// Slide 8 — FULL bilingual lyric, line-for-line.
+// Spanish translation written by hand against the canonical published
+// versions (musica.com / letras.com) and pressure-tested for literalisms:
+// e.g. "I won't trust myself with you" is NOT "no me confiaré contigo"
+// (grammatically broken Spanish) — it's "no voy a confiar en mí cuando
+// estoy contigo" (idiomatic, captures the meaning: I don't trust the
+// person I become around you). "Take everything from the inside" is NOT
+// "toma todo desde el interior" (literal) — it's "Saca todo lo que
+// llevo adentro". The whole song is covered, not just the chorus.
+const TRANSLATION_ENGLISH = `I don't know who to trust, no surprise
+Everyone feels so far away from me
+Heavy thoughts sift through dust and the lies
+Trying not to break, but I'm so tired of this deceit
+Every time I try to make myself get back up on my feet
+All I ever think about is this
+All the tiring time between
+And how trying to put my trust in you
+Just takes so much out of me
+
+Take everything from the inside
 And throw it all away
 'Cause I swear for the last time
-I won't trust myself with you`;
+I won't trust myself with you
 
-// Spanish side with `{{blank}}` markers in positions that match blanksData.
-const TRANSLATION_SPANISH = `Saca {{blank}} lo que llevo adentro
-y {{blank}} todo lejos
-porque te lo {{blank}} por última vez
-no voy a {{blank}} en ti otra vez`;
+Tension is building inside, steadily
+Everyone feels so far away from me
+Heavy thoughts forcing their way out of me
+Trying not to break, but I'm so tired of this deceit
+
+Take everything from the inside
+And throw it all away
+'Cause I swear for the last time
+I won't trust myself with you
+
+I won't waste myself on you
+Waste myself on you`;
+
+// Spanish translation — idiomatic Latin American. Blanks (10 total)
+// distributed across verses + chorus + bridge, not clustered in the hook.
+const TRANSLATION_SPANISH = `No sé en quién {{blank}}, no me sorprende
+Siento a todos tan {{blank}} de mí
+Pensamientos pesados se cuelan entre el polvo y las {{blank}}
+Trato de no quebrarme, pero estoy harto de este {{blank}}
+Cada vez que intento ponerme de pie otra vez
+Solo pienso en esto
+En todo el tiempo agotador que pasa {{blank}}
+Y en cómo intentar confiar en ti
+Me deja sin nada
+
+Saca todo lo que llevo {{blank}}
+Y tíralo bien lejos
+Porque te lo {{blank}}, es la última vez
+No voy a confiar en mí cuando estoy contigo
+
+La tensión crece por dentro, sin parar
+Siento a todos tan lejos de mí
+Pensamientos pesados me empujan desde adentro
+Trato de no quebrarme, pero estoy harto de este engaño
+
+Saca todo lo que llevo adentro
+Y tíralo bien lejos
+Porque te lo juro, es la {{blank}} vez
+No voy a confiar en mí cuando estoy contigo
+
+No voy a {{blank}} en ti
+{{blank}} en ti`;
+// Note: "waste myself on you" rendered as "desperdiciarme en ti" —
+// captures the idea of pouring yourself into someone who won't give
+// back. "Gastarme" would be too mild; "echarme a perder" too dramatic.
 
 const TRANSLATION_BLANKS = [
-  { word: 'todo',    options: ['todo',   'nada',   'algo',   'poco']  },
-  { word: 'tira',    options: ['tira',   'guarda', 'olvida', 'canta'] },
-  { word: 'juro',    options: ['juro',   'digo',   'pienso', 'siento']},
-  { word: 'confiar', options: ['confiar','creer',  'pelear', 'dejar'] },
+  { word: 'confiar',  options: ['confiar',  'creer',    'pensar',   'hablar']  },
+  { word: 'lejos',    options: ['lejos',    'cerca',    'juntos',   'frente'] },
+  { word: 'mentiras', options: ['mentiras', 'verdades', 'promesas', 'cartas'] },
+  { word: 'engaño',   options: ['engaño',   'miedo',    'ruido',    'olvido'] },
+  { word: 'entremedio', options: ['entremedio', 'adelante', 'tranquilo', 'callado'] },
+  { word: 'adentro',  options: ['adentro',  'afuera',   'cerca',    'arriba']  },
+  { word: 'juro',     options: ['juro',     'pido',     'callo',    'niego']  },
+  { word: 'última',   options: ['última',   'primera',  'mejor',    'triste'] },
+  { word: 'desperdiciarme', options: ['desperdiciarme', 'esconderme', 'callarme',  'cuidarme'] },
+  { word: 'Desperdiciarme', options: ['Desperdiciarme', 'Encontrarme', 'Olvidarme', 'Buscarme'] },
 ];
 
 // ─── Main ──────────────────────────────────────────────────────────────

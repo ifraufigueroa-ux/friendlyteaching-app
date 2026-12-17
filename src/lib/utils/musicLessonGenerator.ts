@@ -965,14 +965,242 @@ function pickHalfDistractors(pool: string[], correct: string, halfIdx: number, n
   return shuffle(Array.from(new Set(options))).slice(0, need);
 }
 
-const PRACTICE_ITEM_COUNT = 6;
+const PRACTICE_ITEM_COUNT = 8;
 
-function buildLanguagePractice(lyrics: string, level: LessonLevel): Slide {
+// Grammar-specific practice templates. Each template outputs 2-3
+// PracticeItems that DRILL the detected language focus — mixing types
+// (verb_form / multiple_selection / error_correction / unscramble /
+// match_halves) so the slide feels like Friendlistenings' controlled
+// practice, not a bag of random unscrambles. Templates stay level-neutral
+// in content; the slide title + language focus slide already set the lens.
+//
+// Adding a template: key by the TOPIC string that `detectMultipleGrammar`
+// emits. Each function returns PracticeItem[] drilling that topic. The
+// song's own lines are passed in as `songLines`; use them when they fit,
+// otherwise fall back to the template's canned content. Returning fewer
+// items than needed is fine — the caller fills the rest from song lines.
+
+type PracticeTemplate = (songLines: string[], topic: string) => PracticeItem[];
+
+function pickSongLineMatching(songLines: string[], re: RegExp): string | null {
+  return songLines.find(l => re.test(l)) ?? null;
+}
+
+const PRACTICE_TEMPLATES: Record<string, PracticeTemplate> = {
+  'Modal verbs (can / will / would)': (songLines, topic) => {
+    const items: PracticeItem[] = [];
+    // Verb-form drill on a song line if one carries a will/won't.
+    const willLine = pickSongLineMatching(songLines, /\b(won'?t|will|'ll)\b/i);
+    if (willLine) {
+      items.push({
+        type: 'verb_form',
+        prompt: willLine.replace(/\b(won'?t|will|'ll)\b/i, '___'),
+        answer: (willLine.match(/\b(won'?t|will|'ll)\b/i) ?? [''])[0],
+        options: [(willLine.match(/\b(won'?t|will|'ll)\b/i) ?? [''])[0], "don't", "didn't", 'shouldn\'t'],
+        grammarTopic: topic,
+        contextLine: willLine,
+      });
+    }
+    items.push({
+      type: 'multiple_selection',
+      prompt: 'Which modal expresses ABILITY ("I am able to")?',
+      answer: 'can',
+      options: ['can', 'would', 'might', 'should'],
+      grammarTopic: topic,
+    });
+    items.push({
+      type: 'multiple_selection',
+      prompt: 'Which modal is most natural for a POLITE REQUEST?',
+      answer: 'could',
+      options: ['could', 'must', 'will', 'shall'],
+      grammarTopic: topic,
+    });
+    items.push({
+      type: 'error_correction',
+      prompt: 'Fix the modal mistake.',
+      wrongText: 'She cans swim very well.',
+      answer: 'She can swim very well.',
+      grammarTopic: topic,
+    });
+    items.push({
+      type: 'error_correction',
+      prompt: 'Fix the modal mistake.',
+      wrongText: 'I will to call you tomorrow.',
+      answer: 'I will call you tomorrow.',
+      grammarTopic: topic,
+    });
+    items.push({
+      type: 'verb_form',
+      prompt: 'If I had more time, I ___ help you with the project.',
+      answer: 'would',
+      options: ['would', 'will', 'can', 'must'],
+      grammarTopic: topic,
+    });
+    items.push({
+      type: 'multiple_selection',
+      prompt: '"You ___ see a doctor if it hurts that much." — Which modal gives advice?',
+      answer: 'should',
+      options: ['should', 'will', 'can', 'would'],
+      grammarTopic: topic,
+    });
+    return items;
+  },
+
+  'Past simple (irregular verbs)': (_songLines, topic) => [
+    {
+      type: 'verb_form',
+      prompt: 'Yesterday I ___ (go) to the concert with my sister.',
+      answer: 'went',
+      options: ['went', 'goed', 'gone', 'going'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'verb_form',
+      prompt: 'They ___ (take) the last bus home at midnight.',
+      answer: 'took',
+      options: ['took', 'taked', 'taken', 'taking'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'error_correction',
+      prompt: 'Fix the past-tense mistake.',
+      wrongText: 'She catched the ball before it hit the ground.',
+      answer: 'She caught the ball before it hit the ground.',
+      grammarTopic: topic,
+    },
+    {
+      type: 'multiple_selection',
+      prompt: 'Which is the past of "feel"?',
+      answer: 'felt',
+      options: ['felt', 'feeled', 'feeld', 'feel'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'multiple_selection',
+      prompt: 'Which is the past of "break"?',
+      answer: 'broke',
+      options: ['broke', 'breaked', 'broken', 'breaking'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'error_correction',
+      prompt: 'Fix the past-tense mistake.',
+      wrongText: 'He runned all the way home.',
+      answer: 'He ran all the way home.',
+      grammarTopic: topic,
+    },
+  ],
+
+  'Present continuous (am/is/are + -ing)': (_songLines, topic) => [
+    {
+      type: 'verb_form',
+      prompt: 'She ___ (listen) to music right now.',
+      answer: 'is listening',
+      options: ['is listening', 'listens', 'listen', 'are listening'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'verb_form',
+      prompt: 'They ___ (work) on a new song this week.',
+      answer: 'are working',
+      options: ['are working', 'is working', 'work', 'works'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'error_correction',
+      prompt: 'Fix the mistake.',
+      wrongText: 'I is studying English every day.',
+      answer: 'I am studying English every day.',
+      grammarTopic: topic,
+    },
+    {
+      type: 'multiple_selection',
+      prompt: 'Which sentence is in present continuous?',
+      answer: 'He is writing a letter.',
+      options: ['He is writing a letter.', 'He writes a letter.', 'He wrote a letter.', 'He has a letter.'],
+      grammarTopic: topic,
+    },
+  ],
+
+  'Phrasal verbs': (_songLines, topic) => [
+    {
+      type: 'multiple_selection',
+      prompt: 'Which phrasal verb means "to surrender"?',
+      answer: 'give up',
+      options: ['give up', 'give out', 'give in', 'give off'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'multiple_selection',
+      prompt: '"I can\'t ___ it anymore — it\'s too hard." Which phrasal verb fits?',
+      answer: 'take it',
+      options: ['take it', 'make it', 'do it', 'see it'],
+      grammarTopic: topic,
+    },
+    {
+      type: 'error_correction',
+      prompt: 'Fix the particle placement.',
+      wrongText: 'She picked up it from the floor.',
+      answer: 'She picked it up from the floor.',
+      grammarTopic: topic,
+    },
+    {
+      type: 'verb_form',
+      prompt: 'After the fight, we had to ___ apart for a while.',
+      answer: 'break',
+      options: ['break', 'broken', 'broke', 'breaking'],
+      grammarTopic: topic,
+    },
+  ],
+};
+
+// Generic grammar drills — used when the detected topic has no specific
+// template yet. Mixes simple sentence recognition with error correction.
+function buildGenericGrammarItems(topic: string, songLines: string[]): PracticeItem[] {
+  return [
+    {
+      type: 'multiple_selection',
+      prompt: `Which sentence from the song best shows "${topic}"?`,
+      answer: songLines[0] ?? 'I don\'t know what to say',
+      options: [
+        songLines[0] ?? 'I don\'t know what to say',
+        songLines[1] ?? 'I walked home in the rain',
+        songLines[2] ?? 'She smiled at me quietly',
+        songLines[3] ?? 'The world keeps turning on',
+      ],
+      grammarTopic: topic,
+    },
+    {
+      type: 'open_ended',
+      prompt: `Write one sentence of your own using "${topic}".`,
+      answer: '',
+      stem: '',
+      grammarTopic: topic,
+    },
+  ];
+}
+
+function buildLanguagePractice(lyrics: string, level: LessonLevel, focusTopic?: string): Slide {
   const cfg   = LEVEL_PRACTICE_CFG[level] ?? { minWords: 5, maxWords: 9 };
-  const picks = pickDiverseLines(lyrics, PRACTICE_ITEM_COUNT, cfg.minWords, cfg.maxWords);
 
-  // Fallback: if the song is too short/uniform to yield enough lines at
-  // the level's target length, relax the constraints one step at a time.
+  // Clean song lines we can pull verbatim fragments from.
+  const songLines = lyrics.split('\n')
+    .map(l => l.trim())
+    .filter(l => l && !INTERJECTION_RE.test(l) && !DIRECTIVE_LINE_RE.test(l) && tokenizeLine(l).length >= 3);
+
+  const items: PracticeItem[] = [];
+
+  // 1) Topic-specific template drives the bulk of the slide.
+  if (focusTopic) {
+    const tpl = PRACTICE_TEMPLATES[focusTopic];
+    if (tpl) items.push(...tpl(songLines, focusTopic));
+    else     items.push(...buildGenericGrammarItems(focusTopic, songLines));
+  }
+
+  // 2) Top up with song-line unscramble/match-halves so the practice stays
+  // ROOTED in the lyrics — 3 extra items by default, more if the template
+  // under-filled. Every one still gets the grammarTopic eyebrow for context.
+  const picks = pickDiverseLines(lyrics, PRACTICE_ITEM_COUNT, cfg.minWords, cfg.maxWords);
   const filled: string[] = [...picks];
   if (filled.length < PRACTICE_ITEM_COUNT) {
     const relaxed = pickDiverseLines(lyrics, PRACTICE_ITEM_COUNT, Math.max(3, cfg.minWords - 2), cfg.maxWords + 3);
@@ -981,8 +1209,6 @@ function buildLanguagePractice(lyrics: string, level: LessonLevel): Slide {
       if (!filled.some(f => f.toLowerCase() === l.toLowerCase())) filled.push(l);
     }
   }
-
-  // Absolute last-resort safety fillers so we never render an empty deck.
   const safety = [
     'I feel alive tonight', 'Every day is a new song',
     'The world is bright with sound', 'We sing until the sky turns blue',
@@ -990,14 +1216,12 @@ function buildLanguagePractice(lyrics: string, level: LessonLevel): Slide {
   ];
   while (filled.length < PRACTICE_ITEM_COUNT) filled.push(safety[filled.length] ?? safety[0]);
 
-  // Larger pool for building distractors — everything in the song that
-  // isn't garbage, not just the picked lines.
   const distractorPool = lyrics.split('\n')
     .map(l => l.trim())
     .filter(l => l && !INTERJECTION_RE.test(l) && tokenizeLine(l).length >= 3);
 
-  const items: PracticeItem[] = [];
-  filled.slice(0, PRACTICE_ITEM_COUNT).forEach((line, i) => {
+  const needed = Math.max(0, PRACTICE_ITEM_COUNT - items.length);
+  filled.slice(0, needed).forEach((line, i) => {
     const toks = tokenizeLine(line);
     if (i % 2 === 0) {
       // Unscramble
@@ -1005,6 +1229,8 @@ function buildLanguagePractice(lyrics: string, level: LessonLevel): Slide {
         type: 'unscramble',
         prompt: shuffle(toks).join(' / '),
         answer: line,
+        grammarTopic: focusTopic,
+        contextLine: line,
       });
     } else {
       // Match halves — split near the middle
@@ -1021,17 +1247,23 @@ function buildLanguagePractice(lyrics: string, level: LessonLevel): Slide {
         prompt: firstHalf,
         answer: secondHalf,
         options: shuffle([secondHalf, ...distractors.slice(0, 3)]),
+        grammarTopic: focusTopic,
+        contextLine: line,
       });
     }
   });
+
+  const intro = focusTopic
+    ? `Drill "${focusTopic}" with 8 short activities — most come straight from the song.`
+    : 'Complete the activities below using lines from the song.';
 
   return {
     id: 'lang-practice',
     type: 'language_practice',
     phase: 'while',
     title: "Let's Practice!",
-    content: 'Complete the activities below using lines from the song.',
-    practiceItems: items,
+    content: intro,
+    practiceItems: items.slice(0, PRACTICE_ITEM_COUNT),
   };
 }
 
@@ -1335,13 +1567,28 @@ function buildSpanishDistractors(blank: { word: string; pos: POS | null }, count
   return picked;
 }
 
+// Full-lyric translation now — chorus-only felt thin. Blank density scales
+// with the whole song (8-12 per lesson) so the student can lean on every
+// verse, not just the chorus.
 const LEVEL_TRANSLATION_BLANKS: Record<string, number> = {
-  'A0':  5, 'A1':  5, 'A2':  6, 'B1':  6, 'B1+': 6, 'B2': 7, 'C1': 7,
+  'A0':  8, 'A1':  8, 'A2':  9, 'B1': 10, 'B1+': 10, 'B2': 11, 'C1': 12,
 };
 
-async function buildTranslationGame(chorus: string, lyrics: string, level: LessonLevel): Promise<Slide> {
-  const englishChorus = chorus.split('\n').filter(l => l.trim()).join('\n');
-  const targetBlanks  = LEVEL_TRANSLATION_BLANKS[level] ?? 6;
+async function buildTranslationGame(_chorus: string, lyrics: string, level: LessonLevel): Promise<Slide> {
+  // Use the FULL cleaned lyric — translating only the chorus hid 2/3 of
+  // the song from this slide. We still drop interjections + stage
+  // directions and squash 3+ blank lines to a single break so the two
+  // columns line up cleanly.
+  const englishFull = lyrics
+    .split('\n')
+    .map(l => l.replace(/\s+$/, ''))
+    .filter(l => !INTERJECTION_RE.test(l) && !DIRECTIVE_LINE_RE.test(l))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  const targetBlanks  = LEVEL_TRANSLATION_BLANKS[level] ?? 10;
+  const englishChorus = englishFull; // kept name downstream
 
   // Try real translation first, then dictionary, then measure coverage.
   let spanish: string | null = await translateWithMyMemory(englishChorus);
@@ -1392,7 +1639,7 @@ async function buildTranslationGame(chorus: string, lyrics: string, level: Lesso
       id: 'translation-game',
       type: 'translation_game',
       phase: 'post',
-      title: 'Complete the Chorus',
+      title: 'Complete the Song',
       translationText: englishChorus,
       content: blankedEn,
       blanksData,
@@ -1418,7 +1665,7 @@ async function buildTranslationGame(chorus: string, lyrics: string, level: Lesso
     id: 'translation-game',
     type: 'translation_game',
     phase: 'post',
-    title: '¡Traduce el coro!',
+    title: '¡Traduce la canción!',
     translationText: englishChorus,
     content: blankedEs,
     blanksData,
@@ -1463,7 +1710,12 @@ export async function generateMusicLessonAlgorithmically(
 
   const listeningQuiz = buildListeningQuiz(lyrics, title, artist);
   const langFocus = buildLanguageFocus(lyrics, level, title);
-  const langPractice = buildLanguagePractice(lyrics, level);
+
+  // Pull the TOPIC of slide 6 straight into slide 7 so the controlled
+  // practice drills the SAME grammar the student just saw. Without this
+  // link the practice slide felt generic — just random lyric lines.
+  const focusTopic = (langFocus.title ?? '').replace(/^Language Focus:\s*/i, '');
+  const langPractice = buildLanguagePractice(lyrics, level, focusTopic);
   const translationGame = await buildTranslationGame(chorus, lyrics, level);
   translationGame.songData = { title, artist, albumArt: songData.albumArt, previewUrl: songData.previewUrl, youtubeUrl: songData.youtubeUrl, lyrics };
 

@@ -122,20 +122,27 @@ HARD RULES for slide 6:
 
 SLIDE 7 — type: "language_practice"
 { type, title: "Let's Practice!", phase: "while",
-  content: "short instruction",
+  content: "One short line saying the slide drills the grammar focus from Slide 6.",
   practiceItems: [
-    { type: "unscramble",   prompt: "word1 / word2 / word3 / word4 / word5", answer: "The correct sentence" },
-    { type: "match_halves", prompt: "First half of a lyric line",            answer: "Correct second half", options: ["Correct second half", "wrong1", "wrong2", "wrong3"] },
-    { type: "unscramble",   prompt: "another / scrambled / sentence",         answer: "Another correct sentence" },
-    { type: "match_halves", prompt: "Another lyric first half",               answer: "Correct continuation", options: ["Correct continuation", "wrong1", "wrong2", "wrong3"] },
-    { type: "unscramble",   prompt: "third / scrambled / lyric / line",       answer: "A third correct sentence" },
-    { type: "match_halves", prompt: "Third lyric first half",                 answer: "Third continuation", options: ["Third continuation", "wrong1", "wrong2", "wrong3"] }
+    { type: "verb_form",          prompt: "Sentence with ___ where the target form goes", answer: "correct form", options: ["correct", "distractor1", "distractor2", "distractor3"], grammarTopic: "<Slide 6 focus topic>" },
+    { type: "multiple_selection", prompt: "Which modal/tense/structure expresses X?",      answer: "the correct option", options: ["correct", "distractor1", "distractor2", "distractor3"], grammarTopic: "<Slide 6 focus topic>" },
+    { type: "error_correction",   prompt: "Fix the grammar mistake.", wrongText: "A sentence with ONE grammar mistake tied to the focus.", answer: "The corrected sentence.", grammarTopic: "<Slide 6 focus topic>" },
+    { type: "unscramble",         prompt: "line / words / scrambled / with / target / structure", answer: "Line with target structure (ideally from the song)", grammarTopic: "<Slide 6 focus topic>" },
+    { type: "match_halves",       prompt: "First half from the song", answer: "Correct second half", options: ["Correct second half", "wrong1", "wrong2", "wrong3"], grammarTopic: "<Slide 6 focus topic>" },
+    { type: "verb_form",          prompt: "Another ___ gap in a fresh sentence that drills the same focus", answer: "correct", options: ["correct", "distractor1", "distractor2", "distractor3"], grammarTopic: "<Slide 6 focus topic>" },
+    { type: "multiple_selection", prompt: "A second multiple-choice drill on the focus — new angle, new example.", answer: "the correct option", options: ["correct", "distractor1", "distractor2", "distractor3"], grammarTopic: "<Slide 6 focus topic>" },
+    { type: "unscramble",         prompt: "a / second / scrambled / line / from / the / song", answer: "A second line with the target structure (ideally from the song)", grammarTopic: "<Slide 6 focus topic>" }
   ]
 }
 HARD RULES for slide 7:
-- Exactly 6 items, alternating in this order: unscramble → match_halves → unscramble → match_halves → unscramble → match_halves. Six is deliberate — it matches Friendlistenings' controlled-practice density.
-- Every "answer" (for unscramble) and every "prompt + answer" pair (for match_halves) MUST be a VERBATIM lyric line from the lyrics. Do not paraphrase, translate, or invent. STRIP any timestamp prefix ("0:42 ", "[00:42] ") from lyric lines before copying.
-- Pick 6 DIFFERENT lyric lines. Draw from at least THREE different sections — e.g. two chorus lines + two verse lines + one bridge + one outro. Never reuse the same line across items.
+- Exactly 8 items (minimum). Every item MUST drill the GRAMMAR TOPIC chosen in Slide 6 — if Slide 6 was "modal verbs", every item here must involve a modal. If it was "past simple irregular", every item must involve one. The through-line from Slide 6 → Slide 7 is the whole point of this slide.
+- Mix the item types: aim for 2x verb_form, 2x multiple_selection, 1-2x error_correction, 1-2x unscramble, 1x match_halves. Never ship 8 of the same type.
+- Every item carries a "grammarTopic" field set to the Slide 6 focus (verbatim). This surfaces in the UI as an eyebrow label on each card.
+- When possible, use VERBATIM lyric lines from the song for unscramble, match_halves, and verb_form gaps. But drilling the pattern wins — if the song only contains 2-3 examples of the structure, invent fresh short sentences at the CEFR level (they do not need to come from the song).
+- STRIP any timestamp prefix ("0:42 ", "[00:42] ") from lyric lines before copying.
+- Distractors for verb_form and multiple_selection must be real English words that a learner at this level could plausibly confuse with the correct form.
+- For error_correction, "wrongText" holds a sentence with ONE clear mistake tied to the focus; "answer" holds the exact corrected sentence.
+- Keep each item short — prompts under 18 words, options under 10 words.
 - unscramble prompt: take the answer, split on spaces, and join with " / " (space-slash-space). Do NOT change casing or punctuation.
 - match_halves: split the lyric line at (or near) the halfway word. "prompt" is the first half; "answer" is the second half — both are substrings of the same line. options must contain the correct second half + 3 distractors that are the SECOND HALVES of DIFFERENT lyric lines (never from the same line as the answer, never from a chorus repeat of the same line). Distractors should be within ±2 words of the correct answer's length so they don't stand out.
 - Line length by CEFR: A0/A1 → answers of 4-6 words; A2 → 5-7; B1 → 6-9; B1+/B2/C1 → 7-11.
@@ -143,26 +150,22 @@ HARD RULES for slide 7:
 - All lyrics referenced must appear character-for-character in the lyrics block above.
 
 SLIDE 8 — type: "translation_game"
-{ type, title: "¡Traduce el coro!", phase: "post",
-  translationText: "The ENGLISH original text (chorus or hook — 4-8 lines, COPIED VERBATIM from the lyrics, with any timestamp prefix stripped)",
-  content: "La TRADUCCIÓN al ESPAÑOL del mismo texto — misma cantidad de líneas, mismo orden. Reemplaza 5-7 palabras significativas con {{blank}}. Ver reglas duras abajo.",
+{ type, title: "¡Traduce la canción!", phase: "post",
+  translationText: "The FULL ENGLISH lyric (every verse + chorus + bridge + outro — COPIED VERBATIM from the lyrics block, with any leading timestamps stripped). Interjection-only lines like 'Oh' or 'Yeah' and stage directions like [Music] or (x2) are dropped.",
+  content: "La TRADUCCIÓN COMPLETA al ESPAÑOL — misma cantidad de líneas, mismo orden. Reemplaza 8-12 palabras significativas con {{blank}}, distribuidas a lo largo de la canción (no sólo en el coro).",
   blanksData: [ {word: "palabra_española_reemplazada", options: ["correcta", "distractor1_es", "distractor2_es", "distractor3_es"]} ]
 }
 HARD RULES for slide 8:
-- THIS IS THE BILINGUAL SLIDE. translationText MUST be ENGLISH (the original lyric, chorus or hook). content MUST be SPANISH (Latin American, idiomatic). If both sides come out in English, the slide is BROKEN — regenerate the Spanish side before returning.
-- Translate into IDIOMATIC Latin American Spanish — not word-for-word. Preserve meaning, mood and rhyme scheme when possible; drop filler ("oh", "yeah") that only exists to fill music.
-- translationText MUST be the verbatim English lyrics (chorus or hook) with any leading timestamps/stage directions stripped — never invent lines.
-- content MUST have the same number of lines as translationText, in the same order, so the student can compare line by line.
+- THIS IS THE BILINGUAL SLIDE. translationText MUST be the ENGLISH FULL LYRIC. content MUST be a SPANISH translation of the SAME FULL LYRIC, line-for-line. If both sides come out in English, the slide is BROKEN.
+- The Spanish MUST match a translation that a careful professional translator would write — IDIOMATIC Latin American Spanish, not literal word-by-word. Base it on the ACCEPTED Spanish rendering of this song that circulates online when one exists (musica.com, lyricstraining, letras.com style). If no published translation exists, write your own idiomatic version but pressure-test every line against "would a native speaker say this?". Red flags: "tomar todo desde el interior" (word-for-word), "No confiaré a mí mismo contigo" (grammatically wrong), "cosa" as a filler. Prefer: "Saca todo lo que llevo adentro", "no voy a confiar en mí cuando estoy contigo".
+- translationText is the verbatim English lyric. content is its Spanish mirror. Same line count, same order.
+- Drop filler lines that only pad music ("Oh", "Yeah", "You, you, you") on BOTH sides consistently.
+- Blank count: 8 (A0/A1), 9 (A2), 10 (B1/B1+), 11 (B2), 12 (C1). Distribute blanks across the WHOLE song — at least one per verse, not all clustered in the chorus.
 - Pick blanks that are GUESSABLE from context — content words (nouns, verbs, adjectives) that a learner recognises after Slide 2 vocab, NOT function words ("de", "que", "y", "la").
 - blanksData items appear in the SAME ORDER as {{blank}} markers in content.
 - Every option in every blank MUST be a real Spanish word or short phrase. NEVER include English words or made-up spellings.
-- Distractors must be the SAME PART OF SPEECH as the correct word (noun distractors for a noun blank, verbs for a verb blank) and within ±2 letters of length so they don't stand out.
+- Distractors must be the SAME PART OF SPEECH as the correct word and within ±3 letters of length so they don't stand out.
 - Distractors must be plausible — they should be readings a real learner could pick, not obvious jokes.
-- CEFR calibration:
-    · A0/A1 → 5 blanks, only high-frequency nouns/verbs, distractors from the same semantic field.
-    · A2/B1 → 5-6 blanks, allow one adjective, distractors that stretch the student one level up.
-    · B1+/B2 → 6-7 blanks, allow verb conjugations and abstract nouns.
-    · C1 → 7 blanks, include idiomatic phrases and figurative uses.
 
 SLIDE 9 — type: "wrapup"
 { type, title: "Wrap Up", phase: "post",
