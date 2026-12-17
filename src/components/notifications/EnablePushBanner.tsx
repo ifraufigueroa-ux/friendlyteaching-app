@@ -36,6 +36,11 @@ export function EnablePushBanner({ uid }: { uid: string }) {
   if (permission === 'unavailable') return null;      // browser lacks web push
   if (permission === 'granted')     return null;      // already opted in
   if (dismissed) return null;
+  // No VAPID public key in the build → push notifications can't work
+  // at all. Hide the banner entirely instead of surfacing a technical
+  // server-config error to the student. When the key is set on Vercel
+  // and redeployed, this flips back to showing the banner.
+  if (!process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY) return null;
 
   async function handleEnable() {
     setLoading(true); setError(null);
@@ -47,7 +52,9 @@ export function EnablePushBanner({ uid }: { uid: string }) {
     }
     switch (res.reason) {
       case 'denied':        setError('Las notificaciones están bloqueadas en tu navegador. Habilítalas en la configuración del sitio para activarlas.'); setPermission('denied'); break;
-      case 'no_vapid_key':  setError('Falta configurar la clave VAPID en el servidor.'); break;
+      // Technical server-config error — dismiss the banner silently
+      // instead of showing the student a message they can't act on.
+      case 'no_vapid_key':  setDismissed(true); break;
       case 'unsupported':   setError('Tu navegador no soporta notificaciones push.'); setPermission('unavailable'); break;
       case 'no_sw':         setError('No se pudo registrar el service worker.'); break;
       case 'no_token':      setError('No se pudo obtener un token de notificación.'); break;
