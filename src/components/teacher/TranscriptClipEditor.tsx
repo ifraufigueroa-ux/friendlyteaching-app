@@ -117,6 +117,215 @@ function isCandidate(w: string): boolean {
   return true;
 }
 
+// Transcript "directives" such as `[Music]`, `[Verse 1]`, `(x2)`,
+// `[Chorus]` sit inside the lyric text so the student sees the
+// structure, but they are NEVER sung — blanking them would ask the
+// student to recognise a word that is literally never heard. This
+// scanner spots any token whose character range is covered by a
+// [bracketed] or (parenthesised) descriptor on the same line, so we
+// can skip it when choosing blanks. */
+function bracketedTokenRanges(line: string): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  for (const re of [/\[[^\]]*\]/g, /\([^)]*\)/g]) {
+    for (const m of line.matchAll(re)) {
+      if (typeof m.index !== 'number') continue;
+      out.push([m.index, m.index + m[0].length]);
+    }
+  }
+  return out;
+}
+
+function isInsideBracket(startChar: number, endChar: number, ranges: Array<[number, number]>): boolean {
+  for (const [s, e] of ranges) {
+    if (startChar >= s && endChar <= e) return true;
+  }
+  return false;
+}
+
+// ─── Phonetic distractor generator ─────────────────────────────────
+// Lyric-blank distractors should *sound close* to the correct answer
+// so the exercise rewards careful listening (allophones, minimal
+// pairs, homophones) instead of visual word recognition. A random
+// word from the lyric looks nothing like "held" — the student can
+// skip the audio entirely. We score every candidate against the
+// correct word on three phonetic signals:
+//   • rime match         — same vowel/coda ending ("held" → "felt")
+//   • onset similarity   — same initial consonant cluster
+//   • length proximity   — ±2 characters, fixed cadence
+//   • one-letter swap    — classic minimal pair ("ship"/"sheep")
+// A small built-in homophone set catches the hard cases that the
+// orthographic signals miss ("here"/"hear", "their"/"there").
+
+const HOMOPHONES: Record<string, string[]> = {
+  here: ['hear'], hear: ['here'],
+  there: ['their', "they're"], their: ['there', "they're"], "they're": ['there', 'their'],
+  your: ["you're"], "you're": ['your'],
+  its: ["it's"], "it's": ['its'],
+  to: ['too', 'two'], too: ['to', 'two'], two: ['to', 'too'],
+  for: ['four'], four: ['for'],
+  night: ['knight'], knight: ['night'],
+  know: ['no'], no: ['know'],
+  right: ['write'], write: ['right'],
+  hole: ['whole'], whole: ['hole'],
+  bare: ['bear'], bear: ['bare'],
+  sea: ['see'], see: ['sea'],
+  son: ['sun'], sun: ['son'],
+  flour: ['flower'], flower: ['flour'],
+  weak: ['week'], week: ['weak'],
+  one: ['won'], won: ['one'],
+  wait: ['weight'], weight: ['wait'],
+  made: ['maid'], maid: ['made'],
+  pair: ['pear', 'pare'], pear: ['pair', 'pare'],
+  break: ['brake'], brake: ['break'],
+  peace: ['piece'], piece: ['peace'],
+  eye: ['I', 'aye'],
+  hour: ['our'], our: ['hour'],
+  by: ['buy', 'bye'], buy: ['by', 'bye'], bye: ['by', 'buy'],
+  meet: ['meat'], meat: ['meet'],
+  road: ['rode'], rode: ['road'],
+  sight: ['site'], site: ['sight'],
+  stair: ['stare'], stare: ['stair'],
+  tail: ['tale'], tale: ['tail'],
+  threw: ['through'], through: ['threw'],
+  waist: ['waste'], waste: ['waist'],
+  way: ['weigh'], weigh: ['way'],
+  heart: ['hart'],
+  past: ['passed'], passed: ['past'],
+  hold: ['holed'],
+  heal: ['heel'], heel: ['heal'],
+  // Common minimal pairs in sung English
+  ship: ['sheep', 'chip'], sheep: ['ship', 'shape'],
+  live: ['leave'], leave: ['live'],
+  bit: ['beat'], beat: ['bit'],
+  pull: ['pool'], pool: ['pull'],
+  man: ['men'], men: ['man'],
+  pen: ['pin'], pin: ['pen'],
+};
+
+function stripFinalE(w: string): string {
+  return w.length > 3 && w.endsWith('e') ? w.slice(0, -1) : w;
+}
+
+function rimeOf(word: string): string {
+  // Last vowel group + trailing consonants. Rough but language-agnostic.
+  const w = stripFinalE(word.toLowerCase());
+  const m = w.match(/([aeiouy]+[^aeiouy]*)$/);
+  return m ? m[1] : w.slice(-3);
+}
+
+function onsetOf(word: string): string {
+  const m = word.toLowerCase().match(/^([^aeiouy]+)/);
+  return m ? m[1] : '';
+}
+
+function levenshtein(a: string, b: string): number {
+  const m = a.length, n = b.length;
+  if (m === 0) return n; if (n === 0) return m;
+  const dp = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    const c = a[i - 1] === b[j - 1] ? 0 : 1;
+    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + c);
+  }
+  return dp[m][n];
+}
+
+function phoneticScore(target: string, candidate: string): number {
+  const a = target.toLowerCase();
+  const b = candidate.toLowerCase();
+  if (a === b) return -1; // never pick itself
+  let score = 0;
+  const rimeA = rimeOf(a), rimeB = rimeOf(b);
+  if (rimeA && rimeA === rimeB) score += 4;                          // full rhyme
+  else if (rimeA.slice(-2) === rimeB.slice(-2) && rimeA.length >= 2) score += 2;
+  const onsetA = onsetOf(a), onsetB = onsetOf(b);
+  if (onsetA && onsetA === onsetB) score += 2;                       // same onset (alliteration)
+  const lenDiff = Math.abs(a.length - b.length);
+  if (lenDiff === 0) score += 2; else if (lenDiff === 1) score += 1;
+  if (levenshtein(a, b) === 1) score += 3;                           // classic minimal pair
+  return score;
+}
+
+// A short list of seed distractors for very common lyric words. Used
+// when the song's own pool can't produce enough phonetically-close
+// options (short songs, choruses with limited vocabulary).
+const PHONETIC_SEEDS: Record<string, string[]> = {
+  held:   ['felt', 'melt', 'bell', 'help'],
+  mind:   ['kind', 'find', 'wind', 'bind'],
+  heart: ['hurt', 'hart', 'heard', 'start'],
+  night: ['light', 'fight', 'right', 'sight'],
+  love:  ['dove', 'glove', 'move', 'live'],
+  dream: ['stream', 'scream', 'cream', 'seem'],
+  face:  ['place', 'race', 'space', 'faith'],
+  time:  ['mine', 'line', 'lime', 'rhyme'],
+  stay:  ['play', 'way', 'say', 'day'],
+  gone:  ['bone', 'own', 'one', 'done'],
+  hold:  ['cold', 'gold', 'bold', 'mold'],
+  wall:  ['fall', 'call', 'hall', 'small'],
+  pain:  ['rain', 'again', 'brain', 'plane'],
+  fall:  ['call', 'all', 'fail', 'pull'],
+  fire:  ['higher', 'tire', 'wire', 'hire'],
+  cry:   ['try', 'die', 'fly', 'eye'],
+  break: ['wake', 'take', 'make', 'brake'],
+  know:  ['low', 'go', 'show', 'glow'],
+  find:  ['mind', 'kind', 'blind', 'wind'],
+  come:  ['some', 'done', 'none', 'home'],
+};
+
+function generatePhoneticDistractors(
+  correct: string,
+  songPool: string[],
+  count = 3,
+): string[] {
+  const seen = new Set<string>([correct.toLowerCase()]);
+  const picks: string[] = [];
+
+  // 1) Homophones win first — they're the strongest phonetic distractor.
+  const hs = HOMOPHONES[correct.toLowerCase()];
+  if (hs) for (const h of hs) {
+    if (!seen.has(h)) { picks.push(h); seen.add(h); }
+  }
+
+  // 2) Score the song's own content words — stay rooted in the song.
+  const scored = songPool
+    .filter(w => !seen.has(w.toLowerCase()))
+    .map(w => ({ w, s: phoneticScore(correct, w) }))
+    .filter(x => x.s > 0)
+    .sort((a, b) => b.s - a.s);
+  for (const { w } of scored) {
+    if (picks.length >= count) break;
+    if (!seen.has(w.toLowerCase())) { picks.push(w); seen.add(w.toLowerCase()); }
+  }
+
+  // 3) Fall back to seed list for very common words.
+  const seeds = PHONETIC_SEEDS[correct.toLowerCase()];
+  if (seeds) for (const s of seeds) {
+    if (picks.length >= count) break;
+    if (!seen.has(s.toLowerCase())) { picks.push(s); seen.add(s.toLowerCase()); }
+  }
+
+  // 4) Last-ditch: score ANY remaining song word (even weak overlap)
+  //    so we never return less than `count` when the pool is large.
+  if (picks.length < count) {
+    const weak = songPool
+      .filter(w => !seen.has(w.toLowerCase()))
+      .map(w => ({ w, s: phoneticScore(correct, w) }))
+      .sort((a, b) => b.s - a.s);
+    for (const { w } of weak) {
+      if (picks.length >= count) break;
+      picks.push(w);
+      seen.add(w.toLowerCase());
+    }
+  }
+
+  // Case-match: if correct word starts upper-case, keep casing consistent.
+  const isCap = /^[A-Z]/.test(correct);
+  return picks.slice(0, count).map(p =>
+    isCap ? p.charAt(0).toUpperCase() + p.slice(1) : p.toLowerCase(),
+  );
+}
+
 // Spread `target` picks across `numLines` and never place blanks on
 // adjacent lines. Returns the chosen line indices in reading order.
 // When target is larger than what fits with gap ≥ 1, the result is capped.
@@ -161,12 +370,24 @@ function pickRandomBlanks(
   const lines = text.split('\n');
   const perLine: Segment[][] = lines.map(l => tokenise(l));
 
-  // Collect candidate words per line.
+  // Pre-compute bracketed ranges per raw line so we can exclude any
+  // token whose character offset falls inside a [Music]/(x2) descriptor.
+  const bracketRangesByLine = lines.map(l => bracketedTokenRanges(l));
+
+  // Collect candidate words per line, tracking char positions so we can
+  // skip bracketed descriptors (`[Music]`, `[Verse 1]`, `(x2)`) that
+  // look like words to the tokeniser but are never sung.
   const candidatesByLine = new Map<number, { seg: number; word: string }[]>();
   perLine.forEach((segs, i) => {
     const cs: { seg: number; word: string }[] = [];
+    let charPos = 0;
     segs.forEach((s, j) => {
-      if (s.isWord && isCandidate(s.text)) cs.push({ seg: j, word: s.text });
+      const start = charPos;
+      const end = charPos + s.text.length;
+      charPos = end;
+      if (!s.isWord || !isCandidate(s.text)) return;
+      if (isInsideBracket(start, end, bracketRangesByLine[i])) return;
+      cs.push({ seg: j, word: s.text });
     });
     if (cs.length > 0) candidatesByLine.set(i, cs);
   });
@@ -187,9 +408,10 @@ function pickRandomBlanks(
     perLine[s.line][s.seg] = { text: '{{blank}}', isWord: false };
   }
 
-  // Build the distractor pool from all candidate words in the script,
-  // excluding words already used as correct answers so we don't confuse
-  // students by hinting at other blanks' solutions.
+  // Distractor pool = every content word in the song that is NOT an
+  // answer. We feed this to the phonetic scorer so the alternatives
+  // sound close to the correct word (allophones, minimal pairs, rime
+  // matches) and reward careful listening instead of visual matching.
   const chosenWordsLower = new Set(chosen.map(c => c.word.toLowerCase()));
   const distractorPool = new Set<string>();
   for (const cs of candidatesByLine.values()) {
@@ -200,10 +422,8 @@ function pickRandomBlanks(
   const pool = [...distractorPool];
 
   const options = chosen.map(c => {
-    // Shuffle the pool per blank, take up to 3 distractors, mix with the
-    // correct word, shuffle again so the correct isn't in a fixed slot.
-    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
-    return [...shuffled, c.word].sort(() => Math.random() - 0.5);
+    const distractors = generatePhoneticDistractors(c.word, pool, 3);
+    return [...distractors, c.word].sort(() => Math.random() - 0.5);
   });
 
   const newText = perLine

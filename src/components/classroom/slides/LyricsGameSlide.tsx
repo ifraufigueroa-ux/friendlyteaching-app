@@ -383,23 +383,27 @@ function fillTimings(raw: (number | null | undefined)[], dur: number): number[] 
   return result;
 }
 
-// Estimate when each LINE ends, balancing three failure modes:
-//   • Instrumental gaps   → lt[li+1] - lt[li] can balloon to 8-20 s; must
-//                            NOT trust that as the end of the sung line.
-//   • Sustained vocals    → "You are" (2 words) can take 5-6 s in a power
-//                            ballad; a tight word-budget would pause early.
-//   • Long sung phrases   → "My light in darkness, oh" can take 10-13 s
-//                            with breaths; an aggressive 0.55 s/word budget
-//                            also pauses early.
+// Estimate when each LINE ends. Three failure modes to balance:
+//   • Instrumental gaps   → `nextLineStart - lineStart` can balloon to
+//                            10-20 s during an instrumental break; we
+//                            must NOT wait that long before the trigger.
+//   • Sustained vocals    → short lines ("You are", "Hold on") can last
+//                            6-8 s in a power ballad; cutting them at a
+//                            tight budget pauses mid-syllable.
+//   • Long sung phrases   → 8-10 word lines frequently land at 8-11 s
+//                            with breaths; the previous wordCount*1.0+2
+//                            budget truncated them, which is exactly
+//                            the "it stops before the line ends" bug.
 //
-// Heuristic:
-//   - Short lines (≤3 words): trust knownEnd up to 8 s, since sustains
-//     are common.
-//   - Long lines (≥4 words): cap knownEnd at a generous wordCount*1.0+2 s
-//     budget. That's enough room for sung English with rests, but tight
-//     enough to filter pure instrumental gaps (>15 s).
-const SHORT_LINE_MAX_END  = 8.0;  // cap for sustained short lines
-const SHORT_LINE_FALLBACK = 4.5;  // fallback when no anchor info
+// Heuristic (loosened 2026-12-17):
+//   - When the LRC reports an actual endTime, trust it up to a hard
+//     ceiling (INSTRUMENTAL_GUARD) so pure instrumental gaps don't hang
+//     the game.
+//   - Otherwise, estimate from word count with a generous slope so even
+//     drawn-out sung phrases finish before the pause fires.
+const INSTRUMENTAL_GUARD   = 14.0; // seconds — anything longer looks like an instrumental, not a phrase
+const SHORT_LINE_MAX_END   = 11.0; // cap for sustained short lines (was 8)
+const SHORT_LINE_FALLBACK  = 5.5;  // estimate when no anchor info (was 4.5)
 
 function estimateLineEnd(
   lineStart: number,
@@ -409,15 +413,17 @@ function estimateLineEnd(
 ): number {
   const wordCount = origLine.trim().split(/\s+/).filter(Boolean).length;
   const isShort   = wordCount <= 3;
-  // Generous budget for sung lyrics with rests/breaths.
-  const longCap   = lineStart + Math.max(3.5, wordCount * 1.0 + 2.0);
+  // Generous budget for sung lyrics with rests/breaths. Each word gets
+  // ~1.3s + a 3s baseline — comfortably covers phrases like "when you
+  // find me there, you'll know" without cutting the singer off.
+  const longCap   = lineStart + Math.max(4.5, wordCount * 1.3 + 3.0);
   // Pure-estimate fallback (used when we have no anchor info at all).
-  const fallback  = lineStart + Math.max(3.0, wordCount * 0.65 + 1.2);
+  const fallback  = lineStart + Math.max(4.0, wordCount * 0.9 + 1.8);
 
   if (knownEnd != null && knownEnd > lineStart + 0.3) {
-    return isShort
-      ? Math.min(knownEnd, lineStart + SHORT_LINE_MAX_END)
-      : Math.min(knownEnd, longCap);
+    // LRC endTime is authoritative for sung duration; guard only
+    // against suspiciously-long gaps that are clearly instrumental.
+    return Math.min(knownEnd, lineStart + INSTRUMENTAL_GUARD);
   }
   if (nextLineStart != null && Number.isFinite(nextLineStart) && nextLineStart > lineStart + 0.3) {
     return isShort
@@ -427,13 +433,14 @@ function estimateLineEnd(
   return isShort ? lineStart + SHORT_LINE_FALLBACK : fallback;
 }
 
-// Per-blank trigger time = end of the line that contains the blank + 0.4 s.
-// This matches the original "wait until the whole line has been sung" behavior
-// so the student hears the blank word in full context before being asked.
-// The "answer-before-pause" UX is layered on top: as soon as the karaoke
-// cursor reaches the line, the buttons unlock and a correct early answer
-// skips the pause entirely.
-const POST_LINE_BUFFER = 0.4;
+// Per-blank trigger time = end of the line that contains the blank +
+// POST_LINE_BUFFER. Bumped from 0.4 → 1.0 s because sung line ends
+// are rarely surgical: there's usually a tail of 300-600 ms of vowel
+// sustain / breath that the student's ear still parses as part of the
+// word. Pausing 1 s after the LRC-reported end gives that tail a
+// chance to resolve so the blank word is always heard in full before
+// the UI interrupts the audio.
+const POST_LINE_BUFFER = 1.0;
 
 function buildBlankTimingsWordAware(
   blanksData: LyricsBlank[],
@@ -1077,27 +1084,37 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
   })();
 
   // ── JSX ───────────────────────────────────────────────────────────────────
+  const accuracyPct = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 100;
+  const streakBadge = correct >= 2 ? correct : 0;
+
   return (
     <div
-      className="relative flex flex-col bg-[#1E0F35] text-white overflow-hidden"
+      className="theme-friendlyrics relative flex flex-col overflow-hidden"
       style={{ height: '100%', minHeight: 480 }}
     >
 
       {/* ── Thin top bar ───────────────────────────────────────────────────── */}
-      <div className="flex-shrink-0 flex items-center gap-3 px-4 py-1.5 bg-black/50 border-b border-white/10">
+      <div className="flex-shrink-0 flex items-center gap-3 px-4 py-1.5 bg-[rgba(15,8,32,0.9)] backdrop-blur border-b border-white/10">
         <div className="flex-1 min-w-0">
           <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#7B5EA7] to-[#C8A8DC] transition-all duration-300 rounded-full"
-              style={{ width: `${progress * 100}%` }}
+              className="h-full bg-gradient-to-r from-[var(--fr-saffron)] to-[var(--fr-rose)] transition-all duration-300 rounded-full"
+              style={{ width: `${progress * 100}%`, boxShadow: '0 0 10px rgba(255,179,71,0.4)' }}
             />
           </div>
         </div>
-        <p className="text-[10px] text-white/45 flex-shrink-0 truncate max-w-[220px]">
+        <p className="text-[10px] text-[var(--fr-text-muted)] flex-shrink-0 truncate max-w-[220px]">
           {slide.songData?.title} · {slide.songData?.artist}
         </p>
+        <span className="fr-stat-chip is-score">⭐ {score}<span className="opacity-70 font-normal ml-0.5">pts</span></span>
+        {streakBadge > 0 && (
+          <span className="fr-stat-chip is-streak">🔥 {streakBadge}x</span>
+        )}
+        {(correct + wrong) > 0 && (
+          <span className="fr-stat-chip is-accuracy">🎯 {accuracyPct}%</span>
+        )}
         <span className={`text-[9px] font-semibold flex-shrink-0 px-1.5 py-0.5 rounded-full
-          ${lrcStatus === 'synced'    ? 'bg-green-500/20 text-green-400'
+          ${lrcStatus === 'synced'    ? 'bg-[var(--fr-mint)]/20 text-[var(--fr-mint)]'
           : lrcStatus === 'estimated' ? 'bg-white/10 text-white/30'
                                       : 'bg-white/5 text-white/20'}`}>
           {lrcStatus === 'synced' ? '♪ sync' : lrcStatus === 'estimated' ? '~ est' : '…'}
@@ -1131,9 +1148,9 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
               <div
                 key={lineIdx}
                 ref={el => { lineEls.current[lineIdx] = el; }}
-                className={`text-center px-6 py-1.5 transition-all duration-500 leading-snug select-none
-                  ${isActive ? 'text-white font-bold text-[1.1rem]'
-                    : isNear  ? 'text-white/50 font-medium text-[0.92rem]'
+                className={`text-center px-6 py-1.5 transition-all duration-500 leading-snug select-none fr-display
+                  ${isActive ? 'text-white font-bold text-[1.25rem]'
+                    : isNear  ? 'text-white/55 font-medium text-[1rem]'
                     : isPast  ? 'text-white/20 text-sm'
                                : 'text-white/25 text-sm'}`}
               >
@@ -1145,13 +1162,12 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
                   return (
                     <span
                       key={segIdx}
-                      className={`inline-block min-w-[68px] text-center px-2 py-0.5 mx-1 rounded-xl font-bold text-base transition-all duration-300
-                        ${answered
-                          ? 'bg-green-500 text-white shadow-md'
-                          : isCurrent
-                            ? `bg-yellow-300 text-[#1E0F35] shadow-lg scale-105 ${wrongFlash ? 'ring-2 ring-red-400' : 'ring-2 ring-yellow-100/60'}`
-                            : i < currentBlankIdx ? 'bg-white/5 text-white/20' : 'bg-white/10 text-white/30'
-                        }`}
+                      className={`fr-blank-drop ${
+                        answered ? 'is-answered'
+                        : isCurrent
+                            ? (wrongFlash ? 'is-wrong' : '')
+                            : 'is-pending'
+                      }`}
                     >
                       {answered ? answers[i] : isCurrent ? '?' : '···'}
                     </span>
@@ -1164,19 +1180,19 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
         </div>
 
         {/* Right sidebar ───────────────────────────────────────────────────── */}
-        <div className="w-96 flex-shrink-0 flex flex-col border-l border-white/10 bg-[#160C28]">
+        <div className="w-96 flex-shrink-0 flex flex-col border-l border-white/10 bg-[rgba(21,8,43,0.85)]">
 
           {/* Score panel */}
           <div className="flex-shrink-0 p-4 border-b border-white/10">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] text-white/40 uppercase tracking-widest">Puntaje</span>
-              <span className="text-[10px] text-[#C8A8DC]">{answeredCount}/{numBlanks}</span>
+              <span className="text-[10px] text-[var(--fr-text-muted)] uppercase tracking-widest">Puntaje</span>
+              <span className="text-[10px] text-[var(--fr-violet)]">{answeredCount}/{numBlanks}</span>
             </div>
-            <div className="text-3xl font-bold text-white leading-none">
-              {score} <span className="text-sm font-normal text-white/35">pts</span>
+            <div className="fr-display text-3xl font-bold text-white leading-none">
+              {score} <span className="text-sm font-normal text-white/40">pts</span>
             </div>
             <div className="flex gap-4 mt-2 text-sm font-semibold">
-              <span className="text-green-400">✓ {correct}</span>
+              <span className="text-[var(--fr-mint)]">✓ {correct}</span>
               <span className="text-red-400">✗ {wrong}</span>
             </div>
           </div>
@@ -1217,35 +1233,38 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
 
           {/* Timer */}
           <div className="flex-shrink-0 p-4 border-t border-white/10 text-center">
-            <div className="text-[9px] text-white/35 uppercase tracking-widest mb-0.5">Timer</div>
+            <div className="text-[9px] text-[var(--fr-text-muted)] uppercase tracking-widest mb-0.5">Timer</div>
             <div className="text-3xl font-mono font-bold text-white">{fmt(elapsed)}</div>
             {waiting && (
-              <div className="text-[10px] text-yellow-300 mt-1 animate-pulse font-semibold">⏸ elige ahora</div>
+              <div className="text-[10px] text-[var(--fr-saffron)] mt-1 animate-pulse font-semibold">⏸ elige ahora</div>
             )}
             {!started && (
-              <div className="text-[10px] text-white/25 mt-1">presiona Iniciar</div>
+              <div className="text-[10px] text-[var(--fr-text-muted)]/70 mt-1">presiona Iniciar</div>
             )}
           </div>
         </div>
       </div>
 
       {/* ── Bottom section: alternatives + controls ────────────────────────── */}
-      <div className="flex-shrink-0 bg-[#150B28] border-t border-white/10">
+      <div className="flex-shrink-0 bg-[rgba(15,8,32,0.95)] border-t border-white/10">
 
         {/* Alternatives — triple size, centered, full width */}
         <div className="px-6 pt-4 pb-2">
           {allDone ? (
             <div className="text-center py-5">
-              <p className="text-green-400 font-bold text-xl">🎉 ¡Completado!</p>
-              <p className="text-white/40 text-sm mt-1">{score} pts · {correct}/{numBlanks} correctas</p>
+              <p className="fr-title-saffron text-xl font-bold">🎉 ¡Completado!</p>
+              <p className="text-[var(--fr-text-muted)] text-sm mt-1">
+                <span className="text-[var(--fr-saffron)] font-bold">{score}</span> pts ·{' '}
+                <span className="text-[var(--fr-mint)] font-bold">{correct}</span>/{numBlanks} correctas
+              </p>
             </div>
           ) : currentOptions.length > 0 ? (
             <div className="max-w-3xl mx-auto">
               {canAnswerNow && currentBlankLineText && (
-                <p className="text-center text-white/50 text-sm mb-3 px-2 leading-snug">
+                <p className="text-center text-[var(--fr-text-muted)] text-sm mb-3 px-2 leading-snug fr-display italic">
                   &ldquo;{currentBlankLineText.trim()}&rdquo;
                   {earlyChance && (
-                    <span className="ml-2 text-[10px] text-[#C8A8DC]/70 uppercase tracking-widest">
+                    <span className="ml-2 text-[10px] text-[var(--fr-saffron)] uppercase tracking-widest not-italic">
                       · responde antes
                     </span>
                   )}
@@ -1257,15 +1276,7 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
                   key={i}
                   onClick={() => handleAnswer(opt)}
                   disabled={!canAnswerNow}
-                  className={`py-6 px-4 rounded-2xl text-base font-bold transition-all duration-150 border-2
-                    ${canAnswerNow
-                      ? wrongFlash
-                        ? 'bg-red-900/30 border-red-500/50 text-white/50 scale-95'
-                        : earlyChance
-                          ? 'bg-white/8 hover:bg-[#7B5EA7] hover:border-[#9B7CB8] hover:scale-[1.03] border-[#7B5EA7]/40 text-white/90 active:scale-95 cursor-pointer shadow'
-                          : 'bg-white/10 hover:bg-[#7B5EA7] hover:border-[#9B7CB8] hover:scale-[1.03] border-white/20 text-white active:scale-95 cursor-pointer shadow-lg'
-                      : 'bg-white/4 border-white/8 text-white/20 cursor-default'
-                    }`}
+                  className={`fr-option-btn ${wrongFlash ? 'opacity-60 scale-95' : ''} ${earlyChance ? 'opacity-95' : ''}`}
                 >
                   {opt}
                 </button>
@@ -1285,18 +1296,18 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
               onClick={() => applySyncOffsetDelta(-1)}
               disabled={!started}
               title="Preguntas aparecen 1s antes (se recuerda para esta canción)"
-              className="px-2 py-1.5 rounded-lg bg-[#7B5EA7]/20 hover:bg-[#7B5EA7]/40 text-[10px] font-bold border border-[#7B5EA7]/30 transition-all active:scale-95 disabled:opacity-25 text-[#C8A8DC]"
+              className="fr-pill-ghost text-[10px] px-2 py-1.5 text-[var(--fr-violet)]"
             >
               ◀ −1s
             </button>
-            <span className="text-[9px] text-[#9B7CB8] min-w-[36px] text-center font-mono">
+            <span className="text-[9px] text-[var(--fr-violet)] min-w-[36px] text-center font-mono">
               {syncOffset > 0 ? '+' : ''}{syncOffset}s
             </span>
             <button
               onClick={() => applySyncOffsetDelta(1)}
               disabled={!started}
               title="Preguntas aparecen 1s después (se recuerda para esta canción)"
-              className="px-2 py-1.5 rounded-lg bg-[#7B5EA7]/20 hover:bg-[#7B5EA7]/40 text-[10px] font-bold border border-[#7B5EA7]/30 transition-all active:scale-95 disabled:opacity-25 text-[#C8A8DC]"
+              className="fr-pill-ghost text-[10px] px-2 py-1.5 text-[var(--fr-violet)]"
             >
               +1s ▶
             </button>
@@ -1305,7 +1316,7 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
           <button
             onClick={handleRewind}
             disabled={!started}
-            className="px-3 py-2 rounded-xl bg-white/8 hover:bg-white/15 text-xs font-bold border border-white/10 transition-all active:scale-95 disabled:opacity-25"
+            className="fr-pill-ghost text-xs"
           >
             ↺ −5s
           </button>
@@ -1313,25 +1324,25 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
           {!started ? (
             <button
               onClick={handleStart}
-              className="px-6 py-2.5 bg-gradient-to-r from-[#7B5EA7] to-[#9B7CB8] rounded-full text-sm font-bold shadow-lg shadow-[#7B5EA7]/30 transition-all active:scale-95"
+              className="fr-cta"
             >
               ▶ Iniciar
             </button>
           ) : timerRunning ? (
             <button
               onClick={handlePause}
-              className="px-6 py-2.5 bg-white/10 hover:bg-white/20 rounded-full text-sm font-bold border border-white/15 transition-all active:scale-95"
+              className="fr-pill-ghost text-sm px-6 py-2.5"
             >
               ⏸ Pausar
             </button>
           ) : waiting ? (
-            <span className="text-yellow-300 text-xs font-semibold animate-pulse px-3">
+            <span className="text-[var(--fr-saffron)] text-xs font-semibold animate-pulse px-3">
               ↑ elige la respuesta
             </span>
           ) : (
             <button
               onClick={handleResume}
-              className="px-6 py-2.5 bg-gradient-to-r from-[#7B5EA7] to-[#9B7CB8] rounded-full text-sm font-bold shadow-lg shadow-[#7B5EA7]/30 transition-all active:scale-95"
+              className="fr-cta"
             >
               ▶ Continuar
             </button>
@@ -1340,7 +1351,7 @@ export default function LyricsGameSlide({ slide, youtubeUrl: youtubeUrlProp }: P
           <button
             onClick={handleForward}
             disabled={!started}
-            className="px-3 py-2 rounded-xl bg-white/8 hover:bg-white/15 text-xs font-bold border border-white/10 transition-all active:scale-95 disabled:opacity-25"
+            className="fr-pill-ghost text-xs"
           >
             +5s →
           </button>

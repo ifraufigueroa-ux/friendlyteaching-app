@@ -39,20 +39,21 @@ HARD RULES for slide 2:
 - example: the ACTUAL lyric line from the song where the word appears, COPIED VERBATIM. Never paraphrase, never invent. If the word appears in multiple lines, pick the most emotionally central one.
 
 SLIDE 3 — type: "predictions"
-{ type, title: "Before You Listen...", phase: "pre",
-  prompt: "One hook question that INVITES the student to imagine or predict what the song is about — mood, story, character, message — BEFORE hearing it. Must pull production out of the student, not a yes/no answer.",
-  content: "Exactly 3 bullet points (use \\n• ), one from EACH category below, in this order. Every bullet must start with an open trigger — Imagine / Describe / Tell / Picture / Why / How / What kind of — and must be answerable in 2+ sentences of spoken English.
-    1. IMAGINATIVE PREDICTION from title + artist — e.g. 'Just from the title \"{Title}\", who do you imagine is singing, and to whom? Describe the scene.', 'What kind of story do you picture behind \"{Title}\"? Where does it start, where does it end?', 'If \"{Title}\" were a short film, describe the opening shot.'
-    2. PRIOR EXPERIENCE turned into narrative — e.g. 'Tell us about the last song by {Artist} (or a similar artist) that stayed in your head. What made it stick?', 'Describe how {Artist}\\'s music usually makes you feel — give one specific memory if you can.'
-    3. PERSONAL / CULTURAL BRIDGE — e.g. 'Think of a song in Spanish that seems to share this mood or theme — how would you explain the connection to a friend who only speaks English?', 'Tell us about a moment in your own life that a song like this might describe.'
+{ type, title: "Before we start", phase: "pre",
+  prompt: "One short warm-up sentence that names the song once and hands the floor to the student. Model: 'Today we'll listen to \"{Title}\" by {Artist}. Before we press play, let's chat.' Must feel like a teacher opening a conversation, NOT like an oracle quiz.",
+  content: "Exactly 3 bullet points (use \\n• ) in the Friendlistening lead-in style — short, direct, conversational warm-up questions that invite the student to share a PERSONAL experience, OPINION or MEMORY related to the song's theme. Think of this as a 3-minute chat BEFORE pressing play.
+    1. PERSONAL EXPERIENCE keyed to the song's theme — e.g. 'Have you ever heard a song that felt like it was written about YOUR relationship?', 'What song got you through a hard week?', 'Tell us about a trip you remember through its soundtrack.'
+    2. OPINION about the ARTIST or the SONG's vibe — e.g. 'Have you heard other songs by {Artist}? What mood do they usually put you in?', 'Do you tend to like songs like this one, or do they feel too heavy?'
+    3. SIMPLE PREFERENCE / COMPARISON that invites 'Why?' — e.g. 'Do you prefer love songs in Spanish or in English? Which one hits harder?', 'When you need to get moving, do you reach for Spanish or English music?', 'Think of a song in Spanish with a similar vibe — which one came to mind, and why?'
 }
 HARD RULES for slide 3:
+- VOICE: warm, conversational, like a teacher opening the class. NOT literary, NOT academic, NOT an oracle demanding predictions.
+- 'Have you ever…?', 'Do you prefer…?', 'What's a song that…?' are PREFERRED stems — the Friendlistening lead-in uses them on purpose. The old ban on yes/no stems is LIFTED here: 'Have you ever…' naturally opens into a story, 'Do you prefer X or Y, and why?' naturally opens into an opinion.
 - NEVER ask about vocabulary, grammar, or specific lines of the lyrics — the student has NOT heard the song yet.
-- NO yes/no or one-word-answer stems. Ban 'Do you…?', 'Have you…?', 'Is it…?' as sentence starters. If a yes/no idea is useful, rewrite it as 'Tell us about…' or 'Describe…'.
-- Every bullet must push OUTPUT: opinion, memory, description, or story from the student. Aim for 20+ seconds of speech per bullet.
-- Adapt the vocabulary of the bullets to the CEFR level (A0/A1 → very short, present tense, concrete nouns; A2/B1 → past-tense narratives allowed; B1+/B2/C1 → hypotheticals, comparisons, more abstract nouns).
-- Weave the actual {Title} and {Artist} into at least two of the three bullets so it never feels generic.
-- Phrase directly to the student ("you"). Keep each bullet under 25 words.
+- Keep each bullet under 22 words. Short beats clever here.
+- Reference {Title} at most ONCE across the three bullets (it already appears in the prompt). Over-naming the song makes the slide read as filler.
+- Every bullet should be answerable in 15-20 seconds of speech — this is a warm-up, not a monologue.
+- Adapt vocabulary to CEFR (A0/A1 present tense + concrete nouns; A2/B1 allow past tense; B1+/B2/C1 can go for hypotheticals and comparisons).
 
 SLIDE 4 — type: "lyrics_game"
 { type, title: "Fill in the Blanks!", phase: "while",
@@ -64,12 +65,16 @@ HARD RULES for slide 4:
 - Blank count by CEFR: A0 → 5-8, A1 → 7-10, A2 → 9-13, B1 → 12-16, B1+ → 14-19, B2 → 17-23, C1 → 20-28.
 - Prefer content words that appear in the CHORUS or repeat across the song — students earn recall through repetition. It is fine (encouraged) to blank the same word in two different lines if it repeats.
 - Blank ONLY content words (nouns, verbs, adjectives, adverbs). Never blank stopwords ("the", "a", "of", "is") or interjections ("oh", "yeah", "na").
+- NEVER blank bracketed or parenthesised directives such as [Music], [Verse 1], [Chorus], (x2), (instrumental). Keep them in the lyric text for context, but they are NEVER sung so a student can never hear them. If you include such markers inside content, they must appear OUTSIDE any {{blank}}.
 - Spread blanks across DIFFERENT lines and stanzas — avoid blanking two words in the same line unless the line is very long (10+ words).
-- Distractors for each blank:
-    · Must be OTHER content words from the same song's lyrics — this keeps the game rooted in vocabulary the student is meeting.
-    · Same part of speech as the correct word (noun distractors for a noun blank, etc.).
-    · Length within ±2 characters of the correct word so length doesn't reveal the answer.
-    · NEVER the correct word itself, and NEVER two distractors that are the same.
+- Distractors must TRAIN THE EAR, not the eye — the student should have to listen to tell them apart:
+    · Prefer HOMOPHONES ("hear" vs "here", "their" vs "there", "weak" vs "week").
+    · Prefer MINIMAL PAIRS (one phoneme difference: "ship"/"sheep", "pen"/"pin", "live"/"leave", "hold"/"cold").
+    · Prefer ALLOPHONES / RIME MATCHES — words that share the vowel + ending sound ("held"/"felt", "mind"/"kind", "night"/"light").
+    · Draw first from OTHER content words of the same song if they also sound similar; if the song's pool has no close phonetic match, invent a real English word that does.
+    · Same part of speech as the correct word is a plus but NOT required if the phonetic match is strong (an ear-training distractor can be a different POS).
+    · Length within ±2 characters of the correct word.
+    · NEVER the correct word itself, NEVER a random content word that doesn't sound like it, and NEVER two distractors that are the same.
 - Every blank in blanksData must correspond, in order, to the {{blank}} markers in content. Getting the order wrong breaks the game.
 
 SLIDE 5 — type: "listening_quiz"

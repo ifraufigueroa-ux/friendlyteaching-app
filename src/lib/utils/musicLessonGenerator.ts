@@ -26,8 +26,17 @@ function cleanWord(w: string): string {
   return w.replace(/[^a-zA-Z]/g, '').toLowerCase();
 }
 
+// Strip transcript directives like `[Music]`, `[Verse 1]`, `[Chorus]`,
+// `(x2)`, `(instrumental)` BEFORE tokenising. These are never sung —
+// blanking them would ask the student to recognise a word that doesn't
+// exist on the audio track. Stripping here flows into every downstream
+// pass: vocab picking, blanks, distractor pool, grammar scanner.
+function stripBracketedDirectives(text: string): string {
+  return text.replace(/\[[^\]]*\]/g, ' ').replace(/\([^)]*\)/g, ' ');
+}
+
 function getContentWords(text: string): string[] {
-  return text
+  return stripBracketedDirectives(text)
     .split(/\s+/)
     .map(cleanWord)
     .filter(w => w.length >= 4 && !STOPWORDS.has(w) && /^[a-z]+$/.test(w));
@@ -217,26 +226,151 @@ function rankLineCandidates(
     .map(x => x.w);
 }
 
-// Build 3 distractors for a blank: same-song content words within ±2
-// chars of the correct word, excluding the correct word itself and any
-// distractor already used for this blank. Relaxes the length filter if
-// the song's vocabulary is too small.
-function pickLyricsDistractors(word: string, pool: string[], count: number): string[] {
-  const targetLen = word.length;
-  const tight = pool.filter(w => w !== word && Math.abs(w.length - targetLen) <= 2);
-  const chosen: string[] = [];
-  for (const w of shuffle(tight)) {
-    if (chosen.length >= count) break;
-    if (!chosen.includes(w)) chosen.push(w);
+// Phonetic distractors — same contract as the authoring-time picker in
+// TranscriptClipEditor. Random length-matched words made the game a
+// visual puzzle because nothing in the options list sounded like the
+// correct word; the student could skip the audio. Instead we score
+// candidates on three phonetic signals (rime, onset, length), add a
+// homophone fast-path for common lyric words, and fall back to a seed
+// list so short songs with a thin vocabulary still produce 3 close
+// alternatives.
+
+const LYRIC_HOMOPHONES: Record<string, string[]> = {
+  here: ['hear'], hear: ['here'],
+  there: ['their'], their: ['there'],
+  your: ['youre'], to: ['too', 'two'], too: ['to', 'two'], two: ['to', 'too'],
+  for: ['four'], four: ['for'],
+  night: ['knight'], know: ['no'], no: ['know'],
+  right: ['write'], write: ['right'],
+  hole: ['whole'], whole: ['hole'],
+  bare: ['bear'], bear: ['bare'],
+  sea: ['see'], see: ['sea'],
+  son: ['sun'], sun: ['son'],
+  weak: ['week'], week: ['weak'],
+  one: ['won'], won: ['one'],
+  wait: ['weight'], weight: ['wait'],
+  made: ['maid'], maid: ['made'],
+  break: ['brake'], brake: ['break'],
+  peace: ['piece'], piece: ['peace'],
+  hour: ['our'], our: ['hour'],
+  meet: ['meat'], meat: ['meet'],
+  road: ['rode'], rode: ['road'],
+  sight: ['site'], site: ['sight'],
+  stair: ['stare'], stare: ['stair'],
+  tail: ['tale'], tale: ['tail'],
+  threw: ['through'], through: ['threw'],
+  waist: ['waste'], waste: ['waist'],
+  heart: ['hart'],
+  past: ['passed'], passed: ['past'],
+  heal: ['heel'], heel: ['heal'],
+  ship: ['sheep', 'chip'], sheep: ['ship'],
+  live: ['leave'], leave: ['live'],
+  bit: ['beat'], beat: ['bit'],
+  pull: ['pool'], pool: ['pull'],
+  man: ['men'], men: ['man'],
+  pen: ['pin'], pin: ['pen'],
+};
+
+const LYRIC_SEED_DISTRACTORS: Record<string, string[]> = {
+  held:   ['felt', 'melt', 'help'],
+  mind:   ['kind', 'find', 'wind'],
+  heart: ['hurt', 'heard', 'start'],
+  night: ['light', 'fight', 'right'],
+  love:  ['dove', 'glove', 'move'],
+  dream: ['stream', 'scream', 'seem'],
+  face:  ['place', 'race', 'space'],
+  time:  ['mine', 'line', 'rhyme'],
+  stay:  ['play', 'way', 'day'],
+  gone:  ['bone', 'own', 'done'],
+  hold:  ['cold', 'gold', 'bold'],
+  wall:  ['fall', 'call', 'hall'],
+  pain:  ['rain', 'brain', 'plane'],
+  fall:  ['call', 'all', 'pull'],
+  fire:  ['higher', 'tire', 'wire'],
+  cry:   ['try', 'die', 'fly'],
+  break: ['wake', 'take', 'brake'],
+  know:  ['low', 'go', 'show'],
+  find:  ['mind', 'kind', 'blind'],
+  come:  ['some', 'done', 'home'],
+};
+
+function stripFinalE_(w: string): string {
+  return w.length > 3 && w.endsWith('e') ? w.slice(0, -1) : w;
+}
+function rimeOf_(word: string): string {
+  const w = stripFinalE_(word.toLowerCase());
+  const m = w.match(/([aeiouy]+[^aeiouy]*)$/);
+  return m ? m[1] : w.slice(-3);
+}
+function onsetOf_(word: string): string {
+  const m = word.toLowerCase().match(/^([^aeiouy]+)/);
+  return m ? m[1] : '';
+}
+function levenshtein_(a: string, b: string): number {
+  const m = a.length, n = b.length;
+  if (m === 0) return n; if (n === 0) return m;
+  const dp = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    const c = a[i - 1] === b[j - 1] ? 0 : 1;
+    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + c);
   }
-  if (chosen.length < count) {
-    const relaxed = pool.filter(w => w !== word && !chosen.includes(w));
-    for (const w of shuffle(relaxed)) {
-      if (chosen.length >= count) break;
-      chosen.push(w);
+  return dp[m][n];
+}
+function phoneticScore_(target: string, candidate: string): number {
+  const a = target.toLowerCase();
+  const b = candidate.toLowerCase();
+  if (a === b) return -1;
+  let score = 0;
+  const rimeA = rimeOf_(a), rimeB = rimeOf_(b);
+  if (rimeA && rimeA === rimeB) score += 4;
+  else if (rimeA.slice(-2) === rimeB.slice(-2) && rimeA.length >= 2) score += 2;
+  const onsetA = onsetOf_(a), onsetB = onsetOf_(b);
+  if (onsetA && onsetA === onsetB) score += 2;
+  const lenDiff = Math.abs(a.length - b.length);
+  if (lenDiff === 0) score += 2; else if (lenDiff === 1) score += 1;
+  if (levenshtein_(a, b) === 1) score += 3;
+  return score;
+}
+
+function pickLyricsDistractors(word: string, pool: string[], count: number): string[] {
+  const seen = new Set<string>([word.toLowerCase()]);
+  const picks: string[] = [];
+
+  // 1) Homophone fast-path (strongest phonetic distractor).
+  for (const h of (LYRIC_HOMOPHONES[word.toLowerCase()] ?? [])) {
+    if (!seen.has(h)) { picks.push(h); seen.add(h); }
+  }
+
+  // 2) Score the song's own content words — stay rooted in the lesson vocab.
+  const scored = pool
+    .filter(w => !seen.has(w.toLowerCase()))
+    .map(w => ({ w, s: phoneticScore_(word, w) }))
+    .filter(x => x.s > 0)
+    .sort((a, b) => b.s - a.s);
+  for (const { w } of scored) {
+    if (picks.length >= count) break;
+    if (!seen.has(w.toLowerCase())) { picks.push(w); seen.add(w.toLowerCase()); }
+  }
+
+  // 3) Seed dictionary for common lyric words that the song might not cover.
+  for (const s of (LYRIC_SEED_DISTRACTORS[word.toLowerCase()] ?? [])) {
+    if (picks.length >= count) break;
+    if (!seen.has(s)) { picks.push(s); seen.add(s); }
+  }
+
+  // 4) Last-ditch: any remaining pool word so we never under-fill.
+  if (picks.length < count) {
+    const rest = shuffle(pool.filter(w => !seen.has(w.toLowerCase())));
+    for (const w of rest) {
+      if (picks.length >= count) break;
+      picks.push(w);
+      seen.add(w.toLowerCase());
     }
   }
-  return chosen;
+
+  return picks.slice(0, count);
 }
 
 function buildLyricsGame(lyrics: string, level: LessonLevel): Slide {
@@ -250,7 +384,7 @@ function buildLyricsGame(lyrics: string, level: LessonLevel): Slide {
   // Keep original line indices so blanks land in the exact line.
   const linesMeta = allLines
     .map((text, origIdx) => ({ text, origIdx }))
-    .filter(l => l.text.trim().length > 10 && !INTERJECTION_RE.test(l.text));
+    .filter(l => l.text.trim().length > 10 && !INTERJECTION_RE.test(l.text) && !DIRECTIVE_LINE_RE.test(l.text));
 
   const cfg = LEVEL_BLANK_CFG[level] ?? { min: 12, max: 16, step: 3 };
   const targetBlanks = Math.min(Math.max(cfg.min, Math.ceil(linesMeta.length / cfg.step)), cfg.max);
@@ -353,49 +487,38 @@ function detectPredictionsSignals(title: string, lyrics: string): PredictionsSig
   };
 }
 
-// Bullet 1 (imaginative prediction from title/artist)
-function bulletFromTitle(title: string, artist: string, sig: PredictionsSignals, level: LessonLevel): string {
-  const simple = ['A0','A1'].includes(level);
-  if (simple) {
-    return `Picture "${title}" by ${artist}. Who do you see, and where are they?`;
+// Bullet 1 — personal experience hook keyed to the song's mood. Matches
+// the Friendlistening lead-in voice (short, direct, invites a story).
+function bulletFromTitle(_title: string, _artist: string, sig: PredictionsSignals, _level: LessonLevel): string {
+  switch (sig.moodLabel) {
+    case 'romantic':      return `Have you ever heard a love song that felt like it was written about YOUR relationship?`;
+    case 'nocturnal':     return `What's a song you only play late at night? Why does it fit that hour?`;
+    case 'road / home':   return `Tell us about a trip you remember through its soundtrack — where were you going, and what was playing?`;
+    case 'heartbreak':    return `What song got you through a breakup — yours or a friend's?`;
+    case 'high-energy':   return `What song makes you move, even if you're tired? What does your body do first?`;
+    case 'spiritual':     return `Have you ever heard a song that felt bigger than music? Tell us about it.`;
+    case 'nostalgic':     return `Think of a song from when you were younger. What memory does it still unlock?`;
+    default:              return `What's one song that stuck with you this year? Why do you think it did?`;
   }
-  if (sig.moodLabel === 'unspecified') {
-    return `If "${title}" by ${artist} were a short film, describe the opening 10 seconds — sound, place, faces.`;
-  }
-  return `Just from the title "${title}", picture ${sig.sceneHint}. Describe it in your own words — who is there and what has just happened?`;
 }
 
-// Bullet 2 (prior experience with song/artist, turned into narrative)
-function bulletFromArtist(artist: string, sig: PredictionsSignals, level: LessonLevel): string {
-  const simple = ['A0','A1'].includes(level);
-  if (simple) {
-    return `Do you know ${artist}? Tell us one song of theirs and how it makes you feel.`;
-  }
-  if (sig.isEnergetic) {
-    return `Tell us about the last high-energy song that made you move — was it by ${artist}, or someone with a similar vibe?`;
-  }
-  if (sig.isPersonal) {
-    return `${artist}'s songs tend to feel personal. Tell us about a song (theirs or someone else's) that felt like it was written for you.`;
-  }
-  return `Tell us about a song by ${artist} — or a similar artist — that stayed in your head. What made it stick?`;
+// Bullet 2 — artist-focused opinion question, short and direct.
+function bulletFromArtist(artist: string, _sig: PredictionsSignals, _level: LessonLevel): string {
+  return `Have you heard other songs by ${artist}? What kind of mood do their songs usually put you in?`;
 }
 
-// Bullet 3 (personal / cultural bridge)
-function bulletFromBridge(title: string, sig: PredictionsSignals, level: LessonLevel): string {
-  const simple = ['A0','A1'].includes(level);
-  if (simple) {
-    return `Do you know a song in Spanish with a similar name to "${title}"? Tell us about it.`;
+// Bullet 3 — simple preference / comparison that invites "Why?"
+function bulletFromBridge(_title: string, sig: PredictionsSignals, _level: LessonLevel): string {
+  switch (sig.moodLabel) {
+    case 'romantic':      return `Do you prefer love songs in Spanish or in English? Which one hits harder, and why?`;
+    case 'road / home':   return `Is there a song in Spanish you'd call YOUR road song? What makes it that?`;
+    case 'heartbreak':    return `Do sad songs help you feel better, or make it worse? Give us an example.`;
+    case 'high-energy':   return `When you need to get moving — do you reach for Spanish or English music? Why?`;
+    case 'spiritual':     return `Can a song replace a prayer, in your opinion? Why or why not?`;
+    case 'nostalgic':     return `Do you ever avoid a song because it brings back too much? Which one, and why?`;
+    case 'nocturnal':     return `Do you listen with lyrics on, or do you prefer not to know what the song says? Why?`;
+    default:              return `Think of a song in Spanish that shares a similar vibe to what you're about to hear. Which one came to mind, and why?`;
   }
-  if (sig.asksQuestions) {
-    return `"${title}" sounds like it might ask a question. Tell us about a question you have carried around for a while — the kind a song could answer.`;
-  }
-  if (sig.moodLabel === 'nostalgic') {
-    return `Tell us about a moment from your past that a song called "${title}" might bring back.`;
-  }
-  if (sig.moodLabel === 'heartbreak') {
-    return `Think of a song in Spanish that captures a similar feeling — explain the connection to a friend who only speaks English.`;
-  }
-  return `Think of a song in Spanish that seems to share the mood of "${title}" — how would you describe the link to someone who only speaks English?`;
 }
 
 // ─── Wrap Up bullet builders (post-listening) ─────────────────
@@ -480,18 +603,11 @@ function buildWrapupSlide(title: string, artist: string, lyrics: string, level: 
 function buildPredictionsSlide(title: string, artist: string, lyrics: string, level: LessonLevel): Slide {
   const sig = detectPredictionsSignals(title, lyrics);
 
-  const hookByMood: Record<string, string> = {
-    romantic:      `Before you press play — who do you think "${title}" is really written for?`,
-    nocturnal:     `Before you press play — where and when do you imagine "${title}" was written?`,
-    'road / home': `Before you press play — is "${title}" a song about leaving, or about coming back?`,
-    heartbreak:    `Before you press play — what do you think the singer of "${title}" is trying to let go of?`,
-    'high-energy': `Before you press play — what kind of night do you think "${title}" belongs to?`,
-    spiritual:     `Before you press play — who or what do you think the singer of "${title}" is speaking to?`,
-    nostalgic:     `Before you press play — what memory do you think "${title}" is trying to hold on to?`,
-    unspecified:   `Before you press play — what do you predict "${title}" by ${artist} will be about?`,
-  };
-
-  const prompt = hookByMood[sig.moodLabel] ?? hookByMood.unspecified;
+  // Short, warm invitation — mirrors the Friendlistening lead-in voice.
+  // Names the song once, then hands the floor to the student. The old
+  // oracle-style "Before you press play, what do you predict…" framing
+  // sounded academic; this one invites a conversation.
+  const prompt = `Today we'll listen to "${title}" by ${artist}. Before we press play, let's chat.`;
 
   const bullets = [
     bulletFromTitle(title, artist, sig, level),
@@ -503,7 +619,7 @@ function buildPredictionsSlide(title: string, artist: string, lyrics: string, le
     id: 'predictions',
     type: 'predictions',
     phase: 'pre',
-    title: 'Before You Listen...',
+    title: 'Before we start',
     prompt,
     content: bullets.map(b => `• ${b}`).join('\n'),
   };
@@ -764,6 +880,11 @@ function buildLanguageFocus(lyrics: string, level: LessonLevel, title: string): 
 // Interjection lines don't teach anything — skip them so unscramble
 // doesn't hand the student "Oh oh oh / la / na / oh".
 const INTERJECTION_RE = /^\s*(oh+|ah+|uh+|na+|la+|hey+|whoa+|yeah+|ooh+|mm+)([\s,.!]|$)/i;
+// Transcript stage-direction lines like `[Music]`, `[Verse 1]`, `[Chorus]`,
+// `(instrumental)`. These sit between sung stanzas in YouTube auto-captions
+// and MUST be skipped when choosing blank candidates — nothing in them is
+// ever vocalised. */
+const DIRECTIVE_LINE_RE = /^\s*(?:\[[^\]]*\]|\([^)]*\))\s*$/;
 
 const LEVEL_PRACTICE_CFG: Record<string, { minWords: number; maxWords: number }> = {
   'A0':  { minWords: 4, maxWords: 6  },

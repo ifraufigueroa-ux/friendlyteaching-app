@@ -18,7 +18,7 @@ export default function SongCoverSlide({ slide }: Props) {
     : song?.albumArt ?? null;
 
   return (
-    <div className="relative flex flex-col h-full min-h-[480px] overflow-hidden bg-gradient-to-br from-[#1E0F35] via-[#3D1F6B] to-[#2D1B4E] text-white">
+    <div className="theme-friendlyrics relative flex flex-col h-full min-h-[480px] overflow-hidden">
 
       {/* Album art — full blurred background */}
       {imgSrc && (
@@ -27,7 +27,7 @@ export default function SongCoverSlide({ slide }: Props) {
           src={imgSrc}
           alt=""
           aria-hidden
-          className="absolute inset-0 w-full h-full object-cover opacity-20 blur-xl scale-110 pointer-events-none select-none"
+          className="absolute inset-0 w-full h-full object-cover opacity-25 blur-2xl scale-110 pointer-events-none select-none"
         />
       )}
 
@@ -40,10 +40,10 @@ export default function SongCoverSlide({ slide }: Props) {
           <img
             src={imgSrc}
             alt={song?.title ?? 'cover'}
-            className="w-56 h-56 rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] border-4 border-white/20 object-cover"
+            className="w-56 h-56 rounded-3xl shadow-[0_24px_60px_rgba(0,0,0,0.65)] ring-2 ring-white/15 object-cover"
           />
         ) : (
-          <div className="w-56 h-56 rounded-3xl bg-white/10 flex items-center justify-center text-7xl shadow-2xl">
+          <div className="w-56 h-56 rounded-3xl bg-white/10 flex items-center justify-center text-7xl shadow-2xl ring-2 ring-white/15">
             🎵
           </div>
         )}
@@ -53,28 +53,28 @@ export default function SongCoverSlide({ slide }: Props) {
           <Image
             src="/logo-friendlyteaching.jpg"
             alt="FriendlyTeaching"
-            width={28}
-            height={28}
+            width={26}
+            height={26}
             className="rounded-full opacity-80"
           />
-          <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#C8A8DC]">
-            Friendlyrics®
+          <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-[var(--fr-violet)]">
+            Friendlyrics<sup className="text-[9px]">®</sup>
           </span>
         </div>
 
         {/* Title + artist */}
-        <div className="text-center">
-          <h1 className="text-3xl font-extrabold leading-tight drop-shadow-lg mb-2">
+        <div className="text-center max-w-2xl">
+          <h1 className="fr-title-cream text-4xl md:text-5xl font-bold leading-tight drop-shadow-lg mb-3">
             {song?.title ?? slide.title ?? 'Music Lesson'}
           </h1>
-          <p className="text-xl text-white/70 font-medium">
+          <p className="text-xl text-[var(--fr-violet)] font-medium italic">
             {song?.artist ? `by ${song.artist}` : slide.subtitle ?? ''}
           </p>
         </div>
 
         {/* Tagline */}
-        <p className="text-white/40 text-sm italic">
-          Let&apos;s learn English through music!
+        <p className="text-[var(--fr-text-muted)] text-sm italic">
+          Let&apos;s learn English through music.
         </p>
       </div>
     </div>

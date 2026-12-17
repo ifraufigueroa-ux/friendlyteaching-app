@@ -677,6 +677,203 @@ a.ff-glass-card:hover {
   border-color: #EF4444 !important;
 }
 
+/* ──────────────────────────────────────────────────────────── */
+/* Friendlyrics® theme — music lessons                           */
+/* Dark glass aesthetic (mirrors FriendlyFlix) but keeps the      */
+/* student-platform editorial pairing: Fraunces (serif display)  */
+/* for titles + Inter (humanist sans) for UI/body. Palette is    */
+/* plum/violet (song/album warmth) with a saffron accent that    */
+/* reads as a vinyl "now playing" cue. */
+/* ──────────────────────────────────────────────────────────── */
+.theme-friendlyrics {
+  --fr-bg-dark:     #15082B;
+  --fr-bg-card:     rgba(40, 18, 70, 0.78);
+  --fr-plum:        #7B5EA7;
+  --fr-plum-soft:   #4B2D6E;
+  --fr-violet:      #C8A8DC;
+  --fr-cream:       #F8F5FC;
+  --fr-saffron:     #FFB347;
+  --fr-saffron-soft:#FFE5B4;
+  --fr-rose:        #F472B6;
+  --fr-mint:        #7BC67E;
+  --fr-text:        #F8F5FC;
+  --fr-text-muted:  #B4A4CC;
+
+  background: radial-gradient(circle at 50% 10%, #3D1F6B 0%, #15082B 70%);
+  color: var(--fr-text);
+  font-family: var(--font-inter), 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+.theme-friendlyrics h1,
+.theme-friendlyrics h2,
+.theme-friendlyrics h3,
+.theme-friendlyrics .fr-display {
+  font-family: var(--font-fraunces), 'Fraunces', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.005em;
+  font-feature-settings: 'ss01', 'ss02';
+}
+
+.theme-friendlyrics ::-webkit-scrollbar-thumb {
+  background: rgba(200, 168, 220, 0.4);
+}
+
+/* Glass card — passive surface used behind sidebars and panels. */
+.fr-glass-card {
+  background: var(--fr-bg-card);
+  border: 1px solid rgba(200, 168, 220, 0.18);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 18px;
+  color: var(--fr-text);
+}
+
+/* Title helpers — used by cover/end cards to tint the serif display. */
+.fr-title-saffron {
+  color: var(--fr-saffron);
+  font-family: var(--font-fraunces), 'Fraunces', Georgia, serif;
+  text-shadow: 0 2px 24px rgba(255, 179, 71, 0.25);
+}
+.fr-title-violet {
+  color: var(--fr-violet);
+  font-family: var(--font-fraunces), 'Fraunces', Georgia, serif;
+  text-shadow: 0 2px 24px rgba(200, 168, 220, 0.18);
+}
+.fr-title-cream {
+  color: var(--fr-cream);
+  font-family: var(--font-fraunces), 'Fraunces', Georgia, serif;
+}
+
+/* Stat chip — score / streak / accuracy on the top bar. */
+.fr-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  background: rgba(21, 8, 43, 0.75);
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+.fr-stat-chip.is-score    { border-color: rgba(255, 179, 71, 0.55); color: var(--fr-saffron); box-shadow: 0 0 12px rgba(255,179,71,0.18); }
+.fr-stat-chip.is-streak   { border-color: rgba(244, 114, 182, 0.55); color: var(--fr-rose);     box-shadow: 0 0 12px rgba(244,114,182,0.20); }
+.fr-stat-chip.is-accuracy { border-color: rgba(123, 198, 126, 0.55); color: var(--fr-mint);     box-shadow: 0 0 12px rgba(123,198,126,0.18); }
+
+/* Blank drop — the active placeholder waiting for the student answer. */
+.fr-blank-drop {
+  display: inline-block;
+  min-width: 90px;
+  background: var(--fr-saffron-soft);
+  border: 2.5px dashed var(--fr-saffron);
+  border-radius: 10px;
+  padding: 2px 12px;
+  color: #2B1540;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 0 15px rgba(255, 179, 71, 0.30);
+  text-align: center;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+.fr-blank-drop.is-answered {
+  background: rgba(123, 198, 126, 0.85);
+  border: 2.5px solid var(--fr-mint);
+  color: #0F2A10;
+  box-shadow: 0 0 15px rgba(123, 198, 126, 0.40);
+}
+.fr-blank-drop.is-wrong {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: #F87171;
+  color: #FCA5A5;
+  animation: frBlankShake 380ms ease-in-out;
+}
+.fr-blank-drop.is-pending {
+  background: rgba(200, 168, 220, 0.10);
+  border: 2px dotted rgba(200, 168, 220, 0.35);
+  color: rgba(200, 168, 220, 0.55);
+  box-shadow: none;
+}
+@keyframes frBlankShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* Primary option button — used by lyrics_game + translation_game. */
+.fr-option-btn {
+  background: rgba(40, 18, 70, 0.75);
+  border: 2px solid rgba(200, 168, 220, 0.30);
+  border-radius: 16px;
+  padding: 16px 12px;
+  color: var(--fr-cream);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+.fr-option-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--fr-saffron);
+  background: rgba(255, 179, 71, 0.14);
+  box-shadow: 0 10px 22px rgba(255, 179, 71, 0.22);
+}
+.fr-option-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Primary CTA — plum→violet gradient used for ▶ Iniciar / ▶ Continuar. */
+.fr-cta {
+  background: linear-gradient(135deg, var(--fr-plum), var(--fr-violet));
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 10px 24px;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(123, 94, 167, 0.40);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+.fr-cta:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(123, 94, 167, 0.55); }
+.fr-cta:disabled { opacity: 0.4; transform: none; box-shadow: none; }
+
+/* Secondary pill — used by transport controls (rewind / forward / pause). */
+.fr-pill-ghost {
+  background: rgba(200, 168, 220, 0.08);
+  border: 1px solid rgba(200, 168, 220, 0.22);
+  color: var(--fr-cream);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 12px;
+  transition: all 160ms ease;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+.fr-pill-ghost:hover:not(:disabled) {
+  background: rgba(200, 168, 220, 0.16);
+  border-color: rgba(200, 168, 220, 0.42);
+}
+.fr-pill-ghost:disabled { opacity: 0.25; cursor: default; }
+
+/* Practice slide correctness — map the shared green/red cues onto
+   the Friendlyrics plum palette while inside .theme-friendlyrics. */
+.theme-friendlyrics button.bg-green-100.border-green-500,
+.theme-friendlyrics button.bg-green-500\/20.border-green-500,
+.theme-friendlyrics div.bg-green-500\/20.border-green-500 {
+  background: var(--fr-mint) !important;
+  color: #0F2A10 !important;
+  border-color: var(--fr-mint) !important;
+  box-shadow: 0 0 20px rgba(123, 198, 126, 0.45) !important;
+}
+.theme-friendlyrics button.bg-red-100.border-red-400,
+.theme-friendlyrics button.bg-red-500\/15.border-red-400 {
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #FCA5A5 !important;
+  border-color: #EF4444 !important;
+}
+
 /* Duolingo-style pressed button — bottom shadow that collapses on
    active, used on the student profile's "Continue practice" CTA and
    any other primary quest/action button that wants the arcade feel. */
