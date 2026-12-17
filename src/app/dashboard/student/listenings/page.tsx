@@ -237,48 +237,30 @@ export default function FriendlisteningsLibrary() {
         ) : cards.length === 0 ? (
           <EmptyState />
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-6">
             {orderedLevels.map(level => {
               const rows = byLevel.get(level) ?? [];
               const theme = LEVEL_THEME[level] ?? { pill: 'bg-gray-100 text-gray-600', accent: '#9CA3AF', gradient: 'from-gray-50 to-white', label: '' };
               const isOpen = !collapsed.has(level);
               const doneHere = rows.filter(r => r.status === 'completed').length;
+              const inProgressHere = rows.filter(r => r.status === 'in_progress').length;
+              const emojis = rows.slice(0, 5).map(r => r.emoji ?? '🎧');
               return (
-                <section key={level}>
-                  <button
-                    type="button"
-                    onClick={() => toggleLevel(level)}
-                    className="w-full flex items-center gap-3 text-left group mb-3"
-                    aria-expanded={isOpen}
-                  >
-                    <span className={`text-[10px] font-black uppercase tracking-[0.25em] px-2.5 py-1 rounded-full ${theme.pill}`}>
-                      {level}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-serif text-base font-bold text-[#2E2A33] leading-tight">
-                        {theme.label || 'Lessons'}
-                      </p>
-                      <p className="text-[11px] text-[#7A7387] leading-tight">
-                        {rows.length} {rows.length === 1 ? 'lesson' : 'lessons'}
-                        {doneHere > 0 && <> · {doneHere} completed</>}
-                      </p>
-                    </div>
-                    <div
-                      className="h-0.5 flex-1 rounded-full"
-                      style={{ background: `linear-gradient(to right, ${theme.accent}66, transparent)` }}
-                      aria-hidden
-                    />
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#7A7387] transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                      strokeWidth={2.5}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {rows.map(c => <LessonCard key={c.assignmentId} card={c} />)}
-                    </div>
-                  )}
-                </section>
+                <LevelFolder
+                  key={level}
+                  level={level}
+                  theme={theme}
+                  count={rows.length}
+                  doneCount={doneHere}
+                  inProgressCount={inProgressHere}
+                  previewEmojis={emojis}
+                  isOpen={isOpen}
+                  onToggle={() => toggleLevel(level)}
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {rows.map(c => <LessonCard key={c.assignmentId} card={c} />)}
+                  </div>
+                </LevelFolder>
               );
             })}
           </div>
@@ -317,6 +299,123 @@ function StatTile({
         </p>
       </div>
     </div>
+  );
+}
+
+// ─── Level folder ───────────────────────────────────────────
+//
+// A pretty manila-folder-style wrapper for each CEFR level section.
+// Chrome: a dark tab on top with the level badge + name, then the
+// folder body with a soft gradient matching the level theme, a
+// preview strip of emoji covers, and a Progress ring. Clicking the
+// header (or chevron) toggles open/closed. The actual lesson grid
+// slots in through `children`.
+
+function LevelFolder({
+  level, theme, count, doneCount, inProgressCount, previewEmojis, isOpen, onToggle, children,
+}: {
+  level:           string;
+  theme:           { pill: string; accent: string; gradient: string; label: string };
+  count:           number;
+  doneCount:       number;
+  inProgressCount: number;
+  previewEmojis:   string[];
+  isOpen:          boolean;
+  onToggle:        () => void;
+  children:        React.ReactNode;
+}) {
+  const pct = count > 0 ? Math.round((doneCount / count) * 100) : 0;
+
+  return (
+    <section aria-expanded={isOpen}>
+      {/* Folder tab (manila-style) — sticks out above the body */}
+      <div className="flex items-end">
+        <button
+          type="button"
+          onClick={onToggle}
+          className="group relative text-left pl-4 pr-6 py-2 rounded-t-2xl shadow-sm transition-colors"
+          style={{ background: theme.accent }}
+        >
+          <div className="flex items-center gap-2.5 text-white">
+            <span className="text-[11px] font-black uppercase tracking-[0.3em] bg-white/25 px-2 py-0.5 rounded-full backdrop-blur-sm">
+              {level}
+            </span>
+            <span className="font-serif text-sm font-bold leading-none">
+              {theme.label || 'Lessons'}
+            </span>
+          </div>
+          <div
+            className="absolute -right-3 top-0 bottom-0 w-6"
+            style={{ background: theme.accent, clipPath: 'polygon(0 0, 100% 100%, 0 100%)' }}
+            aria-hidden
+          />
+        </button>
+        <span className="text-[10px] font-semibold text-[#7A7387] ml-auto mr-1 mb-1">
+          {count} {count === 1 ? 'lesson' : 'lessons'}{doneCount > 0 && <> · {doneCount} done</>}
+        </span>
+      </div>
+
+      {/* Folder body */}
+      <div
+        className="rounded-2xl rounded-tl-none shadow-sm border-2 overflow-hidden"
+        style={{
+          borderColor: `${theme.accent}44`,
+          background: `linear-gradient(135deg, ${theme.accent}08, #ffffff 40%)`,
+        }}
+      >
+        {/* Collapsed header: preview strip + progress + chevron */}
+        <button
+          type="button"
+          onClick={onToggle}
+          className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-white/50 transition-colors"
+        >
+          {/* Overlapping emoji preview — like file stack */}
+          <div className="flex -space-x-2 flex-shrink-0">
+            {previewEmojis.map((e, i) => (
+              <span
+                key={i}
+                className="w-9 h-9 rounded-xl bg-white border-2 flex items-center justify-center text-base shadow-sm"
+                style={{ borderColor: `${theme.accent}55`, zIndex: previewEmojis.length - i }}
+                aria-hidden
+              >
+                {e}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex-1 min-w-0">
+            {/* Progress bar */}
+            <div className="flex items-center gap-2">
+              <div className="flex-1 h-1.5 rounded-full bg-black/5 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all"
+                  style={{ width: `${pct}%`, background: theme.accent }}
+                />
+              </div>
+              <span className="text-[11px] font-black tabular-nums text-[#2E2A33]">{pct}%</span>
+            </div>
+            <p className="text-[11px] text-[#7A7387] leading-tight mt-1">
+              {doneCount} completed{inProgressCount > 0 && <> · {inProgressCount} in progress</>}
+              {' · '}
+              {count - doneCount - inProgressCount} to start
+            </p>
+          </div>
+
+          <ChevronDown
+            className={`w-5 h-5 flex-shrink-0 text-[#2E2A33] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+            strokeWidth={2.5}
+            aria-hidden
+          />
+        </button>
+
+        {/* Expanded content */}
+        {isOpen && (
+          <div className="px-3 pb-4 pt-1 border-t" style={{ borderColor: `${theme.accent}22` }}>
+            {children}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
