@@ -41,6 +41,7 @@ import { lessonB2PlusCashlessSociety } from './b2plus-cashless-society';
 import { lessonB2PlusDeextinctionMammoth } from './b2plus-deextinction-mammoth';
 import { lessonB2PlusAIDiagnosisDoctor } from './b2plus-ai-diagnosis-doctor';
 import { lessonB2Starting3dPrinting } from './b2-starting-3d-printing';
+import { lessonB1WowComingBack } from './b1-wow-coming-back';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -78,6 +79,7 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2PlusDeextinctionMammoth,      // B2+: conservation biologist vs bioethicist on Colossal mammoth programme · opportunity-cost debate · granted on + challenge counterfactual + argue in the other direction + "insofar as X, past that line Z" + let-me-shift pivot
   lessonB2PlusAIDiagnosisDoctor,        // B2+: ED physician on AI-vs-clinician disagreement and liability · symmetric trap + dissolve false binary + "clinician-in-the-loop" + call out the pretence + bounded concession
   lessonB2Starting3dPrinting,           // B2: hobbyist asks a maker friend to walk her through buying her first 3D printer · 1st/2nd/3rd conditionals + comparatives + maker vocabulary (FDM/PLA/slicer/calibration)
+  lessonB1WowComingBack,                // B1 (A2→B1 bridge): gamer asks a WoW veteran whether 2026 is a good time to start · past simple + "if + present" + informal invitations + gamer vocab (server/guild/raid/subscription/grind/team up)
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {
