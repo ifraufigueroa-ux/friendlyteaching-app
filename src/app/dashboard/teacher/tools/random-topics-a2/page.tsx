@@ -22,7 +22,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Crown, Target, Sparkles } from 'lucide-react';
+import { Crown, Target, Sparkles, HelpCircle, X } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
 import FullscreenButton, { useIsFullscreen } from '@/components/ui/FullscreenButton';
 import {
@@ -58,11 +58,20 @@ function TopicCard({
 }) {
   const meta  = A2_RANDOM_TOPIC_CATEGORY_META[topic.category];
   const lvl   = A2_LEVEL_META[topic.level];
+  // "?" hint popover state. Local to the card so each dealt card has
+  // its own open/closed flag. Tapping the "?" stops propagation so the
+  // card doesn't flip / navigate under the modal.
+  const [tipsOpen, setTipsOpen] = useState(false);
+  const interactive = !!onClick;
   return (
-    <button
+    <div
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
       onClick={onClick}
-      disabled={!onClick}
-      className={`relative ${small ? 'w-40 h-56' : 'w-[26rem] h-[34rem]'} cursor-pointer disabled:cursor-default group focus:outline-none`}
+      onKeyDown={interactive
+        ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }
+        : undefined}
+      className={`relative ${small ? 'w-40 h-56' : 'w-[26rem] h-[34rem]'} ${interactive ? 'cursor-pointer' : 'cursor-default'} group focus:outline-none`}
       style={{ perspective: '1500px' }}
     >
       <div
@@ -99,9 +108,28 @@ function TopicCard({
 
             <div className="flex-1 flex flex-col justify-center mt-4">
               <div className={`${small ? 'text-4xl' : 'text-6xl'} mb-3`}>{topic.emoji}</div>
-              <h2 className={`${small ? 'text-sm' : 'text-2xl md:text-[26px]'} font-bold text-[#4b3869] mb-5 leading-tight font-serif`}>
-                {topic.topic}
-              </h2>
+
+              {/* Topic line + "?" hint toggle. The button only renders
+                  on the full-size card (we don't want the small dealt
+                  card to carry it). It stops click propagation so the
+                  parent card doesn't register the click as a flip. */}
+              <div className="flex items-start justify-between gap-2 mb-5">
+                <h2 className={`${small ? 'text-sm' : 'text-2xl md:text-[26px]'} font-bold text-[#4b3869] leading-tight font-serif flex-1`}>
+                  {topic.topic}
+                </h2>
+                {!small && topic.answerTips && (
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); setTipsOpen(true); }}
+                    aria-label="Show recommended tenses and phrases"
+                    title="How to answer"
+                    className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#f3eefc] text-[#845ec2] hover:bg-[#e5d9f2] hover:text-[#4b3869] border border-[#e5d9f2] transition-colors shadow-sm"
+                  >
+                    <HelpCircle className="w-4 h-4" strokeWidth={2.5} />
+                  </button>
+                )}
+              </div>
+
               {!small && (
                 <>
                   <p className="font-serif italic text-[13px] text-[#845ec2]/80 mb-2 tracking-wide">Follow-ups</p>
@@ -121,7 +149,63 @@ function TopicCard({
           </div>
         </div>
       </div>
-    </button>
+
+      {/* "?" hint popover — fixed overlay, click outside to dismiss */}
+      {tipsOpen && topic.answerTips && (
+        <div
+          onClick={(e) => { e.stopPropagation(); setTipsOpen(false); }}
+          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 cursor-default"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-5 border-2 border-[#e5d9f2] cursor-default"
+          >
+            <div className="flex items-start justify-between mb-3 gap-2">
+              <div className="flex-1 min-w-0">
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#845ec2] mb-1">How to answer</p>
+                <h3 className="font-serif text-base font-bold text-[#4b3869] leading-tight">{topic.topic}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTipsOpen(false)}
+                aria-label="Close"
+                className="flex-shrink-0 w-8 h-8 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center"
+              >
+                <X className="w-4 h-4" strokeWidth={2.5} />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <div className="rounded-2xl bg-[#f3eefc] border border-[#e5d9f2] p-3">
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#845ec2] mb-1.5">Recommended tenses</p>
+                <ul className="space-y-0.5 text-sm text-[#4b3869] leading-snug">
+                  {topic.answerTips.tenses.map((t, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-[#9474c4] flex-shrink-0 mt-0.5">·</span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+                <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700 mb-1.5">Short phrases you can use</p>
+                <ul className="space-y-0.5 text-sm text-emerald-900 leading-snug">
+                  {topic.answerTips.phrases.map((p, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-emerald-500 flex-shrink-0 mt-0.5">›</span>
+                      <span className="italic">&ldquo;{p}&rdquo;</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="text-[11px] text-slate-500 text-center italic mt-2">
+                Use these as a jump-off — your own words always win.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 

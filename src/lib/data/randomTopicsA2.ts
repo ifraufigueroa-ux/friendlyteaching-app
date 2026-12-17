@@ -22,6 +22,16 @@ import { RANDOM_TOPIC_CATEGORY_META } from './randomTopics';
 
 export type RandomTopicA2Level = 'A2' | 'A2+' | 'A2→B1';
 
+export interface RandomTopicA2AnswerTips {
+  /** CEFR grammar structures useful for THIS topic — short labels,
+   *  not whole lessons. 1-3 items. Example: ["present simple",
+   *  "frequency adverbs (always, usually)"]. */
+  tenses:  string[];
+  /** Ready-to-lift chunks the student can paste into a real answer.
+   *  2-4 items. Example: ["I usually…", "My favourite part is…"]. */
+  phrases: string[];
+}
+
 export interface RandomTopicA2 {
   id:        string;
   category:  RandomTopicCategory;
@@ -29,6 +39,12 @@ export interface RandomTopicA2 {
   emoji:     string;
   topic:     string;              // 1 line, A2 vocabulary
   followUps: string[];            // Exactly 3 short follow-ups (≤ 6 words each for A2)
+  /** Optional "?" hint attached to the card. When set, the A2 card
+   *  shows a question-mark button that pops up the recommended
+   *  tenses + ready-to-lift phrases for answering this topic.
+   *  Written per-topic (not per follow-up) because the same grammar
+   *  tends to repeat across the three follow-ups of one topic. */
+  answerTips?: RandomTopicA2AnswerTips;
 }
 
 // A2 pool uses a subset of the general categories the A2 register
@@ -61,7 +77,81 @@ export const A2_RANDOM_TOPIC_CATEGORY_META: Record<RandomTopicCategory, RandomTo
 //    "which is better…?") — still at a sentence level, not a
 //    paragraph level.
 
-export const A2_RANDOM_TOPICS: RandomTopicA2[] = [
+// ─── Answer-tip presets ─────────────────────────────────────────
+//
+// Instead of writing `answerTips: {...}` on every topic (55 copies
+// of near-identical grammar hints), we define 6 presets by the kind
+// of answer the topic invites, and attach them by id-prefix lookup
+// in the enrichment pass below. Each preset is short on purpose —
+// the "?" popover should fit on one phone screen.
+
+const TIPS_ROUTINE: RandomTopicA2AnswerTips = {
+  tenses: ['present simple', 'frequency adverbs (always, usually, sometimes, never)'],
+  phrases: ['I usually…', 'Every day I…', 'Most of the time I…', 'On weekends I…'],
+};
+const TIPS_PAST_EVENT: RandomTopicA2AnswerTips = {
+  tenses: ['past simple (regular + irregular verbs)', 'time markers (yesterday, last week, when I was…)'],
+  phrases: ['I went to…', 'We had a great time.', 'It was really…', 'I remember when…'],
+};
+const TIPS_PREFERENCE: RandomTopicA2AnswerTips = {
+  tenses: ['like / love / hate + -ing', 'because + reason'],
+  phrases: ['My favourite is…', 'I love it because…', 'I prefer X to Y.', 'I can\'t stand…'],
+};
+const TIPS_PLAN_WANT: RandomTopicA2AnswerTips = {
+  tenses: ['"going to" for plans', '"want to" + base verb'],
+  phrases: ['I\'m going to…', 'I want to try…', 'One day I\'d like to…', 'My plan is to…'],
+};
+const TIPS_OPINION: RandomTopicA2AnswerTips = {
+  tenses: ['"I think" + reason', '"should" for mild advice'],
+  phrases: ['I think it\'s important because…', 'For me, the best thing is…', 'In my opinion…', 'We should…'],
+};
+const TIPS_DESCRIBE_PEOPLE: RandomTopicA2AnswerTips = {
+  tenses: ['present simple', 'simple adjectives (kind, funny, patient, serious)'],
+  phrases: ['She / he is really…', 'We get along because…', 'What I like about them is…'],
+};
+
+// Lookup by topic id. First prefix that matches wins. Any topic
+// without a match falls through with no tips (the "?" button hides).
+const TIP_RULES: Array<{ ids: string[]; preset: RandomTopicA2AnswerTips }> = [
+  // Past events / stories
+  { ids: ['a2-life-weekend', 'a2-life-childhood-toy', 'a2-life-school', 'a2-rel-party', 'a2-rel-kind-person',
+          'a2-travel-last-trip', 'a2-travel-fav-place', 'a2-travel-plane', 'a2-travel-souvenir',
+          'a2-health-doctor'],
+    preset: TIPS_PAST_EVENT },
+  // Plans / future / "want to"
+  { ids: ['a2-life-dream-house', 'a2-fun-weekend-plan', 'a2-fun-new-hobby',
+          'a2-travel-dream', 'a2-work-dream-job', 'a2-work-learn'],
+    preset: TIPS_PLAN_WANT },
+  // Preference / favourite / "I love… because"
+  { ids: ['a2-food-fav-dish', 'a2-food-restaurant', 'a2-food-sweet', 'a2-food-dont-like', 'a2-food-snack',
+          'a2-fun-hobby', 'a2-fun-music', 'a2-fun-movie', 'a2-fun-series', 'a2-fun-game', 'a2-fun-dance',
+          'a2-nature-season', 'a2-nature-animal', 'a2-nature-pet',
+          'a2-travel-beach-mts'],
+    preset: TIPS_PREFERENCE },
+  // Opinions / mild should / healthy habits
+  { ids: ['a2-food-healthy', 'a2-health-stress', 'a2-nature-save'],
+    preset: TIPS_OPINION },
+  // People / describing family and friends
+  { ids: ['a2-rel-family', 'a2-rel-best-friend', 'a2-rel-brother-sister', 'a2-rel-grandparents',
+          'a2-rel-meeting-people', 'a2-work-colleague'],
+    preset: TIPS_DESCRIBE_PEOPLE },
+  // Daily routines / present-simple descriptions (catch-all)
+  { ids: ['a2-life-morning', 'a2-life-home', 'a2-life-city', 'a2-life-chores',
+          'a2-food-breakfast', 'a2-food-cooking',
+          'a2-health-sport', 'a2-health-sleep', 'a2-health-walking', 'a2-health-water',
+          'a2-nature-weather', 'a2-nature-park',
+          'a2-travel-transport',
+          'a2-work-job', 'a2-work-day', 'a2-work-money'],
+    preset: TIPS_ROUTINE },
+];
+
+function enrichWithTips(t: RandomTopicA2): RandomTopicA2 {
+  if (t.answerTips) return t;
+  const rule = TIP_RULES.find(r => r.ids.includes(t.id));
+  return rule ? { ...t, answerTips: rule.preset } : t;
+}
+
+const A2_RANDOM_TOPICS_RAW: RandomTopicA2[] = [
 
   // ── Life · rutinas, familia, recuerdos simples ─────────────────
   { id: 'a2-life-morning',       category: 'Life', level: 'A2', emoji: '☀️', topic: 'Your morning routine.',
@@ -192,6 +282,10 @@ export const A2_RANDOM_TOPICS: RandomTopicA2[] = [
     followUps: ['Do you save?', 'What for?', 'Is it easy?'] },
 
 ];
+
+/** The pool the UI consumes — raw list enriched with per-topic
+ *  answer tips (recommended tenses + ready-to-lift phrases). */
+export const A2_RANDOM_TOPICS: RandomTopicA2[] = A2_RANDOM_TOPICS_RAW.map(enrichWithTips);
 
 /** Filter the A2 bank by one or more categories AND one or more levels.
  *  Empty / null sets return "all". */
