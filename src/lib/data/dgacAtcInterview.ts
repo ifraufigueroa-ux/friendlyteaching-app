@@ -35,6 +35,10 @@ export interface AtcInterviewQuestion {
   hint?:     string;         // one-line nudge
   skeleton:  AtcInterviewSkeleton;
   vocab:     string[];       // 2–4 native-sounding chunks the student can lift
+  /** Marks questions that come from the official ETA-CTA interview
+   *  battery (verbatim or near-verbatim). Students should rehearse
+   *  these first — they are the ones the panel actually asks. */
+  official?: boolean;
 }
 
 export interface AtcInterviewBlockMeta {
@@ -61,6 +65,120 @@ export const ATC_INTERVIEW_BLOCK_META: Record<AtcInterviewBlock, AtcInterviewBlo
 
 export const ATC_INTERVIEW_QUESTIONS: AtcInterviewQuestion[] = [
 
+  // ─── 🏁 OFFICIAL ETA-CTA INTERVIEW BATTERY ────────────────────
+  // These five questions mirror the actual DGAC/ETA admissions
+  // oral word-for-word. They lead the pool so the student rehearses
+  // them first every time. If the student gets these solid, they
+  // are covered for the real interview — the rest of the pool is
+  // supporting material.
+
+  {
+    id: 'official-1-intro-motivation',
+    block: 'Personal',
+    official: true,
+    question: 'Tell me a little bit about yourself and why you want to become an air traffic controller.',
+    questionEs: 'Cuéntame un poco sobre ti y por qué quieres ser controlador aéreo.',
+    hint: 'Esta es la pregunta que abre el oral. Prepárala como un pitch de 1-2 minutos. Fluidez, seguridad y vocación son lo que miran.',
+    skeleton: {
+      open:  'Full name + where you\'re from + current studies / job. One line, warm.',
+      body:  'Bridge directly to the second part: "And the reason I want to become an air traffic controller is…". Give 2 reasons — one personal (always been drawn to aviation, saw a controller work once, etc.) + one about the role itself (responsibility, precision, teamwork).',
+      close: '"That\'s why I\'m here today." or "That\'s why I applied to the ETA."',
+    },
+    vocab: [
+      'My name is… I\'m from… and I\'m currently studying / working as…',
+      'Ever since I was a child, I\'ve been fascinated by…',
+      'What draws me to ATC is the combination of…',
+      'That\'s why I decided to apply to the ETA.',
+    ],
+  },
+  {
+    id: 'official-2-stress-decision',
+    block: 'Situational',
+    official: true,
+    question: 'Air traffic control can be a very stressful job. Can you tell me about a time when you had to make a quick decision under pressure?',
+    questionEs: 'El control aéreo puede ser un trabajo muy estresante. ¿Puedes contarme una vez que tuviste que tomar una decisión rápida bajo presión?',
+    hint: 'STAR structure: Situation, Task, Action, Result. 60-90 seconds. Pick a REAL story — academic, work or personal. No need for it to be aviation-related.',
+    skeleton: {
+      open:  'Set the scene in ONE line: when, where, what was at stake.',
+      body:  'What the decision was + what you did (name the specific technique that kept you calm: breathed, prioritised, listed options in 10 seconds). ONE specific detail, not a biography.',
+      close: 'The outcome in one line + what it taught you about yourself under pressure. Connect it to ATC if you can.',
+    },
+    vocab: [
+      'A good example would be when…',
+      'What made it stressful was…',
+      'I took a step back, prioritised…, and then…',
+      'Looking back, that\'s when I learned I can stay focused when…',
+      'That\'s one reason I think I can handle the pressure of ATC.',
+    ],
+  },
+  {
+    id: 'official-3-teamwork',
+    block: 'Experience',
+    official: true,
+    question: 'Controllers always work as part of a team. What do you think is the most important quality for good teamwork, and how do you handle disagreements?',
+    questionEs: 'Los controladores siempre trabajan en equipo. ¿Cuál crees que es la cualidad más importante para un buen trabajo en equipo, y cómo manejas los desacuerdos?',
+    hint: 'La pregunta tiene DOS partes — no olvides la segunda. Busca empatía, escucha activa y madurez (resolver sin ego).',
+    skeleton: {
+      open:  'Name ONE quality, don\'t list five. "I think the most important quality is…" — pick communication, trust, or active listening.',
+      body:  'One sentence on why that quality matters IN ATC specifically. Then pivot to the second part: "As for disagreements…" + name your move (listen first, name the common goal, propose a solution).',
+      close: 'A line showing maturity: "At the end of the day, safety is more important than being right."',
+    },
+    vocab: [
+      'I think the most important quality for teamwork is…',
+      'Especially in ATC, where one misunderstanding can…',
+      'When there\'s a disagreement, I try to listen first…',
+      'In a job like this, the goal is more important than any ego.',
+      'I\'m someone who looks for common ground rather than…',
+    ],
+  },
+  {
+    id: 'official-4-strengths-weaknesses',
+    block: 'Personal',
+    official: true,
+    question: 'What is your greatest strength that will help you in this career, and what is one weakness you are currently working to improve?',
+    questionEs: '¿Cuál es tu mayor fortaleza que te ayudará en esta carrera, y una debilidad que estás trabajando para mejorar?',
+    hint: 'Dos partes — responde ambas. Para la debilidad: elige un defecto REAL pero manejable (ser muy autoexigente, impaciente contigo mismo). NUNCA digas "no tengo debilidades" ni des una fortaleza disfrazada ("trabajo demasiado").',
+    skeleton: {
+      open:  'Name your strength in ONE sentence + why it fits ATC (focus, calm under pressure, attention to detail, discipline).',
+      body:  'Give a short concrete example of that strength in action (one line is enough). Then pivot: "As for a weakness I\'m working on…" + name it HONESTLY + what you DO about it.',
+      close: '"I believe being honest about that is what helps me keep improving." or similar.',
+    },
+    vocab: [
+      'My greatest strength is probably…',
+      'For example, during my studies I had to…',
+      'The weakness I\'m working on is… — I can be a bit too…',
+      'What I do to control it is…',
+      'I think being aware of it is already half the work.',
+    ],
+  },
+  {
+    id: 'official-5-five-years-course',
+    block: 'Experience',
+    official: true,
+    question: 'The training program is demanding and requires a lot of study. How do you see yourself in five years, and how do you plan to stay focused during the course?',
+    questionEs: 'El programa de formación es exigente y requiere mucho estudio. ¿Cómo te ves en cinco años, y cómo planeas mantenerte enfocado durante el curso?',
+    hint: 'Dos partes otra vez. La visión a 5 años + un plan concreto para el curso (estudio diario, descanso, hábitos, apoyo). No exageres la ambición — un plan realista impresiona más.',
+    skeleton: {
+      open:  'The 5-year headline: "In five years, I see myself fully certified as…" + where you want to be posted or specialising.',
+      body:  'Pivot: "To get there, I know the course is demanding, so…" + name 2 concrete habits (study routine, sleep hygiene, exercise, lean on classmates).',
+      close: '"That\'s how I plan to stay focused all the way through." Keep it realistic, not heroic.',
+    },
+    vocab: [
+      'In five years, I see myself fully certified as an air traffic controller.',
+      'By then, I\'d like to have gained experience in…',
+      'The course is demanding, so I plan to…',
+      'I know I\'ll need a routine — something like…',
+      'I\'m prepared for the fact that the first years are tough.',
+    ],
+  },
+
+  // ─── Supporting pool (optional rehearsal material) ──────────────
+  // The questions below are NOT official ETA questions. They
+  // complement the five above by giving the student extra variations
+  // that follow the same registers (personal, situational,
+  // experience, technical). Useful for warm-up and for extending a
+  // rehearsal session once the official five are solid.
+
   // ── 1 · Personal ────────────────────────────────────────────────
   {
     id: 'p-introduce',
@@ -78,7 +196,7 @@ export const ATC_INTERVIEW_QUESTIONS: AtcInterviewQuestion[] = [
       'I\'m here today because…',
       'It\'s a pleasure to meet you.',
     ],
-    hint: 'Keep it under 45 seconds. They want a warm opener, not your CV.',
+    hint: 'Versión corta de la pregunta oficial #1. Úsala como warm-up. En el oral real se junta con "why you want to become an air traffic controller".',
   },
   {
     id: 'p-growing-up',

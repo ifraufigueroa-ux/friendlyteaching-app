@@ -387,11 +387,18 @@ export default function StudentAtcInterviewPage() {
             <div className="rounded-3xl bg-white shadow-md border-2 p-6 md:p-7 mb-4"
               style={{ borderColor: ATC_INTERVIEW_BLOCK_META[current.block].accent + '55' }}>
 
-              <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full text-white"
-                  style={{ background: ATC_INTERVIEW_BLOCK_META[current.block].accent }}>
-                  {ATC_INTERVIEW_BLOCK_META[current.block].emoji} {current.block}
-                </span>
+              <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+                <div className="inline-flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full text-white"
+                    style={{ background: ATC_INTERVIEW_BLOCK_META[current.block].accent }}>
+                    {ATC_INTERVIEW_BLOCK_META[current.block].emoji} {current.block}
+                  </span>
+                  {current.official && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                      ⭐ Official ETA
+                    </span>
+                  )}
+                </div>
                 <span className="text-[11px] font-semibold text-slate-400">
                   {(index % shuffled.length) + 1} / {shuffled.length}
                   {currentHistory.length > 0 && <span className="ml-2 inline-flex items-center gap-1 text-emerald-600 font-bold">
