@@ -476,10 +476,18 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     // the nav array shape changes (weeklyIelts, install prompt, …).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groupsStorageKey]);
+  // Accordion behaviour (teacher request 2026-12-18): opening one group
+  // collapses every other group. Clicking an already-open group closes
+  // it, leaving no group open. Every nav group in `nav` is enumerated
+  // so late-added sections (Shortcuts, App) participate too.
   function toggleGroup(label: string) {
     setCollapsedGroups((prev) => {
-      const next = new Set(prev);
-      if (next.has(label)) next.delete(label); else next.add(label);
+      const wasOpen = !prev.has(label);
+      const next = new Set<string>();
+      for (const item of nav) {
+        if (item.type === 'group') next.add(item.label);
+      }
+      if (!wasOpen) next.delete(label);
       if (groupsStorageKey) {
         try { localStorage.setItem(groupsStorageKey, JSON.stringify([...next])); }
         catch { /* ignore */ }

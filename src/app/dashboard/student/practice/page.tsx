@@ -216,10 +216,15 @@ function DashboardView({ progress }: { progress: PracticeProgress }) {
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Accordion behaviour (student request 2026-12-18): opening one level
+  // collapses every other one. Clicking an already-open level closes it.
+  // handleReviewPast still bulk-opens past levels — it sets the set
+  // directly and bypasses this toggle.
   function toggleLevel(lvl: PracticeLevel) {
     setExpandedLevels((prev) => {
-      const next = new Set(prev);
-      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      const wasOpen = prev.has(lvl);
+      const next = new Set<PracticeLevel>();
+      if (!wasOpen) next.add(lvl);
       try { window.localStorage.setItem('ft-practice-expanded-levels', JSON.stringify([...next])); }
       catch { /* ignore */ }
       return next;

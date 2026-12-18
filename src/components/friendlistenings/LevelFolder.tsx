@@ -170,9 +170,16 @@ export function LevelFolder({
           />
         </button>
 
-        {/* Expanded content */}
+        {/* Expanded content.
+            Dropped the thin pt-1 that used to press content against the
+            header, and gave the inner slot a soft white wash so lesson
+            cards sitting on the level-tinted gradient read as "inside
+            the folder" rather than as foreign objects competing with it. */}
         {isOpen && (
-          <div className="px-3 pb-4 pt-1 border-t" style={{ borderColor: `${theme.accent}22` }}>
+          <div
+            className="px-4 pt-4 pb-5 border-t bg-white/60"
+            style={{ borderColor: `${theme.accent}22` }}
+          >
             {children}
           </div>
         )}

@@ -106,10 +106,14 @@ export default function FriendlisteningsTeacherIndex() {
       if (raw) setCollapsed(new Set(JSON.parse(raw) as string[]));
     } catch { /* localStorage may be blocked — just keep default collapsed */ }
   }, []);
+  // Accordion behaviour (teacher request 2026-12-18): opening one
+  // level collapses every other level. Clicking an already-open level
+  // closes it. Keeps the page from turning into a wall of expanded cards.
   const toggleLevel = useCallback((lvl: string) => {
     setCollapsed(prev => {
-      const next = new Set(prev);
-      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      const wasOpen = !prev.has(lvl);
+      const next = new Set<string>(LEVEL_SEQUENCE);
+      if (!wasOpen) next.delete(lvl); // open THIS one, collapse the rest
       try { window.localStorage.setItem(COLLAPSED_LS_KEY, JSON.stringify(Array.from(next))); } catch { /* ignore */ }
       return next;
     });
@@ -204,32 +208,37 @@ export default function FriendlisteningsTeacherIndex() {
                 const topRight =
                   `${rows.length} ${rows.length === 1 ? 'lesson' : 'lessons'}` +
                   (withAudio > 0 ? ` · ${withAudio} audio ready` : '');
+                // In grid mode, an open folder spans the full row so its
+                // (potentially many) lesson cards aren't crammed into a
+                // single column. Collapsed folders stay in the 2-up mosaic.
+                const openSpanClass = viewMode === 'grid' && isOpen ? 'md:col-span-2' : '';
                 return (
-                  <LevelFolder
-                    key={level}
-                    level={level}
-                    theme={theme}
-                    count={rows.length}
-                    doneCount={withAudio}
-                    inProgressCount={assignedNoAudio}
-                    previewEmojis={previewEmojis}
-                    isOpen={isOpen}
-                    onToggle={() => toggleLevel(level)}
-                    sublabel={sublabel}
-                    topRightLabel={topRight}
-                    showProgress={false}
-                  >
-                    <div className="space-y-5 pt-2">
-                      {rows.map(lesson => (
-                        <TeacherLessonCard
-                          key={lesson.id}
-                          lesson={lesson}
-                          assignedCount={assignedCountByLesson.get(lesson.id) ?? 0}
-                          onAssign={() => setModalLesson(lesson)}
-                        />
-                      ))}
-                    </div>
-                  </LevelFolder>
+                  <div key={level} className={openSpanClass}>
+                    <LevelFolder
+                      level={level}
+                      theme={theme}
+                      count={rows.length}
+                      doneCount={withAudio}
+                      inProgressCount={assignedNoAudio}
+                      previewEmojis={previewEmojis}
+                      isOpen={isOpen}
+                      onToggle={() => toggleLevel(level)}
+                      sublabel={sublabel}
+                      topRightLabel={topRight}
+                      showProgress={false}
+                    >
+                      <div className="space-y-4">
+                        {rows.map(lesson => (
+                          <TeacherLessonCard
+                            key={lesson.id}
+                            lesson={lesson}
+                            assignedCount={assignedCountByLesson.get(lesson.id) ?? 0}
+                            onAssign={() => setModalLesson(lesson)}
+                          />
+                        ))}
+                      </div>
+                    </LevelFolder>
+                  </div>
                 );
               })}
             </div>

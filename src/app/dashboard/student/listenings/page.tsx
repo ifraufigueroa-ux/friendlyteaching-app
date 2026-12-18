@@ -116,10 +116,17 @@ export default function FriendlisteningsLibrary() {
       }
     } catch { /* ignore */ }
   }, []);
+  // Accordion behaviour (user request 2026-12-18): opening one level
+  // collapses every other one. If the clicked level is already open,
+  // close it (no level stays open). "orderedLevels" here is the full
+  // set of levels currently in the student's library — collapse all
+  // of them, then selectively un-collapse the clicked one.
   function toggleLevel(lvl: string) {
     setCollapsed(prev => {
-      const next = new Set(prev);
-      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      const wasOpen = !prev.has(lvl);
+      const allLvls = orderedLevels.length > 0 ? orderedLevels : [lvl];
+      const next = new Set<string>(allLvls);
+      if (!wasOpen) next.delete(lvl);
       try { window.localStorage.setItem('ft-fl-library-collapsed', JSON.stringify([...next])); }
       catch { /* ignore */ }
       return next;
