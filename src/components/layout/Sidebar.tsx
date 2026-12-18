@@ -94,6 +94,11 @@ type NavGroup = {
   icon?: LucideIcon;
   iconBg?: string;
   iconColor?: string;
+  // Path to a custom cat PNG in /public/sidebar-icons/. When present,
+  // the group header renders that image instead of the Lucide icon —
+  // the "cat for categories, pastel-lucide for functions" style the
+  // teacher asked for 2026-12-18.
+  iconImg?: string;
 };
 type NavItem = NavLink | NavGroup;
 
@@ -115,16 +120,16 @@ type NavItem = NavLink | NavGroup;
 const TEACHER_NAV: NavItem[] = [
   { type: 'link', href: '/dashboard/teacher',                 icon: Home,          label: 'Dashboard',          iconBg: 'bg-violet-100',  iconColor: 'text-violet-600', iconImg: '/sidebar-icons/panel-principal.png' },
 
-  { type: 'group', label: 'Students',        icon: Users,        iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
-  { type: 'link', href: '/dashboard/teacher/students',        icon: Users,         label: 'Roster',             iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/estudiantes.png' },
-  { type: 'link', href: '/dashboard/teacher/history',         icon: ClipboardList, label: 'Class History',      iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/historial-clases.png' },
+  { type: 'group', label: 'Students',        icon: Users,        iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/estudiantes.png' },
+  { type: 'link', href: '/dashboard/teacher/students',        icon: Users,         label: 'Roster',             iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
+  { type: 'link', href: '/dashboard/teacher/history',         icon: ClipboardList, label: 'Class History',      iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
   { type: 'link', href: '/dashboard/teacher/monitoring',      icon: Activity,      label: 'Monitoring',         iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
-  { type: 'link', href: '/dashboard/teacher/progress',        icon: BarChart3,     label: 'Progress',           iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/placement-test.png' },
-  { type: 'link', href: '/dashboard/teacher/word-of-day',     icon: BookMarked,    label: 'Word of the Day',    iconBg: 'bg-sky-100',     iconColor: 'text-sky-600',    iconImg: '/sidebar-icons/palabra-dia.png' },
+  { type: 'link', href: '/dashboard/teacher/progress',        icon: BarChart3,     label: 'Progress',           iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
+  { type: 'link', href: '/dashboard/teacher/word-of-day',     icon: BookMarked,    label: 'Word of the Day',    iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
   { type: 'link', href: '/dashboard/teacher/placement',       icon: Ruler,         label: 'Placement Test',     iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
 
-  { type: 'group', label: 'Library',         icon: LibraryIcon,  iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600' },
-  { type: 'link', href: '/dashboard/teacher/lessons',         icon: BookOpen,      label: 'All Lessons',        iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', iconImg: '/sidebar-icons/lecciones.png' },
+  { type: 'group', label: 'Library',         icon: LibraryIcon,  iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', iconImg: '/sidebar-icons/lecciones.png' },
+  { type: 'link', href: '/dashboard/teacher/lessons',         icon: BookOpen,      label: 'All Lessons',        iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600' },
   { type: 'link', href: '/dashboard/teacher/music',           icon: Music,         label: 'Friendlyrics',       iconBg: 'bg-pink-100',    iconColor: 'text-pink-600' },
   { type: 'link', href: '/dashboard/teacher/friendlyflix',    icon: Film,          label: 'FriendlyFlix',       iconBg: 'bg-red-100',     iconColor: 'text-red-600' },
   { type: 'link', href: '/dashboard/teacher/texts',           icon: BookOpen,      label: 'FriendlyTales',      iconBg: 'bg-slate-100',   iconColor: 'text-slate-700' },
@@ -134,13 +139,13 @@ const TEACHER_NAV: NavItem[] = [
   { type: 'link', href: '/ielts-lessons/listening-intro.html', icon: GraduationCap, label: 'IELTS Lessons',     iconBg: 'bg-rose-100',    iconColor: 'text-rose-600',   external: true },
   { type: 'link', href: '/dashboard/teacher/icao',            icon: Plane,         label: 'ICAO (Aviation)',    iconBg: 'bg-cyan-100',    iconColor: 'text-cyan-700' },
 
-  { type: 'group', label: 'Simulators',      icon: Trophy,       iconBg: 'bg-rose-100',    iconColor: 'text-rose-600' },
+  { type: 'group', label: 'Simulators',      icon: Trophy,       iconBg: 'bg-rose-100',    iconColor: 'text-rose-600',   iconImg: '/sidebar-icons/placement-test.png' },
   { type: 'link', href: '/dashboard/teacher/ielts',           icon: Trophy,        label: 'IELTS Simulator',    iconBg: 'bg-rose-100',    iconColor: 'text-rose-600' },
   { type: 'link', href: '/dashboard/teacher/toefl',           icon: Trophy,        label: 'TOEFL Simulator',    iconBg: 'bg-violet-100',  iconColor: 'text-violet-600' },
   { type: 'link', href: '/dashboard/teacher/toefl/speaking-simulator', icon: Mic,  label: 'Speaking Simulator', iconBg: 'bg-amber-100',   iconColor: 'text-amber-600' },
   { type: 'link', href: '/dashboard/teacher/cue-cards',       icon: Layers,        label: 'Cue Cards',          iconBg: 'bg-teal-100',    iconColor: 'text-teal-600' },
 
-  { type: 'group', label: 'Classroom tools', icon: Wrench,       iconBg: 'bg-slate-100',   iconColor: 'text-slate-600' },
+  { type: 'group', label: 'Classroom tools', icon: Wrench,       iconBg: 'bg-slate-100',   iconColor: 'text-slate-600',  iconImg: '/sidebar-icons/herramientas.png' },
   { type: 'link', href: '/dashboard/teacher/tools/whiteboard',    icon: Pencil,         label: 'Whiteboard',       iconBg: 'bg-slate-100',    iconColor: 'text-slate-700' },
   { type: 'link', href: '/dashboard/teacher/tools/qa-simulator',  icon: MessageSquare,  label: 'Q&A Simulator',    iconBg: 'bg-sky-100',      iconColor: 'text-sky-700' },
   { type: 'link', href: '/dashboard/teacher/tools/tongue-twisters', icon: Smile,        label: 'Tongue Twisters',  iconBg: 'bg-orange-100',   iconColor: 'text-orange-600' },
@@ -148,21 +153,21 @@ const TEACHER_NAV: NavItem[] = [
   { type: 'link', href: '/dashboard/teacher/tools/random-topics-a2', icon: Shuffle,     label: 'Random Topics · A2', iconBg: 'bg-emerald-100',  iconColor: 'text-emerald-600' },
   { type: 'link', href: '/dashboard/teacher/tools/interview-atc', icon: Plane,          label: 'ATC Interview',      iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
 
-  { type: 'group', label: 'Teaching flow',   icon: FolderKanban, iconBg: 'bg-amber-100',   iconColor: 'text-amber-600' },
-  { type: 'link', href: '/dashboard/teacher/cowork',          icon: GraduationCap, label: 'Co-Work',            iconBg: 'bg-fuchsia-100', iconColor: 'text-fuchsia-600', iconImg: '/sidebar-icons/co-work.png' },
-  { type: 'link', href: '/dashboard/teacher/planner',         icon: FolderKanban,  label: 'Planner',            iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', iconImg: '/sidebar-icons/planner.png' },
+  { type: 'group', label: 'Teaching flow',   icon: FolderKanban, iconBg: 'bg-amber-100',   iconColor: 'text-amber-600',  iconImg: '/sidebar-icons/planner.png' },
+  { type: 'link', href: '/dashboard/teacher/cowork',          icon: GraduationCap, label: 'Co-Work',            iconBg: 'bg-fuchsia-100', iconColor: 'text-fuchsia-600' },
+  { type: 'link', href: '/dashboard/teacher/planner',         icon: FolderKanban,  label: 'Planner',            iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600' },
   { type: 'link', href: '/dashboard/teacher/assign',          icon: UserPlus,      label: 'Assignments',        iconBg: 'bg-amber-100',   iconColor: 'text-amber-600' },
-  { type: 'link', href: '/dashboard/teacher/homework',        icon: FileText,      label: 'Homework',           iconBg: 'bg-amber-100',   iconColor: 'text-amber-600',   iconImg: '/sidebar-icons/tareas.png' },
-  { type: 'link', href: '/dashboard/teacher/reminders',       icon: Bell,          label: 'Reminders',          iconBg: 'bg-slate-100',   iconColor: 'text-slate-500',   iconImg: '/sidebar-icons/recordatorios.png' },
+  { type: 'link', href: '/dashboard/teacher/homework',        icon: FileText,      label: 'Homework',           iconBg: 'bg-amber-100',   iconColor: 'text-amber-600' },
+  { type: 'link', href: '/dashboard/teacher/reminders',       icon: Bell,          label: 'Reminders',          iconBg: 'bg-slate-100',   iconColor: 'text-slate-500' },
 
-  { type: 'group', label: 'Operations',      icon: Briefcase,    iconBg: 'bg-fuchsia-100', iconColor: 'text-fuchsia-600' },
+  { type: 'group', label: 'Operations',      icon: Briefcase,    iconBg: 'bg-fuchsia-100', iconColor: 'text-fuchsia-600', iconImg: '/sidebar-icons/facturacion.png' },
   { type: 'link', href: '/dashboard/teacher/schedule',        icon: Calendar,      label: 'Schedule',           iconBg: 'bg-sky-100',     iconColor: 'text-sky-600' },
-  { type: 'link', href: '/dashboard/teacher/billing',         icon: CreditCard,    label: 'Billing',            iconBg: 'bg-slate-100',   iconColor: 'text-slate-500',   iconImg: '/sidebar-icons/facturacion.png' },
-  { type: 'link', href: '/dashboard/teacher/admin/leads',     icon: Mail,          label: 'Leads',              iconBg: 'bg-rose-100',    iconColor: 'text-rose-600',    iconImg: '/sidebar-icons/leads.png' },
-  { type: 'link', href: '/dashboard/teacher/bulk-upload',     icon: Download,      label: 'Import Lessons',     iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', iconImg: '/sidebar-icons/importar-lecciones.png' },
+  { type: 'link', href: '/dashboard/teacher/billing',         icon: CreditCard,    label: 'Billing',            iconBg: 'bg-slate-100',   iconColor: 'text-slate-500' },
+  { type: 'link', href: '/dashboard/teacher/admin/leads',     icon: Mail,          label: 'Leads',              iconBg: 'bg-rose-100',    iconColor: 'text-rose-600' },
+  { type: 'link', href: '/dashboard/teacher/bulk-upload',     icon: Download,      label: 'Import Lessons',     iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600' },
 
-  { type: 'group', label: 'Help',            icon: LifeBuoy,     iconBg: 'bg-teal-100',    iconColor: 'text-teal-600' },
-  { type: 'link', href: '/dashboard/teacher/help',            icon: LifeBuoy,      label: 'Tutorials',          iconBg: 'bg-teal-100',    iconColor: 'text-teal-600',    iconImg: '/sidebar-icons/tutoriales.png' },
+  { type: 'group', label: 'Help',            icon: LifeBuoy,     iconBg: 'bg-teal-100',    iconColor: 'text-teal-600',   iconImg: '/sidebar-icons/tutoriales.png' },
+  { type: 'link', href: '/dashboard/teacher/help',            icon: LifeBuoy,      label: 'Tutorials',          iconBg: 'bg-teal-100',    iconColor: 'text-teal-600' },
 ];
 
 // Flat corporate nav (no section headers, no 'Master Account' row — the
@@ -601,7 +606,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               //    Student groups are short enough that folding would
               //    hide more than it reveals.
               //  · corporate has no groups so neither branch runs.
-              if (canCollapseGroups && item.icon) {
+              if (canCollapseGroups && (item.icon || item.iconImg)) {
                 const GroupIcon = item.icon;
                 out.push(
                   <button
@@ -611,9 +616,22 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     aria-expanded={!folded}
                     className="w-full group mt-2 flex items-center gap-3 px-3 py-2 rounded-xl font-fun text-[13px] font-semibold tracking-tight text-[#9B7CB8] hover:bg-[#f8f4fe] hover:text-[#5A3D7A] transition-all select-none"
                   >
-                    <span className={`w-6 h-6 rounded-lg ${item.iconBg ?? 'bg-violet-100'} ${item.iconColor ?? 'text-violet-600'} flex items-center justify-center flex-shrink-0 transition-transform duration-150 group-hover:scale-105`}>
-                      <GroupIcon className="w-3.5 h-3.5" strokeWidth={2.25} />
-                    </span>
+                    {item.iconImg ? (
+                      // Cat PNG — bare, no pastel tile. Larger so the
+                      // category rows read as the visual anchors; links
+                      // below keep their small pastel-tile Lucide icons.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.iconImg}
+                        alt=""
+                        aria-hidden
+                        className="w-8 h-8 flex-shrink-0 object-contain transition-transform duration-150 group-hover:scale-105"
+                      />
+                    ) : GroupIcon ? (
+                      <span className={`w-6 h-6 rounded-lg ${item.iconBg ?? 'bg-violet-100'} ${item.iconColor ?? 'text-violet-600'} flex items-center justify-center flex-shrink-0 transition-transform duration-150 group-hover:scale-105`}>
+                        <GroupIcon className="w-3.5 h-3.5" strokeWidth={2.25} />
+                      </span>
+                    ) : null}
                     <span className="flex-1 truncate text-left">{item.label}</span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 text-[#9B7CB8] group-hover:text-[#5A3D7A] transition-transform ${folded ? '-rotate-90' : ''}`}
