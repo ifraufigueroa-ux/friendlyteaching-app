@@ -63,6 +63,10 @@ export function LevelFolder({
   // Right-hand count label on the tab — defaults to "N lessons · M done",
   // but the teacher view can replace it with "N lessons · M with audio".
   topRightLabel,
+  // Whether to render the progress bar + percentage. Student view
+  // benefits from it (actual progress). Teacher view saturates at 100%
+  // and the bar is just noise, so it passes false.
+  showProgress = true,
   children,
 }: {
   level:            string;
@@ -75,6 +79,7 @@ export function LevelFolder({
   onToggle:         () => void;
   sublabel?:        string;
   topRightLabel?:   string;
+  showProgress?:    boolean;
   children:         React.ReactNode;
 }) {
   const pct = count > 0 ? Math.round((doneCount / count) * 100) : 0;
@@ -142,17 +147,18 @@ export function LevelFolder({
           </div>
 
           <div className="flex-1 min-w-0">
-            {/* Progress bar */}
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-1.5 rounded-full bg-black/5 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all"
-                  style={{ width: `${pct}%`, background: theme.accent }}
-                />
+            {showProgress && (
+              <div className="flex items-center gap-2">
+                <div className="flex-1 h-1.5 rounded-full bg-black/5 overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all"
+                    style={{ width: `${pct}%`, background: theme.accent }}
+                  />
+                </div>
+                <span className="text-[11px] font-black tabular-nums text-[#2E2A33]">{pct}%</span>
               </div>
-              <span className="text-[11px] font-black tabular-nums text-[#2E2A33]">{pct}%</span>
-            </div>
-            <p className="text-[11px] text-[#7A7387] leading-tight mt-1">
+            )}
+            <p className={`text-[11px] text-[#7A7387] leading-tight ${showProgress ? 'mt-1' : ''}`}>
               {sublabel ?? defaultSublabel}
             </p>
           </div>

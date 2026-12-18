@@ -42,6 +42,13 @@ import { lessonB2PlusDeextinctionMammoth } from './b2plus-deextinction-mammoth';
 import { lessonB2PlusAIDiagnosisDoctor } from './b2plus-ai-diagnosis-doctor';
 import { lessonB2Starting3dPrinting } from './b2-starting-3d-printing';
 import { lessonB1WowComingBack } from './b1-wow-coming-back';
+// ── 2026-12-18 critical-thinking batch (first 6 of 21) ──
+import { lessonA2PromiseToMyself } from './a2-promise-to-myself';
+import { lessonB1ParentsYourAge } from './b1-parents-your-age';
+import { lessonB1NeighbourNeverTalkTo } from './b1-neighbour-never-talk-to';
+import { lessonB1PlusUnfollowWithoutTelling } from './b1plus-unfollow-without-telling';
+import { lessonB2WhoKeepsFamilyTogether } from './b2-who-keeps-family-together';
+import { lessonB2PlusHeritageBecomesContent } from './b2plus-heritage-becomes-content';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -80,6 +87,13 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2PlusAIDiagnosisDoctor,        // B2+: ED physician on AI-vs-clinician disagreement and liability · symmetric trap + dissolve false binary + "clinician-in-the-loop" + call out the pretence + bounded concession
   lessonB2Starting3dPrinting,           // B2: hobbyist asks a maker friend to walk her through buying her first 3D printer · 1st/2nd/3rd conditionals + comparatives + maker vocabulary (FDM/PLA/slicer/calibration)
   lessonB1WowComingBack,                // B1 (A2→B1 bridge): gamer asks a WoW veteran whether 2026 is a good time to start · past simple + "if + present" + informal invitations + gamer vocab (server/guild/raid/subscription/grind/team up)
+  // ── 2026-12-18 critical-thinking batch (first 6 of 21) ──
+  lessonA2PromiseToMyself,                   // A2: a woman finds a note she wrote at 18 — three promises, ten years later · past simple + "I was X years old" + "to make a promise" + just-forgot + "ready to + verb"
+  lessonB1ParentsYourAge,                    // B1: two friends on a bench compare generations — reading old family letters · present perfect continuous + 2nd conditional + "what's wrong with me" + "fair point" + "doing your best"
+  lessonB1NeighbourNeverTalkTo,              // B1: cafe chat about a 7-year silent neighbour · present perfect duration + "bump into" + "what's stopping you (from —ing)" + first conditional pair + "that's a good move"
+  lessonB1PlusUnfollowWithoutTelling,        // B1+: confession about a silent unfollow + "quiet exit" ethics · used to + "drift apart" + 2nd conditional + "leave on read" + although/whereas
+  lessonB2WhoKeepsFamilyTogether,            // B2: sociology interview on invisible kinwork — who notices, who burns out · "granted, X. but Y." + "adds up to" + 3rd conditional passive + "what's striking is (that)" + "to rely on"
+  lessonB2PlusHeritageBecomesContent,        // B2+: debate on the content-turn in heritage tourism + war tourism · "push back on the framing" + scope subordinators (insofar as / to the extent that) + "difference of degree vs of kind" + bounded concession + passive "who hasn't been asked"
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {
