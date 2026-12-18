@@ -44,15 +44,18 @@ const cinzel = Cinzel({
   variable: '--font-cinzel',
   display: 'swap',
 });
-// Jakarta weights trimmed from 5 to 2 (400 + 700). Same workaround
-// we applied to Cinzel after a wider weight list repeatedly flaked
-// the Turbopack build on *.module.css. See memory
-// [[daily-practice-font-flake]]. Jakarta is only consumed at default
-// (globals.css via --font-jakarta) and bold (classroom slides with
-// font-bold). Fallbacks cover the rare font-medium/semibold case.
+// Jakarta — converted to variable-font loading 2026-12-18 after the
+// 2-weight list (400 + 700) kept flaking Turbopack on production builds
+// (two deploys failed on plus_jakarta_sans_aff5f205.module.css — the
+// 400-weight file — before this fix; see memory
+// [[daily-practice-font-flake]]). Plus Jakarta Sans ships a variable
+// file covering 200–800, so omitting `weight` loads one asset instead
+// of two and removes the per-weight module.css files that Turbopack
+// occasionally can't resolve. Default (globals.css via --font-jakarta)
+// and font-bold both keep rendering because the variable axis covers
+// the whole range.
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '700'],
   variable: '--font-jakarta',
   display: 'swap',
 });
