@@ -20,6 +20,7 @@ import { useStudentListeningAssignments } from '@/hooks/useFriendlisteningAssign
 import { FRIENDLISTENINGS_LESSONS } from '@/lib/data/friendlistenings';
 import type { FLLesson, FLLevel } from '@/types/friendlistenings';
 import type { FriendlisteningAssignment } from '@/types/firebase';
+import { LevelFolder, LEVEL_ORDER, LEVEL_THEME, getLevelTheme } from '@/components/friendlistenings/LevelFolder';
 
 const BRAND = {
   purple:   '#9B72B8',
@@ -31,25 +32,9 @@ const BRAND = {
   mute:     '#7A7387',
 };
 
-// CEFR ladder for ordering the level sections. 'A0' and 'C2' are not
-// authored yet but included so any future addition shows up in order.
-const LEVEL_ORDER: Record<string, number> = {
-  A0: 0, A1: 1, A2: 2, B1: 3, 'B1+': 4, B2: 5, 'B2+': 6, C1: 7, C2: 8,
-};
-const LEVEL_SEQUENCE: FLLevel[] = ['A1', 'A2', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2'];
-
-// Per-level palette. Level pill uses the FG on an alpha-washed BG;
-// section header uses the heavier accent for visual grouping.
-const LEVEL_THEME: Record<string, { pill: string; accent: string; gradient: string; label: string }> = {
-  A1:    { pill: 'bg-blue-100 text-blue-700',           accent: '#60A5FA', gradient: 'from-blue-50 to-white',          label: 'Starter'       },
-  A2:    { pill: 'bg-sky-100 text-sky-700',             accent: '#38BDF8', gradient: 'from-sky-50 to-white',           label: 'Elementary'    },
-  B1:    { pill: 'bg-green-100 text-green-700',         accent: '#34D399', gradient: 'from-green-50 to-white',         label: 'Intermediate'  },
-  'B1+': { pill: 'bg-emerald-100 text-emerald-700',     accent: '#10B981', gradient: 'from-emerald-50 to-white',       label: 'Intermediate+' },
-  B2:    { pill: 'bg-amber-100 text-amber-700',         accent: '#F59E0B', gradient: 'from-amber-50 to-white',         label: 'Upper-intermediate' },
-  'B2+': { pill: 'bg-orange-100 text-orange-700',       accent: '#F97316', gradient: 'from-orange-50 to-white',        label: 'Advanced-lite' },
-  C1:    { pill: 'bg-purple-100 text-purple-700',       accent: '#A78BFA', gradient: 'from-purple-50 to-white',        label: 'Advanced'      },
-  C2:    { pill: 'bg-fuchsia-100 text-fuchsia-700',     accent: '#D946EF', gradient: 'from-fuchsia-50 to-white',       label: 'Mastery'       },
-};
+// LEVEL_ORDER / LEVEL_SEQUENCE / LEVEL_THEME live in
+// `components/friendlistenings/LevelFolder.tsx` so the teacher catalog
+// shares the exact same chrome. Re-aliased here for local readability.
 
 type Status = 'assigned' | 'in_progress' | 'completed';
 
@@ -240,7 +225,7 @@ export default function FriendlisteningsLibrary() {
           <div className="space-y-6">
             {orderedLevels.map(level => {
               const rows = byLevel.get(level) ?? [];
-              const theme = LEVEL_THEME[level] ?? { pill: 'bg-gray-100 text-gray-600', accent: '#9CA3AF', gradient: 'from-gray-50 to-white', label: '' };
+              const theme = getLevelTheme(level);
               const isOpen = !collapsed.has(level);
               const doneHere = rows.filter(r => r.status === 'completed').length;
               const inProgressHere = rows.filter(r => r.status === 'in_progress').length;
@@ -302,122 +287,7 @@ function StatTile({
   );
 }
 
-// ─── Level folder ───────────────────────────────────────────
-//
-// A pretty manila-folder-style wrapper for each CEFR level section.
-// Chrome: a dark tab on top with the level badge + name, then the
-// folder body with a soft gradient matching the level theme, a
-// preview strip of emoji covers, and a Progress ring. Clicking the
-// header (or chevron) toggles open/closed. The actual lesson grid
-// slots in through `children`.
-
-function LevelFolder({
-  level, theme, count, doneCount, inProgressCount, previewEmojis, isOpen, onToggle, children,
-}: {
-  level:           string;
-  theme:           { pill: string; accent: string; gradient: string; label: string };
-  count:           number;
-  doneCount:       number;
-  inProgressCount: number;
-  previewEmojis:   string[];
-  isOpen:          boolean;
-  onToggle:        () => void;
-  children:        React.ReactNode;
-}) {
-  const pct = count > 0 ? Math.round((doneCount / count) * 100) : 0;
-
-  return (
-    <section aria-expanded={isOpen}>
-      {/* Folder tab (manila-style) — sticks out above the body */}
-      <div className="flex items-end">
-        <button
-          type="button"
-          onClick={onToggle}
-          className="group relative text-left pl-4 pr-6 py-2 rounded-t-2xl shadow-sm transition-colors"
-          style={{ background: theme.accent }}
-        >
-          <div className="flex items-center gap-2.5 text-white">
-            <span className="text-[11px] font-black uppercase tracking-[0.3em] bg-white/25 px-2 py-0.5 rounded-full backdrop-blur-sm">
-              {level}
-            </span>
-            <span className="font-serif text-sm font-bold leading-none">
-              {theme.label || 'Lessons'}
-            </span>
-          </div>
-          <div
-            className="absolute -right-3 top-0 bottom-0 w-6"
-            style={{ background: theme.accent, clipPath: 'polygon(0 0, 100% 100%, 0 100%)' }}
-            aria-hidden
-          />
-        </button>
-        <span className="text-[10px] font-semibold text-[#7A7387] ml-auto mr-1 mb-1">
-          {count} {count === 1 ? 'lesson' : 'lessons'}{doneCount > 0 && <> · {doneCount} done</>}
-        </span>
-      </div>
-
-      {/* Folder body */}
-      <div
-        className="rounded-2xl rounded-tl-none shadow-sm border-2 overflow-hidden"
-        style={{
-          borderColor: `${theme.accent}44`,
-          background: `linear-gradient(135deg, ${theme.accent}08, #ffffff 40%)`,
-        }}
-      >
-        {/* Collapsed header: preview strip + progress + chevron */}
-        <button
-          type="button"
-          onClick={onToggle}
-          className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-white/50 transition-colors"
-        >
-          {/* Overlapping emoji preview — like file stack */}
-          <div className="flex -space-x-2 flex-shrink-0">
-            {previewEmojis.map((e, i) => (
-              <span
-                key={i}
-                className="w-9 h-9 rounded-xl bg-white border-2 flex items-center justify-center text-base shadow-sm"
-                style={{ borderColor: `${theme.accent}55`, zIndex: previewEmojis.length - i }}
-                aria-hidden
-              >
-                {e}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex-1 min-w-0">
-            {/* Progress bar */}
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-1.5 rounded-full bg-black/5 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all"
-                  style={{ width: `${pct}%`, background: theme.accent }}
-                />
-              </div>
-              <span className="text-[11px] font-black tabular-nums text-[#2E2A33]">{pct}%</span>
-            </div>
-            <p className="text-[11px] text-[#7A7387] leading-tight mt-1">
-              {doneCount} completed{inProgressCount > 0 && <> · {inProgressCount} in progress</>}
-              {' · '}
-              {count - doneCount - inProgressCount} to start
-            </p>
-          </div>
-
-          <ChevronDown
-            className={`w-5 h-5 flex-shrink-0 text-[#2E2A33] transition-transform ${isOpen ? 'rotate-180' : ''}`}
-            strokeWidth={2.5}
-            aria-hidden
-          />
-        </button>
-
-        {/* Expanded content */}
-        {isOpen && (
-          <div className="px-3 pb-4 pt-1 border-t" style={{ borderColor: `${theme.accent}22` }}>
-            {children}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
+// LevelFolder lives in `components/friendlistenings/LevelFolder.tsx`.
 
 // ─── Lesson card ────────────────────────────────────────────
 

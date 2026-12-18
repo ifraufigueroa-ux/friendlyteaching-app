@@ -27,6 +27,9 @@ import { useAuthStore } from '@/store/authStore';
 import { useStudents } from '@/hooks/useStudents';
 import { useTeacherListeningAssignments } from '@/hooks/useFriendlisteningAssignments';
 import AssignFriendlyLessonModal from '@/components/teacher/AssignFriendlyLessonModal';
+import { LevelFolder, LEVEL_ORDER, getLevelTheme } from '@/components/friendlistenings/LevelFolder';
+
+const COLLAPSED_LS_KEY = 'friendlistenings_teacher_collapsed_levels';
 
 const LEVEL_TONE: Record<string, string> = {
   A1: '#7ED6E0', A2: '#7BC67E', B1: '#F4A261', 'B1+': '#E88C3F',
@@ -57,6 +60,57 @@ export default function FriendlisteningsTeacherIndex() {
     return m;
   }, [assignments]);
 
+  // Group every published Friendlistening by CEFR level so each section
+  // gets its own manila folder. Order follows LEVEL_ORDER from the
+  // shared chrome.
+  const byLevel = useMemo(() => {
+    const m = new Map<string, FLLesson[]>();
+    for (const l of FRIENDLISTENINGS_LESSONS) {
+      const list = m.get(l.level) ?? [];
+      list.push(l);
+      m.set(l.level, list);
+    }
+    return m;
+  }, []);
+  const orderedLevels = useMemo(
+    () => Array.from(byLevel.keys()).sort((a, b) => (LEVEL_ORDER[a] ?? 99) - (LEVEL_ORDER[b] ?? 99)),
+    [byLevel],
+  );
+
+  // Which audios are already generated — one Firestore read per lesson at
+  // mount, result cached. Drives the "X with audio" count on the folder
+  // tab so the teacher knows at a glance how much prep is left per level.
+  const [audioReady, setAudioReady] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const results = await Promise.all(
+        FRIENDLISTENINGS_LESSONS.map(l => loadFriendlisteningsAudio(l.id).then(url => ({ id: l.id, hasAudio: !!url }))),
+      );
+      if (!alive) return;
+      setAudioReady(new Set(results.filter(r => r.hasAudio).map(r => r.id)));
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  // Collapsed state persisted so the teacher doesn't re-collapse on every
+  // route visit. Default: everything OPEN — teachers want a quick scan.
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(COLLAPSED_LS_KEY);
+      if (raw) setCollapsed(new Set(JSON.parse(raw) as string[]));
+    } catch { /* localStorage may be blocked — just default to open */ }
+  }, []);
+  const toggleLevel = useCallback((lvl: string) => {
+    setCollapsed(prev => {
+      const next = new Set(prev);
+      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      try { window.localStorage.setItem(COLLAPSED_LS_KEY, JSON.stringify(Array.from(next))); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-[#E8D8F5] to-[#FFFDF5] text-[#2E2A33]">
       <div className="max-w-5xl mx-auto px-6 pt-6 pb-16">
@@ -69,21 +123,61 @@ export default function FriendlisteningsTeacherIndex() {
           ]}
         />
 
-        <div className="mt-10 space-y-5">
-          {FRIENDLISTENINGS_LESSONS.map(lesson => (
-            <TeacherLessonCard
-              key={lesson.id}
-              lesson={lesson}
-              assignedCount={assignedCountByLesson.get(lesson.id) ?? 0}
-              onAssign={() => setModalLesson(lesson)}
-            />
-          ))}
-        </div>
-
-        {FRIENDLISTENINGS_LESSONS.length === 0 && (
+        {FRIENDLISTENINGS_LESSONS.length === 0 ? (
           <p className="text-center text-sm text-[#7A7387] mt-20">
             No lessons published yet.
           </p>
+        ) : (
+          <div className="mt-10 space-y-6">
+            {orderedLevels.map(level => {
+              const rows = byLevel.get(level) ?? [];
+              const theme = getLevelTheme(level);
+              const isOpen = !collapsed.has(level);
+              // Prep signals the teacher cares about:
+              //   doneCount       = lessons with audio already generated
+              //   inProgressCount = lessons without audio but currently
+              //                     assigned to at least one student
+              const withAudio = rows.filter(l => audioReady.has(l.id)).length;
+              const assignedNoAudio = rows.filter(l =>
+                !audioReady.has(l.id) && (assignedCountByLesson.get(l.id) ?? 0) > 0,
+              ).length;
+              const previewEmojis = rows.slice(0, 5).map(l => l.cover.emoji ?? '🎧');
+              const toStart = Math.max(0, rows.length - withAudio - assignedNoAudio);
+              const sublabel =
+                `${withAudio} audio ready` +
+                (assignedNoAudio > 0 ? ` · ${assignedNoAudio} assigned without audio` : '') +
+                ` · ${toStart} to prep`;
+              const topRight =
+                `${rows.length} ${rows.length === 1 ? 'lesson' : 'lessons'}` +
+                (withAudio > 0 ? ` · ${withAudio} audio ready` : '');
+              return (
+                <LevelFolder
+                  key={level}
+                  level={level}
+                  theme={theme}
+                  count={rows.length}
+                  doneCount={withAudio}
+                  inProgressCount={assignedNoAudio}
+                  previewEmojis={previewEmojis}
+                  isOpen={isOpen}
+                  onToggle={() => toggleLevel(level)}
+                  sublabel={sublabel}
+                  topRightLabel={topRight}
+                >
+                  <div className="space-y-5 pt-2">
+                    {rows.map(lesson => (
+                      <TeacherLessonCard
+                        key={lesson.id}
+                        lesson={lesson}
+                        assignedCount={assignedCountByLesson.get(lesson.id) ?? 0}
+                        onAssign={() => setModalLesson(lesson)}
+                      />
+                    ))}
+                  </div>
+                </LevelFolder>
+              );
+            })}
+          </div>
         )}
       </div>
 
