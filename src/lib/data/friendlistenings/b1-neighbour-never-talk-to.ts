@@ -91,13 +91,22 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you "bump into" someone, you…',
-          options: [{ id: 'a', text: 'meet them by chance, not planned' }, { id: 'b', text: 'hit them with your bag' }, { id: 'c', text: 'ignore them' }],
-          correct: 'a', explain: '"Bump into" = meet someone without planning it.' },
+          options: [{ id: 'a', text: 'ignore them' },
+{ id: 'b', text: 'hit them with your bag' },
+{ id: 'c', text: 'meet them by chance, not planned' }
+          ],
+          correct: 'c', explain: '"Bump into" = meet someone without planning it.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Weird" means…',
-          options: [{ id: 'a', text: 'tall' }, { id: 'b', text: 'strange, unusual' }, { id: 'c', text: 'happy' }],
-          correct: 'b', explain: 'Weird = strange, not normal.' },
+          options: [{ id: 'a', text: 'strange, unusual' },
+{ id: 'b', text: 'happy' },
+{ id: 'c', text: 'tall' }
+          ],
+          correct: 'a', explain: 'Weird = strange, not normal.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If I say "that\'s a good move", I mean…',
-          options: [{ id: 'a', text: 'you should dance' }, { id: 'b', text: 'that\'s a smart thing to do' }, { id: 'c', text: 'please leave' }],
+          options: [{ id: 'a', text: 'please leave' },
+{ id: 'b', text: 'that\'s a smart thing to do' },
+{ id: 'c', text: 'you should dance' }
+          ],
           correct: 'b', explain: '"Good move" = smart decision or action.' },
       ],
     },
@@ -108,11 +117,17 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
       intro: 'You know Pato has a problem about a neighbour. Before you listen, make a guess.',
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What is Pato probably going to tell Clara?',
-          options: [{ id: 'a', text: 'his neighbour is a bad person' }, { id: 'b', text: 'he has lived next to someone for years but never really talked to her' }, { id: 'c', text: 'he wants to move to a new building' }],
-          correct: 'b', explain: 'That\'s the core of the story.' },
+          options: [{ id: 'a', text: 'he has lived next to someone for years but never really talked to her' },
+{ id: 'b', text: 'his neighbour is a bad person' },
+{ id: 'c', text: 'he wants to move to a new building' }
+          ],
+          correct: 'a', explain: 'That\'s the core of the story.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will Clara probably do?',
-          options: [{ id: 'a', text: 'tell him to leave his neighbour alone' }, { id: 'b', text: 'give him a simple idea to start a conversation' }, { id: 'c', text: 'offer to call the neighbour for him' }],
-          correct: 'b', explain: 'She suggests something small and specific.' },
+          options: [{ id: 'a', text: 'give him a simple idea to start a conversation' },
+{ id: 'b', text: 'tell him to leave his neighbour alone' },
+{ id: 'c', text: 'offer to call the neighbour for him' }
+          ],
+          correct: 'a', explain: 'She suggests something small and specific.' },
       ],
     },
 
@@ -123,15 +138,24 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
       listenFor: ['How long Pato has lived there', 'What Pato notices about the neighbour', 'The idea Clara gives him'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'How long has Pato lived in the building?',
-          options: [{ id: 'a', text: '7 months' }, { id: 'b', text: '7 years' }, { id: 'c', text: '17 years' }],
-          correct: 'b', explain: '"I\'ve lived in that building for seven years."' },
+          options: [{ id: 'a', text: '7 years' },
+{ id: 'b', text: '7 months' },
+{ id: 'c', text: '17 years' }
+          ],
+          correct: 'a', explain: '"I\'ve lived in that building for seven years."' },
         { kind: 'mcq', id: 'g2', prompt: 'Why is Pato bothered about his neighbour?',
-          options: [{ id: 'a', text: 'her dog barks all night' }, { id: 'b', text: 'he knows a lot about her daily life without knowing her' }, { id: 'c', text: 'she plays loud music' }],
+          options: [{ id: 'a', text: 'her dog barks all night' },
+{ id: 'b', text: 'he knows a lot about her daily life without knowing her' },
+{ id: 'c', text: 'she plays loud music' }
+          ],
           correct: 'b', explain: 'He says he knows when she leaves, when she\'s sick — but not her name.' },
         { kind: 'true-false', id: 'g3', prompt: 'Clara thinks Pato should move to another building.',
           correct: 'F', explain: 'She tells him to just start a small conversation.' },
         { kind: 'mcq', id: 'g4', prompt: 'What does Pato decide to do at the end?',
-          options: [{ id: 'a', text: 'write her a letter' }, { id: 'b', text: 'say something about her dog on Monday' }, { id: 'c', text: 'move to a quieter building' }],
+          options: [{ id: 'a', text: 'write her a letter' },
+{ id: 'b', text: 'say something about her dog on Monday' },
+{ id: 'c', text: 'move to a quieter building' }
+          ],
           correct: 'b', explain: '"Monday morning. Dog comment. I\'ll do it."' },
       ],
       allowTranscript: false,
@@ -148,17 +172,20 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
         { kind: 'gap-fill', id: 'd2', sentence: 'She leaves her flat at ___ every morning.',
           answers: ['7:40', '7.40', 'seven-forty', 'seven forty'], hint: 'An exact time.' },
         { kind: 'mcq', id: 'd3', prompt: 'How does Pato know when the neighbour is sick?',
-          options: [{ id: 'a', text: 'she asks him for medicine' }, { id: 'b', text: 'the dog doesn\'t go out for two days' }, { id: 'c', text: 'he hears her coughing' }],
+          options: [{ id: 'a', text: 'she asks him for medicine' },
+{ id: 'b', text: 'the dog doesn\'t go out for two days' },
+{ id: 'c', text: 'he hears her coughing' }
+          ],
           correct: 'b', explain: '"I know when she\'s sick because the dog doesn\'t go out for two days."' },
         { kind: 'true-false', id: 'd4', prompt: 'Clara says the risk is small — if it goes badly, the elevator "hi" still works.',
           correct: 'T', explain: '"If it doesn\'t, you\'ve lost nothing. The elevator \'hi\' still works."' },
         { kind: 'mcq', id: 'd5', prompt: 'What is Clara\'s exact suggestion?',
           options: [
-            { id: 'a', text: 'knock on her door this evening' },
-            { id: 'b', text: 'next time they meet, say something about the dog' },
-            { id: 'c', text: 'leave a note under her door' },
+            { id: 'a', text: 'next time they meet, say something about the dog' },
+            { id: 'b', text: 'leave a note under her door' },
+            { id: 'c', text: 'knock on her door this evening' }
           ],
-          correct: 'b', explain: '"Say something about the dog next time."' },
+          correct: 'a', explain: '"Say something about the dog next time."' },
       ],
     },
 
@@ -219,21 +246,24 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
           options: [
             { id: 'a', text: 'What is stopping you to call her?' },
             { id: 'b', text: 'What is stopping you from call her?' },
-            { id: 'c', text: 'What is stopping you from calling her?' },
+            { id: 'c', text: 'What is stopping you from calling her?' }
           ],
           correct: 'c', explain: '"from" + verb-ing. "stopping you FROM CALLING".' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'If it ___ well tomorrow, I\'ll ask her for coffee.',
           answers: ['goes'], hint: 'First conditional: "if + present simple…"' },
         { kind: 'mcq', id: 'cp5', prompt: 'A friend tells you a smart idea. Which reply fits best?',
-          options: [{ id: 'a', text: 'That\'s a good move.' }, { id: 'b', text: 'That\'s a good moving.' }, { id: 'c', text: 'That is good move.' }],
-          correct: 'a', explain: '"Good move" needs the article "a".' },
+          options: [{ id: 'a', text: 'That\'s a good moving.' },
+{ id: 'b', text: 'That\'s a good move.' },
+{ id: 'c', text: 'That is good move.' }
+          ],
+          correct: 'b', explain: '"Good move" needs the article "a".' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'She\'s ___ here for two weeks. She loves the city.',
           answers: ['been'], hint: 'Present perfect of "to be" — subject is "she".' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the first conditional correctly?',
           options: [
             { id: 'a', text: 'If it will rain, we would stay home.' },
             { id: 'b', text: 'If it rains, we\'ll stay home.' },
-            { id: 'c', text: 'If it rained, we would stay home.' },
+            { id: 'c', text: 'If it rained, we would stay home.' }
           ],
           correct: 'b', explain: 'First conditional: "if + present, will + base".' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'What\'s ___ you from asking her name?',

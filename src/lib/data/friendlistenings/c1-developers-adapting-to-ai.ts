@@ -98,30 +98,30 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a skill has been "commodified", it is now…',
           options: [
-            { id: 'a', text: 'rare and expensive' },
-            { id: 'b', text: 'cheap and interchangeable — anyone (or anything) can produce it' },
-            { id: 'c', text: 'illegal to sell' },
+            { id: 'a', text: 'cheap and interchangeable — anyone (or anything) can produce it' },
+            { id: 'b', text: 'rare and expensive' },
+            { id: 'c', text: 'illegal to sell' }
           ],
-          correct: 'b', explain: 'Commodified = the scarcity has gone; it\'s a generic input now.' },
+          correct: 'a', explain: 'Commodified = the scarcity has gone; it\'s a generic input now.' },
         { kind: 'mcq', id: 'vq2', prompt: '"By and large" at the start of a claim signals that the speaker is…',
           options: [
-            { id: 'a', text: 'making an exact, precise statement' },
-            { id: 'b', text: 'giving an overall judgement with some exceptions implicitly acknowledged' },
-            { id: 'c', text: 'contradicting the previous speaker' },
+            { id: 'a', text: 'contradicting the previous speaker' },
+            { id: 'b', text: 'making an exact, precise statement' },
+            { id: 'c', text: 'giving an overall judgement with some exceptions implicitly acknowledged' }
           ],
-          correct: 'b', explain: 'C1 hedge — the generalisation holds, with room for edge cases.' },
+          correct: 'c', explain: 'C1 hedge — the generalisation holds, with room for edge cases.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Isabel says "to pivot" an argument, she means…',
           options: [
             { id: 'a', text: 'to abandon it entirely' },
             { id: 'b', text: 'to redirect it so the conversation moves forward without conceding' },
-            { id: 'c', text: 'to shout it louder' },
+            { id: 'c', text: 'to shout it louder' }
           ],
           correct: 'b', explain: 'A pivot moves the direction of the argument without giving ground.' },
         { kind: 'mcq', id: 'vq4', prompt: 'The idiom "the writing on the wall" signals that…',
           options: [
-            { id: 'a', text: 'something good is about to arrive' },
+            { id: 'a', text: 'graffiti is in fashion' },
             { id: 'b', text: 'a difficult change is clearly coming — you can already read the signs' },
-            { id: 'c', text: 'graffiti is in fashion' },
+            { id: 'c', text: 'something good is about to arrive' }
           ],
           correct: 'b', explain: 'Classic C1 idiom — the signs of coming trouble are already visible.' },
       ],
@@ -136,15 +136,15 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
         { kind: 'mcq', id: 'p1', prompt: 'When Marcus opens with "every generation says the sky is falling", Isabel will probably…',
           options: [
             { id: 'a', text: 'agree and soften her claim' },
-            { id: 'b', text: 'reject the framing — "the case isn\'t about collapse, it\'s about reallocation"' },
-            { id: 'c', text: 'refuse to engage with the question' },
+            { id: 'b', text: 'refuse to engage with the question' },
+            { id: 'c', text: 'reject the framing — "the case isn\'t about collapse, it\'s about reallocation"' }
           ],
-          correct: 'b', explain: 'Classic C1 pushback — reframes the premise before answering.' },
+          correct: 'c', explain: 'Classic C1 pushback — reframes the premise before answering.' },
         { kind: 'mcq', id: 'p2', prompt: 'Which tier of the profession will Isabel argue is paying the cost of the adjustment?',
           options: [
             { id: 'a', text: 'juniors' },
             { id: 'b', text: 'seniors' },
-            { id: 'c', text: 'mid-level engineers — "caught between the two"' },
+            { id: 'c', text: 'mid-level engineers — "caught between the two"' }
           ],
           correct: 'c', explain: 'This is the counterintuitive part of her argument.' },
       ],
@@ -163,16 +163,16 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What is Isabel\'s core distinction between the senior engineer of 2022 and the senior engineer of 2026?',
           options: [
-            { id: 'a', text: 'the 2026 senior writes faster' },
-            { id: 'b', text: 'the 2026 senior spends 80% of their time on CRITIQUE of plausible-looking code, not on production' },
-            { id: 'c', text: 'the 2026 senior is cheaper' },
+            { id: 'a', text: 'the 2026 senior spends 80% of their time on CRITIQUE of plausible-looking code, not on production' },
+            { id: 'b', text: 'the 2026 senior writes faster' },
+            { id: 'c', text: 'the 2026 senior is cheaper' }
           ],
-          correct: 'b', explain: 'The reallocation from WRITING to CRITIQUING is the whole frame.' },
+          correct: 'a', explain: 'The reallocation from WRITING to CRITIQUING is the whole frame.' },
         { kind: 'mcq', id: 'g2', prompt: 'Isabel claims the junior tier is…',
           options: [
-            { id: 'a', text: 'the biggest loser of the transition' },
+            { id: 'a', text: 'disappearing entirely from the market' },
             { id: 'b', text: 'being shaped by the new tooling from day one, arguably building a defensible new fluency' },
-            { id: 'c', text: 'disappearing entirely from the market' },
+            { id: 'c', text: 'the biggest loser of the transition' }
           ],
           correct: 'b', explain: 'Juniors are adapting WITH the tool, not against it.' },
         { kind: 'true-false', id: 'g3', prompt: 'Isabel argues the mid-level engineer is the tier the public conversation keeps missing.',
@@ -180,8 +180,8 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
         { kind: 'mcq', id: 'g4', prompt: 'Isabel\'s closing one-line advice is…',
           options: [
             { id: 'a', text: '"The craft you need now is noticing. Not producing."' },
-            { id: 'b', text: '"Learn to type faster."' },
-            { id: 'c', text: '"Quit tech and go sell cheese."' },
+            { id: 'b', text: '"Quit tech and go sell cheese."' },
+            { id: 'c', text: '"Learn to type faster."' }
           ],
           correct: 'a', explain: 'Verbatim closing line.' },
       ],
@@ -199,25 +199,25 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
           answers: ['80', 'eighty'], hint: 'Isabel gives the exact proportion.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Isabel describes the kind of critique that still pays a premium, she specifies that it is NOT…',
           options: [
-            { id: 'a', text: 'style or readability — it\'s architectural intuition against plausible-but-wrong patterns' },
-            { id: 'b', text: 'measurable or testable' },
-            { id: 'c', text: 'useful to companies' },
+            { id: 'a', text: 'measurable or testable' },
+            { id: 'b', text: 'useful to companies' },
+            { id: 'c', text: 'style or readability — it\'s architectural intuition against plausible-but-wrong patterns' }
           ],
-          correct: 'a', explain: 'The exact words — "not style, not readability".' },
+          correct: 'c', explain: 'The exact words — "not style, not readability".' },
         { kind: 'mcq', id: 'd3', prompt: 'Why does Isabel say juniors are "arguably" building a defensible fluency?',
           options: [
-            { id: 'a', text: 'because they type faster than seniors' },
-            { id: 'b', text: 'because they\'re being shaped by the new tooling from day one — their fluency grows WITH the tool' },
-            { id: 'c', text: 'because they\'re cheaper to hire' },
+            { id: 'a', text: 'because they\'re being shaped by the new tooling from day one — their fluency grows WITH the tool' },
+            { id: 'b', text: 'because they type faster than seniors' },
+            { id: 'c', text: 'because they\'re cheaper to hire' }
           ],
-          correct: 'b', explain: 'Juniors are learning in a world where AI is the default.' },
+          correct: 'a', explain: 'Juniors are learning in a world where AI is the default.' },
         { kind: 'true-false', id: 'd4', prompt: 'Isabel says the mid-level engineer is "too experienced to be retrained cheaply, not experienced enough to critique what the AI is producing without being gradually overruled by it".',
           correct: 'T', explain: 'Verbatim from the script.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Isabel uses "insofar as", she is…',
           options: [
             { id: 'a', text: 'setting a precise scope on her claim — true "to this degree"' },
-            { id: 'b', text: 'rejecting the whole question' },
-            { id: 'c', text: 'quoting a source' },
+            { id: 'b', text: 'quoting a source' },
+            { id: 'c', text: 'rejecting the whole question' }
           ],
           correct: 'a', explain: 'C1 scope subordinator.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Isabel says to treat AI as a very confident, slightly careless ___ that reports to you.',
@@ -226,7 +226,7 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
           options: [
             { id: 'a', text: 'a passive-voice construction' },
             { id: 'b', text: 'INVERSION — "not until X did/will Y" — a C1 emphasis move' },
-            { id: 'c', text: 'a conditional' },
+            { id: 'c', text: 'a conditional' }
           ],
           correct: 'b', explain: 'Classic C1 inversion for emphasis.' },
       ],
@@ -292,55 +292,55 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence is a correct C1 inversion?',
           options: [
             { id: 'a', text: 'Rarely we have seen a shift of this magnitude.' },
-            { id: 'b', text: 'Rarely have we seen a shift of this magnitude.' },
-            { id: 'c', text: 'Rarely do we see a shift of this magnitude in the past.' },
+            { id: 'b', text: 'Rarely do we see a shift of this magnitude in the past.' },
+            { id: 'c', text: 'Rarely have we seen a shift of this magnitude.' }
           ],
-          correct: 'b', explain: 'Negative adverbial + inverted auxiliary + subject + verb. "Rarely HAVE WE SEEN".' },
+          correct: 'c', explain: 'Negative adverbial + inverted auxiliary + subject + verb. "Rarely HAVE WE SEEN".' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'Not until the new policy took effect ___ the team realise how much had been lost.',
           answers: ['did'], hint: '"Not until X" triggers inversion with the auxiliary before the subject.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses an it-cleft to overturn an assumption?',
           options: [
-            { id: 'a', text: 'It is cold today in Santiago.' },
-            { id: 'b', text: 'It isn\'t the hardware — it\'s the configuration layer.' },
-            { id: 'c', text: 'It makes no difference what the configuration looks like.' },
+            { id: 'a', text: 'It isn\'t the hardware — it\'s the configuration layer.' },
+            { id: 'b', text: 'It is cold today in Santiago.' },
+            { id: 'c', text: 'It makes no difference what the configuration looks like.' }
           ],
-          correct: 'b', explain: 'The it-cleft places emphasis on the surprising element ("the configuration layer") against the expected one ("the hardware").' },
+          correct: 'a', explain: 'The it-cleft places emphasis on the surprising element ("the configuration layer") against the expected one ("the hardware").' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ and large, the policy has worked, with a handful of edge cases we\'re still monitoring.',
           answers: ['By', 'by'], hint: 'C1 hedged generalisation.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which word turns "AI has displaced mid-tier engineers" into a C1-register nominalisation?',
           options: [
-            { id: 'a', text: 'the displacement of mid-tier engineers by AI' },
+            { id: 'a', text: 'mid-tier engineers get displaced' },
             { id: 'b', text: 'AI does displace mid-tier engineers' },
-            { id: 'c', text: 'mid-tier engineers get displaced' },
+            { id: 'c', text: 'the displacement of mid-tier engineers by AI' }
           ],
-          correct: 'a', explain: 'The nominalisation "the displacement of X" carries analytical weight for professional register.' },
+          correct: 'c', explain: 'The nominalisation "the displacement of X" carries analytical weight for professional register.' },
         { kind: 'mcq', id: 'cp6',
           prompt: 'Which sentence uses C1 inversion correctly?',
           options: [
             { id: 'a', text: 'Seldom we see this pattern in production code.' },
-            { id: 'b', text: 'Seldom do we see this pattern in production code.' },
-            { id: 'c', text: 'Seldom this pattern we do see in production code.' },
+            { id: 'b', text: 'Seldom this pattern we do see in production code.' },
+            { id: 'c', text: 'Seldom do we see this pattern in production code.' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'With a fronted negative adverbial ("Seldom"), the auxiliary comes before the subject.',
         },
         { kind: 'gap-fill', id: 'cp7', sentence: '___ as the data covers only the public cloud, the finding holds; beyond that scope, we can\'t say.',
           answers: ['Insofar', 'insofar'], hint: 'C1 scope subordinator.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses the idiom "earn your stripes" correctly?',
           options: [
-            { id: 'a', text: 'She earned her stripes on three hostile production incidents in her first year.' },
-            { id: 'b', text: 'She earned her stripes by complaining about the interview process.' },
-            { id: 'c', text: 'She earned her stripes on a vacation to Thailand.' },
+            { id: 'a', text: 'She earned her stripes on a vacation to Thailand.' },
+            { id: 'b', text: 'She earned her stripes on three hostile production incidents in her first year.' },
+            { id: 'c', text: 'She earned her stripes by complaining about the interview process.' }
           ],
-          correct: 'a', explain: 'The idiom demands visible, hard, competence-proving work.' },
+          correct: 'b', explain: 'The idiom demands visible, hard, competence-proving work.' },
         { kind: 'mcq', id: 'cp9',
           prompt: 'Which it-cleft is correctly formed?',
           options: [
-            { id: 'a', text: 'It is the mid-level what is being overruled by the tool.' },
-            { id: 'b', text: 'It is the mid-level who is being overruled by the tool.' },
-            { id: 'c', text: 'It is the mid-level which being overruled by the tool.' },
+            { id: 'a', text: 'It is the mid-level who is being overruled by the tool.' },
+            { id: 'b', text: 'It is the mid-level what is being overruled by the tool.' },
+            { id: 'c', text: 'It is the mid-level which being overruled by the tool.' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: 'An it-cleft on a person uses "who" (not "what" or bare "which").',
         },
       ],

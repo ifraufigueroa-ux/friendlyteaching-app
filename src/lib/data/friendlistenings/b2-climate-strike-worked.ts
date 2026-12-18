@@ -77,13 +77,22 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a movement "fizzles out", it…',
-          options: [{ id: 'a', text: 'becomes very powerful' }, { id: 'b', text: 'loses energy and comes to nothing' }, { id: 'c', text: 'explodes suddenly' }],
-          correct: 'b', explain: 'Fizzle out = quiet failure.' },
+          options: [{ id: 'a', text: 'explodes suddenly' },
+{ id: 'b', text: 'becomes very powerful' },
+{ id: 'c', text: 'loses energy and comes to nothing' }
+          ],
+          correct: 'c', explain: 'Fizzle out = quiet failure.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "sunset clause" is…',
-          options: [{ id: 'a', text: 'a built-in end date after which something stops automatically' }, { id: 'b', text: 'a decoration added to a law' }, { id: 'c', text: 'a type of weather pattern' }],
-          correct: 'a', explain: 'Classic policy / tactical term.' },
+          options: [{ id: 'a', text: 'a decoration added to a law' },
+{ id: 'b', text: 'a type of weather pattern' },
+{ id: 'c', text: 'a built-in end date after which something stops automatically' }
+          ],
+          correct: 'c', explain: 'Classic policy / tactical term.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To hold one\'s fire" means…',
-          options: [{ id: 'a', text: 'to attack immediately' }, { id: 'b', text: 'to delay a decisive action deliberately, for tactical reasons' }, { id: 'c', text: 'to protect something from burning' }],
+          options: [{ id: 'a', text: 'to attack immediately' },
+{ id: 'b', text: 'to delay a decisive action deliberately, for tactical reasons' },
+{ id: 'c', text: 'to protect something from burning' }
+          ],
           correct: 'b', explain: 'Tactical patience.' },
       ],
     },
@@ -94,16 +103,16 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
           options: [
             { id: 'a', text: 'agree with the host\'s framing and say the movement was finally "doing it right"' },
             { id: 'b', text: 'resist the moral framing and reframe it as strategic specificity' },
-            { id: 'c', text: 'refuse to answer' },
+            { id: 'c', text: 'refuse to answer' }
           ],
           correct: 'b', explain: 'Classic researcher reframe.' },
         { kind: 'mcq', id: 'p2', prompt: 'When Ivan says the counter-argument is "this won\'t scale", Noor will…',
           options: [
-            { id: 'a', text: 'accept the full point and give up' },
-            { id: 'b', text: 'concede partially — "Granted, but the honest version is that most earlier strikes hit zero of the five"' },
-            { id: 'c', text: 'ignore it' },
+            { id: 'a', text: 'concede partially — "Granted, but the honest version is that most earlier strikes hit zero of the five"' },
+            { id: 'b', text: 'ignore it' },
+            { id: 'c', text: 'accept the full point and give up' }
           ],
-          correct: 'b', explain: 'B2 bounded concession.' },
+          correct: 'a', explain: 'B2 bounded concession.' },
       ],
     },
     {
@@ -114,7 +123,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
           options: [
             { id: 'a', text: 'strategically poorer, not morally weaker' },
             { id: 'b', text: 'morally weaker and strategically fine' },
-            { id: 'c', text: 'equally effective' },
+            { id: 'c', text: 'equally effective' }
           ],
           correct: 'a', explain: 'Verbatim reframe.' },
         { kind: 'mcq', id: 'g2', prompt: 'Which of the following is NOT one of Noor\'s five moves?',
@@ -122,7 +131,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
             { id: 'a', text: 'held their fire for 11 months' },
             { id: 'b', text: 'measurable, revocable demand' },
             { id: 'c', text: 'raised ten million euros for advertising' },
-            { id: 'd', text: 'cultivated a defection' },
+            { id: 'd', text: 'cultivated a defection' }
           ],
           correct: 'c', explain: 'Advertising budget was never mentioned.' },
         { kind: 'true-false', id: 'g3', prompt: 'Noor says the sunset clause took the "they\'ll never stop" fear off the table.',
@@ -131,7 +140,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
           options: [
             { id: 'a', text: 'if a movement delivers two or three of the five moves consistently, the base rate changes' },
             { id: 'b', text: 'she agrees the movement will never work again' },
-            { id: 'c', text: 'she doesn\'t know' },
+            { id: 'c', text: 'she doesn\'t know' }
           ],
           correct: 'a', explain: 'Bounded, data-oriented closer.' },
       ],
@@ -144,20 +153,20 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
           answers: ['eleven', '11'], hint: 'Exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Why does Noor reject "climate justice" as a demand?',
           options: [
-            { id: 'a', text: 'it\'s not moral enough' },
-            { id: 'b', text: 'it doesn\'t fit on a parliamentary vote — you can\'t measure whether it was met' },
-            { id: 'c', text: 'it\'s too popular' },
+            { id: 'a', text: 'it doesn\'t fit on a parliamentary vote — you can\'t measure whether it was met' },
+            { id: 'b', text: 'it\'s too popular' },
+            { id: 'c', text: 'it\'s not moral enough' }
           ],
-          correct: 'b', explain: 'Measurability is the strategic test.' },
+          correct: 'a', explain: 'Measurability is the strategic test.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Six weeks before the strike, the organisers published a credible fiscal ___-model.',
           answers: ['counter'], hint: 'A specific document that took the "it will cost jobs" line away.' },
         { kind: 'mcq', id: 'd4', prompt: 'The inside defection was from…',
           options: [
-            { id: 'a', text: 'a mid-career civil servant from the energy ministry' },
-            { id: 'b', text: 'a university professor' },
-            { id: 'c', text: 'a celebrity actor' },
+            { id: 'a', text: 'a university professor' },
+            { id: 'b', text: 'a celebrity actor' },
+            { id: 'c', text: 'a mid-career civil servant from the energy ministry' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'd5', prompt: 'The sunset clause was set at seven days: if permits weren\'t rescinded, the action would end anyway.',
           correct: 'T', explain: 'Exact mechanism.' },
       ],
@@ -179,7 +188,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
           options: [
             { id: 'a', text: 'The report hollowed out the opposition\'s cost estimate by publishing the underlying data.' },
             { id: 'b', text: 'The report hollowed out the opposition\'s shoes.' },
-            { id: 'c', text: 'The report hollowed out the opposition\'s dinner.' },
+            { id: 'c', text: 'The report hollowed out the opposition\'s dinner.' }
           ],
           correct: 'a', explain: 'Hollow out an argument = empty it of substance.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'By publishing the audit, the committee took the "we had no data" excuse ___ the table.',
@@ -188,25 +197,25 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
           options: [
             { id: 'a', text: 'The minister had to walk back her earlier promise within forty-eight hours.' },
             { id: 'b', text: 'The minister walked back to her office slowly.' },
-            { id: 'c', text: 'The minister walked back the rain.' },
+            { id: 'c', text: 'The minister walked back the rain.' }
           ],
           correct: 'a', explain: 'Walk back = reverse a public position.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'The bill has a built-in ___ clause — it expires in three years unless renewed.',
           answers: ['sunset'], hint: 'A specific policy term.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which is a correct bounded concession?',
           options: [
-            { id: 'a', text: 'Granted, the rollout was uneven. But the final adoption rate exceeded the plan.' },
-            { id: 'b', text: 'Granted the rollout was uneven, so we cancelled the project.' },
-            { id: 'c', text: 'Granted I don\'t understand the question.' },
+            { id: 'a', text: 'Granted I don\'t understand the question.' },
+            { id: 'b', text: 'Granted, the rollout was uneven. But the final adoption rate exceeded the plan.' },
+            { id: 'c', text: 'Granted the rollout was uneven, so we cancelled the project.' }
           ],
-          correct: 'a', explain: 'Concede-then-pivot.' },
+          correct: 'b', explain: 'Concede-then-pivot.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The earlier campaigns ___ out before reaching parliament.',
           answers: ['fizzled'], hint: 'Phrasal verb for quiet failure.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which move would "take an objection off the table"?',
           options: [
             { id: 'a', text: 'publishing the counter-data in advance so the objection can\'t be raised credibly' },
             { id: 'b', text: 'shouting at the objector' },
-            { id: 'c', text: 'ignoring the objection' },
+            { id: 'c', text: 'ignoring the objection' }
           ],
           correct: 'a', explain: 'Pre-empt with evidence.' },
       ],

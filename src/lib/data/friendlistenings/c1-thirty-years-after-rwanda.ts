@@ -83,30 +83,30 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           options: [
             { id: 'a', text: 'break a bundled whole into its distinct component parts' },
             { id: 'b', text: 'combine many parts into one' },
-            { id: 'c', text: 'ignore the parts' },
+            { id: 'c', text: 'ignore the parts' }
           ],
           correct: 'a', explain: 'C1 analytical verb.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Political space" refers to…',
           options: [
             { id: 'a', text: 'the distance between political parties on a map' },
             { id: 'b', text: 'the practical range of opinions and parties that can function without being suppressed' },
-            { id: 'c', text: 'a government building' },
+            { id: 'c', text: 'a government building' }
           ],
           correct: 'b', explain: 'C1 political-science term.' },
         { kind: 'mcq', id: 'vq3', prompt: '"Under-examined" means…',
           options: [
             { id: 'a', text: 'sufficiently investigated' },
             { id: 'b', text: 'not sufficiently investigated' },
-            { id: 'c', text: 'examined by juniors only' },
+            { id: 'c', text: 'examined by juniors only' }
           ],
           correct: 'b', explain: 'C1 academic hedge.' },
         { kind: 'mcq', id: 'vq4', prompt: 'If a decision has been "indefinitely postponed", it has been…',
           options: [
-            { id: 'a', text: 'delayed without a specified end point' },
-            { id: 'b', text: 'delayed by two weeks' },
-            { id: 'c', text: 'carried out' },
+            { id: 'a', text: 'carried out' },
+            { id: 'b', text: 'delayed without a specified end point' },
+            { id: 'c', text: 'delayed by two weeks' }
           ],
-          correct: 'a', explain: 'Open-ended delay.' },
+          correct: 'b', explain: 'Open-ended delay.' },
       ],
     },
     {
@@ -116,14 +116,14 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           options: [
             { id: 'a', text: 'a single success' },
             { id: 'b', text: 'three distinct outcomes that are usually collapsed into one' },
-            { id: 'c', text: 'only failures' },
+            { id: 'c', text: 'only failures' }
           ],
           correct: 'b', explain: 'Core disaggregation move.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will Francine be most careful NOT to dismiss?',
           options: [
             { id: 'a', text: 'the Gacaca scale achievement' },
             { id: 'b', text: 'the reality of the political closure trade-off' },
-            { id: 'c', text: 'both of the above' },
+            { id: 'c', text: 'both of the above' }
           ],
           correct: 'c', explain: 'She holds both in view.' },
       ],
@@ -134,16 +134,16 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Which THREE outcomes does Francine disaggregate?',
           options: [
-            { id: 'a', text: 'Gacaca scale; reshaping of ethnic discourse; narrowing of political space' },
-            { id: 'b', text: 'economic growth; tourism; trade' },
-            { id: 'c', text: 'UN support; press coverage; aid flows' },
+            { id: 'a', text: 'economic growth; tourism; trade' },
+            { id: 'b', text: 'UN support; press coverage; aid flows' },
+            { id: 'c', text: 'Gacaca scale; reshaping of ethnic discourse; narrowing of political space' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g2', prompt: 'Francine says delegations visit Kigali to learn from…',
           options: [
             { id: 'a', text: 'the first two outcomes, quietly ignoring the third' },
             { id: 'b', text: 'the third outcome mainly' },
-            { id: 'c', text: 'none of the three' },
+            { id: 'c', text: 'none of the three' }
           ],
           correct: 'a', explain: 'That\'s why the composite is "unreproducible".' },
         { kind: 'true-false', id: 'g3', prompt: 'Francine says the political closure that was defensible in 2004 is automatically defensible in 2024.',
@@ -152,7 +152,7 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           options: [
             { id: 'a', text: 'courage to prioritise scale over doctrinal purity + commitment to deliberate unifying language' },
             { id: 'b', text: 'the exact Gacaca mechanism' },
-            { id: 'c', text: 'the model as a whole, unchanged' },
+            { id: 'c', text: 'the model as a whole, unchanged' }
           ],
           correct: 'a', explain: 'Verbatim.' },
       ],
@@ -167,7 +167,7 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           options: [
             { id: 'a', text: 'because delegations come for the first two outcomes and quietly ignore the political-closure cost of the third' },
             { id: 'b', text: 'because Rwanda refuses to share documentation' },
-            { id: 'c', text: 'because it only worked in Rwanda by coincidence' },
+            { id: 'c', text: 'because it only worked in Rwanda by coincidence' }
           ],
           correct: 'a', explain: 'The policy-learning mechanism.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Francine says the ___ lexicon has not fully caught up with the public one.',
@@ -178,14 +178,14 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           options: [
             { id: 'a', text: 'C1 inversion with "not until"' },
             { id: 'b', text: 'the simple past' },
-            { id: 'c', text: 'reported speech' },
+            { id: 'c', text: 'reported speech' }
           ],
           correct: 'a', explain: 'Classic C1 inversion.' },
         { kind: 'mcq', id: 'd6', prompt: 'When Francine says "Rarely has a reconciliation model succeeded at scale without closing some political space", she is using…',
           options: [
             { id: 'a', text: 'another C1 inversion with "rarely"' },
             { id: 'b', text: 'the conditional' },
-            { id: 'c', text: 'a quote' },
+            { id: 'c', text: 'a quote' }
           ],
           correct: 'a', explain: 'Classic C1 inversion for analytical authority.' },
       ],
@@ -206,24 +206,27 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses C1 inversion correctly?',
           options: [
-            { id: 'a', text: 'Not until the reform passed did we see a measurable effect.' },
-            { id: 'b', text: 'Not until the reform passed we saw a measurable effect.' },
-            { id: 'c', text: 'Not until did the reform pass we saw a measurable effect.' },
+            { id: 'a', text: 'Not until the reform passed we saw a measurable effect.' },
+            { id: 'b', text: 'Not until did the reform pass we saw a measurable effect.' },
+            { id: 'c', text: 'Not until the reform passed did we see a measurable effect.' }
           ],
-          correct: 'a', explain: 'Auxiliary + subject + base verb after "not until".' },
+          correct: 'c', explain: 'Auxiliary + subject + base verb after "not until".' },
         { kind: 'gap-fill', id: 'cp2', sentence: '___ has an intervention succeeded at scale without displacing some other outcome.',
           answers: ['Rarely'], hint: 'C1 negative adverbial for inversion.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "disaggregate" correctly?',
           options: [
-            { id: 'a', text: 'We need to disaggregate the headline figure by cohort before comparing.' },
-            { id: 'b', text: 'We need to disaggregate the headline figure into a bowl.' },
-            { id: 'c', text: 'We need to disaggregate the headline figure by shouting.' },
+            { id: 'a', text: 'We need to disaggregate the headline figure into a bowl.' },
+            { id: 'b', text: 'We need to disaggregate the headline figure by shouting.' },
+            { id: 'c', text: 'We need to disaggregate the headline figure by cohort before comparing.' }
           ],
-          correct: 'a', explain: 'C1 analytical verb.' },
+          correct: 'c', explain: 'C1 analytical verb.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'What\'s ___-examined is whether the exception that was defensible in 1998 is still defensible in 2026.',
           answers: ['under'], hint: 'C1 academic hedge.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which phrase fits? "You can\'t transfer the model wholesale — you have to ___ it first."',
-          options: [{ id: 'a', text: 'disaggregate' }, { id: 'b', text: 'duplicate' }, { id: 'c', text: 'disregard' }],
+          options: [{ id: 'a', text: 'disaggregate' },
+{ id: 'b', text: 'duplicate' },
+{ id: 'c', text: 'disregard' }
+          ],
           correct: 'a', explain: 'C1 analytical move.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'I would ___ the courage to prioritise reach over doctrinal purity, and I would ___ the assumption that this is only a first-decade problem.',
           answers: ['lift / leave', 'take / reject', 'borrow / drop'], hint: 'C1 parallel selective-learning structure.' },
@@ -231,16 +234,16 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           options: [
             { id: 'a', text: 'the range of opinions and parties that can function without suppression has shrunk' },
             { id: 'b', text: 'the parliament building is physically smaller' },
-            { id: 'c', text: 'politics has become more polite' },
+            { id: 'c', text: 'politics has become more polite' }
           ],
           correct: 'a', explain: 'C1 political-science usage.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses "the piece the literature is finally ready to ask about" correctly?',
           options: [
-            { id: 'a', text: 'That is the piece the literature is finally ready to ask about: what happens to a necessary closure when the first generation passes?' },
-            { id: 'b', text: 'That is the piece the literature forgot to ask about: when the first generation passes.' },
-            { id: 'c', text: 'That is the piece the literature is about asking finally.' },
+            { id: 'a', text: 'That is the piece the literature is about asking finally.' },
+            { id: 'b', text: 'That is the piece the literature is finally ready to ask about: what happens to a necessary closure when the first generation passes?' },
+            { id: 'c', text: 'That is the piece the literature forgot to ask about: when the first generation passes.' }
           ],
-          correct: 'a', explain: 'C1 academic register.' },
+          correct: 'b', explain: 'C1 academic register.' },
       ],
     },
     {

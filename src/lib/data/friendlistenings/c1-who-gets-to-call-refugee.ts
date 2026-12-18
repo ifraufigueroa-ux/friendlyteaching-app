@@ -81,32 +81,32 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Politically contingent" means…',
           options: [
-            { id: 'a', text: 'dependent on legal rules only' },
-            { id: 'b', text: 'dependent on political conditions, not legal ones' },
-            { id: 'c', text: 'completely independent of politics' },
+            { id: 'a', text: 'completely independent of politics' },
+            { id: 'b', text: 'dependent on legal rules only' },
+            { id: 'c', text: 'dependent on political conditions, not legal ones' }
           ],
-          correct: 'b', explain: 'C1 analytical distinction.' },
+          correct: 'c', explain: 'C1 analytical distinction.' },
         { kind: 'mcq', id: 'vq2', prompt: 'When Leila says a harm is "legible to a political coalition", she means it…',
           options: [
             { id: 'a', text: 'is written in large print' },
             { id: 'b', text: 'is understandable and acceptable to that specific political audience' },
-            { id: 'c', text: 'is translated into multiple languages' },
+            { id: 'c', text: 'is translated into multiple languages' }
           ],
           correct: 'b', explain: 'C1 metaphor — a C1 learner should recognise this use.' },
         { kind: 'mcq', id: 'vq3', prompt: 'A "selective reading" of a law is one that…',
           options: [
-            { id: 'a', text: 'applies the law carefully and evenly' },
-            { id: 'b', text: 'applies the law unevenly across similar cases, often for political reasons' },
-            { id: 'c', text: 'ignores the law completely' },
+            { id: 'a', text: 'applies the law unevenly across similar cases, often for political reasons' },
+            { id: 'b', text: 'applies the law carefully and evenly' },
+            { id: 'c', text: 'ignores the law completely' }
           ],
-          correct: 'b', explain: 'Core C1 distinction.' },
+          correct: 'a', explain: 'Core C1 distinction.' },
         { kind: 'mcq', id: 'vq4', prompt: '"Paradoxically" signals that…',
           options: [
-            { id: 'a', text: 'the next statement is an expected result' },
-            { id: 'b', text: 'the next statement is an unexpected but true consequence' },
-            { id: 'c', text: 'the speaker is uncertain' },
+            { id: 'a', text: 'the next statement is an unexpected but true consequence' },
+            { id: 'b', text: 'the next statement is an expected result' },
+            { id: 'c', text: 'the speaker is uncertain' }
           ],
-          correct: 'b', explain: 'C1 analytical hedge.' },
+          correct: 'a', explain: 'C1 analytical hedge.' },
       ],
     },
     {
@@ -114,18 +114,18 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Leila will argue that most "expansion" of the refugee category since 2015 is actually…',
           options: [
-            { id: 'a', text: 'doctrinal change — the law was rewritten' },
+            { id: 'a', text: 'unimportant' },
             { id: 'b', text: 'selective political recognition of what the law already required' },
-            { id: 'c', text: 'unimportant' },
+            { id: 'c', text: 'doctrinal change — the law was rewritten' }
           ],
           correct: 'b', explain: 'Core reframe.' },
         { kind: 'mcq', id: 'p2', prompt: 'Her position on climate displacement will probably be…',
           options: [
-            { id: 'a', text: 'the refusal is arbitrary and should be reversed under existing law' },
-            { id: 'b', text: 'the refusal is STRUCTURAL — the 1951 text was written around individualised persecution and there is still no parallel instrument' },
-            { id: 'c', text: 'climate displacement is not real' },
+            { id: 'a', text: 'the refusal is STRUCTURAL — the 1951 text was written around individualised persecution and there is still no parallel instrument' },
+            { id: 'b', text: 'climate displacement is not real' },
+            { id: 'c', text: 'the refusal is arbitrary and should be reversed under existing law' }
           ],
-          correct: 'b', explain: 'Honest structural answer.' },
+          correct: 'a', explain: 'Honest structural answer.' },
       ],
     },
     {
@@ -134,25 +134,25 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What has actually moved most since 2015, according to Leila?',
           options: [
-            { id: 'a', text: 'the law — the Convention was amended' },
-            { id: 'b', text: 'the politics of recognition — states\' willingness to acknowledge the test was met' },
-            { id: 'c', text: 'the number of refugees globally' },
+            { id: 'a', text: 'the number of refugees globally' },
+            { id: 'b', text: 'the law — the Convention was amended' },
+            { id: 'c', text: 'the politics of recognition — states\' willingness to acknowledge the test was met' }
           ],
-          correct: 'b', explain: 'Central distinction.' },
+          correct: 'c', explain: 'Central distinction.' },
         { kind: 'mcq', id: 'g2', prompt: 'The Ukraine case shows that the Temporary Protection Directive was…',
           options: [
-            { id: 'a', text: 'always politically contingent — the legal basis existed for 21 unused years' },
-            { id: 'b', text: 'a brand-new mechanism invented in 2022' },
-            { id: 'c', text: 'the same speed as the Syrian recognition' },
+            { id: 'a', text: 'the same speed as the Syrian recognition' },
+            { id: 'b', text: 'always politically contingent — the legal basis existed for 21 unused years' },
+            { id: 'c', text: 'a brand-new mechanism invented in 2022' }
           ],
-          correct: 'a', explain: 'Core case.' },
+          correct: 'b', explain: 'Core case.' },
         { kind: 'true-false', id: 'g3', prompt: 'Leila says the refusal of climate displacement claims under the 1951 Convention is a structural feature of the original text, not an arbitrary political decision.',
           correct: 'T', explain: 'Verbatim reframe.' },
         { kind: 'mcq', id: 'g4', prompt: 'Where does Leila say the biggest uncertainty on the East African LGBTQ cases now lies?',
           options: [
-            { id: 'a', text: 'in the courts — the legal argument is contested' },
+            { id: 'a', text: 'in UNHCR\'s internal guidance' },
             { id: 'b', text: 'in whether destination-country political coalitions will honour the courts\' settled reading next year' },
-            { id: 'c', text: 'in UNHCR\'s internal guidance' },
+            { id: 'c', text: 'in the courts — the legal argument is contested' }
           ],
           correct: 'b', explain: 'The political-honouring test.' },
       ],
@@ -164,8 +164,11 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'The EU activated the Temporary Protection Directive for Ukraine within ___ days in 2022.',
           answers: ['seven', '7'], hint: 'A single-digit number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Leila says the Directive existed, unused, for how long before Ukraine?',
-          options: [{ id: 'a', text: '21 years' }, { id: 'b', text: '5 years' }, { id: 'c', text: '70 years' }],
-          correct: 'a', explain: 'Verbatim.' },
+          options: [{ id: 'a', text: '70 years' },
+{ id: 'b', text: '21 years' },
+{ id: 'c', text: '5 years' }
+          ],
+          correct: 'b', explain: 'Verbatim.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The 1951 Convention lists ___ specific grounds: race, religion, nationality, political opinion, membership of a particular social group.',
           answers: ['five', '5'], hint: 'A single-digit number.' },
         { kind: 'true-false', id: 'd4', prompt: 'Leila says a rising sea level persecutes.',
@@ -173,17 +176,17 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
         { kind: 'mcq', id: 'd5', prompt: 'In which jurisdictions does Leila say "membership of a particular social group" has been read to cover sexual orientation and gender identity?',
           options: [
             { id: 'a', text: 'UK, Canadian and German tribunals' },
-            { id: 'b', text: 'all member states uniformly' },
-            { id: 'c', text: 'only the EU court' },
+            { id: 'b', text: 'only the EU court' },
+            { id: 'c', text: 'all member states uniformly' }
           ],
           correct: 'a', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd6', prompt: 'When Leila says "Rarely have we seen a doctrinal expansion", she is using…',
           options: [
-            { id: 'a', text: 'C1 inversion with "rarely"' },
-            { id: 'b', text: 'the simple past' },
-            { id: 'c', text: 'reported speech' },
+            { id: 'a', text: 'reported speech' },
+            { id: 'b', text: 'C1 inversion with "rarely"' },
+            { id: 'c', text: 'the simple past' }
           ],
-          correct: 'a', explain: 'Classic C1 inversion.' },
+          correct: 'b', explain: 'Classic C1 inversion.' },
       ],
     },
     {
@@ -204,7 +207,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
           options: [
             { id: 'a', text: 'Rarely we have observed a trend this consistent across decades.' },
             { id: 'b', text: 'Rarely have we observed a trend this consistent across decades.' },
-            { id: 'c', text: 'Rarely do we observed a trend across decades.' },
+            { id: 'c', text: 'Rarely do we observed a trend across decades.' }
           ],
           correct: 'b', explain: 'Auxiliary + subject + past participle.' },
         { kind: 'gap-fill', id: 'cp2', sentence: '___ determines the outcome isn\'t the headline figure; it\'s the cohort breakdown.',
@@ -213,32 +216,35 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
           options: [
             { id: 'a', text: 'Insofar as speed is a signal, that case told us the mechanism had been politically ready for twenty-one years.' },
             { id: 'b', text: 'Insofar as speed, signal told us case.' },
-            { id: 'c', text: 'Insofar as speed. Signal is the case.' },
+            { id: 'c', text: 'Insofar as speed. Signal is the case.' }
           ],
           correct: 'a', explain: 'Classic C1 inference structure.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'That\'s not a scandal; that\'s the ___ written into the original text.',
           answers: ['limit'], hint: 'C1 analytical noun.' },
         { kind: 'mcq', id: 'cp5', prompt: '"Paradoxically" signals that the next statement will be…',
           options: [
-            { id: 'a', text: 'a logical, expected consequence' },
-            { id: 'b', text: 'an unexpected but documentable consequence' },
-            { id: 'c', text: 'completely contradictory' },
+            { id: 'a', text: 'completely contradictory' },
+            { id: 'b', text: 'a logical, expected consequence' },
+            { id: 'c', text: 'an unexpected but documentable consequence' }
           ],
-          correct: 'b', explain: 'C1 hedge.' },
+          correct: 'c', explain: 'C1 hedge.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'That\'s where I would ___ — the political coalition\'s willingness to honour the courts\' reading next year.',
           answers: ['watch'], hint: 'C1 forecasting phrasal.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which word fits the gap? "The harm meets the test. What determines the outcome isn\'t the harm; it\'s how ___ the harm is to the coalition in power."',
-          options: [{ id: 'a', text: 'wet' }, { id: 'b', text: 'legible' }, { id: 'c', text: 'quick' }],
-          correct: 'b', explain: 'C1 metaphorical use.' },
+          options: [{ id: 'a', text: 'legible' },
+{ id: 'b', text: 'wet' },
+{ id: 'c', text: 'quick' }
+          ],
+          correct: 'a', explain: 'C1 metaphorical use.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'The flood displaces people ___ — it doesn\'t pick winners or losers, which is precisely why the Convention does not cover it.',
           answers: ['indiscriminately'], hint: 'Without distinction.' },
         { kind: 'mcq', id: 'cp9', prompt: 'Which sentence uses the full "Rarely have we seen X; what we\'ve seen is Y" structure correctly?',
           options: [
-            { id: 'a', text: 'Rarely have we seen a technical change; what we\'ve seen is a political reclassification.' },
+            { id: 'a', text: 'Rarely do we see a change; what we have seen is a political reclassification.' },
             { id: 'b', text: 'Rarely we have seen a change; what we see political.' },
-            { id: 'c', text: 'Rarely do we see a change; what we have seen is a political reclassification.' },
+            { id: 'c', text: 'Rarely have we seen a technical change; what we\'ve seen is a political reclassification.' }
           ],
-          correct: 'a', explain: 'Classic C1 scope + reframe combo.' },
+          correct: 'c', explain: 'Classic C1 scope + reframe combo.' },
       ],
     },
     {

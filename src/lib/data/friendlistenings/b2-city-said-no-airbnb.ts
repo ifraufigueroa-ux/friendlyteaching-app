@@ -77,25 +77,31 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "scapegoat" is…',
-          options: [{ id: 'a', text: 'a type of goat' }, { id: 'b', text: 'a group blamed to avoid blaming a more complicated cause' }, { id: 'c', text: 'a government official' }],
-          correct: 'b', explain: 'Classic B2 political vocab.' },
+          options: [{ id: 'a', text: 'a group blamed to avoid blaming a more complicated cause' },
+{ id: 'b', text: 'a type of goat' },
+{ id: 'c', text: 'a government official' }
+          ],
+          correct: 'a', explain: 'Classic B2 political vocab.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Granted" at the start of a sentence signals…',
-          options: [{ id: 'a', text: 'complete agreement' }, { id: 'b', text: 'concession before a pivot' }, { id: 'c', text: 'a change of topic' }],
+          options: [{ id: 'a', text: 'complete agreement' },
+{ id: 'b', text: 'concession before a pivot' },
+{ id: 'c', text: 'a change of topic' }
+          ],
           correct: 'b', explain: '"Granted, X. But Y."' },
         { kind: 'mcq', id: 'vq3', prompt: '"By our reading" is a phrase used to…',
           options: [
             { id: 'a', text: 'quote a book' },
-            { id: 'b', text: 'attribute a claim to the speaker\'s own analysis, with slight hedging' },
-            { id: 'c', text: 'change the topic' },
+            { id: 'b', text: 'change the topic' },
+            { id: 'c', text: 'attribute a claim to the speaker\'s own analysis, with slight hedging' }
           ],
-          correct: 'b', explain: 'B2 hedged attribution.' },
+          correct: 'c', explain: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'vq4', prompt: 'If a policy "redistributes a cost", it…',
           options: [
-            { id: 'a', text: 'makes the cost disappear' },
-            { id: 'b', text: 'moves the cost from one group to another more able to carry it' },
-            { id: 'c', text: 'adds another cost on top' },
+            { id: 'a', text: 'adds another cost on top' },
+            { id: 'b', text: 'makes the cost disappear' },
+            { id: 'c', text: 'moves the cost from one group to another more able to carry it' }
           ],
-          correct: 'b', explain: 'Redistribute = move, not eliminate.' },
+          correct: 'c', explain: 'Redistribute = move, not eliminate.' },
       ],
     },
     {
@@ -103,16 +109,16 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Alma will probably argue that the Barcelona measure is…',
           options: [
-            { id: 'a', text: 'pure populism with no evidence' },
+            { id: 'a', text: 'a mistake that will be reversed' },
             { id: 'b', text: 'partly political, but acting on a well-evidenced mechanism' },
-            { id: 'c', text: 'a mistake that will be reversed' },
+            { id: 'c', text: 'pure populism with no evidence' }
           ],
           correct: 'b', explain: 'B2 "both/and" move.' },
         { kind: 'mcq', id: 'p2', prompt: 'On the "small landlord" question, Alma will probably…',
           options: [
             { id: 'a', text: 'admit the story is real, but show the data: 70% of listings were commercial operators' },
             { id: 'b', text: 'deny the small landlord exists' },
-            { id: 'c', text: 'say the policy should be reversed to help them' },
+            { id: 'c', text: 'say the policy should be reversed to help them' }
           ],
           correct: 'a', explain: 'Bounded concession + data pivot.' },
       ],
@@ -123,27 +129,27 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Alma\'s "mechanism" argument is:',
           options: [
-            { id: 'a', text: 'removing 15,000 homes from the long-term market pushes remaining rents up — this is well evidenced' },
-            { id: 'b', text: 'tourists are evil' },
-            { id: 'c', text: 'Airbnb should pay taxes' },
+            { id: 'a', text: 'tourists are evil' },
+            { id: 'b', text: 'removing 15,000 homes from the long-term market pushes remaining rents up — this is well evidenced' },
+            { id: 'c', text: 'Airbnb should pay taxes' }
           ],
-          correct: 'a', explain: 'Verbatim framing.' },
+          correct: 'b', explain: 'Verbatim framing.' },
         { kind: 'mcq', id: 'g2', prompt: 'On the displacement to inner-ring neighbourhoods, Alma says…',
           options: [
             { id: 'a', text: 'it\'s costless — nothing moves' },
-            { id: 'b', text: 'it\'s real but the inner ring has slack and the centre had become uninhabitable at ordinary salaries' },
-            { id: 'c', text: 'she refuses to discuss it' },
+            { id: 'b', text: 'she refuses to discuss it' },
+            { id: 'c', text: 'it\'s real but the inner ring has slack and the centre had become uninhabitable at ordinary salaries' }
           ],
-          correct: 'b', explain: 'Nuanced bounded concession.' },
+          correct: 'c', explain: 'Nuanced bounded concession.' },
         { kind: 'true-false', id: 'g3', prompt: 'Alma says nearly 70% of Barcelona\'s central listings were run by operators with ten or more units.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Alma\'s prediction about other cities is that…',
           options: [
             { id: 'a', text: 'no other city will follow' },
-            { id: 'b', text: 'Lisbon, Porto and Amsterdam will adopt something similar within three years' },
-            { id: 'c', text: 'every city will adopt it next month' },
+            { id: 'b', text: 'every city will adopt it next month' },
+            { id: 'c', text: 'Lisbon, Porto and Amsterdam will adopt something similar within three years' }
           ],
-          correct: 'b', explain: 'Specific, hedged prediction.' },
+          correct: 'c', explain: 'Specific, hedged prediction.' },
       ],
       allowTranscript: false,
     },
@@ -154,18 +160,18 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
           answers: ['fifteen', '15'], hint: 'She gives the exact figure.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Mateo asks about the small landlord, Alma\'s response is…',
           options: [
-            { id: 'a', text: 'to admit the story is real, then show the 70%-commercial-operator data as evidence that it was not the typical case' },
-            { id: 'b', text: 'to agree the policy should be scrapped' },
-            { id: 'c', text: 'to refuse to answer' },
+            { id: 'a', text: 'to agree the policy should be scrapped' },
+            { id: 'b', text: 'to refuse to answer' },
+            { id: 'c', text: 'to admit the story is real, then show the 70%-commercial-operator data as evidence that it was not the typical case' }
           ],
-          correct: 'a', explain: 'Classic bounded concession + data pivot.' },
+          correct: 'c', explain: 'Classic bounded concession + data pivot.' },
         { kind: 'mcq', id: 'd3', prompt: 'When Alma says "the shift in belief is the news", she means…',
           options: [
-            { id: 'a', text: 'the policy is not interesting; what matters is that residents have stopped believing that growth helps them' },
-            { id: 'b', text: 'the newspaper got the headline wrong' },
-            { id: 'c', text: 'she doesn\'t believe in the policy' },
+            { id: 'a', text: 'the newspaper got the headline wrong' },
+            { id: 'b', text: 'the policy is not interesting; what matters is that residents have stopped believing that growth helps them' },
+            { id: 'c', text: 'she doesn\'t believe in the policy' }
           ],
-          correct: 'a', explain: 'The big-picture closer.' },
+          correct: 'b', explain: 'The big-picture closer.' },
         { kind: 'true-false', id: 'd4', prompt: 'Alma says the policy is "a symptom".',
           correct: 'T', explain: 'Verbatim framing.' },
       ],
@@ -185,32 +191,35 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "granted" correctly as concession?',
           options: [
-            { id: 'a', text: 'Granted the initial results are mixed, we\'re still going to run the next phase.' },
+            { id: 'a', text: 'Granted I don\'t agree.' },
             { id: 'b', text: 'Granted the initial results are mixed, so we cancelled the project.' },
-            { id: 'c', text: 'Granted I don\'t agree.' },
+            { id: 'c', text: 'Granted the initial results are mixed, we\'re still going to run the next phase.' }
           ],
-          correct: 'a', explain: 'Concede-then-pivot.' },
+          correct: 'c', explain: 'Concede-then-pivot.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'I\'d push ___ on the framing of that question — we\'re not debating whether cars are good, we\'re debating where they should park.',
           answers: ['back'], hint: 'The particle that follows "push".' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the "X doesn\'t make Y Z, but it does mean W" structure correctly?',
           options: [
             { id: 'a', text: 'That doesn\'t make the solution perfect, but it does mean we have time to improve it.' },
             { id: 'b', text: 'That makes the solution perfect, it doesn\'t means improve it.' },
-            { id: 'c', text: 'That makes the solution perfect, it doesn\'t mean improve.' },
+            { id: 'c', text: 'That makes the solution perfect, it doesn\'t mean improve.' }
           ],
           correct: 'a', explain: 'Classic B2 calibration.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'By ___ reading, the trial has not reached statistical significance yet.',
           answers: ['our', 'my', 'their'], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which word fits? "The ‘small business owner\' narrative polls ___ ; the data on who actually benefits is different."',
-          options: [{ id: 'a', text: 'well' }, { id: 'b', text: 'bad' }, { id: 'c', text: 'fastly' }],
-          correct: 'a', explain: '"Poll well" = test as popular in surveys.' },
+          options: [{ id: 'a', text: 'fastly' },
+{ id: 'b', text: 'well' },
+{ id: 'c', text: 'bad' }
+          ],
+          correct: 'b', explain: '"Poll well" = test as popular in surveys.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The minister used the opposition as a convenient ___ for the delay in the hospital.',
           answers: ['scapegoat'], hint: 'B2 political noun.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which is a correct bounded concession?',
           options: [
             { id: 'a', text: 'Admittedly the first draft was rushed, but the final report was thorough.' },
-            { id: 'b', text: 'Admittedly the first draft was rushed, and the final report was rushed too.' },
-            { id: 'c', text: 'Admittedly the first draft was rushed, because the final report was thorough.' },
+            { id: 'b', text: 'Admittedly the first draft was rushed, because the final report was thorough.' },
+            { id: 'c', text: 'Admittedly the first draft was rushed, and the final report was rushed too.' }
           ],
           correct: 'a', explain: 'Concede + "but" + pivot.' },
       ],

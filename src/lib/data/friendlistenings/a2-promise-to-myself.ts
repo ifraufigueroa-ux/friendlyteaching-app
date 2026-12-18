@@ -86,10 +86,10 @@ export const lessonA2PromiseToMyself: FLLesson = {
           prompt: 'If you "keep a promise", you…',
           options: [
             { id: 'a', text: 'forget what you said' },
-            { id: 'b', text: 'do the thing you said you would do' },
-            { id: 'c', text: 'change the plan' },
+            { id: 'b', text: 'change the plan' },
+            { id: 'c', text: 'do the thing you said you would do' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'To keep a promise = to actually do what you promised.',
         },
         {
@@ -97,10 +97,10 @@ export const lessonA2PromiseToMyself: FLLesson = {
           prompt: '"A note" is…',
           options: [
             { id: 'a', text: 'a long book' },
-            { id: 'b', text: 'a short message on paper' },
-            { id: 'c', text: 'a song' },
+            { id: 'b', text: 'a song' },
+            { id: 'c', text: 'a short message on paper' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'A note = a short written message.',
         },
         {
@@ -109,7 +109,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
           options: [
             { id: 'a', text: 'normal and common' },
             { id: 'b', text: 'unusual, not normal' },
-            { id: 'c', text: 'very big' },
+            { id: 'c', text: 'very big' }
           ],
           correct: 'b',
           explain: 'Strange = unusual, not normal.',
@@ -127,22 +127,22 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind: 'mcq', id: 'p1',
           prompt: 'How many of her three promises do you think she kept?',
           options: [
-            { id: 'a', text: 'all three' },
-            { id: 'b', text: 'only one' },
-            { id: 'c', text: 'none of them' },
+            { id: 'a', text: 'none of them' },
+            { id: 'b', text: 'all three' },
+            { id: 'c', text: 'only one' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'She kept one promise, started another, and forgot the third.',
         },
         {
           kind: 'mcq', id: 'p2',
           prompt: 'How does Marta probably feel at the end of the story?',
           options: [
-            { id: 'a', text: 'angry with herself' },
-            { id: 'b', text: 'surprised and thinking' },
-            { id: 'c', text: 'she wants to throw the note away' },
+            { id: 'a', text: 'surprised and thinking' },
+            { id: 'b', text: 'she wants to throw the note away' },
+            { id: 'c', text: 'angry with herself' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: 'She is surprised, and she thinks about what the note means — not angry.',
         },
       ],
@@ -163,22 +163,22 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind: 'mcq', id: 'g1',
           prompt: 'How old was Marta when she wrote the note?',
           options: [
-            { id: 'a', text: '15' },
-            { id: 'b', text: '18' },
-            { id: 'c', text: '22' },
+            { id: 'a', text: '22' },
+            { id: 'b', text: '15' },
+            { id: 'c', text: '18' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: '"I wrote it when I was eighteen."',
         },
         {
           kind: 'mcq', id: 'g2',
           prompt: 'The three promises were about…',
           options: [
-            { id: 'a', text: 'driving, writing a book, and calling her grandmother' },
+            { id: 'a', text: 'her job, her family, and her health' },
             { id: 'b', text: 'school, friends, and travel' },
-            { id: 'c', text: 'her job, her family, and her health' },
+            { id: 'c', text: 'driving, writing a book, and calling her grandmother' }
           ],
-          correct: 'a',
+          correct: 'c',
           explain: 'Drive, write a book, call grandmother every Sunday.',
         },
         {
@@ -202,11 +202,11 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind: 'mcq', id: 'd1',
           prompt: 'Where did Marta find the note?',
           options: [
-            { id: 'a', text: 'in her bag' },
-            { id: 'b', text: 'inside an old book' },
-            { id: 'c', text: 'in her mom\'s house' },
+            { id: 'a', text: 'inside an old book' },
+            { id: 'b', text: 'in her mom\'s house' },
+            { id: 'c', text: 'in her bag' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: '"I opened an old book. Inside, I found a small paper."',
         },
         {
@@ -221,7 +221,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
           options: [
             { id: 'a', text: 'she wrote it and she is proud' },
             { id: 'b', text: 'she started one but she never finished it' },
-            { id: 'c', text: 'she decided she does not like writing' },
+            { id: 'c', text: 'she decided she does not like writing' }
           ],
           correct: 'b',
           explain: '"I started one, but I never finished it. I think I was not ready."',
@@ -312,9 +312,9 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind: 'mcq', id: 'cp3',
           prompt: 'Which one is correct?',
           options: [
-            { id: 'a', text: 'I was not ready for to start.' },
+            { id: 'a', text: 'I was not ready start.' },
             { id: 'b', text: 'I was not ready to start.' },
-            { id: 'c', text: 'I was not ready start.' },
+            { id: 'c', text: 'I was not ready for to start.' }
           ],
           correct: 'b',
           explain: '"ready" + "to + verb". No "for" between them.',
@@ -331,7 +331,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
           options: [
             { id: 'a', text: 'Maybe' },
             { id: 'b', text: 'May be' },
-            { id: 'c', text: 'Can' },
+            { id: 'c', text: 'Can' }
           ],
           correct: 'a',
           explain: '"Maybe" (one word) at the start = "quizás".',

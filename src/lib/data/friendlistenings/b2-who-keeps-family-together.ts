@@ -91,17 +91,29 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Invisible labour" is work that…',
-          options: [{ id: 'a', text: 'no one actually does' }, { id: 'b', text: 'is real but not counted or noticed' }, { id: 'c', text: 'only robots do' }],
+          options: [{ id: 'a', text: 'only robots do' },
+{ id: 'b', text: 'is real but not counted or noticed' },
+{ id: 'c', text: 'no one actually does' }
+          ],
           correct: 'b', explain: 'Invisible labour = real but unrecognised work.' },
         { kind: 'mcq', id: 'vq2', prompt: 'If someone "burns out", they…',
-          options: [{ id: 'a', text: 'physically catch fire' }, { id: 'b', text: 'become exhausted from sustained pressure' }, { id: 'c', text: 'quit angrily' }],
-          correct: 'b', explain: 'Burn out = exhaustion from long-term pressure.' },
+          options: [{ id: 'a', text: 'become exhausted from sustained pressure' },
+{ id: 'b', text: 'quit angrily' },
+{ id: 'c', text: 'physically catch fire' }
+          ],
+          correct: 'a', explain: 'Burn out = exhaustion from long-term pressure.' },
         { kind: 'mcq', id: 'vq3', prompt: '"Granted" at the start of a sentence signals that the speaker is…',
-          options: [{ id: 'a', text: 'completely agreeing' }, { id: 'b', text: 'conceding a point before pivoting to their own' }, { id: 'c', text: 'ending the conversation' }],
-          correct: 'b', explain: 'B2 concession-then-pivot move.' },
+          options: [{ id: 'a', text: 'ending the conversation' },
+{ id: 'b', text: 'completely agreeing' },
+{ id: 'c', text: 'conceding a point before pivoting to their own' }
+          ],
+          correct: 'c', explain: 'B2 concession-then-pivot move.' },
         { kind: 'mcq', id: 'vq4', prompt: 'If something "adds up to" a part-time job, it…',
-          options: [{ id: 'a', text: 'is one-off work' }, { id: 'b', text: 'is a small, easy task' }, { id: 'c', text: 'totals that much time when counted together' }],
-          correct: 'c', explain: '"Adds up to" = totals, often surprisingly.' },
+          options: [{ id: 'a', text: 'is a small, easy task' },
+{ id: 'b', text: 'totals that much time when counted together' },
+{ id: 'c', text: 'is one-off work' }
+          ],
+          correct: 'b', explain: '"Adds up to" = totals, often surprisingly.' },
       ],
     },
 
@@ -111,15 +123,18 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
       intro: 'You know Nora studies kinwork. Guess before you listen.',
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Nora will argue that kinwork falls disproportionately on…',
-          options: [{ id: 'a', text: 'teenagers' }, { id: 'b', text: 'one specific person per family, usually a woman' }, { id: 'c', text: 'retired men' }],
-          correct: 'b', explain: 'This is the core claim.' },
+          options: [{ id: 'a', text: 'one specific person per family, usually a woman' },
+{ id: 'b', text: 'retired men' },
+{ id: 'c', text: 'teenagers' }
+          ],
+          correct: 'a', explain: 'This is the core claim.' },
         { kind: 'mcq', id: 'p2', prompt: 'When Nora talks about what happens if that person stops, she will probably say…',
           options: [
-            { id: 'a', text: 'the family falls apart completely' },
-            { id: 'b', text: 'the family stops functioning in specific ways and often blames her' },
-            { id: 'c', text: 'nothing changes' },
+            { id: 'a', text: 'nothing changes' },
+            { id: 'b', text: 'the family falls apart completely' },
+            { id: 'c', text: 'the family stops functioning in specific ways and often blames her' }
           ],
-          correct: 'b', explain: 'The finding is both subtler and more unfair than "the family collapses".' },
+          correct: 'c', explain: 'The finding is both subtler and more unfair than "the family collapses".' },
       ],
     },
 
@@ -132,24 +147,24 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
         { kind: 'mcq', id: 'g1', prompt: 'Which best describes kinwork according to Nora?',
           options: [
             { id: 'a', text: 'physical housework like cleaning and cooking' },
-            { id: 'b', text: 'the mental work of organising and maintaining extended-family relationships' },
-            { id: 'c', text: 'paid work done at home' },
+            { id: 'b', text: 'paid work done at home' },
+            { id: 'c', text: 'the mental work of organising and maintaining extended-family relationships' }
           ],
-          correct: 'b', explain: 'Nora distinguishes it from housework and from paid emotional labour.' },
+          correct: 'c', explain: 'Nora distinguishes it from housework and from paid emotional labour.' },
         { kind: 'mcq', id: 'g2', prompt: 'According to Nora, the person doing kinwork tends to be…',
           options: [
             { id: 'a', text: 'the oldest daughter or the mother in about 90% of families where one person carries it' },
-            { id: 'b', text: 'the oldest son' },
-            { id: 'c', text: 'the retired grandparent' },
+            { id: 'b', text: 'the retired grandparent' },
+            { id: 'c', text: 'the oldest son' }
           ],
           correct: 'a', explain: 'She gives the exact proportion.' },
         { kind: 'true-false', id: 'g3', prompt: 'Nora argues that kinwork is rooted in biology.',
           correct: 'F', explain: 'She explicitly rejects the biology framing — "it isn\'t".' },
         { kind: 'mcq', id: 'g4', prompt: 'What is Nora\'s closing message to the audience?',
           options: [
-            { id: 'a', text: '"Appreciate your mother more."' },
+            { id: 'a', text: '"Pay her for the labour."' },
             { id: 'b', text: '"Notice who notices. If it\'s always the same person, that\'s your system — not her gift."' },
-            { id: 'c', text: '"Pay her for the labour."' },
+            { id: 'c', text: '"Appreciate your mother more."' }
           ],
           correct: 'b', explain: 'The exact closing line.' },
       ],
@@ -168,20 +183,20 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
           answers: ['four', '4'], hint: 'Nora gives this specific ratio.' },
         { kind: 'mcq', id: 'd3', prompt: 'Nora says the person who ends up doing kinwork learned it from…',
           options: [
-            { id: 'a', text: 'childhood — she was socialised to notice' },
-            { id: 'b', text: 'a professional training course' },
-            { id: 'c', text: 'reading books about family systems' },
+            { id: 'a', text: 'reading books about family systems' },
+            { id: 'b', text: 'childhood — she was socialised to notice' },
+            { id: 'c', text: 'a professional training course' }
           ],
-          correct: 'a', explain: '"She was socialised to notice."' },
+          correct: 'b', explain: '"She was socialised to notice."' },
         { kind: 'true-false', id: 'd4', prompt: 'Nora says that when the main kin-worker steps back, the family blames her for the fall-off.',
           correct: 'T', explain: '"The family often blames her for the fall-off, not the system that had been relying on her."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Nora says the shift among younger couples is "slow, and often just means she does slightly less", she is using…',
           options: [
-            { id: 'a', text: 'unconditional praise of the new generation' },
-            { id: 'b', text: 'a bounded concession — a yes, but a smaller yes than it looks' },
-            { id: 'c', text: 'sarcasm about older couples' },
+            { id: 'a', text: 'sarcasm about older couples' },
+            { id: 'b', text: 'unconditional praise of the new generation' },
+            { id: 'c', text: 'a bounded concession — a yes, but a smaller yes than it looks' }
           ],
-          correct: 'b', explain: 'Classic B2 bounded concession.' },
+          correct: 'c', explain: 'Classic B2 bounded concession.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The first six months after she stops, Nora says the family doesn\'t ___ apart.',
           answers: ['fall'], hint: 'Phrasal verb.' },
       ],
@@ -237,24 +252,27 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "granted" correctly as a concession?',
           options: [
-            { id: 'a', text: 'Granted the salary is good, I\'m still looking for other jobs.' },
-            { id: 'b', text: 'Granted the salary is good, so I\'m staying.' },
-            { id: 'c', text: 'Granted I don\'t agree.' },
+            { id: 'a', text: 'Granted the salary is good, so I\'m staying.' },
+            { id: 'b', text: 'Granted I don\'t agree.' },
+            { id: 'c', text: 'Granted the salary is good, I\'m still looking for other jobs.' }
           ],
-          correct: 'a', explain: 'Concede-then-pivot: concede the good salary, pivot to still looking.' },
+          correct: 'c', explain: 'Concede-then-pivot: concede the good salary, pivot to still looking.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'Five minutes a day for ten years ___ up to a lot of hours.',
           answers: ['adds'], hint: '"___ up to" = totals.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence is a correct third conditional in the passive?',
           options: [
-            { id: 'a', text: 'If she had applied, she would have hired.' },
-            { id: 'b', text: 'If she had applied, she would have been hired.' },
-            { id: 'c', text: 'If she applied, she would be hired.' },
+            { id: 'a', text: 'If she had applied, she would have been hired.' },
+            { id: 'b', text: 'If she applied, she would be hired.' },
+            { id: 'c', text: 'If she had applied, she would have hired.' }
           ],
-          correct: 'b', explain: '"would have been + past participle" — passive of the third conditional.' },
+          correct: 'a', explain: '"would have been + past participle" — passive of the third conditional.' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___\'s striking is that the pattern repeats across cultures.',
           answers: ['What'], hint: 'B2 highlight starter.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which linker signals a concession?',
-          options: [{ id: 'a', text: 'moreover' }, { id: 'b', text: 'admittedly' }, { id: 'c', text: 'therefore' }],
+          options: [{ id: 'a', text: 'moreover' },
+{ id: 'b', text: 'admittedly' },
+{ id: 'c', text: 'therefore' }
+          ],
           correct: 'b', explain: '"Admittedly" = I concede this point.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The company had been ___ on three big clients when one of them pulled out.',
           answers: ['relying', 'depending'], hint: 'Past perfect continuous of a "depend" phrasal verb.' },
@@ -262,7 +280,7 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
           options: [
             { id: 'a', text: 'She burned out after three years of sixty-hour weeks.' },
             { id: 'b', text: 'She is burning out a candle.' },
-            { id: 'c', text: 'She burned out of the room.' },
+            { id: 'c', text: 'She burned out of the room.' }
           ],
           correct: 'a', explain: '"Burn out" = become exhausted from sustained pressure.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Granted the first version was rushed, ___ the final report was thorough.',

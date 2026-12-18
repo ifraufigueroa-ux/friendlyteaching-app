@@ -90,17 +90,29 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If two friends "drift apart", they…',
-          options: [{ id: 'a', text: 'had a big fight' }, { id: 'b', text: 'slowly stopped being close, without a specific reason' }, { id: 'c', text: 'moved to different cities' }],
-          correct: 'b', explain: '"Drift apart" is specifically about SLOW, quiet distance — no fight needed.' },
+          options: [{ id: 'a', text: 'had a big fight' },
+{ id: 'b', text: 'moved to different cities' },
+{ id: 'c', text: 'slowly stopped being close, without a specific reason' }
+          ],
+          correct: 'c', explain: '"Drift apart" is specifically about SLOW, quiet distance — no fight needed.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "quiet exit" from a friendship is one where…',
-          options: [{ id: 'a', text: 'you announce you\'re leaving' }, { id: 'b', text: 'you leave without telling anyone' }, { id: 'c', text: 'you argue your way out' }],
-          correct: 'b', explain: 'Quiet = without a public announcement.' },
+          options: [{ id: 'a', text: 'you announce you\'re leaving' },
+{ id: 'b', text: 'you argue your way out' },
+{ id: 'c', text: 'you leave without telling anyone' }
+          ],
+          correct: 'c', explain: 'Quiet = without a public announcement.' },
         { kind: 'mcq', id: 'vq3', prompt: '"Doesn\'t it bother you?" is asking if something…',
-          options: [{ id: 'a', text: 'makes you happy' }, { id: 'b', text: 'is confusing' }, { id: 'c', text: 'makes you uncomfortable' }],
-          correct: 'c', explain: '"Bother" = cause discomfort or worry.' },
+          options: [{ id: 'a', text: 'makes you uncomfortable' },
+{ id: 'b', text: 'is confusing' },
+{ id: 'c', text: 'makes you happy' }
+          ],
+          correct: 'a', explain: '"Bother" = cause discomfort or worry.' },
         { kind: 'mcq', id: 'vq4', prompt: 'If a topic "comes up" in a conversation, it…',
-          options: [{ id: 'a', text: 'is mentioned, often not planned' }, { id: 'b', text: 'is hidden on purpose' }, { id: 'c', text: 'is written down' }],
-          correct: 'a', explain: '"Come up" = be mentioned naturally.' },
+          options: [{ id: 'a', text: 'is hidden on purpose' },
+{ id: 'b', text: 'is mentioned, often not planned' },
+{ id: 'c', text: 'is written down' }
+          ],
+          correct: 'b', explain: '"Come up" = be mentioned naturally.' },
       ],
     },
 
@@ -112,12 +124,15 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
         { kind: 'mcq', id: 'p1', prompt: 'How do Luna and Rafa see the quiet unfollow?',
           options: [
             { id: 'a', text: 'they strongly disagree — one defends it, the other condemns it' },
-            { id: 'b', text: 'both are comfortable with it, but Luna has more doubts' },
-            { id: 'c', text: 'both feel the unfollow is cruel' },
+            { id: 'b', text: 'both feel the unfollow is cruel' },
+            { id: 'c', text: 'both are comfortable with it, but Luna has more doubts' }
           ],
-          correct: 'b', explain: 'Luna is more uncertain. Rafa is more settled about it.' },
+          correct: 'c', explain: 'Luna is more uncertain. Rafa is more settled about it.' },
         { kind: 'mcq', id: 'p2', prompt: 'How long had Luna and Pilar been "actually speaking" before the unfollow?',
-          options: [{ id: 'a', text: 'they talk every week' }, { id: 'b', text: 'they hadn\'t really spoken in a few years' }, { id: 'c', text: 'they never knew each other well' }],
+          options: [{ id: 'a', text: 'they talk every week' },
+{ id: 'b', text: 'they hadn\'t really spoken in a few years' },
+{ id: 'c', text: 'they never knew each other well' }
+          ],
           correct: 'b', explain: 'The feed was replacing a real friendship that had quietly ended already.' },
       ],
     },
@@ -130,16 +145,16 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Luna unfollowed Pilar because…',
           options: [
-            { id: 'a', text: 'Pilar insulted her' },
+            { id: 'a', text: 'she wanted to hurt her' },
             { id: 'b', text: 'the online connection felt fake since they hadn\'t really spoken in years' },
-            { id: 'c', text: 'she wanted to hurt her' },
+            { id: 'c', text: 'Pilar insulted her' }
           ],
           correct: 'b', explain: '"It was starting to feel fake."' },
         { kind: 'mcq', id: 'g2', prompt: 'Rafa thinks quiet unfollows are…',
           options: [
             { id: 'a', text: 'cowardly and should always be explained' },
             { id: 'b', text: 'the modern, honest way of ending a drifted-apart friendship' },
-            { id: 'c', text: 'only okay for strangers' },
+            { id: 'c', text: 'only okay for strangers' }
           ],
           correct: 'b', explain: '"The modern way of ending things."' },
         { kind: 'true-false', id: 'g3', prompt: 'Luna thinks she would be honest about the unfollow if Pilar asked face to face.',
@@ -148,7 +163,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           options: [
             { id: 'a', text: 'that she unfollowed her' },
             { id: 'b', text: 'that she and Pilar would never even talk about the unfollow — they\'re already that distant' },
-            { id: 'c', text: 'that Pilar deserved better' },
+            { id: 'c', text: 'that Pilar deserved better' }
           ],
           correct: 'b', explain: 'Rafa says "the question wouldn\'t even come up". That distance IS the sadness.' },
       ],
@@ -165,11 +180,11 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           answers: ['three', '3'], hint: 'Luna says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'What was Luna and Pilar\'s online interaction like before the unfollow?',
           options: [
-            { id: 'a', text: 'birthday likes, baby photos, occasional reply to stories' },
-            { id: 'b', text: 'long weekly video calls' },
-            { id: 'c', text: 'they never interacted online' },
+            { id: 'a', text: 'long weekly video calls' },
+            { id: 'b', text: 'they never interacted online' },
+            { id: 'c', text: 'birthday likes, baby photos, occasional reply to stories' }
           ],
-          correct: 'a', explain: 'Luna lists these exact things.' },
+          correct: 'c', explain: 'Luna lists these exact things.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Rafa says he unfollows about ___ people a month.',
           answers: ['two', '2'], hint: 'A small number he admits casually.' },
         { kind: 'true-false', id: 'd4', prompt: 'Rafa says he would want someone to tell him if they unfollowed him.',
@@ -178,7 +193,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           options: [
             { id: 'a', text: 'herself, her brain, and Pilar\'s mom' },
             { id: 'b', text: 'only Pilar' },
-            { id: 'c', text: 'only strangers' },
+            { id: 'c', text: 'only strangers' }
           ],
           correct: 'a', explain: 'She names all three — her brain, Pilar\'s mom, and "everyone else".' },
       ],
@@ -236,24 +251,27 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           answers: ['used'], hint: 'Past habit — "___ + to + base verb".' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which sentence uses "used to" correctly?',
           options: [
-            { id: 'a', text: 'I didn\'t used to like coffee.' },
-            { id: 'b', text: 'I didn\'t use to like coffee.' },
-            { id: 'c', text: 'I didn\'t used like coffee.' },
+            { id: 'a', text: 'I didn\'t use to like coffee.' },
+            { id: 'b', text: 'I didn\'t used like coffee.' },
+            { id: 'c', text: 'I didn\'t used to like coffee.' }
           ],
-          correct: 'b', explain: 'Negative form: "didn\'t use to" — no "d".' },
+          correct: 'a', explain: 'Negative form: "didn\'t use to" — no "d".' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'My cousin and I ___ apart after she moved abroad.',
           answers: ['drifted'], hint: 'Past of the "slow distance" phrasal verb.' },
         { kind: 'mcq', id: 'cp4', prompt: 'If a friend asks you a hypothetical question, which answer uses the second conditional?',
           options: [
             { id: 'a', text: 'If I had more time, I would learn Italian.' },
             { id: 'b', text: 'If I will have more time, I would learn Italian.' },
-            { id: 'c', text: 'If I have more time, I learn Italian.' },
+            { id: 'c', text: 'If I have more time, I learn Italian.' }
           ],
           correct: 'a', explain: 'Second conditional: "if + past, would + base verb".' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'She sent me three messages yesterday — I didn\'t mean to, but I ___ her on read.',
           answers: ['left'], hint: 'Past of the "visto" phrasal verb.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which linking word fits? "I enjoyed the movie, ___ the ending was disappointing."',
-          options: [{ id: 'a', text: 'although' }, { id: 'b', text: 'because' }, { id: 'c', text: 'if' }],
+          options: [{ id: 'a', text: 'although' },
+{ id: 'b', text: 'if' },
+{ id: 'c', text: 'because' }
+          ],
           correct: 'a', explain: '"Although" shows unexpected contrast between two clauses.' },
         { kind: 'gap-fill', id: 'cp7', sentence: '___ my brother loves horror movies, I can\'t stand them.',
           answers: ['whereas', 'Whereas'], hint: 'Direct comparison between two people.' },
@@ -261,7 +279,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           options: [
             { id: 'a', text: 'If she called me, I would call her back.' },
             { id: 'b', text: 'If she would call me, I call her back.' },
-            { id: 'c', text: 'If she had called me, I would call her back.' },
+            { id: 'c', text: 'If she had called me, I would call her back.' }
           ],
           correct: 'a', explain: 'Second conditional: past simple in the "if" clause, "would + base" in the main clause.' },
       ],

@@ -76,14 +76,23 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a practice "beds down", it…',
-          options: [{ id: 'a', text: 'becomes a stable, durable part of the system' }, { id: 'b', text: 'is abandoned overnight' }, { id: 'c', text: 'is studied in a book' }],
-          correct: 'a', explain: 'B2+ institutional phrasal verb.' },
+          options: [{ id: 'a', text: 'is studied in a book' },
+{ id: 'b', text: 'is abandoned overnight' },
+{ id: 'c', text: 'becomes a stable, durable part of the system' }
+          ],
+          correct: 'c', explain: 'B2+ institutional phrasal verb.' },
         { kind: 'mcq', id: 'vq2', prompt: '"The goodwill cushion" refers to…',
-          options: [{ id: 'a', text: 'extra pay for weekend work' }, { id: 'b', text: 'the unpaid extra work people do that absorbs system shortfalls' }, { id: 'c', text: 'office furniture' }],
-          correct: 'b', explain: 'B2+ organisational concept.' },
+          options: [{ id: 'a', text: 'the unpaid extra work people do that absorbs system shortfalls' },
+{ id: 'b', text: 'extra pay for weekend work' },
+{ id: 'c', text: 'office furniture' }
+          ],
+          correct: 'a', explain: 'B2+ organisational concept.' },
         { kind: 'mcq', id: 'vq3', prompt: '"Comfortable framing" means…',
-          options: [{ id: 'a', text: 'a version of events written to avoid the harder implications' }, { id: 'b', text: 'a soft chair' }, { id: 'c', text: 'a photo frame' }],
-          correct: 'a', explain: 'B2+ analytical phrase.' },
+          options: [{ id: 'a', text: 'a photo frame' },
+{ id: 'b', text: 'a soft chair' },
+{ id: 'c', text: 'a version of events written to avoid the harder implications' }
+          ],
+          correct: 'c', explain: 'B2+ analytical phrase.' },
       ],
     },
     {
@@ -91,16 +100,16 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Elena\'s answer to "what survived" will be…',
           options: [
-            { id: 'a', text: '"everything — education is transformed"' },
-            { id: 'b', text: 'narrow and specific — three practices, named' },
-            { id: 'c', text: '"nothing — everything was abandoned"' },
+            { id: 'a', text: 'narrow and specific — three practices, named' },
+            { id: 'b', text: '"nothing — everything was abandoned"' },
+            { id: 'c', text: '"everything — education is transformed"' }
           ],
-          correct: 'b', explain: 'She explicitly chooses the narrow answer.' },
+          correct: 'a', explain: 'She explicitly chooses the narrow answer.' },
         { kind: 'mcq', id: 'p2', prompt: 'When Omar reframes the third item as "a loss, not a legacy", Elena will…',
           options: [
             { id: 'a', text: 'accept the full point and reverse her view' },
             { id: 'b', text: 'concede partially, then reframe it as a long-overdue price signal' },
-            { id: 'c', text: 'refuse to answer' },
+            { id: 'c', text: 'refuse to answer' }
           ],
           correct: 'b', explain: 'Concede-then-pivot.' },
       ],
@@ -111,27 +120,27 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Which THREE practices does Elena say actually survived?',
           options: [
-            { id: 'a', text: 'asynchronous content, short frequent parent-teacher messages, teachers walking back unpaid hours' },
-            { id: 'b', text: 'online tests, remote-only schooling, flipped classrooms' },
-            { id: 'c', text: 'more homework, longer school days, split shifts' },
+            { id: 'a', text: 'online tests, remote-only schooling, flipped classrooms' },
+            { id: 'b', text: 'asynchronous content, short frequent parent-teacher messages, teachers walking back unpaid hours' },
+            { id: 'c', text: 'more homework, longer school days, split shifts' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g2', prompt: 'The "quiet renegotiation of parent-teacher contact" means…',
           options: [
-            { id: 'a', text: 'the weekly short message replaced the termly long meeting' },
-            { id: 'b', text: 'parents attend every class' },
-            { id: 'c', text: 'contact was abolished' },
+            { id: 'a', text: 'parents attend every class' },
+            { id: 'b', text: 'contact was abolished' },
+            { id: 'c', text: 'the weekly short message replaced the termly long meeting' }
           ],
-          correct: 'a', explain: 'The structural shift.' },
+          correct: 'c', explain: 'The structural shift.' },
         { kind: 'true-false', id: 'g3', prompt: 'Elena says the third item (teachers walking back unpaid hours) is uncomfortable but is a long-overdue price signal, not a pandemic casualty.',
           correct: 'T', explain: 'Verbatim reframe.' },
         { kind: 'mcq', id: 'g4', prompt: 'Her overall conclusion is that the "transformation" talk is…',
           options: [
-            { id: 'a', text: 'mostly comfortable framing on top of an uncomfortable number' },
-            { id: 'b', text: 'fully correct' },
-            { id: 'c', text: 'overly pessimistic' },
+            { id: 'a', text: 'fully correct' },
+            { id: 'b', text: 'mostly comfortable framing on top of an uncomfortable number' },
+            { id: 'c', text: 'overly pessimistic' }
           ],
-          correct: 'a', explain: 'Closing line.' },
+          correct: 'b', explain: 'Closing line.' },
       ],
       allowTranscript: false,
     },
@@ -142,11 +151,11 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
           answers: ['a third', 'one third', '1/3'], hint: 'A fraction.' },
         { kind: 'mcq', id: 'd2', prompt: 'Elena says class time is now used for…',
           options: [
-            { id: 'a', text: 'the question, the mistake, the stuck student — the work that\'s actually hard' },
-            { id: 'b', text: 'extra tests' },
-            { id: 'c', text: 'silent reading' },
+            { id: 'a', text: 'extra tests' },
+            { id: 'b', text: 'the question, the mistake, the stuck student — the work that\'s actually hard' },
+            { id: 'c', text: 'silent reading' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Verbatim.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Parents are no longer surprised by a child\'s results in ___.',
           answers: ['July'], hint: 'End-of-year month in the northern hemisphere.' },
         { kind: 'true-false', id: 'd4', prompt: 'Elena says the pandemic made the gap between the contractual job and the actual job visible.',
@@ -155,7 +164,7 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
           options: [
             { id: 'a', text: 'a reframe that puts the funding problem before the teacher-behaviour problem' },
             { id: 'b', text: 'a claim about overpayment' },
-            { id: 'c', text: 'a joke' },
+            { id: 'c', text: 'a joke' }
           ],
           correct: 'a', explain: 'B2+ reframing move.' },
       ],
@@ -175,34 +184,37 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "bed down" correctly?',
           options: [
-            { id: 'a', text: 'The new workflow has bedded down after six months.' },
-            { id: 'b', text: 'The new workflow has bedded a bed.' },
-            { id: 'c', text: 'The new workflow has bedded off.' },
+            { id: 'a', text: 'The new workflow has bedded a bed.' },
+            { id: 'b', text: 'The new workflow has bedded off.' },
+            { id: 'c', text: 'The new workflow has bedded down after six months.' }
           ],
-          correct: 'a', explain: '"Bed down" = consolidate.' },
+          correct: 'c', explain: '"Bed down" = consolidate.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'The initial excitement about the pilot programme ___ off within the first year.',
           answers: ['tailed'], hint: 'Gradual decline.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "walk back" correctly?',
           options: [
-            { id: 'a', text: 'The minister walked back her promise within a week.' },
-            { id: 'b', text: 'The minister walked back the office slowly.' },
-            { id: 'c', text: 'The minister walked back the rain.' },
+            { id: 'a', text: 'The minister walked back the rain.' },
+            { id: 'b', text: 'The minister walked back her promise within a week.' },
+            { id: 'c', text: 'The minister walked back the office slowly.' }
           ],
-          correct: 'a', explain: 'Walk back = reverse a public position.' },
+          correct: 'b', explain: 'Walk back = reverse a public position.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'Granted, the change is uncomfortable. But ___ you believe the old system was unfair, the discomfort is the point.',
           answers: ['if'], hint: 'B2+ conditional reframe.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses "the number is telling us" correctly?',
           options: [
             { id: 'a', text: 'What the number is telling us is that the pilot never properly tested the target population.' },
-            { id: 'b', text: 'The number is telling us a story on the phone.' },
-            { id: 'c', text: 'The number is telling us about weather.' },
+            { id: 'b', text: 'The number is telling us about weather.' },
+            { id: 'c', text: 'The number is telling us a story on the phone.' }
           ],
           correct: 'a', explain: 'Data-attribution move.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The transformation narrative is mostly ___ framing on top of an uncomfortable number.',
           answers: ['comfortable'], hint: 'The word that contrasts with "uncomfortable".' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which linker signals a deep concession?',
-          options: [{ id: 'a', text: 'granted, and it probably IS…' }, { id: 'b', text: 'furthermore' }, { id: 'c', text: 'in particular' }],
-          correct: 'a', explain: 'B2+ deep concession before pivot.' },
+          options: [{ id: 'a', text: 'in particular' },
+{ id: 'b', text: 'furthermore' },
+{ id: 'c', text: 'granted, and it probably IS…' }
+          ],
+          correct: 'c', explain: 'B2+ deep concession before pivot.' },
       ],
     },
     {

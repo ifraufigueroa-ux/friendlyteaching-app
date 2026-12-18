@@ -95,28 +95,28 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           options: [
             { id: 'a', text: 'reject a question entirely' },
             { id: 'b', text: 'set a precise scope on a claim — true within THIS range' },
-            { id: 'c', text: 'repeat the question back' },
+            { id: 'c', text: 'repeat the question back' }
           ],
           correct: 'b', explain: 'Scope subordinator — the claim is true "to this degree, not beyond".' },
         { kind: 'mcq', id: 'vq2', prompt: '"To push back on the framing" means…',
           options: [
             { id: 'a', text: 'to reject the way the question is posed before answering it' },
             { id: 'b', text: 'to physically shove someone' },
-            { id: 'c', text: 'to pause the conversation' },
+            { id: 'c', text: 'to pause the conversation' }
           ],
           correct: 'a', explain: 'B2+ debate move — contest the question itself, not just give an answer.' },
         { kind: 'mcq', id: 'vq3', prompt: 'A "difference of kind" vs "of degree" argument says…',
           options: [
             { id: 'a', text: 'two things are the same, just MORE of it' },
             { id: 'b', text: 'two things are qualitatively different, not just quantitatively' },
-            { id: 'c', text: 'one is kind, the other is cruel' },
+            { id: 'c', text: 'one is kind, the other is cruel' }
           ],
           correct: 'b', explain: 'Classic B2+ critical-thinking move.' },
         { kind: 'mcq', id: 'vq4', prompt: '"Footfall" in a tourism context refers to…',
           options: [
             { id: 'a', text: 'the sound tourists make' },
             { id: 'b', text: 'the volume of people physically visiting a place' },
-            { id: 'c', text: 'the money tourists spend' },
+            { id: 'c', text: 'the money tourists spend' }
           ],
           correct: 'b', explain: 'Literal "footsteps" → metaphor for visitor volume.' },
       ],
@@ -131,14 +131,14 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           options: [
             { id: 'a', text: '"Every generation complains about the one after it"' },
             { id: 'b', text: '"Tourism is good for the economy"' },
-            { id: 'c', text: '"All photos are extraction"' },
+            { id: 'c', text: '"All photos are extraction"' }
           ],
           correct: 'a', explain: 'That\'s the standard dismissal of her argument, and he opens with it.' },
         { kind: 'mcq', id: 'p2', prompt: 'How will Ines treat the previous (pre-content) model of heritage tourism?',
           options: [
             { id: 'a', text: 'she will defend it as morally clean' },
             { id: 'b', text: 'she will concede it had harms but argue it at least transacted — exchange, not pure extraction' },
-            { id: 'c', text: 'she will refuse to compare the two' },
+            { id: 'c', text: 'she will refuse to compare the two' }
           ],
           correct: 'b', explain: 'Classic B2+ bounded concession — concede, then pivot.' },
       ],
@@ -152,27 +152,27 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Ines\'s core distinction is between…',
           options: [
-            { id: 'a', text: 'local tourists vs. international tourists' },
-            { id: 'b', text: 'exchange — pay, stay, learn names — vs. extraction — film, post, leave' },
-            { id: 'c', text: 'summer vs. winter tourism' },
+            { id: 'a', text: 'summer vs. winter tourism' },
+            { id: 'b', text: 'local tourists vs. international tourists' },
+            { id: 'c', text: 'exchange — pay, stay, learn names — vs. extraction — film, post, leave' }
           ],
-          correct: 'b', explain: 'The exchange-vs-extraction frame is her whole argument.' },
+          correct: 'c', explain: 'The exchange-vs-extraction frame is her whole argument.' },
         { kind: 'mcq', id: 'g2', prompt: 'When Marcus suggests visibility helps communities, Ines…',
           options: [
-            { id: 'a', text: 'agrees without conditions' },
-            { id: 'b', text: 'concedes the point only to the extent that attention has translated into resources — which she says the evidence shows is thin' },
-            { id: 'c', text: 'rejects the suggestion entirely' },
+            { id: 'a', text: 'rejects the suggestion entirely' },
+            { id: 'b', text: 'agrees without conditions' },
+            { id: 'c', text: 'concedes the point only to the extent that attention has translated into resources — which she says the evidence shows is thin' }
           ],
-          correct: 'b', explain: 'Classic bounded concession tied to the evidence.' },
+          correct: 'c', explain: 'Classic bounded concession tied to the evidence.' },
         { kind: 'true-false', id: 'g3', prompt: 'Ines claims attention produces funding.',
           correct: 'F', explain: 'She says the opposite: "attention produces footfall — not funding".' },
         { kind: 'mcq', id: 'g4', prompt: 'What does Ines tell someone who\'s going anyway?',
           options: [
-            { id: 'a', text: '"Before you post, ask who in the frame hasn\'t been asked. If you can\'t answer, the post isn\'t ready."' },
-            { id: 'b', text: '"Just don\'t go."' },
-            { id: 'c', text: '"Donate before you leave."' },
+            { id: 'a', text: '"Donate before you leave."' },
+            { id: 'b', text: '"Before you post, ask who in the frame hasn\'t been asked. If you can\'t answer, the post isn\'t ready."' },
+            { id: 'c', text: '"Just don\'t go."' }
           ],
-          correct: 'a', explain: 'Her exact closing instruction.' },
+          correct: 'b', explain: 'Her exact closing instruction.' },
       ],
       allowTranscript: false,
     },
@@ -187,16 +187,16 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           answers: ['forty', '40'], hint: 'The exact length she gives for a modern visit.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Marcus asks if a tourist taking a photo is extraction, Ines…',
           options: [
-            { id: 'a', text: 'says yes, every photo is extraction' },
-            { id: 'b', text: 'clarifies she means the INDUSTRIAL PRODUCTION of short-form content by non-payers, not a tourist with a camera' },
-            { id: 'c', text: 'refuses to answer' },
+            { id: 'a', text: 'refuses to answer' },
+            { id: 'b', text: 'says yes, every photo is extraction' },
+            { id: 'c', text: 'clarifies she means the INDUSTRIAL PRODUCTION of short-form content by non-payers, not a tourist with a camera' }
           ],
-          correct: 'b', explain: 'Classic reframe — narrows the scope of her own claim to the industrialised, monetised form.' },
+          correct: 'c', explain: 'Classic reframe — narrows the scope of her own claim to the industrialised, monetised form.' },
         { kind: 'mcq', id: 'd3', prompt: 'In the war-tourism example, Ines emphasises that the woman filmed is NOT…',
           options: [
             { id: 'a', text: 'asked, paid, or even named' },
             { id: 'b', text: 'thanked' },
-            { id: 'c', text: 'photographed well' },
+            { id: 'c', text: 'photographed well' }
           ],
           correct: 'a', explain: 'The exact three words she lists.' },
         { kind: 'true-false', id: 'd4', prompt: 'Ines says the UNESCO data shows that attention produces funding.',
@@ -205,7 +205,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           options: [
             { id: 'a', text: 'rejecting the whole question' },
             { id: 'b', text: 'setting the precise scope where her previous model held — and implying the new one does not' },
-            { id: 'c', text: 'agreeing with Marcus completely' },
+            { id: 'c', text: 'agreeing with Marcus completely' }
           ],
           correct: 'b', explain: 'Scope subordinator — the claim holds TO THIS DEGREE.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Ines says before you post, ask who in the frame hasn\'t been ___.',
@@ -265,7 +265,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           options: [
             { id: 'a', text: 'Insofar as I want to go, I will go tomorrow.' },
             { id: 'b', text: 'Insofar as the trial covered small businesses, the finding holds — beyond that, we can\'t say.' },
-            { id: 'c', text: 'Insofar as it is raining.' },
+            { id: 'c', text: 'Insofar as it is raining.' }
           ],
           correct: 'b', explain: 'Scope subordinator — holds within THIS range, not beyond.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'I\'d push back ___ the framing — we\'re not debating whether tourism exists, we\'re debating what counts as "visiting".',
@@ -274,7 +274,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           options: [
             { id: 'a', text: 'It\'s not a difference of degree, it\'s a difference of kind.' },
             { id: 'b', text: 'It\'s just more of the same, no difference of kind.' },
-            { id: 'c', text: 'Both answers above are equally valid uses.' },
+            { id: 'c', text: 'Both answers above are equally valid uses.' }
           ],
           correct: 'c', explain: 'Both work: (a) argues qualitative difference, (b) denies it. The phrase is the lens either way.' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ the extent that the pilot produced measurable gains, I\'d concede the point.',
@@ -283,7 +283,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           options: [
             { id: 'a', text: 'Admittedly X. But Y.' },
             { id: 'b', text: 'Because X, Y.' },
-            { id: 'c', text: 'Despite X Y.' },
+            { id: 'c', text: 'Despite X Y.' }
           ],
           correct: 'a', explain: 'Concede + pivot.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'What the data shows is that visibility produces ___, not funding.',
@@ -292,7 +292,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           options: [
             { id: 'a', text: 'the conclusion applies globally' },
             { id: 'b', text: 'the conclusion may NOT hold outside the US market' },
-            { id: 'c', text: 'the report is wrong' },
+            { id: 'c', text: 'the report is wrong' }
           ],
           correct: 'b', explain: 'Scope subordinators simultaneously assert and LIMIT the claim.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Before you make the call, ask who in the room hasn\'t ___ asked.',

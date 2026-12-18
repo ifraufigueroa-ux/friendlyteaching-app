@@ -71,13 +71,22 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "rumour" is…',
-          options: [{ id: 'a', text: 'an official announcement' }, { id: 'b', text: 'information shared informally, that may or may not be true' }, { id: 'c', text: 'a type of soup' }],
-          correct: 'b', explain: 'Rumour = unverified shared information.' },
+          options: [{ id: 'a', text: 'a type of soup' },
+{ id: 'b', text: 'an official announcement' },
+{ id: 'c', text: 'information shared informally, that may or may not be true' }
+          ],
+          correct: 'c', explain: 'Rumour = unverified shared information.' },
         { kind: 'mcq', id: 'vq2', prompt: '"In fact" at the start of a sentence signals…',
-          options: [{ id: 'a', text: 'a change of topic' }, { id: 'b', text: 'a stronger, often surprising piece of evidence that confirms the point' }, { id: 'c', text: 'a joke' }],
+          options: [{ id: 'a', text: 'a change of topic' },
+{ id: 'b', text: 'a stronger, often surprising piece of evidence that confirms the point' },
+{ id: 'c', text: 'a joke' }
+          ],
           correct: 'b', explain: 'B1+ emphasis marker.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If you "figure out" a problem, you…',
-          options: [{ id: 'a', text: 'draw a picture of it' }, { id: 'b', text: 'find the answer by thinking' }, { id: 'c', text: 'ignore it' }],
+          options: [{ id: 'a', text: 'draw a picture of it' },
+{ id: 'b', text: 'find the answer by thinking' },
+{ id: 'c', text: 'ignore it' }
+          ],
           correct: 'b', explain: 'Figure out = work out / solve mentally.' },
       ],
     },
@@ -88,14 +97,14 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
           options: [
             { id: 'a', text: 'louder and more dramatic than the book' },
             { id: 'b', text: 'quieter and more uncertain than the book' },
-            { id: 'c', text: 'exactly the same as the book' },
+            { id: 'c', text: 'exactly the same as the book' }
           ],
           correct: 'b', explain: 'That\'s the whole point of the conversation.' },
         { kind: 'mcq', id: 'p2', prompt: 'When asked what the big story gets wrong, Helga will point at…',
           options: [
             { id: 'a', text: 'the year of the event' },
             { id: 'b', text: 'what happened the MORNING AFTER — jobs, money, health care' },
-            { id: 'c', text: 'who was in the government' },
+            { id: 'c', text: 'who was in the government' }
           ],
           correct: 'b', explain: 'The real aftermath lasts much longer than the moment.' },
       ],
@@ -108,25 +117,25 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
           options: [
             { id: 'a', text: 'quieter than you think, with a rumour on the radio' },
             { id: 'b', text: 'full of champagne and loud music' },
-            { id: 'c', text: 'a date Helga doesn\'t remember well' },
+            { id: 'c', text: 'a date Helga doesn\'t remember well' }
           ],
           correct: 'a', explain: 'She explicitly reframes the famous image.' },
         { kind: 'mcq', id: 'g2', prompt: 'The very first thing Helga did after crossing was…',
           options: [
-            { id: 'a', text: 'walk three blocks, turn around, and go home — to know she could' },
-            { id: 'b', text: 'hug a stranger' },
-            { id: 'c', text: 'break a piece of the Wall' },
+            { id: 'a', text: 'hug a stranger' },
+            { id: 'b', text: 'break a piece of the Wall' },
+            { id: 'c', text: 'walk three blocks, turn around, and go home — to know she could' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'g3', prompt: 'Helga says half of her friends lost their jobs within two years of the Wall opening.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Helga ends by…',
           options: [
-            { id: 'a', text: 'saying the moment was not important' },
-            { id: 'b', text: 'honouring that it WAS a good moment — "the air changed", even if the rest of life took much longer to match it' },
-            { id: 'c', text: 'refusing to answer Valeria' },
+            { id: 'a', text: 'honouring that it WAS a good moment — "the air changed", even if the rest of life took much longer to match it' },
+            { id: 'b', text: 'refusing to answer Valeria' },
+            { id: 'c', text: 'saying the moment was not important' }
           ],
-          correct: 'b', explain: 'She holds both truths together.' },
+          correct: 'a', explain: 'She holds both truths together.' },
       ],
       allowTranscript: false,
     },
@@ -137,22 +146,22 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
           answers: ['twenty-two', '22'], hint: 'She says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'How did the news about the border reach Helga?',
           options: [
-            { id: 'a', text: 'a rumour on the radio — a journalist had misread a note at a press conference' },
-            { id: 'b', text: 'a neighbour knocked on her door' },
-            { id: 'c', text: 'an official government announcement' },
+            { id: 'a', text: 'an official government announcement' },
+            { id: 'b', text: 'a rumour on the radio — a journalist had misread a note at a press conference' },
+            { id: 'c', text: 'a neighbour knocked on her door' }
           ],
-          correct: 'a', explain: 'The famous "misread note" detail.' },
+          correct: 'b', explain: 'The famous "misread note" detail.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Helga didn\'t drink champagne until the ___ Saturday.',
           answers: ['following'], hint: 'The next one.' },
         { kind: 'true-false', id: 'd4', prompt: 'Helga says the concrete came down quickly, whereas the lives people had built around it took much longer.',
           correct: 'T', explain: 'Verbatim contrast.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Helga says "it must have been one of the three or four times in my life I felt the air change", she is using…',
           options: [
-            { id: 'a', text: 'a modal of speculation about the past' },
-            { id: 'b', text: 'the simple past' },
-            { id: 'c', text: 'the present perfect' },
+            { id: 'a', text: 'the present perfect' },
+            { id: 'b', text: 'a modal of speculation about the past' },
+            { id: 'c', text: 'the simple past' }
           ],
-          correct: 'a', explain: '"Must have been" = speculation about the past.' },
+          correct: 'b', explain: '"Must have been" = speculation about the past.' },
       ],
     },
     {
@@ -172,32 +181,35 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
           answers: ['been'], hint: 'Past perfect continuous — "had ___ + verb-ing".' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which sentence uses "must have" correctly?',
           options: [
-            { id: 'a', text: 'You must have been exhausted after that flight.' },
-            { id: 'b', text: 'You must be exhausted after that flight last week.' },
-            { id: 'c', text: 'You must were exhausted after that flight.' },
+            { id: 'a', text: 'You must be exhausted after that flight last week.' },
+            { id: 'b', text: 'You must were exhausted after that flight.' },
+            { id: 'c', text: 'You must have been exhausted after that flight.' }
           ],
-          correct: 'a', explain: '"Must have + past participle" for past speculation.' },
+          correct: 'c', explain: '"Must have + past participle" for past speculation.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'My dad ___ to walk two miles to school every day as a kid.',
           answers: ['used'], hint: 'Past habit.' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which word fits? "She loves classical music, ___ her brother only listens to rock."',
-          options: [{ id: 'a', text: 'because' }, { id: 'b', text: 'whereas' }, { id: 'c', text: 'although' }],
-          correct: 'b', explain: '"Whereas" = direct contrast.' },
+          options: [{ id: 'a', text: 'although' },
+{ id: 'b', text: 'because' },
+{ id: 'c', text: 'whereas' }
+          ],
+          correct: 'c', explain: '"Whereas" = direct contrast.' },
         { kind: 'gap-fill', id: 'cp5', sentence: '___ fact, the project cost twice as much as they originally said.',
           answers: ['In', 'in'], hint: 'B1+ emphasis marker.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses the past perfect continuous correctly?',
           options: [
-            { id: 'a', text: 'I had been studied for three hours when my phone died.' },
-            { id: 'b', text: 'I had been studying for three hours when my phone died.' },
-            { id: 'c', text: 'I was been studying for three hours when my phone died.' },
+            { id: 'a', text: 'I was been studying for three hours when my phone died.' },
+            { id: 'b', text: 'I had been studied for three hours when my phone died.' },
+            { id: 'c', text: 'I had been studying for three hours when my phone died.' }
           ],
-          correct: 'b', explain: '"Had been + verb-ing".' },
+          correct: 'c', explain: '"Had been + verb-ing".' },
         { kind: 'gap-fill', id: 'cp7', sentence: '"The train must ___ left — the platform is empty."',
           answers: ['have'], hint: 'Modal of past speculation.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses "in your view" correctly?',
           options: [
             { id: 'a', text: 'In your view, what\'s the best way to learn a language?' },
             { id: 'b', text: 'In your view behind that door is a kitchen.' },
-            { id: 'c', text: 'In your view today the weather is cold.' },
+            { id: 'c', text: 'In your view today the weather is cold.' }
           ],
           correct: 'a', explain: '"In your view" asks for someone\'s personal opinion.' },
       ],
