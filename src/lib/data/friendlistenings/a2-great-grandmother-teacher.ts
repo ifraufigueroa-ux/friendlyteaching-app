@@ -1,0 +1,158 @@
+// Friendlistenings® — A2 · My great-grandmother was a teacher
+//
+// A ~1:30 monologue. Mariana tells us about her great-grandmother, who
+// taught in a small country school in the 1950s. Past simple + used to,
+// simple comparisons (bigger / smaller), "every day" / "always".
+
+import type { FLLesson } from '@/types/friendlistenings';
+
+export const lessonA2GreatGrandmotherTeacher: FLLesson = {
+  id:           'a2-great-grandmother-teacher',
+  title:        'My great-grandmother was a teacher',
+  subtitle:     'A woman remembers her great-grandmother\'s rural school in 1952',
+  level:        'A2',
+  topic:        'Family history · education · past vs present',
+  scenario:     'Mariana found an old black-and-white photo of her great-grandmother\'s classroom in 1952. She tells us what she learned about that school and about her great-grandmother.',
+  estimatedMin: 30,
+  tags:         ['family', 'history', 'education', 'past-simple', 'used-to'],
+  createdAt:    '2026-12-18',
+
+  cover: { accent: '#A67B5B', emoji: '👵' },
+
+  audio: {
+    durationSec: 90,
+    speakers: [
+      { id: 'mariana', displayName: 'Mariana', accent: 'US', gender: 'f',
+        suggestedVoice: { voiceId: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', note: 'ElevenLabs · calm reflective US female — reads as a woman talking warmly about family memory.' } },
+    ],
+    script: [
+      { speakerId: 'mariana', approxStartSec:  0, text: 'Last weekend, I found an old photo. Black and white. My great-grandmother, Rosa, in a classroom. Twenty-eight kids. One small window.' },
+      { speakerId: 'mariana', approxStartSec: 14, text: 'The photo is from 1952. Rosa was a teacher in a small country school. She started when she was nineteen.' },
+      { speakerId: 'mariana', approxStartSec: 25, text: 'She used to walk to the school every morning. One hour. In the summer. In the winter too, with snow on the road.' },
+      { speakerId: 'mariana', approxStartSec: 37, text: 'There were no computers. No calculators. No printer. Only one board, chalk, and books. Old books. The kids shared the books.' },
+      { speakerId: 'mariana', approxStartSec: 50, text: 'In her class, she had six-year-olds and twelve-year-olds together. One teacher for all of them.' },
+      { speakerId: 'mariana', approxStartSec: 61, text: 'I asked my grandmother about Rosa. She said, "Your great-grandmother never got angry. She always asked them one question: what did you learn today?"' },
+      { speakerId: 'mariana', approxStartSec: 77, text: 'I am a teacher too. In a city. With a projector and thirty laptops. But sometimes, I ask that same question. What did you learn today?' },
+    ],
+  },
+
+  steps: [
+    {
+      kind: 'lead-in', title: 'Before we start', hookEmoji: '👵',
+      intro: 'A lot of families have a story about a grandmother or a grandfather who taught in a very different school. Today, Mariana tells us about her great-grandmother Rosa — a country teacher in 1952.',
+      openQuestions: [
+        { id: 'li1', prompt: 'Did your grandparents go to school? For how many years?' },
+        { id: 'li2', prompt: 'What is different between school now and school 70 years ago?' },
+        { id: 'li3', prompt: 'Who is one teacher you remember well? What was special about them?' },
+      ],
+    },
+    {
+      kind: 'vocab', title: 'Key vocabulary', intro: '9 A2 items.',
+      items: [
+        { id: 'v1', word: 'a classroom',     pos: 'noun', translation: 'Un aula.', example: 'A classroom with twenty-eight kids.', definition: 'the room where a teacher teaches' },
+        { id: 'v2', word: 'a country school',pos: 'noun', translation: 'Una escuela rural.', example: 'A teacher in a small country school.', definition: 'a school in the countryside, not in a city' },
+        { id: 'v3', word: 'to start (a job)', pos: 'verb', translation: 'Empezar (un trabajo).', example: 'She started when she was nineteen.', definition: 'to do the first day of something' },
+        { id: 'v4', word: 'snow', pos: 'noun', translation: 'Nieve.', example: 'Snow on the road.', definition: 'small white pieces of ice that fall from the sky' },
+        { id: 'v5', word: 'a board / chalk', pos: 'noun', translation: 'Un pizarrón / tiza.', example: 'Only one board, chalk, and books.', definition: 'the big black / green surface a teacher writes on' },
+        { id: 'v6', word: 'to share',        pos: 'verb', translation: 'Compartir.', example: 'The kids shared the books.', definition: 'to use something together' },
+        { id: 'v7', word: 'to get angry',    pos: 'phrase', translation: 'Enojarse.', example: 'She never got angry.', definition: 'to become not calm, in a bad way' },
+        { id: 'v8', word: 'a projector',     pos: 'noun', translation: 'Un proyector.', example: 'I teach with a projector.', definition: 'a machine that puts an image on the wall' },
+        { id: 'v9', word: 'a laptop',        pos: 'noun', translation: 'Un notebook / laptop.', example: 'Thirty laptops in my class.', definition: 'a small computer you can carry' },
+      ],
+      quiz: [
+        { kind: 'mcq', id: 'vq1', prompt: 'A "country school" is in…',
+          options: [{ id: 'a', text: 'a big city' }, { id: 'b', text: 'the countryside' }, { id: 'c', text: 'another country' }],
+          correct: 'b', explain: 'Country = the area outside cities.' },
+        { kind: 'mcq', id: 'vq2', prompt: 'If two kids "share" a book, they…',
+          options: [{ id: 'a', text: 'have one book each' }, { id: 'b', text: 'use one book together' }, { id: 'c', text: 'buy more books' }],
+          correct: 'b', explain: 'Share = use together.' },
+        { kind: 'mcq', id: 'vq3', prompt: 'If someone "got angry", they…',
+          options: [{ id: 'a', text: 'started to feel calm' }, { id: 'b', text: 'started to feel not calm, in a bad way' }, { id: 'c', text: 'started to laugh' }],
+          correct: 'b', explain: 'Get angry = become upset.' },
+      ],
+    },
+    {
+      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      questions: [
+        { kind: 'mcq', id: 'p1', prompt: 'How many kids were probably in Rosa\'s classroom?',
+          options: [{ id: 'a', text: '5' }, { id: 'b', text: '28' }, { id: 'c', text: '100' }],
+          correct: 'b', explain: 'A country school in 1952.' },
+        { kind: 'mcq', id: 'p2', prompt: 'What did Rosa probably NOT have in her classroom?',
+          options: [{ id: 'a', text: 'a board' }, { id: 'b', text: 'books' }, { id: 'c', text: 'a computer' }],
+          correct: 'c', explain: '1952 — no computers.' },
+      ],
+    },
+    {
+      kind: 'gist', title: 'Listen for the big picture', intro: 'One listen.',
+      listenFor: ['Rosa\'s age when she started', 'What she used to do every morning', 'The question she always asked'],
+      questions: [
+        { kind: 'mcq', id: 'g1', prompt: 'How old was Rosa when she started teaching?',
+          options: [{ id: 'a', text: '19' }, { id: 'b', text: '29' }, { id: 'c', text: '15' }],
+          correct: 'a', explain: '"She started when she was nineteen."' },
+        { kind: 'mcq', id: 'g2', prompt: 'Rosa used to walk to the school for…',
+          options: [{ id: 'a', text: '10 minutes' }, { id: 'b', text: '1 hour' }, { id: 'c', text: '3 hours' }],
+          correct: 'b', explain: '"One hour. In the summer. In the winter too."' },
+        { kind: 'mcq', id: 'g3', prompt: 'The one question Rosa always asked the kids was…',
+          options: [{ id: 'a', text: 'What did you eat today?' }, { id: 'b', text: 'What did you learn today?' }, { id: 'c', text: 'Who is your best friend?' }],
+          correct: 'b', explain: 'The closing line.' },
+        { kind: 'true-false', id: 'g4', prompt: 'Mariana, Rosa\'s great-granddaughter, is also a teacher.',
+          correct: 'T', explain: '"I am a teacher too."' },
+      ],
+      allowTranscript: false,
+    },
+    {
+      kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
+      questions: [
+        { kind: 'gap-fill', id: 'd1', sentence: 'The photo is from ___.',
+          answers: ['1952'], hint: 'A year in the 1950s.' },
+        { kind: 'mcq', id: 'd2', prompt: 'Rosa walked to the school…',
+          options: [{ id: 'a', text: 'only in the summer' }, { id: 'b', text: 'in summer and winter, with snow' }, { id: 'c', text: 'only on sunny days' }],
+          correct: 'b', explain: '"In the summer. In the winter too, with snow on the road."' },
+        { kind: 'gap-fill', id: 'd3', sentence: 'In her class, there were kids from ___ to twelve years old.',
+          answers: ['six', '6'], hint: 'The youngest age.' },
+        { kind: 'true-false', id: 'd4', prompt: 'Mariana teaches in a city, with a projector and 30 laptops.',
+          correct: 'T', explain: 'Verbatim.' },
+      ],
+    },
+    {
+      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 A2 pieces.',
+      chunks: [
+        { id: 'c1', chunk: 'she used to + base verb', category: 'grammar-pattern', gloss: 'Ella solía + verbo. — hábito del pasado.', example: 'She used to walk to the school every morning.', notice: '"Used to" talks about a past habit or state. Structure: "used to + base verb". Not true now.' },
+        { id: 'c2', chunk: 'to share (something)', category: 'collocation', gloss: 'Compartir (algo).', example: 'The kids shared the books.', notice: 'A2 everyday verb. Can be followed by "with": "I share the car WITH my brother".' },
+        { id: 'c3', chunk: 'never / always', category: 'collocation', gloss: 'Nunca / siempre — con el verbo principal.', example: 'She never got angry. She always asked them one question.', notice: 'Adverbs of frequency: put "never" and "always" BEFORE the main verb (BUT after "to be").' },
+        { id: 'c4', chunk: 'What did you learn today?', category: 'grammar-pattern', gloss: '¿Qué aprendiste hoy? — pregunta en pasado simple.', example: '"What did you learn today?"', notice: 'Past question: "Did" + subject + base verb. Not "What learned you?".' },
+        { id: 'c5', chunk: 'I am a teacher too', category: 'collocation', gloss: 'Yo también soy profesor/a.', example: 'I am a teacher too.', notice: '"Too" goes AT THE END of the sentence. A2-friendly way to say "me too, this is the same for me".' },
+      ],
+    },
+    {
+      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      activities: [
+        { kind: 'gap-fill', id: 'cp1', sentence: 'My grandfather ___ to walk to the market every Saturday.',
+          answers: ['used'], hint: 'Past habit.' },
+        { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
+          options: [{ id: 'a', text: 'I used to play football when I was 10.' }, { id: 'b', text: 'I use to play football when I was 10.' }, { id: 'c', text: 'I was used play football when I was 10.' }],
+          correct: 'a', explain: '"Used to + base verb" for past habits.' },
+        { kind: 'gap-fill', id: 'cp3', sentence: 'What ___ you eat yesterday?',
+          answers: ['did'], hint: 'Past question starter.' },
+        { kind: 'mcq', id: 'cp4', prompt: 'Which is correct?',
+          options: [{ id: 'a', text: 'I am always late to work.' }, { id: 'b', text: 'I always am late to work.' }, { id: 'c', text: 'Always I am late to work.' }],
+          correct: 'a', explain: 'With "to be", "always" goes AFTER.' },
+        { kind: 'gap-fill', id: 'cp5', sentence: 'My brother ___ gets angry when he is hungry.',
+          answers: ['always', 'never', 'sometimes'], hint: 'A frequency word that fits.' },
+        { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses "too" correctly?',
+          options: [{ id: 'a', text: 'Too I love this song.' }, { id: 'b', text: 'I love this song too.' }, { id: 'c', text: 'I too love this song.' }],
+          correct: 'b', explain: '"Too" at the end of the sentence.' },
+        { kind: 'gap-fill', id: 'cp7', sentence: 'My mom used ___ work in a bakery when she was young.',
+          answers: ['to'], hint: 'Follows "used".' },
+      ],
+    },
+    {
+      kind: 'production', title: 'Now you',
+      intro: 'Write about 70 words.',
+      mode: 'writing',
+      prompt: 'Think of one of your grandparents or great-grandparents. What was their job? What did they use to do every day? Was their life very different from yours? Use "used to" at least once.',
+      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      minWords: 70,
+    },
+  ],
+};

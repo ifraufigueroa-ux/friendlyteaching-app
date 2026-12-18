@@ -1,0 +1,227 @@
+// Friendlistenings® — B2 · The city that said no to Airbnb
+//
+// A ~2:30 journalist-and-urbanist interview. Mateo, a journalist, talks
+// to Dr Alma Serra, an urban geographer at the University of Barcelona,
+// about the 2026 Barcelona measure banning most short-term tourist
+// rentals. Mateo tests whether this is a Barcelona story or the start
+// of a pattern.
+//
+// CEFR: B2 — nominalisation moderate, concede-then-pivot, hedged
+// quantification, phrasal verbs figurative, modal perfects, passive
+// voice. Still readable — no full C1 inversion overload.
+
+import type { FLLesson } from '@/types/friendlistenings';
+
+export const lessonB2CitySaidNoAirbnb: FLLesson = {
+  id:           'b2-city-said-no-airbnb',
+  title:        'The city that said no to Airbnb',
+  subtitle:     'An urban geographer on Barcelona\'s 2026 short-term rental ban',
+  level:        'B2',
+  topic:        'Urban policy · housing · tourism · gentrification',
+  scenario:     'Dr Alma Serra, an urban geographer, is pushed by journalist Mateo on whether Barcelona\'s 2026 decision to effectively eliminate short-term tourist rentals is a one-off rich-city luxury or the opening act of a broader pattern across European capitals.',
+  estimatedMin: 40,
+  tags:         ['urban-policy', 'housing', 'tourism', 'nominalisation', 'phrasal-verbs'],
+  createdAt:    '2026-12-18',
+
+  cover: { accent: '#B06E4A', emoji: '🏨' },
+
+  references: [
+    { citation: 'Wachsmuth, D., & Weisler, A. (2018). Airbnb and the rent gap: Gentrification through the sharing economy. Environment and Planning A, 50(6), 1147–1170.', url: 'https://doi.org/10.1177/0308518X18778038', note: 'Foundational framing of the rent-gap mechanism Alma cites.' },
+    { citation: 'Cocola-Gant, A. (2016). Holiday rentals: The new gentrification battlefront. Sociological Research Online, 21(3), 10.', url: 'https://doi.org/10.5153/sro.4071', note: 'Barcelona-specific case data.' },
+    { citation: 'Ajuntament de Barcelona (2024). Pla Especial Urbanístic d\'Allotjaments Turístics (PEUAT) — evaluation report.', note: 'The city\'s own impact assessment of the 2024 licensing freeze.' },
+  ],
+
+  audio: {
+    durationSec: 150,
+    speakers: [
+      { id: 'mateo', displayName: 'Mateo', accent: 'US', gender: 'm',
+        suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — reads as a business reporter who has read the pilot reports and wants to pressure-test the claim.' } },
+      { id: 'alma',  displayName: 'Alma',  accent: 'UK', gender: 'f',
+        suggestedVoice: { voiceId: 'XB0fDUnXU5powFXDhCwa', name: 'Charlotte', note: 'ElevenLabs · British female — reads as a measured academic with field-work experience, precise in her claims.' } },
+    ],
+    script: [
+      { speakerId: 'mateo', approxStartSec:   0, text: 'Alma, Barcelona has effectively banned short-term tourist rentals from the city centre. Supporters call it the first serious housing-first policy in a decade; critics call it populism against a convenient target. Which is it?' },
+      { speakerId: 'alma',  approxStartSec:  14, text: 'It\'s partly both, and that\'s the uncomfortable thing. Granted, the measure is popular because tourists are an easy scapegoat. But the data the city is acting on isn\'t sentimental. Between 2015 and 2023, roughly fifteen thousand residential units moved from long-term rental to short-term listing in the central districts. If you remove fifteen thousand homes from a tight market, the rent that\'s left adjusts upward. That\'s the mechanism. Whatever you think of the politics, the mechanism is well evidenced.' },
+      { speakerId: 'mateo', approxStartSec:  47, text: 'But doesn\'t this just push the problem to the suburbs? If you can\'t list in the centre, won\'t hosts just list in Gracia and Poblenou instead?' },
+      { speakerId: 'alma',  approxStartSec:  58, text: 'In the short term, yes. The PEUAT evaluation already shows a measurable shift to the inner ring. The question is whether that displacement equals the harm being prevented in the centre. By our reading, it doesn\'t — the centre had become uninhabitable at ordinary salaries. The inner ring still has slack. That doesn\'t make the shift costless, but it does mean the cost is being redistributed to a tier of neighbourhoods that can absorb some of it. Which, honestly, is as good as housing policy gets.' },
+      { speakerId: 'mateo', approxStartSec:  92, text: 'What about the small landlord — the person who rented out their one spare flat and used the income to help pay their own mortgage?' },
+      { speakerId: 'alma',  approxStartSec: 101, text: 'That\'s the political cost of the measure, and it\'s a real one. Admittedly, that landlord exists and has a legitimate story. But the data on who actually operated in Barcelona\'s centre is that nearly seventy percent of the listings were run by operators with ten or more units. The "one spare flat" narrative is the one the industry pushed, because it polls well. The reality, by and large, was commercial.' },
+      { speakerId: 'mateo', approxStartSec: 133, text: 'Last question. Will other cities follow?' },
+      { speakerId: 'alma',  approxStartSec: 137, text: 'I suspect Lisbon, Porto and Amsterdam will adopt something similar within three years. The pressure is coming from residents who have stopped believing that growth will help them. That\'s the shift to watch. The policy\'s a symptom. The shift in belief is the news.' },
+    ],
+  },
+
+  steps: [
+    {
+      kind: 'lead-in', title: 'Before we start', hookEmoji: '🏨',
+      intro: 'Barcelona announced in 2026 that it was effectively eliminating short-term tourist rentals across central districts. The decision is divisive. Today, journalist Mateo pushes urban geographer Alma Serra to say whether this is a one-off, a populist move, or the start of a broader pattern. Sources at the bottom of this card.',
+      openQuestions: [
+        { id: 'li1', prompt: 'In your own city, has short-term rental activity (Airbnb and similar) changed who lives in central neighbourhoods? If yes, how can you tell?' },
+        { id: 'li2', prompt: 'Is it the role of a city government to limit what a private owner can do with their own apartment? Where would you draw the line?' },
+        { id: 'li3', prompt: 'If a policy is popular AND evidence-based, how do you weigh it against the small-landlord story that always surfaces in opposition?' },
+      ],
+    },
+    {
+      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items — five policy nouns, five argument moves.',
+      items: [
+        { id: 'v1', word: 'housing-first policy', pos: 'noun', translation: 'Política orientada a la vivienda como prioridad.', example: 'The first serious housing-first policy in a decade.', definition: 'a policy that treats residents\' access to housing as the top priority above other interests' },
+        { id: 'v2', word: 'a scapegoat',          pos: 'noun', translation: 'Un chivo expiatorio.', example: 'Tourists are an easy scapegoat.', definition: 'a group blamed for a problem to avoid blaming a more complicated cause' },
+        { id: 'v3', word: 'the rent gap / mechanism', pos: 'noun', translation: 'La brecha de alquiler / el mecanismo.', example: 'That\'s the mechanism.', definition: 'the economic process that drives a specific market outcome' },
+        { id: 'v4', word: 'displacement',         pos: 'noun', translation: 'Desplazamiento.', example: 'Whether that displacement equals the harm being prevented.', definition: 'the forced or pressured movement of people or activity from one place to another' },
+        { id: 'v5', word: 'inner ring (of a city)',pos: 'noun', translation: 'Primera corona (de barrios de una ciudad).', example: 'The inner ring still has slack.', definition: 'the belt of neighbourhoods around the historic centre' },
+        { id: 'v6', word: 'to push back on (something)', pos: 'phrase', translation: 'Rebatir / cuestionar algo.', example: 'Doesn\'t this just push the problem to the suburbs?', definition: 'to question a claim rather than accept it' },
+        { id: 'v7', word: 'granted / admittedly', pos: 'phrase', translation: 'Reconozco que… / Es cierto que…', example: 'Granted, the measure is popular because tourists are an easy scapegoat.', definition: 'concession markers before you pivot' },
+        { id: 'v8', word: 'by our reading / by and large', pos: 'phrase', translation: 'A nuestro juicio / en términos generales.', example: 'By our reading, it doesn\'t.', definition: 'B2 hedged attribution of a claim to the speaker\'s own analysis' },
+        { id: 'v9', word: 'the narrative (that) the industry pushed', pos: 'phrase', translation: 'La narrativa que impulsó la industria.', example: 'The "one spare flat" narrative is the one the industry pushed.', definition: 'the specific story a lobby promoted because it was politically useful' },
+        { id: 'v10', word: 'to redistribute (a cost)', pos: 'verb', translation: 'Redistribuir (un costo).', example: 'The cost is being redistributed to a tier of neighbourhoods that can absorb some of it.', definition: 'to move a burden from one group to another, usually one more able to carry it' },
+      ],
+      quiz: [
+        { kind: 'mcq', id: 'vq1', prompt: 'A "scapegoat" is…',
+          options: [{ id: 'a', text: 'a type of goat' }, { id: 'b', text: 'a group blamed to avoid blaming a more complicated cause' }, { id: 'c', text: 'a government official' }],
+          correct: 'b', explain: 'Classic B2 political vocab.' },
+        { kind: 'mcq', id: 'vq2', prompt: '"Granted" at the start of a sentence signals…',
+          options: [{ id: 'a', text: 'complete agreement' }, { id: 'b', text: 'concession before a pivot' }, { id: 'c', text: 'a change of topic' }],
+          correct: 'b', explain: '"Granted, X. But Y."' },
+        { kind: 'mcq', id: 'vq3', prompt: '"By our reading" is a phrase used to…',
+          options: [
+            { id: 'a', text: 'quote a book' },
+            { id: 'b', text: 'attribute a claim to the speaker\'s own analysis, with slight hedging' },
+            { id: 'c', text: 'change the topic' },
+          ],
+          correct: 'b', explain: 'B2 hedged attribution.' },
+        { kind: 'mcq', id: 'vq4', prompt: 'If a policy "redistributes a cost", it…',
+          options: [
+            { id: 'a', text: 'makes the cost disappear' },
+            { id: 'b', text: 'moves the cost from one group to another more able to carry it' },
+            { id: 'c', text: 'adds another cost on top' },
+          ],
+          correct: 'b', explain: 'Redistribute = move, not eliminate.' },
+      ],
+    },
+    {
+      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      questions: [
+        { kind: 'mcq', id: 'p1', prompt: 'Alma will probably argue that the Barcelona measure is…',
+          options: [
+            { id: 'a', text: 'pure populism with no evidence' },
+            { id: 'b', text: 'partly political, but acting on a well-evidenced mechanism' },
+            { id: 'c', text: 'a mistake that will be reversed' },
+          ],
+          correct: 'b', explain: 'B2 "both/and" move.' },
+        { kind: 'mcq', id: 'p2', prompt: 'On the "small landlord" question, Alma will probably…',
+          options: [
+            { id: 'a', text: 'admit the story is real, but show the data: 70% of listings were commercial operators' },
+            { id: 'b', text: 'deny the small landlord exists' },
+            { id: 'c', text: 'say the policy should be reversed to help them' },
+          ],
+          correct: 'a', explain: 'Bounded concession + data pivot.' },
+      ],
+    },
+    {
+      kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
+      listenFor: ['Alma\'s "mechanism" framing', 'Her view on displacement', 'What she says about the small-landlord narrative'],
+      questions: [
+        { kind: 'mcq', id: 'g1', prompt: 'Alma\'s "mechanism" argument is:',
+          options: [
+            { id: 'a', text: 'removing 15,000 homes from the long-term market pushes remaining rents up — this is well evidenced' },
+            { id: 'b', text: 'tourists are evil' },
+            { id: 'c', text: 'Airbnb should pay taxes' },
+          ],
+          correct: 'a', explain: 'Verbatim framing.' },
+        { kind: 'mcq', id: 'g2', prompt: 'On the displacement to inner-ring neighbourhoods, Alma says…',
+          options: [
+            { id: 'a', text: 'it\'s costless — nothing moves' },
+            { id: 'b', text: 'it\'s real but the inner ring has slack and the centre had become uninhabitable at ordinary salaries' },
+            { id: 'c', text: 'she refuses to discuss it' },
+          ],
+          correct: 'b', explain: 'Nuanced bounded concession.' },
+        { kind: 'true-false', id: 'g3', prompt: 'Alma says nearly 70% of Barcelona\'s central listings were run by operators with ten or more units.',
+          correct: 'T', explain: 'Verbatim.' },
+        { kind: 'mcq', id: 'g4', prompt: 'Alma\'s prediction about other cities is that…',
+          options: [
+            { id: 'a', text: 'no other city will follow' },
+            { id: 'b', text: 'Lisbon, Porto and Amsterdam will adopt something similar within three years' },
+            { id: 'c', text: 'every city will adopt it next month' },
+          ],
+          correct: 'b', explain: 'Specific, hedged prediction.' },
+      ],
+      allowTranscript: false,
+    },
+    {
+      kind: 'detail', title: 'Listen for the details', intro: 'Second listen, transcript on.', allowTranscript: true,
+      questions: [
+        { kind: 'gap-fill', id: 'd1', sentence: 'Alma says roughly ___ thousand residential units moved from long-term to short-term listing between 2015 and 2023.',
+          answers: ['fifteen', '15'], hint: 'She gives the exact figure.' },
+        { kind: 'mcq', id: 'd2', prompt: 'When Mateo asks about the small landlord, Alma\'s response is…',
+          options: [
+            { id: 'a', text: 'to admit the story is real, then show the 70%-commercial-operator data as evidence that it was not the typical case' },
+            { id: 'b', text: 'to agree the policy should be scrapped' },
+            { id: 'c', text: 'to refuse to answer' },
+          ],
+          correct: 'a', explain: 'Classic bounded concession + data pivot.' },
+        { kind: 'mcq', id: 'd3', prompt: 'When Alma says "the shift in belief is the news", she means…',
+          options: [
+            { id: 'a', text: 'the policy is not interesting; what matters is that residents have stopped believing that growth helps them' },
+            { id: 'b', text: 'the newspaper got the headline wrong' },
+            { id: 'c', text: 'she doesn\'t believe in the policy' },
+          ],
+          correct: 'a', explain: 'The big-picture closer.' },
+        { kind: 'true-false', id: 'd4', prompt: 'Alma says the policy is "a symptom".',
+          correct: 'T', explain: 'Verbatim framing.' },
+      ],
+    },
+    {
+      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      chunks: [
+        { id: 'c1', chunk: 'Granted, X. But Y. / Admittedly, X. But Y.', category: 'discourse-marker', gloss: 'Reconozco X. Pero Y. — concesión + pivote.', example: 'Granted, the measure is popular. But the data isn\'t sentimental.', notice: 'B2 bounded concession. Stops you sounding defensive while refusing to concede the whole point.' },
+        { id: 'c2', chunk: 'to be well evidenced / by our reading', category: 'discourse-marker', gloss: 'Está bien documentado / a nuestro juicio.', example: 'The mechanism is well evidenced. By our reading, it doesn\'t.', notice: 'B2 hedged attribution — anchors your claim to evidence or to a specific reading without over-claiming objectivity.' },
+        { id: 'c3', chunk: 'to push back on (something)', category: 'phrasal-verb', gloss: 'Objetar / cuestionar (algo).', example: 'Doesn\'t this just push the problem to the suburbs?', notice: 'B2 debate verb. "Push back on X" = to contest X rather than accept it.' },
+        { id: 'c4', chunk: 'that doesn\'t make X (adjective), but it does mean Y', category: 'grammar-pattern', gloss: 'Eso no hace que X sea (adj), pero sí significa Y.', example: 'That doesn\'t make the shift costless, but it does mean the cost is being redistributed.', notice: 'B2 calibration structure. Concedes a limitation and reaffirms the point in one move.' },
+        { id: 'c5', chunk: 'to be an easy scapegoat / to poll well', category: 'collocation', gloss: 'Ser un chivo expiatorio fácil / medir bien en las encuestas.', example: 'Tourists are an easy scapegoat. The story polls well.', notice: 'B2 political collocations. Lets you name the dynamic without moralising.' },
+      ],
+    },
+    {
+      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      activities: [
+        { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "granted" correctly as concession?',
+          options: [
+            { id: 'a', text: 'Granted the initial results are mixed, we\'re still going to run the next phase.' },
+            { id: 'b', text: 'Granted the initial results are mixed, so we cancelled the project.' },
+            { id: 'c', text: 'Granted I don\'t agree.' },
+          ],
+          correct: 'a', explain: 'Concede-then-pivot.' },
+        { kind: 'gap-fill', id: 'cp2', sentence: 'I\'d push ___ on the framing of that question — we\'re not debating whether cars are good, we\'re debating where they should park.',
+          answers: ['back'], hint: 'The particle that follows "push".' },
+        { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the "X doesn\'t make Y Z, but it does mean W" structure correctly?',
+          options: [
+            { id: 'a', text: 'That doesn\'t make the solution perfect, but it does mean we have time to improve it.' },
+            { id: 'b', text: 'That makes the solution perfect, it doesn\'t means improve it.' },
+            { id: 'c', text: 'That makes the solution perfect, it doesn\'t mean improve.' },
+          ],
+          correct: 'a', explain: 'Classic B2 calibration.' },
+        { kind: 'gap-fill', id: 'cp4', sentence: 'By ___ reading, the trial has not reached statistical significance yet.',
+          answers: ['our', 'my', 'their'], hint: 'B2 hedged attribution.' },
+        { kind: 'mcq', id: 'cp5', prompt: 'Which word fits? "The ‘small business owner\' narrative polls ___ ; the data on who actually benefits is different."',
+          options: [{ id: 'a', text: 'well' }, { id: 'b', text: 'bad' }, { id: 'c', text: 'fastly' }],
+          correct: 'a', explain: '"Poll well" = test as popular in surveys.' },
+        { kind: 'gap-fill', id: 'cp6', sentence: 'The minister used the opposition as a convenient ___ for the delay in the hospital.',
+          answers: ['scapegoat'], hint: 'B2 political noun.' },
+        { kind: 'mcq', id: 'cp7', prompt: 'Which is a correct bounded concession?',
+          options: [
+            { id: 'a', text: 'Admittedly the first draft was rushed, but the final report was thorough.' },
+            { id: 'b', text: 'Admittedly the first draft was rushed, and the final report was rushed too.' },
+            { id: 'c', text: 'Admittedly the first draft was rushed, because the final report was thorough.' },
+          ],
+          correct: 'a', explain: 'Concede + "but" + pivot.' },
+      ],
+    },
+    {
+      kind: 'production', title: 'Now you',
+      intro: '90 seconds speaking or 140 words writing.',
+      mode: 'speaking',
+      prompt: 'Pick a local policy you\'ve followed in the last two years (housing, transport, education, tax, environment). Argue whether it\'s evidence-based, popular, or both. Use: (1) one bounded concession ("Granted, X. But Y."), (2) "push back on" the easy framing, (3) one "that doesn\'t make it Z, but it does mean W" calibration, (4) one piece of hedged attribution ("by my reading…" / "by and large…"). Close with what the policy is a SYMPTOM of, in your view.',
+      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      minSeconds: 90,
+    },
+  ],
+};

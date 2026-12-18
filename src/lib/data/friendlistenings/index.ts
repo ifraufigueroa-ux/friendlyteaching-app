@@ -49,6 +49,23 @@ import { lessonB1NeighbourNeverTalkTo } from './b1-neighbour-never-talk-to';
 import { lessonB1PlusUnfollowWithoutTelling } from './b1plus-unfollow-without-telling';
 import { lessonB2WhoKeepsFamilyTogether } from './b2-who-keeps-family-together';
 import { lessonB2PlusHeritageBecomesContent } from './b2plus-heritage-becomes-content';
+import { lessonC1DevelopersAdaptingToAi } from './c1-developers-adapting-to-ai';
+// ── 2026-12-18 second-wave batch (15 lessons: A1-C1) ──
+import { lessonA1RiverCameBack } from './a1-river-came-back';
+import { lessonA1FirstTimeVoting } from './a1-first-time-voting';
+import { lessonA1StoppedWatchingNews } from './a1-stopped-watching-news';
+import { lessonA2CouldntSleepFromNews } from './a2-couldnt-sleep-from-news';
+import { lessonA2GreatGrandmotherTeacher } from './a2-great-grandmother-teacher';
+import { lessonB1ProtestOutsideOffice } from './b1-protest-outside-office';
+import { lessonB1PlusVotedDifferently } from './b1plus-voted-differently';
+import { lessonB1PlusThirtyYearsWall } from './b1plus-thirty-years-wall';
+import { lessonB2CitySaidNoAirbnb } from './b2-city-said-no-airbnb';
+import { lessonB2ClimateStrikeWorked } from './b2-climate-strike-worked';
+import { lessonB2PlusGenerationFewerKids } from './b2plus-generation-fewer-kids';
+import { lessonB2PlusPandemicSchools } from './b2plus-pandemic-schools';
+import { lessonC1NationsApologisedLate } from './c1-nations-apologised-late';
+import { lessonC1WhoGetsToCallRefugee } from './c1-who-gets-to-call-refugee';
+import { lessonC1ThirtyYearsAfterRwanda } from './c1-thirty-years-after-rwanda';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -94,6 +111,23 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB1PlusUnfollowWithoutTelling,        // B1+: confession about a silent unfollow + "quiet exit" ethics · used to + "drift apart" + 2nd conditional + "leave on read" + although/whereas
   lessonB2WhoKeepsFamilyTogether,            // B2: sociology interview on invisible kinwork — who notices, who burns out · "granted, X. but Y." + "adds up to" + 3rd conditional passive + "what's striking is (that)" + "to rely on"
   lessonB2PlusHeritageBecomesContent,        // B2+: debate on the content-turn in heritage tourism + war tourism · "push back on the framing" + scope subordinators (insofar as / to the extent that) + "difference of degree vs of kind" + bounded concession + passive "who hasn't been asked"
+  lessonC1DevelopersAdaptingToAi,            // C1: CTO on how AI tooling reshuffled "senior" in software engineering · inversion (rarely have we, not until) + it-clefts + academic hedging (arguably / by and large / insofar as) + integrated idioms (earn your stripes / writing on the wall) + nominalisation
+  // ── 2026-12-18 second-wave batch ──
+  lessonA1RiverCameBack,                     // A1: rural neighbour, dry river returns (60s monologue)
+  lessonA1FirstTimeVoting,                   // A1: 18-year-old's first-time voting booth (60s monologue)
+  lessonA1StoppedWatchingNews,               // A1: family turned off the news for a month (60s monologue)
+  lessonA2CouldntSleepFromNews,              // A2: one photo kept him awake till 4am (90s monologue) · past continuous + couldn't
+  lessonA2GreatGrandmotherTeacher,           // A2: 1952 country school, great-granddaughter also a teacher (90s monologue) · used to
+  lessonB1ProtestOutsideOffice,              // B1: march under the office window, two co-workers at lunch (120s dialogue) · present perfect + 1st/2nd conditional + show up / back out
+  lessonB1PlusVotedDifferently,              // B1+: couple six months after voting for opposing candidates (135s dialogue) · 3rd conditional + mind you + I'd rather
+  lessonB1PlusThirtyYearsWall,               // B1+: 28-year-old and woman who crossed the Berlin Wall night one (135s dialogue) · past perfect continuous + modals of speculation + whereas
+  lessonB2CitySaidNoAirbnb,                  // B2: urban geographer on Barcelona's 2026 short-term rental ban (150s interview) · bounded concession + "push back on" + "doesn't make it X, but it does mean Y"
+  lessonB2ClimateStrikeWorked,               // B2: social-movements sociologist names the 5 strategic moves (150s interview) · "let me resist the frame" + hollow out / walk back / take off the table + "the honest version is"
+  lessonB2PlusGenerationFewerKids,           // B2+: demographer refuses the subsidies framing (165s debate) · scope subordinators + "the problem X is solving is not the problem Y is producing" + "everything else is theatre"
+  lessonB2PlusPandemicSchools,               // B2+: education policy researcher on what actually bedded down (165s interview) · bed down / tail off / walk back + deep concession + "what the number is telling us is"
+  lessonC1NationsApologisedLate,             // C1: historian on state apologies 3-part test (180s interview) · inversion (rarely have, not until, no sooner) + it-clefts + "with some justification" + "a gesture addressed to X, not a reckoning with Y"
+  lessonC1WhoGetsToCallRefugee,              // C1: migration-law scholar separates the law from the politics of recognition (180s interview) · inversion + cleft + "insofar as X is a signal, Y" + "the limit written into the original text" + paradoxically
+  lessonC1ThirtyYearsAfterRwanda,            // C1: political scientist disaggregates the Rwandan reconciliation composite (180s interview) · "Rarely has X succeeded without Y" + "Not until I did X did I appreciate Y" + "I would lift X — I would leave Y" + "under-examined"
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {
