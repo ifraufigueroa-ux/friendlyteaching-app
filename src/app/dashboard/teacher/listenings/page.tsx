@@ -27,9 +27,11 @@ import { useAuthStore } from '@/store/authStore';
 import { useStudents } from '@/hooks/useStudents';
 import { useTeacherListeningAssignments } from '@/hooks/useFriendlisteningAssignments';
 import AssignFriendlyLessonModal from '@/components/teacher/AssignFriendlyLessonModal';
-import { LevelFolder, LEVEL_ORDER, getLevelTheme } from '@/components/friendlistenings/LevelFolder';
+import { LevelFolder, LEVEL_ORDER, LEVEL_SEQUENCE, getLevelTheme } from '@/components/friendlistenings/LevelFolder';
+import { LayoutGrid, List } from 'lucide-react';
 
 const COLLAPSED_LS_KEY = 'friendlistenings_teacher_collapsed_levels';
+const VIEW_MODE_LS_KEY = 'friendlistenings_teacher_view_mode';
 
 const LEVEL_TONE: Record<string, string> = {
   A1: '#7ED6E0', A2: '#7BC67E', B1: '#F4A261', 'B1+': '#E88C3F',
@@ -94,13 +96,15 @@ export default function FriendlisteningsTeacherIndex() {
   }, []);
 
   // Collapsed state persisted so the teacher doesn't re-collapse on every
-  // route visit. Default: everything OPEN — teachers want a quick scan.
-  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  // route visit. Default: everything COLLAPSED — teacher feedback 2026-12-18
+  // was that open-by-default at this scale is overwhelming; they want to
+  // pick a level and dive in.
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(LEVEL_SEQUENCE));
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(COLLAPSED_LS_KEY);
       if (raw) setCollapsed(new Set(JSON.parse(raw) as string[]));
-    } catch { /* localStorage may be blocked — just default to open */ }
+    } catch { /* localStorage may be blocked — just keep default collapsed */ }
   }, []);
   const toggleLevel = useCallback((lvl: string) => {
     setCollapsed(prev => {
@@ -109,6 +113,20 @@ export default function FriendlisteningsTeacherIndex() {
       try { window.localStorage.setItem(COLLAPSED_LS_KEY, JSON.stringify(Array.from(next))); } catch { /* ignore */ }
       return next;
     });
+  }, []);
+
+  // View mode: 'list' (vertical stack, default) or 'grid' (2-col mosaic).
+  // Persisted in localStorage. Teacher-only preference for now.
+  const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(VIEW_MODE_LS_KEY);
+      if (saved === 'grid' || saved === 'list') setViewMode(saved);
+    } catch { /* ignore */ }
+  }, []);
+  const setView = useCallback((m: 'list' | 'grid') => {
+    setViewMode(m);
+    try { window.localStorage.setItem(VIEW_MODE_LS_KEY, m); } catch { /* ignore */ }
   }, []);
 
   return (
@@ -128,56 +146,94 @@ export default function FriendlisteningsTeacherIndex() {
             No lessons published yet.
           </p>
         ) : (
-          <div className="mt-10 space-y-6">
-            {orderedLevels.map(level => {
-              const rows = byLevel.get(level) ?? [];
-              const theme = getLevelTheme(level);
-              const isOpen = !collapsed.has(level);
-              // Prep signals the teacher cares about:
-              //   doneCount       = lessons with audio already generated
-              //   inProgressCount = lessons without audio but currently
-              //                     assigned to at least one student
-              const withAudio = rows.filter(l => audioReady.has(l.id)).length;
-              const assignedNoAudio = rows.filter(l =>
-                !audioReady.has(l.id) && (assignedCountByLesson.get(l.id) ?? 0) > 0,
-              ).length;
-              const previewEmojis = rows.slice(0, 5).map(l => l.cover.emoji ?? '🎧');
-              const toStart = Math.max(0, rows.length - withAudio - assignedNoAudio);
-              const sublabel =
-                `${withAudio} audio ready` +
-                (assignedNoAudio > 0 ? ` · ${assignedNoAudio} assigned without audio` : '') +
-                ` · ${toStart} to prep`;
-              const topRight =
-                `${rows.length} ${rows.length === 1 ? 'lesson' : 'lessons'}` +
-                (withAudio > 0 ? ` · ${withAudio} audio ready` : '');
-              return (
-                <LevelFolder
-                  key={level}
-                  level={level}
-                  theme={theme}
-                  count={rows.length}
-                  doneCount={withAudio}
-                  inProgressCount={assignedNoAudio}
-                  previewEmojis={previewEmojis}
-                  isOpen={isOpen}
-                  onToggle={() => toggleLevel(level)}
-                  sublabel={sublabel}
-                  topRightLabel={topRight}
+          <>
+            {/* View toggle — list (vertical stack) vs grid (2-col mosaic). */}
+            <div className="mt-6 flex items-center justify-end gap-2">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#7A7387]">View</span>
+              <div className="inline-flex rounded-full border border-[#C8A8DC]/50 bg-white/60 p-0.5 shadow-sm">
+                <button
+                  type="button"
+                  onClick={() => setView('list')}
+                  aria-pressed={viewMode === 'list'}
+                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider transition-colors ${
+                    viewMode === 'list'
+                      ? 'bg-gradient-to-r from-[#5A3D7A] to-[#9B7CB8] text-white shadow'
+                      : 'text-[#5A3D7A] hover:bg-[#F3EEFF]'
+                  }`}
+                  title="Stacked list view"
                 >
-                  <div className="space-y-5 pt-2">
-                    {rows.map(lesson => (
-                      <TeacherLessonCard
-                        key={lesson.id}
-                        lesson={lesson}
-                        assignedCount={assignedCountByLesson.get(lesson.id) ?? 0}
-                        onAssign={() => setModalLesson(lesson)}
-                      />
-                    ))}
-                  </div>
-                </LevelFolder>
-              );
-            })}
-          </div>
+                  <List className="w-3.5 h-3.5" strokeWidth={2.5} />
+                  List
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setView('grid')}
+                  aria-pressed={viewMode === 'grid'}
+                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider transition-colors ${
+                    viewMode === 'grid'
+                      ? 'bg-gradient-to-r from-[#5A3D7A] to-[#9B7CB8] text-white shadow'
+                      : 'text-[#5A3D7A] hover:bg-[#F3EEFF]'
+                  }`}
+                  title="Mosaic grid view"
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" strokeWidth={2.5} />
+                  Grid
+                </button>
+              </div>
+            </div>
+
+            <div className={`mt-4 ${viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-5' : 'space-y-6'}`}>
+              {orderedLevels.map(level => {
+                const rows = byLevel.get(level) ?? [];
+                const theme = getLevelTheme(level);
+                const isOpen = !collapsed.has(level);
+                // Prep signals the teacher cares about:
+                //   doneCount       = lessons with audio already generated
+                //   inProgressCount = lessons without audio but currently
+                //                     assigned to at least one student
+                const withAudio = rows.filter(l => audioReady.has(l.id)).length;
+                const assignedNoAudio = rows.filter(l =>
+                  !audioReady.has(l.id) && (assignedCountByLesson.get(l.id) ?? 0) > 0,
+                ).length;
+                const previewEmojis = rows.slice(0, 5).map(l => l.cover.emoji ?? '🎧');
+                const toStart = Math.max(0, rows.length - withAudio - assignedNoAudio);
+                const sublabel =
+                  `${withAudio} audio ready` +
+                  (assignedNoAudio > 0 ? ` · ${assignedNoAudio} assigned without audio` : '') +
+                  (toStart > 0 ? ` · ${toStart} to prep` : '');
+                const topRight =
+                  `${rows.length} ${rows.length === 1 ? 'lesson' : 'lessons'}` +
+                  (withAudio > 0 ? ` · ${withAudio} audio ready` : '');
+                return (
+                  <LevelFolder
+                    key={level}
+                    level={level}
+                    theme={theme}
+                    count={rows.length}
+                    doneCount={withAudio}
+                    inProgressCount={assignedNoAudio}
+                    previewEmojis={previewEmojis}
+                    isOpen={isOpen}
+                    onToggle={() => toggleLevel(level)}
+                    sublabel={sublabel}
+                    topRightLabel={topRight}
+                    showProgress={false}
+                  >
+                    <div className="space-y-5 pt-2">
+                      {rows.map(lesson => (
+                        <TeacherLessonCard
+                          key={lesson.id}
+                          lesson={lesson}
+                          assignedCount={assignedCountByLesson.get(lesson.id) ?? 0}
+                          onAssign={() => setModalLesson(lesson)}
+                        />
+                      ))}
+                    </div>
+                  </LevelFolder>
+                );
+              })}
+            </div>
+          </>
         )}
       </div>
 
