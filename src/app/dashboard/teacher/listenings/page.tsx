@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight, Clock, Headphones, Sparkles,
+  ArrowRight, Clock, Headphones,
   Mic, CheckCircle2, AlertTriangle, RotateCcw, Download, UserPlus,
 } from 'lucide-react';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
@@ -22,7 +22,7 @@ import {
   loadFriendlisteningsAudio, saveFriendlisteningsAudio,
 } from '@/lib/friendlistenings/audioStore';
 import { exportLessonToHTML } from '@/lib/friendlistenings/exportHTML';
-import type { FLLesson, FLStepLanguageAwareness } from '@/types/friendlistenings';
+import type { FLLesson } from '@/types/friendlistenings';
 import { useAuthStore } from '@/store/authStore';
 import { useStudents } from '@/hooks/useStudents';
 import { useTeacherListeningAssignments } from '@/hooks/useFriendlisteningAssignments';
@@ -275,7 +275,6 @@ function TeacherLessonCard({ lesson, assignedCount, onAssign }: {
   onAssign: () => void;
 }) {
   const tone = LEVEL_TONE[lesson.level] ?? '#9B72B8';
-  const awareness = lesson.steps.find(s => s.kind === 'language-awareness') as FLStepLanguageAwareness | undefined;
   const [audioUrl, setAudioUrl] = useState<string | null>(lesson.audio.audioUrl ?? null);
 
   // Load any audio that's already been generated for this lesson.
@@ -289,12 +288,10 @@ function TeacherLessonCard({ lesson, assignedCount, onAssign }: {
 
   // Compact mosaic-cell version of the card (redesigned 2026-12-18 for
   // the folder-is-a-grid teacher view). Vertical layout, tighter
-  // paddings, scenario clamped to two lines, target chunks collapse
-  // after three. Keeps every control (Preview / Assign / Download /
-  // audio panel) but at a tap target that fits ~3 cards per row at
-  // 1280px and 2 per row at 900px.
-  const chunksToShow = awareness ? awareness.chunks.slice(0, 3) : [];
-  const chunksLeftOver = awareness ? Math.max(0, awareness.chunks.length - chunksToShow.length) : 0;
+  // paddings, scenario clamped to two lines. Target-chunks pastille
+  // row removed 2026-12-19 per teacher request — it took the width a
+  // mosaic cell doesn't have to spare and the chunks live in the
+  // preview / HTML anyway.
   return (
     <div
       className="bg-white rounded-2xl border border-white shadow-[0_8px_24px_-14px_rgba(74,32,96,0.25)] p-4 flex flex-col gap-3 h-full"
@@ -335,24 +332,6 @@ function TeacherLessonCard({ lesson, assignedCount, onAssign }: {
       <p className="text-[12px] text-[#7A7387] leading-snug line-clamp-2">
         {lesson.scenario}
       </p>
-
-      {/* Target chunks — first 3 only, +N more */}
-      {chunksToShow.length > 0 && (
-        <div className="flex flex-wrap gap-1 items-center">
-          <Sparkles className="w-3 h-3 text-[#9B72B8]" strokeWidth={2.5} />
-          {chunksToShow.map(c => (
-            <span
-              key={c.id}
-              className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FBE7F1] text-[#4A2060] border border-[#E8D8F5]"
-            >
-              {c.chunk}
-            </span>
-          ))}
-          {chunksLeftOver > 0 && (
-            <span className="text-[10px] text-[#9B72B8] font-bold">+{chunksLeftOver}</span>
-          )}
-        </div>
-      )}
 
       {/* Audio panel — generate or play */}
       <AudioPanel lesson={lesson} audioUrl={audioUrl} onGenerated={setAudioUrl} />
