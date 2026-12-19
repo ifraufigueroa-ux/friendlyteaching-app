@@ -102,7 +102,22 @@ function normT(s: string) {
   // for both slide text and LRC text. Stripping to empty produced "ohoh"
   // which couldn't fuzzy-match "Oh oh" in a slide line, leaving songs with
   // dashed/onomatopoeia openers unmatched.
-  return s.toLowerCase().replace(/[^a-z0-9]/g, ' ').replace(/\s+/g, ' ').trim();
+  //
+  // Strip `{{blank}}` BEFORE the non-alphanum replacement so blanks read
+  // as holes (wildcards) rather than the literal word "blank". Without
+  // this, "Take everything from the {{blank}}" normalised to "take
+  // everything from the blank", which couldn't prefix-match the LRC line
+  // "Take everything from the inside". Linkin Park "From The Inside"
+  // reported 2026-12-19: that slide line silently skipped its timing
+  // because it was a repeated-chorus line (slideRepeat > 1) and fuzzy
+  // match is disabled on repeats, so it ended up unanchored and the
+  // highlight jumped straight to "And throw it all away".
+  return s
+    .replace(/\{\{blank\}\}/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 type MatchKind = 'exact' | 'prefix' | 'suffix' | 'middle' | 'fuzzy' | 'single';
@@ -227,6 +242,60 @@ function matchLinesToLrc(textLines: string[], lrcLines: LrcLine[]): LineMatch[] 
     }
 
     const expectedT = firstT + (si / Math.max(N - 1, 1)) * songSpan;
+
+    // ── 0. Blank-aware pattern match.
+    //
+    // Slide lines like "Everyone {{blank}} so far away from me" lost the
+    // middle word to the {{blank}} marker. Prefix/suffix/middle scanning
+    // only matches a CONTINUOUS substring, so an internal gap left these
+    // lines unmatched — and because the chorus repeats them, fuzzy was
+    // disabled, and the highlight silently skipped that whole slide line.
+    //
+    // Fix: split the raw slide line on {{blank}}, normalise every piece,
+    // and look for an LRC line where every piece appears IN ORDER with
+    // gaps allowed in between. Picks the one closest to the expected
+    // time if there are multiple hits (classic chorus-repeat case).
+    //
+    // Fired BEFORE the exact/prefix/suffix pass so blank-containing
+    // slide lines never fall through to the repeat-disabled fuzzy path.
+    if (rawText.includes('{{blank}}')) {
+      const parts = rawText.split('{{blank}}').map(p => normT(p)).filter(Boolean);
+      if (parts.length >= 1) {
+        const expectedT_blank = firstT + (si / Math.max(N - 1, 1)) * songSpan;
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        for (let j = cursor; j < M; j++) {
+          const ln = lrcNormCache[j];
+          if (!ln) continue;
+          // Walk the LRC line left-to-right, consuming each part in order.
+          // Each part must match at a word boundary; the LRC line can have
+          // extra tokens in between (that's where the blank sits).
+          let pos = 0;
+          let ok = true;
+          for (const p of parts) {
+            if (!p) continue;
+            const needle = (pos === 0 ? '' : ' ') + p;
+            // Prefer a word-boundary hit: either at index 0 or after a space.
+            const found = pos === 0
+              ? (ln.startsWith(p) ? 0 : ln.indexOf(' ' + p) >= 0 ? ln.indexOf(' ' + p) + 1 : -1)
+              : ln.indexOf(needle, pos - 1);
+            if (found < 0) { ok = false; break; }
+            pos = found + p.length;
+            // Next part must start AFTER this one with a word boundary.
+            if (pos < ln.length && ln[pos] !== ' ') { ok = false; break; }
+          }
+          if (ok) {
+            const dist = Math.abs(lrcLines[j].time - expectedT_blank);
+            if (dist < bestDist) { bestDist = dist; bestIdx = j; }
+          }
+        }
+        if (bestIdx >= 0) {
+          result.push({ lrcLine: lrcLines[bestIdx], lrcIdx: bestIdx, kind: 'exact' });
+          cursor = Math.max(cursor, bestIdx + 1);
+          continue;
+        }
+      }
+    }
 
     // ── 1. Collect exact / prefix / suffix / middle candidates.
     //
