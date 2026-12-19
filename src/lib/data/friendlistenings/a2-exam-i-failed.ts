@@ -1,0 +1,170 @@
+// Friendlistenings® — A2 · The exam I failed
+//
+// A ~1:30 monologue. Carola, 28, tells us about failing her driving
+// test three times — and why the third time was actually the best
+// thing that happened. A2 — past simple, couldn't, could.
+
+import type { FLLesson } from '@/types/friendlistenings';
+
+export const lessonA2ExamIFailed: FLLesson = {
+  id:           'a2-exam-i-failed',
+  title:        'The exam I failed',
+  subtitle:     'A woman remembers her third driving test',
+  level:        'A2',
+  topic:        'Failure · learning · driving tests',
+  scenario:     'Carola failed her driving test three times. She tells us what she thought on the third failure — and why it was actually a good thing for her.',
+  estimatedMin: 30,
+  tags:         ['reflection', 'failure', 'past-simple', 'firsts'],
+  createdAt:    '2026-12-19',
+
+  cover: { accent: '#7C9B6B', emoji: '📝' },
+
+  audio: {
+    durationSec: 90,
+    speakers: [
+      { id: 'carola', displayName: 'Carola', accent: 'US', gender: 'f',
+        suggestedVoice: { voiceId: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', note: 'ElevenLabs · calm reflective US female — late-twenties looking back, honest about embarrassment.' } },
+    ],
+    script: [
+      { speakerId: 'carola', approxStartSec:  0, text: 'When I was twenty-four, I wanted my driver\'s license. I studied for two months. I was ready.' },
+      { speakerId: 'carola', approxStartSec: 12, text: 'On the first exam, I was so nervous. I couldn\'t find the handbrake. The examiner said: "Come back in a month."' },
+      { speakerId: 'carola', approxStartSec: 25, text: 'On the second exam, I did almost everything well. But I forgot to look in the mirror. The examiner said: "Come back in a month."' },
+      { speakerId: 'carola', approxStartSec: 38, text: 'On the third exam, I was very calm. Too calm, maybe. I made a strange mistake at the end — I parked at the wrong side of the street.' },
+      { speakerId: 'carola', approxStartSec: 52, text: 'When I got out of the car, I cried a little. Not from sadness. From something different. I thought: "Maybe I am not ready to drive. And that is okay."' },
+      { speakerId: 'carola', approxStartSec: 70, text: 'I took the test again one year later. I passed. But now, when my friends tell me they failed an exam, I don\'t say "don\'t worry". I say: "Good. Now you know you can survive it."' },
+    ],
+  },
+
+  steps: [
+    {
+      kind: 'lead-in', title: 'Before we start', hookEmoji: '📝',
+      intro: 'Everyone fails an exam at some point — a driving test, an English certificate, a university entrance test. Today Carola tells us about her three failed driving tests, and what she says to friends now who fail an exam.',
+      openQuestions: [
+        { id: 'li1', prompt: 'Have you ever failed an important exam? Which one?' },
+        { id: 'li2', prompt: 'When a friend fails an exam, what do you usually say to them?' },
+        { id: 'li3', prompt: 'Is failing sometimes good for us? Why?' },
+      ],
+    },
+    {
+      kind: 'vocab', title: 'Key vocabulary', intro: '8 A2 items.',
+      items: [
+        { id: 'v1', word: 'a driver\'s license',  pos: 'noun',      translation: 'Una licencia de conducir.',             example: 'I wanted my driver\'s license.',     definition: 'the official paper that allows you to drive' },
+        { id: 'v2', word: 'ready',                pos: 'adjective', translation: 'Listo/a, preparado/a.',                 example: 'I was ready.',                        definition: 'prepared to do something' },
+        { id: 'v3', word: 'an examiner',          pos: 'noun',      translation: 'Un examinador.',                        example: 'The examiner said: come back in a month.', definition: 'the person who gives you an exam' },
+        { id: 'v4', word: 'a mirror',             pos: 'noun',      translation: 'Un espejo.',                            example: 'I forgot to look in the mirror.',     definition: 'a piece of glass where you see yourself' },
+        { id: 'v5', word: 'to park',              pos: 'verb',      translation: 'Estacionar.',                           example: 'I parked at the wrong side of the street.', definition: 'to stop a car and leave it in a place' },
+        { id: 'v6', word: 'to cry',               pos: 'verb',      translation: 'Llorar.',                               example: 'I cried a little.',                   definition: 'to have water come out of your eyes' },
+        { id: 'v7', word: 'to pass (an exam)',    pos: 'verb',      translation: 'Aprobar (un examen).',                   example: 'I passed.',                           definition: 'to succeed in an exam' },
+        { id: 'v8', word: 'to survive',           pos: 'verb',      translation: 'Sobrevivir.',                           example: 'Now you know you can survive it.',    definition: 'to continue to exist after something hard' },
+      ],
+      quiz: [
+        { kind: 'mcq', id: 'vq1', prompt: 'If you are "ready" for a test, you are…',
+          options: [{ id: 'a', text: 'prepared to do it' }, { id: 'b', text: 'late for it' }, { id: 'c', text: 'afraid to start' }],
+          correct: 'a', explain: 'Ready = prepared.' },
+        { kind: 'mcq', id: 'vq2', prompt: 'To "pass" an exam means to…',
+          options: [{ id: 'a', text: 'walk around it' }, { id: 'b', text: 'succeed in it, with a good score' }, { id: 'c', text: 'give it to another student' }],
+          correct: 'b', explain: 'Pass = succeed.' },
+        { kind: 'mcq', id: 'vq3', prompt: '"To survive" something means to…',
+          options: [{ id: 'a', text: 'avoid it completely' }, { id: 'b', text: 'continue after a hard experience' }, { id: 'c', text: 'repeat it twice' }],
+          correct: 'b', explain: 'Survive = keep living through.' },
+      ],
+    },
+    {
+      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      questions: [
+        { kind: 'mcq', id: 'p1', prompt: 'How many times does Carola fail the driving test?',
+          options: [{ id: 'a', text: 'one' }, { id: 'b', text: 'three' }, { id: 'c', text: 'she does not fail' }],
+          correct: 'b', explain: 'The title says "the exam I failed", and she will use three examples.' },
+        { kind: 'mcq', id: 'p2', prompt: 'At the end, what will Carola probably learn?',
+          options: [{ id: 'a', text: 'to say "don\'t worry" to friends' }, { id: 'b', text: 'that failing is survivable and that\'s useful to know' }, { id: 'c', text: 'that she should not drive' }],
+          correct: 'b', explain: 'The reflective ending.' },
+      ],
+    },
+    {
+      kind: 'gist', title: 'Listen for the big picture', intro: 'One listen.',
+      listenFor: ['How many times she failed', 'What she thought on the third fail', 'What she tells friends now'],
+      questions: [
+        { kind: 'mcq', id: 'g1', prompt: 'On the first exam, Carola couldn\'t…',
+          options: [{ id: 'a', text: 'find the handbrake' }, { id: 'b', text: 'start the car' }, { id: 'c', text: 'open the door' }],
+          correct: 'a', explain: 'Verbatim detail.' },
+        { kind: 'mcq', id: 'g2', prompt: 'On the third exam, what did she think when she got out of the car?',
+          options: [
+            { id: 'a', text: '"Maybe I am not ready to drive. And that is okay."' },
+            { id: 'b', text: '"I will never drive again."' },
+            { id: 'c', text: '"The examiner is unfair."' },
+          ],
+          correct: 'a', explain: 'The pivotal line.' },
+        { kind: 'true-false', id: 'g3', prompt: 'Carola passed the test on her fourth try, one year later.',
+          correct: 'T', explain: 'Verbatim.' },
+        { kind: 'mcq', id: 'g4', prompt: 'What does Carola now say to friends who fail an exam?',
+          options: [
+            { id: 'a', text: '"Good. Now you know you can survive it."' },
+            { id: 'b', text: '"Don\'t worry, it\'s nothing."' },
+            { id: 'c', text: '"Try harder next time."' },
+          ],
+          correct: 'a', explain: 'The closing line.' },
+      ],
+      allowTranscript: false,
+    },
+    {
+      kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
+      questions: [
+        { kind: 'gap-fill', id: 'd1', sentence: 'Carola studied for ___ months before the first exam.',
+          answers: ['two', '2'], hint: 'A small number.' },
+        { kind: 'mcq', id: 'd2', prompt: 'On the second exam, what did she forget to do?',
+          options: [{ id: 'a', text: 'look in the mirror' }, { id: 'b', text: 'use the handbrake' }, { id: 'c', text: 'sign the form' }],
+          correct: 'a', explain: '"I forgot to look in the mirror."' },
+        { kind: 'gap-fill', id: 'd3', sentence: 'On the third exam, Carola parked at the ___ side of the street.',
+          answers: ['wrong'], hint: 'The opposite of "right".' },
+        { kind: 'true-false', id: 'd4', prompt: 'Carola now says "don\'t worry" to friends who fail an exam.',
+          correct: 'F', explain: 'She says the opposite.' },
+      ],
+    },
+    {
+      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 A2 pieces.',
+      chunks: [
+        { id: 'c1', chunk: 'to be ready (to + verb)', category: 'collocation', gloss: 'Estar listo/a (para + verbo).', example: 'I was ready. / I was not ready to drive.', notice: '"Ready" + "to + verb" — one of the most useful A2 phrases.' },
+        { id: 'c2', chunk: 'to forget to + base verb', category: 'grammar-pattern', gloss: 'Olvidarse de + verbo.', example: 'I forgot to look in the mirror.', notice: '"Forget" + "to + verb" = failed to do it. Different from "forget" + verb-ing.' },
+        { id: 'c3', chunk: 'and that is okay', category: 'discourse-marker', gloss: 'Y está bien eso. — frase de aceptación.', example: 'Maybe I am not ready to drive. And that is okay.', notice: 'A2 reflective closer — accepts a difficult reality without drama.' },
+        { id: 'c4', chunk: 'one year later / a month later', category: 'collocation', gloss: 'Un año después / un mes después.', example: 'I took the test again one year later.', notice: '"(Number) + time word + later" — classic A2 time connector.' },
+        { id: 'c5', chunk: 'you know you can + verb', category: 'collocation', gloss: 'Sabes que puedes + verbo.', example: 'Now you know you can survive it.', notice: 'A2 confidence-building phrase. Use with "survive", "do it", "get through".' },
+      ],
+    },
+    {
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'A2 drills.',
+      activities: [
+        { kind: 'gap-fill', id: 'cp1', sentence: 'My little sister is ___ to go to school.',
+          answers: ['ready'], hint: 'A2 "prepared" adjective.' },
+        { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
+          options: [{ id: 'a', text: 'I forgot to call my mom.' }, { id: 'b', text: 'I forgot call my mom.' }, { id: 'c', text: 'I forgot calling my mom.' }],
+          correct: 'a', explain: '"Forget + to + base verb" = failed to do it.' },
+        { kind: 'gap-fill', id: 'cp3', sentence: 'My aunt moved to Spain, and two years ___, she was fluent in Spanish.',
+          answers: ['later'], hint: 'A2 time connector.' },
+        { kind: 'mcq', id: 'cp4', prompt: 'Which sentence is a good A2 "acceptance closer"?',
+          options: [
+            { id: 'a', text: 'I am not fast. And that is okay.' },
+            { id: 'b', text: 'I am not fast. That\'s terrible.' },
+            { id: 'c', text: 'I am not fast. Because of running.' },
+          ],
+          correct: 'a', explain: 'The reflective, calm closer.' },
+        { kind: 'gap-fill', id: 'cp5', sentence: 'It\'s a hard class, but you know you ___ pass it if you study.',
+          answers: ['can'], hint: 'The modal that fits.' },
+        { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses "ready" correctly?',
+          options: [
+            { id: 'a', text: 'She was ready to start the race.' },
+            { id: 'b', text: 'She ready was to start the race.' },
+            { id: 'c', text: 'She was ready for start the race.' },
+          ],
+          correct: 'a', explain: '"Was ready" + "to + base verb".' },
+      ],
+    },
+    {
+      kind: 'production', title: 'Now you',
+      intro: 'Write about 70 words.',
+      mode: 'writing',
+      prompt: 'Think of one exam or test you failed — in school, a license, a job interview. What did you feel? Did you try again? What would you say now to a friend in the same situation? Use "I was not ready to…" and "I forgot to…".',
+      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      minWords: 70,
+    },
+  ],
+};

@@ -1,0 +1,160 @@
+// Friendlistenings® — A2 · The teacher who changed me
+//
+// A ~1:30 monologue. Álvaro, 40, remembers Mr. Gálvez, his tenth-grade
+// physics teacher, who gave him a small notebook with one instruction
+// that he still follows twenty-five years later. A2.
+
+import type { FLLesson } from '@/types/friendlistenings';
+
+export const lessonA2TeacherWhoChangedMe: FLLesson = {
+  id:           'a2-teacher-who-changed-me',
+  title:        'The teacher who changed me',
+  subtitle:     'A man remembers one small notebook from high school',
+  level:        'A2',
+  topic:        'School · mentors · small gifts',
+  scenario:     'Álvaro was a quiet, bored student until Mr. Gálvez, his tenth-grade physics teacher, handed him an empty notebook with one instruction inside. Twenty-five years later, he still uses the method.',
+  estimatedMin: 30,
+  tags:         ['reflection', 'teachers', 'past-simple', 'memory'],
+  createdAt:    '2026-12-19',
+
+  cover: { accent: '#5D7DA8', emoji: '👨‍🏫' },
+
+  audio: {
+    durationSec: 90,
+    speakers: [
+      { id: 'alvaro', displayName: 'Álvaro', accent: 'US', gender: 'm',
+        suggestedVoice: { voiceId: 'nPczCjzI2devNBz1zQrb', name: 'Brian', note: 'ElevenLabs · deep US male — reads as a 40-year-old looking back warmly on a teacher.' } },
+    ],
+    script: [
+      { speakerId: 'alvaro', approxStartSec:  0, text: 'I was fifteen. I didn\'t like school. I was quiet. I didn\'t have good friends. I was bored.' },
+      { speakerId: 'alvaro', approxStartSec: 13, text: 'My physics teacher was Mr. Gálvez. He was not young. He was not funny. His voice was slow. But he was kind.' },
+      { speakerId: 'alvaro', approxStartSec: 27, text: 'One day, he called me after class. He gave me a small green notebook. Empty. He said: "Write one question every day. Any question. Not the answer. Only the question."' },
+      { speakerId: 'alvaro', approxStartSec: 46, text: 'I thought it was strange. But I did it. "Why is the sky blue? How do birds know where to go? Why is my sister always angry?" One question, every day.' },
+      { speakerId: 'alvaro', approxStartSec: 64, text: 'Twenty-five years later, I still have the notebook. Full. I started a new one. I am a researcher now. I still write one question every day. That small notebook changed my life.' },
+    ],
+  },
+
+  steps: [
+    {
+      kind: 'lead-in', title: 'Before we start', hookEmoji: '👨‍🏫',
+      intro: 'Sometimes a small thing from a teacher stays with us for the rest of our life. Today Álvaro tells us about a small green notebook his physics teacher gave him when he was fifteen — and the one simple rule inside.',
+      openQuestions: [
+        { id: 'li1', prompt: 'Is there a teacher from your school years you still remember? What was special about them?' },
+        { id: 'li2', prompt: 'Did any teacher give you advice that you still follow today?' },
+        { id: 'li3', prompt: 'Why do you think "write one question every day" could change a person?' },
+      ],
+    },
+    {
+      kind: 'vocab', title: 'Key vocabulary', intro: '8 A2 items.',
+      items: [
+        { id: 'v1', word: 'quiet',       pos: 'adjective', translation: 'Callado/a, silencioso/a.', example: 'I was quiet.',                           soundsLike: 'KWY-et', definition: 'with little or no sound; not talking much' },
+        { id: 'v2', word: 'bored',       pos: 'adjective', translation: 'Aburrido/a (la persona).', example: 'I was bored.',                            definition: 'feeling that nothing is interesting right now' },
+        { id: 'v3', word: 'kind',        pos: 'adjective', translation: 'Amable, bondadoso/a.',    example: 'He was kind.',                            definition: 'gentle and friendly with people' },
+        { id: 'v4', word: 'a notebook',  pos: 'noun',      translation: 'Un cuaderno.',             example: 'He gave me a small green notebook.',       definition: 'a book of empty pages for writing' },
+        { id: 'v5', word: 'empty',       pos: 'adjective', translation: 'Vacío/a.',                 example: 'Empty.',                                   definition: 'with nothing inside' },
+        { id: 'v6', word: 'strange',     pos: 'adjective', translation: 'Extraño/a, raro/a.',       example: 'I thought it was strange.',               definition: 'not normal, unusual' },
+        { id: 'v7', word: 'a question',  pos: 'noun',      translation: 'Una pregunta.',           example: 'Write one question every day.',           definition: 'something you ask when you want to know' },
+        { id: 'v8', word: 'a researcher',pos: 'noun',      translation: 'Un investigador / investigadora.', example: 'I am a researcher now.',       definition: 'a person whose job is to study things' },
+      ],
+      quiz: [
+        { kind: 'mcq', id: 'vq1', prompt: 'If a person is "quiet", they…',
+          options: [{ id: 'a', text: 'talk a lot' }, { id: 'b', text: 'do not talk much' }, { id: 'c', text: 'sing loudly' }],
+          correct: 'b', explain: 'Quiet = not talking.' },
+        { kind: 'mcq', id: 'vq2', prompt: 'An "empty" notebook has…',
+          options: [{ id: 'a', text: 'many drawings' }, { id: 'b', text: 'nothing inside' }, { id: 'c', text: 'ten pages' }],
+          correct: 'b', explain: 'Empty = with nothing.' },
+        { kind: 'mcq', id: 'vq3', prompt: 'A "researcher" is a person who…',
+          options: [{ id: 'a', text: 'studies things to learn' }, { id: 'b', text: 'sells things' }, { id: 'c', text: 'builds houses' }],
+          correct: 'a', explain: 'Research = study.' },
+      ],
+    },
+    {
+      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      questions: [
+        { kind: 'mcq', id: 'p1', prompt: 'What will the teacher give Álvaro?',
+          options: [{ id: 'a', text: 'a notebook with an instruction' }, { id: 'b', text: 'a book he already read' }, { id: 'c', text: 'money' }],
+          correct: 'a', explain: 'The title and first part point to a notebook.' },
+        { kind: 'mcq', id: 'p2', prompt: 'How does the story probably end?',
+          options: [{ id: 'a', text: 'Álvaro still uses the method many years later' }, { id: 'b', text: 'Álvaro lost the notebook' }, { id: 'c', text: 'Álvaro gave the notebook away' }],
+          correct: 'a', explain: 'The reflective ending.' },
+      ],
+    },
+    {
+      kind: 'gist', title: 'Listen for the big picture', intro: 'One listen.',
+      listenFor: ['Mr. Gálvez\'s instruction', 'Álvaro\'s reaction', 'Where he is now'],
+      questions: [
+        { kind: 'mcq', id: 'g1', prompt: 'What was Mr. Gálvez\'s instruction?',
+          options: [
+            { id: 'a', text: 'write one question every day, not the answer' },
+            { id: 'b', text: 'read one book every week' },
+            { id: 'c', text: 'draw a picture every afternoon' },
+          ],
+          correct: 'a', explain: 'Verbatim.' },
+        { kind: 'mcq', id: 'g2', prompt: 'How did Álvaro feel about the instruction at first?',
+          options: [{ id: 'a', text: 'he thought it was strange, but he did it' }, { id: 'b', text: 'he was angry' }, { id: 'c', text: 'he was excited immediately' }],
+          correct: 'a', explain: 'Verbatim.' },
+        { kind: 'true-false', id: 'g3', prompt: 'Álvaro is a researcher today.',
+          correct: 'T', explain: '"I am a researcher now."' },
+        { kind: 'mcq', id: 'g4', prompt: 'How long has Álvaro been using the method?',
+          options: [{ id: 'a', text: '25 years' }, { id: 'b', text: '5 years' }, { id: 'c', text: '1 year' }],
+          correct: 'a', explain: '"Twenty-five years later, I still have the notebook."' },
+      ],
+      allowTranscript: false,
+    },
+    {
+      kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
+      questions: [
+        { kind: 'gap-fill', id: 'd1', sentence: 'When the story starts, Álvaro is ___ years old.',
+          answers: ['fifteen', '15'], hint: 'A teenager age.' },
+        { kind: 'mcq', id: 'd2', prompt: 'What color is the notebook?',
+          options: [{ id: 'a', text: 'green' }, { id: 'b', text: 'blue' }, { id: 'c', text: 'red' }],
+          correct: 'a', explain: '"He gave me a small green notebook."' },
+        { kind: 'gap-fill', id: 'd3', sentence: 'One of Álvaro\'s questions was: "Why is my sister always ___?"',
+          answers: ['angry'], hint: 'Negative feeling.' },
+        { kind: 'true-false', id: 'd4', prompt: 'Álvaro\'s first notebook is now full, and he started a new one.',
+          correct: 'T', explain: 'Verbatim.' },
+      ],
+    },
+    {
+      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 A2 pieces.',
+      chunks: [
+        { id: 'c1', chunk: 'I didn\'t (do X)', category: 'grammar-pattern', gloss: 'Yo no (hice X). — pasado simple negativo.', example: 'I didn\'t like school. I didn\'t have good friends.', notice: 'Negative past: "didn\'t + base verb". Same for all persons.' },
+        { id: 'c2', chunk: 'to call (someone) after class', category: 'collocation', gloss: 'Llamar a alguien después de clase.', example: 'He called me after class.', notice: 'Common A2 school collocation. "Call + person + after class / after the meeting".' },
+        { id: 'c3', chunk: 'I thought it was + adjective', category: 'grammar-pattern', gloss: 'Yo pensé que era + adjetivo.', example: 'I thought it was strange.', notice: 'Past of "think" + "it was" + adjective. A2 opinion in the past.' },
+        { id: 'c4', chunk: '(number) years later', category: 'collocation', gloss: '(Número) años después.', example: 'Twenty-five years later, I still have the notebook.', notice: 'Time jump in storytelling. "X years later, Y + present".' },
+        { id: 'c5', chunk: 'that small thing changed my life', category: 'collocation', gloss: 'Esa pequeña cosa cambió mi vida.', example: 'That small notebook changed my life.', notice: 'Memorable A2 closer. Use "that + noun + changed my life" for reflection.' },
+      ],
+    },
+    {
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'A2 drills.',
+      activities: [
+        { kind: 'gap-fill', id: 'cp1', sentence: 'When I was a child, I ___ like vegetables.',
+          answers: ["didn't", 'did not'], hint: 'Past negative.' },
+        { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
+          options: [{ id: 'a', text: 'I didn\'t went to the party.' }, { id: 'b', text: 'I didn\'t go to the party.' }, { id: 'c', text: 'I not went to the party.' }],
+          correct: 'b', explain: '"Didn\'t + base verb". Not "didn\'t went".' },
+        { kind: 'gap-fill', id: 'cp3', sentence: 'The movie was long and slow. I ___ it was boring.',
+          answers: ['thought'], hint: 'Past of "think".' },
+        { kind: 'gap-fill', id: 'cp4', sentence: 'My grandmother died, and two years ___, my grandfather died too.',
+          answers: ['later'], hint: 'Time connector.' },
+        { kind: 'mcq', id: 'cp5', prompt: 'Which sentence is a good A2 reflective closer?',
+          options: [
+            { id: 'a', text: 'That small decision changed my life.' },
+            { id: 'b', text: 'That small decision was fine.' },
+            { id: 'c', text: 'Because small decision.' },
+          ],
+          correct: 'a', explain: '"That + noun + changed my life".' },
+        { kind: 'gap-fill', id: 'cp6', sentence: 'The teacher ___ me after class and asked if everything was okay.',
+          answers: ['called'], hint: 'Past of "call".' },
+      ],
+    },
+    {
+      kind: 'production', title: 'Now you',
+      intro: 'Write about 70 words.',
+      mode: 'writing',
+      prompt: 'Think of one teacher, grandmother, friend or stranger who changed something in you. What did they say or give you? Do you still do it today? Use "That + noun + changed my life".',
+      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      minWords: 70,
+    },
+  ],
+};

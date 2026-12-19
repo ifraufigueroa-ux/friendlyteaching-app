@@ -66,6 +66,24 @@ import { lessonB2PlusPandemicSchools } from './b2plus-pandemic-schools';
 import { lessonC1NationsApologisedLate } from './c1-nations-apologised-late';
 import { lessonC1WhoGetsToCallRefugee } from './c1-who-gets-to-call-refugee';
 import { lessonC1ThirtyYearsAfterRwanda } from './c1-thirty-years-after-rwanda';
+// ── 2026-12-19 third-wave batch (17 lessons: A2-B2 personal experience / contingency / history) ──
+import { lessonA2FirstMistakeAtWork } from './a2-first-mistake-at-work';
+import { lessonA2ExamIFailed } from './a2-exam-i-failed';
+import { lessonA2TeacherWhoChangedMe } from './a2-teacher-who-changed-me';
+import { lessonA2MissAboutHometown } from './a2-miss-about-hometown';
+import { lessonB1PhoneHabitsChanged } from './b1-phone-habits-changed';
+import { lessonB1WhatWasHappeningWhenIWasBorn } from './b1-what-was-happening-when-i-was-born';
+import { lessonB1PlusSemesterAbroad } from './b1plus-semester-abroad';
+import { lessonB1PlusWorkingWithBestFriend } from './b1plus-working-with-best-friend';
+import { lessonB1PlusElectionSplitFamily } from './b1plus-election-split-family';
+import { lessonB1PlusSongDefinesGeneration } from './b1plus-song-defines-generation';
+import { lessonB1PlusStoppedReadingOnPaper } from './b1plus-stopped-reading-on-paper';
+import { lessonB2CitiesDontWantTourists } from './b2-cities-dont-want-tourists';
+import { lessonB2WhosToBlameInflation } from './b2-whos-to-blame-inflation';
+import { lessonB2RobotBehindBar } from './b2-robot-behind-the-bar';
+import { lessonB2AppWeAllUsed } from './b2-app-we-all-used';
+import { lessonB2InfluencerFell } from './b2-influencer-fell-from-grace';
+import { lessonB2CityWipedOffMap } from './b2-city-wiped-off-map';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -128,6 +146,24 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonC1NationsApologisedLate,             // C1: historian on state apologies 3-part test (180s interview) · inversion (rarely have, not until, no sooner) + it-clefts + "with some justification" + "a gesture addressed to X, not a reckoning with Y"
   lessonC1WhoGetsToCallRefugee,              // C1: migration-law scholar separates the law from the politics of recognition (180s interview) · inversion + cleft + "insofar as X is a signal, Y" + "the limit written into the original text" + paradoxically
   lessonC1ThirtyYearsAfterRwanda,            // C1: political scientist disaggregates the Rwandan reconciliation composite (180s interview) · "Rarely has X succeeded without Y" + "Not until I did X did I appreciate Y" + "I would lift X — I would leave Y" + "under-examined"
+  // ── 2026-12-19 third-wave batch (17 lessons: A2-B2 personal experience / contingency / history) ──
+  lessonA2FirstMistakeAtWork,                // A2: office worker remembers sending the wrong file · past simple + regret vocab
+  lessonA2ExamIFailed,                       // A2: student confesses the exam she failed · past simple + "I didn't study enough"
+  lessonA2TeacherWhoChangedMe,               // A2: adult remembers Miss Soto · used to + past simple
+  lessonA2MissAboutHometown,                 // A2: migrant lists what she misses from Valparaíso · present simple + "I miss"
+  lessonB1PhoneHabitsChanged,                // B1: how phone use changed in 5 years · present perfect + used to
+  lessonB1WhatWasHappeningWhenIWasBorn,      // B1: mother tells 20-year-old what 2006 was like · past continuous + "when I was born"
+  lessonB1PlusSemesterAbroad,                // B1+: two friends compare Erasmus experiences · 2nd/3rd conditional + reported speech
+  lessonB1PlusWorkingWithBestFriend,         // B1+: freelancer on hiring her best friend · 3rd conditional + "should have"
+  lessonB1PlusElectionSplitFamily,           // B1+: brother and sister after the 2025 vote · 3rd conditional + whereas
+  lessonB1PlusSongDefinesGeneration,         // B1+: music journalist on the song that defined a decade · relative clauses + "there's something about"
+  lessonB1PlusStoppedReadingOnPaper,         // B1+: book editor on killing paper reading · used to + present perfect + "I ended up"
+  lessonB2CitiesDontWantTourists,            // B2: urban-tourism scholar on anti-tourism cities · bounded concession + nominalisation
+  lessonB2WhosToBlameInflation,              // B2: economist disaggregates inflation blame · scope subordinators + "it's not X, it's Y"
+  lessonB2RobotBehindBar,                    // B2: hospitality consultant on automated bartenders · concede-pivot + "what the data actually shows"
+  lessonB2AppWeAllUsed,                      // B2: product historian on the app that disappeared · "what's striking is" + past perfect
+  lessonB2InfluencerFell,                    // B2: media-ethics scholar on cancellation vs commercial cut-off · "calibrated to proportionality" + "none of those labels does the work"
+  lessonB2CityWipedOffMap,                   // B2: historian picks Pripyat over Dresden/Palmyra · passive-voice triplet + "by any X measure" + "the disappearance was not of X"
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {
