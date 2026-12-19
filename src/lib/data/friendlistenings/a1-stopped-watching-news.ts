@@ -131,6 +131,14 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
           correct: 'T', explain: 'Verbatim from the story.' },
         { kind: 'gap-fill', id: 'd4', sentence: 'The ___ was good for us.',
           answers: ['silence'], hint: 'When there is no sound.' },
+        { kind: 'mcq', id: 'd5', prompt: 'What was the first week like?',
+          options: [{ id: 'a', text: 'happy and easy' },
+            { id: 'b', text: 'hard — Carla\'s hand wanted the phone' },
+            { id: 'c', text: 'boring, so they quit' }
+          ],
+          correct: 'b', explain: '"The first week was hard. I was nervous. My hand wanted the phone."' },
+        { kind: 'true-false', id: 'd6', prompt: 'In the second week, they talked more and cooked more.',
+          correct: 'T', explain: '"We talked more. We cooked more."' },
       ],
     },
     {

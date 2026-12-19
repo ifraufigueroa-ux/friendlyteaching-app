@@ -169,6 +169,8 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
           correct: 'c', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'd5', prompt: 'The sunset clause was set at seven days: if permits weren\'t rescinded, the action would end anyway.',
           correct: 'T', explain: 'Exact mechanism.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'The organisers refused to announce dates for ___ months while they built the coalition.',
+          answers: ['eleven', '11'], hint: 'The exact number Noor gives for the silent-build phase.' },
       ],
     },
     {

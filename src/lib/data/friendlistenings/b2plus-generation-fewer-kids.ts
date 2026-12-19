@@ -170,6 +170,8 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
             { id: 'c', text: 'rejecting the question' }
           ],
           correct: 'b', explain: 'Scope subordinator.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Korea\'s fertility rate hit zero-point-___ last year.',
+          answers: ['six', '6'], hint: 'The exact number Diego cites for Korea.' },
       ],
     },
     {

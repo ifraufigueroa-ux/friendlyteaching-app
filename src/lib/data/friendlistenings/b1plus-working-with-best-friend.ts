@@ -142,6 +142,8 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'c', text: 'the present perfect' },
           ],
           correct: 'a', explain: 'B1+ 3rd conditional.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'The first real fight at the cafe was about whether to hire Nati\'s sister ___.',
+          answers: ['part-time'], hint: 'Fewer hours than a full schedule.' },
       ],
     },
     {

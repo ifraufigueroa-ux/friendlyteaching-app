@@ -146,6 +146,8 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
             { id: 'c', text: 'a joke' },
           ],
           correct: 'a', explain: 'B2 figurative framing.' },
+        { kind: 'true-false', id: 'd6', prompt: 'Mateo says grocery retail in most of the country is concentrated in three or four companies.',
+          correct: 'T', explain: '"Grocery retail is three or four companies in most of the country."' },
       ],
     },
     {

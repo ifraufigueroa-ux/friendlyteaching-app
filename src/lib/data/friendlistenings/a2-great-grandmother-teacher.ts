@@ -139,6 +139,14 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
           answers: ['six', '6'], hint: 'The youngest age.' },
         { kind: 'true-false', id: 'd4', prompt: 'Mariana teaches in a city, with a projector and 30 laptops.',
           correct: 'T', explain: 'Verbatim.' },
+        { kind: 'mcq', id: 'd5', prompt: 'How old was Rosa when she started teaching?',
+          options: [{ id: 'a', text: 'twenty-nine' },
+            { id: 'b', text: 'twelve' },
+            { id: 'c', text: 'nineteen' }
+          ],
+          correct: 'c', explain: '"She started when she was nineteen."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'In Rosa\'s class there was one small ___.',
+          answers: ['window'], hint: 'An opening in the wall that lets light in.' },
       ],
     },
     {

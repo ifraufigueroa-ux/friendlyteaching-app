@@ -186,6 +186,13 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
             { id: 'c', text: 'knock on her door this evening' }
           ],
           correct: 'a', explain: '"Say something about the dog next time."' },
+        { kind: 'mcq', id: 'd6', prompt: 'According to Clara, what happens if the dog comment doesn\'t land well?',
+          options: [
+            { id: 'a', text: 'they will stop sharing the elevator' },
+            { id: 'b', text: 'he will have to move flats' },
+            { id: 'c', text: 'nothing — the quick "hi" in the elevator still works' }
+          ],
+          correct: 'c', explain: '"If it doesn\'t, you\'ve lost nothing. The elevator \'hi\' still works."' },
       ],
     },
 

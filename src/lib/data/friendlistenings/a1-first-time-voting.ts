@@ -137,6 +137,14 @@ export const lessonA1FirstTimeVoting: FLLesson = {
           correct: 'a', explain: '"My hands were cold."' },
         { kind: 'true-false', id: 'd4', prompt: 'Lucía\'s grandmother voted many times.',
           correct: 'F', explain: '"She could not vote for many years."' },
+        { kind: 'mcq', id: 'd5', prompt: 'Who did Lucía go to the school with?',
+          options: [{ id: 'a', text: 'her brother' },
+            { id: 'b', text: 'her grandmother' },
+            { id: 'c', text: 'her mom' }
+          ],
+          correct: 'c', explain: '"I went to the school with my mom."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'When Lucía left, her mom was ___.',
+          answers: ['crying'], hint: 'Something you do when you are very happy or very sad.' },
       ],
     },
     {

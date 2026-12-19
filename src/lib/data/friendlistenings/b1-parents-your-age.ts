@@ -184,6 +184,8 @@ export const lessonB1ParentsYourAge: FLLesson = {
             { id: 'c', text: 'Always try to beat your parents\' score.' }
           ],
           correct: 'b', explain: 'She wants him to see they were both "trying to build something".' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Diego\'s dad worked at the ___.',
+          answers: ['factory'], hint: 'A place where things are made or assembled.' },
       ],
     },
 

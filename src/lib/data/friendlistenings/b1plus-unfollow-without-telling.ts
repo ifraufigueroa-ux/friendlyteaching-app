@@ -196,6 +196,8 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
             { id: 'c', text: 'only strangers' }
           ],
           correct: 'a', explain: 'She names all three — her brain, Pilar\'s mom, and "everyone else".' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Luna and Pilar had not actually spoken in ___ years.',
+          answers: ['three', '3'], hint: 'The exact number of silent years.' },
       ],
     },
 

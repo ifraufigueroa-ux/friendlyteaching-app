@@ -150,6 +150,8 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'c', text: 'simple past' },
           ],
           correct: 'a', explain: 'B1+ time layer.' },
+        { kind: 'true-false', id: 'd6', prompt: 'In the first week, Diego broke the three phone rules twice.',
+          correct: 'T', explain: '"I broke the rules twice in the first week."' },
       ],
     },
     {

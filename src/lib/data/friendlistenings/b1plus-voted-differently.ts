@@ -168,6 +168,8 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
             { id: 'c', text: 'ending the conversation' }
           ],
           correct: 'b', explain: 'B1+ qualifier.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Emma and Tomás have been living together for ___ years.',
+          answers: ['eleven', '11'], hint: 'The number Emma gives.' },
       ],
     },
     {

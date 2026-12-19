@@ -134,6 +134,8 @@ export const lessonB2RobotBehindBar: FLLesson = {
         { kind: 'mcq', id: 'd5', prompt: 'Clara reformulates Ismael\'s point as "the HR department you removed was actually a loyalty department". Ismael…',
           options: [{ id: 'a', text: 'accepts her phrasing — "that\'s exactly how I\'d put it now"' }, { id: 'b', text: 'rejects it' }, { id: 'c', text: 'ignores it' }],
           correct: 'a', explain: 'B2 agreement move.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Revenue from repeat customers is down ___ percent.',
+          answers: ['twenty-eight', '28'], hint: 'Exact number Ismael gives.' },
       ],
     },
     {

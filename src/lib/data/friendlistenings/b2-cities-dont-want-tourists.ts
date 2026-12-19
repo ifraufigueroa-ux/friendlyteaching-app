@@ -149,6 +149,8 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
             { id: 'c', text: 'legal register' },
           ],
           correct: 'a', explain: '"At the margin" = at the edge where the next decision is made.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Lara says the shift is towards the inner ring — Gracia in Barcelona and ___ in Lisbon.',
+          answers: ['Alfama'], hint: 'The Lisbon neighbourhood Lara names.' },
       ],
     },
     {

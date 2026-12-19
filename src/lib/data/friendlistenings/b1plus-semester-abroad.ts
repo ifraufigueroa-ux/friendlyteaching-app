@@ -159,6 +159,8 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
             { id: 'c', text: 'closing the conversation' },
           ],
           correct: 'a', explain: 'B1+ qualifier.' },
+        { kind: 'true-false', id: 'd6', prompt: 'Pablo spent Christmas at the home of a Portuguese classmate\'s grandmother.',
+          correct: 'T', explain: '"A Portuguese classmate, Inês, invited me to her grandmother\'s house for Christmas."' },
       ],
     },
     {

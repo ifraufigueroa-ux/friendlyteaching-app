@@ -238,6 +238,17 @@ export const lessonA2PromiseToMyself: FLLesson = {
           correct: 'T',
           explain: '"So, I called her last Sunday. She was happy."',
         },
+        {
+          kind: 'mcq', id: 'd6',
+          prompt: 'Why did Marta not finish the book?',
+          options: [
+            { id: 'a', text: 'she lost the pages' },
+            { id: 'b', text: 'she thinks she was not ready' },
+            { id: 'c', text: 'her teacher said no' }
+          ],
+          correct: 'b',
+          explain: '"I started one, but I never finished it. I think I was not ready."',
+        },
       ],
     },
 

@@ -147,6 +147,8 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
             { id: 'c', text: 'she is not sure' },
           ],
           correct: 'a', explain: 'The honest self-implication.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'For a minimum-wage worker, a paperback now costs nearly ___ hours of work.',
+          answers: ['four', '4'], hint: 'The number Lina gives for today\'s cost.' },
       ],
     },
     {

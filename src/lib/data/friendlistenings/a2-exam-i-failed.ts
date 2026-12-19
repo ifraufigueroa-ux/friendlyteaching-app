@@ -118,6 +118,14 @@ export const lessonA2ExamIFailed: FLLesson = {
           answers: ['wrong'], hint: 'The opposite of "right".' },
         { kind: 'true-false', id: 'd4', prompt: 'Carola now says "don\'t worry" to friends who fail an exam.',
           correct: 'F', explain: 'She says the opposite.' },
+        { kind: 'mcq', id: 'd5', prompt: 'How old was Carola when she wanted her driver\'s licence?',
+          options: [{ id: 'a', text: 'twenty-four' },
+            { id: 'b', text: 'fourteen' },
+            { id: 'c', text: 'thirty-four' }
+          ],
+          correct: 'a', explain: '"When I was twenty-four, I wanted my driver\'s license."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Carola passed the test ___ year later.',
+          answers: ['one', '1'], hint: 'A small number.' },
       ],
     },
     {

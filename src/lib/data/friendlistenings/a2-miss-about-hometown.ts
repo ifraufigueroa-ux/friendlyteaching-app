@@ -109,6 +109,14 @@ export const lessonA2MissAboutHometown: FLLesson = {
           answers: ['bakery'], hint: 'Where bread is made.' },
         { kind: 'true-false', id: 'd4', prompt: 'Fer never thought she would miss the quiet.',
           correct: 'T', explain: 'Verbatim.' },
+        { kind: 'mcq', id: 'd5', prompt: 'When people ask Fer what she misses, she does NOT say…',
+          options: [{ id: 'a', text: 'the sound of her neighbours' },
+            { id: 'b', text: 'the bakery smell on Sunday' },
+            { id: 'c', text: 'the beach or the food' }
+          ],
+          correct: 'c', explain: 'She says they expect her to say that, but she says three small things instead.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'In her town, at midnight you could hear the ___.',
+          answers: ['ocean', 'sea'], hint: 'A very big body of salt water.' },
       ],
     },
     {

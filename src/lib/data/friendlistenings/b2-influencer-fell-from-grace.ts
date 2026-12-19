@@ -150,6 +150,8 @@ export const lessonB2InfluencerFell: FLLesson = {
             { id: 'c', text: 'lawyers only' },
           ],
           correct: 'a', explain: 'B2 institutional framing.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'The influencer lost every sponsor in ___ hours.',
+          answers: ['forty-eight', '48'], hint: 'The exact timeframe the host opens with.' },
       ],
     },
     {

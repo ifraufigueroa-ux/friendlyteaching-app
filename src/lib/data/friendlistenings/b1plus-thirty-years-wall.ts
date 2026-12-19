@@ -162,6 +162,8 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
             { id: 'c', text: 'the simple past' }
           ],
           correct: 'b', explain: '"Must have been" = speculation about the past.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Helga had been living in that neighbourhood for ___ years.',
+          answers: ['twenty-two', '22'], hint: 'The exact number of years.' },
       ],
     },
     {

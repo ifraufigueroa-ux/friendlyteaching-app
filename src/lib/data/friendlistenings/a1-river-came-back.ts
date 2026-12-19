@@ -136,6 +136,14 @@ export const lessonA1RiverCameBack: FLLesson = {
           answers: ['dog'], hint: 'An animal.' },
         { kind: 'true-false', id: 'd4', prompt: 'Pedro and his wife talk a lot at the window.',
           correct: 'F', explain: '"We do not talk. We just listen."' },
+        { kind: 'mcq', id: 'd5', prompt: 'Where does Pedro live?',
+          options: [{ id: 'a', text: 'in a small town in the mountains' },
+            { id: 'b', text: 'in a big city by the sea' },
+            { id: 'c', text: 'on a farm in the desert' }
+          ],
+          correct: 'a', explain: '"I live in a small town. In the mountains."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'For three years there were no birds, only stones and ___.',
+          answers: ['dust'], hint: 'Small, dry powder on dry ground.' },
       ],
     },
     {

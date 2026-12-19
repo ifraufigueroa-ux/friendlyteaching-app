@@ -113,6 +113,11 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
           answers: ['angry'], hint: 'Negative feeling.' },
         { kind: 'true-false', id: 'd4', prompt: 'Álvaro\'s first notebook is now full, and he started a new one.',
           correct: 'T', explain: 'Verbatim.' },
+        { kind: 'mcq', id: 'd5', prompt: 'What subject did Mr. Gálvez teach?',
+          options: [{ id: 'a', text: 'history' }, { id: 'b', text: 'physics' }, { id: 'c', text: 'art' }],
+          correct: 'b', explain: '"My physics teacher was Mr. Gálvez."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Álvaro is a ___ now.',
+          answers: ['researcher'], hint: 'A person who studies and asks questions for a job.' },
       ],
     },
     {

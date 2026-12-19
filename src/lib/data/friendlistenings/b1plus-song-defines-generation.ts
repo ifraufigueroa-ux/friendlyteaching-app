@@ -151,6 +151,8 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
             { id: 'c', text: 'past continuous' },
           ],
           correct: 'a', explain: 'B1+ third conditional.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Teo describes the song by a woman nobody\'s heard of — a small artist with about ___ million plays.',
+          answers: ['twelve', '12'], hint: 'The exact number Teo gives.' },
       ],
     },
     {

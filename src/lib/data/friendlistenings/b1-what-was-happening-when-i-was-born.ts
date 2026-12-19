@@ -146,6 +146,8 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
             { id: 'c', text: 'past perfect' },
           ],
           correct: 'a', explain: 'B1 past continuous with "to be + verb-ing".' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Jorge was teaching Patricia how to ___.',
+          answers: ['drive'], hint: 'Something you do with a car.' },
       ],
     },
     {

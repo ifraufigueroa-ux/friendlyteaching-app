@@ -139,6 +139,14 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
           answers: ['looking'], hint: 'Using his eyes.' },
         { kind: 'true-false', id: 'd4', prompt: 'Since that night, Daniel uses his phone after 10 p.m.',
           correct: 'F', explain: '"Since then, no phone after ten."' },
+        { kind: 'mcq', id: 'd5', prompt: 'What time did Daniel go to bed on Tuesday?',
+          options: [{ id: 'a', text: 'at ten' },
+            { id: 'b', text: 'at midnight' },
+            { id: 'c', text: 'at eight' }
+          ],
+          correct: 'a', explain: '"Last Tuesday, I went to bed at ten."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'At four in the morning, Daniel was still ___.',
+          answers: ['awake'], hint: 'Not sleeping.' },
       ],
     },
     {

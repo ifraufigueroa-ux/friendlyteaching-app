@@ -146,6 +146,8 @@ export const lessonB2AppWeAllUsed: FLLesson = {
             { id: 'c', text: 'a joke' },
           ],
           correct: 'a', explain: 'B2 analytical point.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'The app fell from 180 million weekly users to under ___ million in roughly 36 months.',
+          answers: ['20', 'twenty'], hint: 'The exact second number Paul gives in his opening.' },
       ],
     },
     {

@@ -166,6 +166,8 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
 { id: 'c', text: 'lunch for a month' }
           ],
           correct: 'a', explain: 'The small, funny penalty they set.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'They are eating lunch when the ___ starts outside the office.',
+          answers: ['march', 'protest'], hint: 'What the people are doing on the street.' },
       ],
     },
     {

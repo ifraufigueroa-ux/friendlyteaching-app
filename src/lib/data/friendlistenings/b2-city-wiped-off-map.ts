@@ -150,6 +150,8 @@ export const lessonB2CityWipedOffMap: FLLesson = {
             { id: 'c', text: 'a joke' },
           ],
           correct: 'a', explain: 'The central reframe.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'The Ferris wheel in Pripyat had been scheduled to open on ___ Day.',
+          answers: ['May'], hint: 'A spring holiday mentioned by Irina.' },
       ],
     },
     {

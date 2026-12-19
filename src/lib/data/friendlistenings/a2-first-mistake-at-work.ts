@@ -109,6 +109,14 @@ export const lessonA2FirstMistakeAtWork: FLLesson = {
           answers: ['Rosa'], hint: 'A proper noun.' },
         { kind: 'true-false', id: 'd4', prompt: 'Camilo thought he was going to lose his job.',
           correct: 'T', explain: 'He says it directly.' },
+        { kind: 'mcq', id: 'd5', prompt: 'How old was Camilo when he got his first job?',
+          options: [{ id: 'a', text: 'twenty-nine' },
+            { id: 'b', text: 'twelve' },
+            { id: 'c', text: 'nineteen' }
+          ],
+          correct: 'c', explain: '"When I was nineteen, I got my first job."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Rosa told Camilo: "Breathe. Ask every person again. Make new ___."',
+          answers: ['orders'], hint: 'The word for what customers ask for in a cafe.' },
       ],
     },
     {

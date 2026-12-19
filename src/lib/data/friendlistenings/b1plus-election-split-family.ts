@@ -150,6 +150,8 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
             { id: 'c', text: 'they will take an Uber' },
           ],
           correct: 'a', explain: 'The symbolic closing act.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Martín has watched the local factory in town ___ for ten years.',
+          answers: ['shrink'], hint: 'The opposite of grow.' },
       ],
     },
     {

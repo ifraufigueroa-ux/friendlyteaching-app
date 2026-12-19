@@ -167,6 +167,8 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
             { id: 'c', text: 'a joke' }
           ],
           correct: 'a', explain: 'B2+ reframing move.' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'In the schools Elena tracks, pre-recorded lectures are now the default in about ___ of secondary schools.',
+          answers: ['a third', 'one third'], hint: 'The exact fraction Elena cites.' },
       ],
     },
     {

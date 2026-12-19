@@ -174,6 +174,15 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
           correct: 'b', explain: 'The big-picture closer.' },
         { kind: 'true-false', id: 'd4', prompt: 'Alma says the policy is "a symptom".',
           correct: 'T', explain: 'Verbatim framing.' },
+        { kind: 'mcq', id: 'd5', prompt: 'According to Alma, what share of the listings in Barcelona\'s centre were run by operators with ten or more units?',
+          options: [
+            { id: 'a', text: 'about 30%' },
+            { id: 'b', text: 'about 50%' },
+            { id: 'c', text: 'nearly 70%' }
+          ],
+          correct: 'c', explain: '"Nearly seventy percent of the listings were run by operators with ten or more units."' },
+        { kind: 'gap-fill', id: 'd6', sentence: 'Alma suspects Lisbon, Porto and ___ will adopt something similar within three years.',
+          answers: ['Amsterdam'], hint: 'A city often named next to Lisbon and Porto in tourism conversations.' },
       ],
     },
     {
