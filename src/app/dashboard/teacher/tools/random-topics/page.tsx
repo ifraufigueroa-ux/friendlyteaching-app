@@ -23,7 +23,6 @@ import {
   RANDOM_TOPICS,
   RANDOM_TOPIC_CATEGORIES,
   RANDOM_TOPIC_CATEGORY_META,
-  RANDOM_TOPIC_CARD_IMAGE,
   randomTopicCounts,
   type RandomTopic,
   type RandomTopicCategory,
@@ -56,7 +55,6 @@ function TopicCard({
   small?: boolean;
 }) {
   const meta = RANDOM_TOPIC_CATEGORY_META[topic.category];
-  const cardImage = RANDOM_TOPIC_CARD_IMAGE[topic.category];
 
   return (
     <button
@@ -73,40 +71,19 @@ function TopicCard({
         }}
       >
         {/* ── Face-down ─────────────────────────────────────────────── */}
-        {cardImage ? (
-          // Illustrated paper-deck flashcard: the artwork already carries
-          // the category title, illustration and FT mascot, so we drop
-          // the TOPIC/SPEAK/"Click to reveal" overlays and let the image
-          // do the talking. The gradient stays as a colored background
-          // that shows through while the PNG loads, and we keep the
-          // white border + hover-scale for the deck feel.
-          <div
-            className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${meta.gradient} shadow-2xl border-2 border-white/40 overflow-hidden group-hover:scale-[1.03] group-disabled:group-hover:scale-100 transition-transform`}
-            style={{ backfaceVisibility: 'hidden' }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={cardImage}
-              alt={`${topic.category} flashcard`}
-              draggable={false}
-              className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
-            />
-          </div>
-        ) : (
-          <div
-            className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${meta.gradient} shadow-2xl border-2 border-white/20 overflow-hidden flex flex-col items-center justify-center text-white p-6 group-hover:scale-[1.03] group-disabled:group-hover:scale-100 transition-transform`}
-            style={{ backfaceVisibility: 'hidden' }}
-          >
-            <div className="absolute inset-3 border-2 border-white/15 rounded-xl" />
-            <div className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-widest text-white/40">Topic</div>
-            <div className="absolute bottom-3 right-3 text-[10px] font-bold uppercase tracking-widest text-white/40">Speak</div>
-            <div className={`${small ? 'text-5xl' : 'text-7xl'} mb-2`}>{meta.icon}</div>
-            <p className={`${small ? 'text-[10px]' : 'text-xs'} font-black uppercase tracking-[0.3em] text-white/70`}>
-              {topic.category}
-            </p>
-            {!small && <p className="text-[11px] text-white/40 mt-3">Click to reveal</p>}
-          </div>
-        )}
+        <div
+          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${meta.gradient} shadow-2xl border-2 border-white/20 overflow-hidden flex flex-col items-center justify-center text-white p-6 group-hover:scale-[1.03] group-disabled:group-hover:scale-100 transition-transform`}
+          style={{ backfaceVisibility: 'hidden' }}
+        >
+          <div className="absolute inset-3 border-2 border-white/15 rounded-xl" />
+          <div className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-widest text-white/40">Topic</div>
+          <div className="absolute bottom-3 right-3 text-[10px] font-bold uppercase tracking-widest text-white/40">Speak</div>
+          <div className={`${small ? 'text-5xl' : 'text-7xl'} mb-2`}>{meta.icon}</div>
+          <p className={`${small ? 'text-[10px]' : 'text-xs'} font-black uppercase tracking-[0.3em] text-white/70`}>
+            {topic.category}
+          </p>
+          {!small && <p className="text-[11px] text-white/40 mt-3">Click to reveal</p>}
+        </div>
 
         {/* ── Face-up ───────────────────────────────────────────────── */}
         <div
