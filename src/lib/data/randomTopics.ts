@@ -55,6 +55,24 @@ export const RANDOM_TOPIC_CATEGORY_META: Record<RandomTopicCategory, RandomTopic
   'Money':         { icon: '💰', gradient: 'from-yellow-500 to-amber-600',   chipBg: 'bg-amber-600',    chipText: 'text-white' },
 };
 
+// Illustrated flashcards (the paper deck the teacher uses in class) for
+// the 8 categories we have artwork for. Shown as the face-down art in
+// the deck instead of the generic gradient + emoji. Categories not in
+// this map fall back to the gradient design.
+// The image already carries the category title, illustration and FT
+// mascot, so face-down overlays (TOPIC / SPEAK / "Click to reveal") are
+// suppressed when a flashcard image is used.
+export const RANDOM_TOPIC_CARD_IMAGE: Partial<Record<RandomTopicCategory, string>> = {
+  'Culture':       '/random-topics/culture.png',
+  'Life':          '/random-topics/life.png',
+  'Health':        '/random-topics/health.png',
+  'Relationships': '/random-topics/relationships.png',
+  'Work':          '/random-topics/work.png',
+  'Tech':          '/random-topics/tech.png',
+  'Society':       '/random-topics/society.png',
+  'Fun':           '/random-topics/fun.png',
+};
+
 export const RANDOM_TOPICS: RandomTopic[] = [
 
   // ── Life & Growing Up ────────────────────────────────────────────────
