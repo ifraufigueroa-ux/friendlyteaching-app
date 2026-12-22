@@ -15,7 +15,7 @@ import {
   Play, Target, Timer, GraduationCap, Star, TrendingUp, Zap, ChevronDown, History,
   Medal,
 } from 'lucide-react';
-import { xpForNextLevel, getTodayStr } from '@/lib/utils/gamification';
+import { xpForNextLevel, xpToLevel, getTodayStr } from '@/lib/utils/gamification';
 import { LevelTimeline } from '@/components/students/LevelTimeline';
 import { SkillRadarChart } from '@/components/students/SkillRadarChart';
 import type {
@@ -115,6 +115,16 @@ export interface StudentGamifiedBoardProps {
    *  pill. Dashboard uses compact=true to stay action-focused; Profile
    *  leaves it false so the full progress review renders there. */
   compact?: boolean;
+  /** Extra XP to fold into the pill on top of `gamification.totalXp`.
+   *  Daily Practice writes XP to its own `practiceProgress.totalXp` doc
+   *  (separate from the universal gamification doc), so without this
+   *  prop a student like Guillermo who practices heavily sees the pill
+   *  stuck at the login/WOD/homework total and thinks their Daily
+   *  Practice XP has vanished. Caller passes `practiceProgress.totalXp`
+   *  (0 if the doc hasn't been seeded yet). The pill recomputes level
+   *  and progress-to-next from the combined total; the stored
+   *  `gamification.level` is left alone. */
+  practiceXp?: number;
   /** Content for the 3rd stat tile (replaces "Total time"). Profile
    *  page injects a Billing / Class plan summary here so the tile does
    *  double duty: billing state in the same row as XP + lessons. */
@@ -147,6 +157,7 @@ export default function StudentGamifiedBoard({
   progress, skillScores, levelHistory,
   afterHeroSlot, heroSideSlot, beforeSkillsSlot,
   compact = false, billingTileSlot, practiceDoneToday, wordDoneToday: wordDoneTodaySignal,
+  practiceXp = 0,
   onOpenWalkthrough,
 }: StudentGamifiedBoardProps) {
   const [resetLabel, setResetLabel] = useState(timeUntilMidnightLabel);
@@ -155,8 +166,16 @@ export default function StudentGamifiedBoard({
     return () => window.clearInterval(id);
   }, []);
 
-  const totalXp = gamification?.totalXp ?? 0;
-  const playerLevel = gamification?.level ?? 1;
+  // The pill reports the student's TRUE total XP by folding Daily
+  // Practice XP (stored in a separate `practiceProgress` doc) into the
+  // universal `gamification.totalXp`. Level and progress-to-next are
+  // recomputed from that combined total so a heavy Daily Practice user
+  // (Guillermo, 2026-12-21 audit: 515 gam + 2325 practice = 2840 true
+  // total) sees their real level instead of the pill stuck at the
+  // gamification-only number.
+  const gamificationXp = gamification?.totalXp ?? 0;
+  const totalXp = gamificationXp + (practiceXp ?? 0);
+  const playerLevel = totalXp > gamificationXp ? xpToLevel(totalXp) : (gamification?.level ?? 1);
   const { current: levelXp, needed: levelNeeded, progress: levelProgress } = xpForNextLevel(totalXp);
   const xpToNext = Math.max(0, levelNeeded - levelXp);
 

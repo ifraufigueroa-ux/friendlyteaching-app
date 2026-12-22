@@ -295,6 +295,7 @@ export default function StudentDashboardPage() {
           compact
           practiceDoneToday={practiceDoneToday}
           wordDoneToday={wordDoneToday}
+          practiceXp={practiceProgress?.totalXp ?? 0}
           onOpenWalkthrough={() => setWalkthroughOpen(true)}
         />
 

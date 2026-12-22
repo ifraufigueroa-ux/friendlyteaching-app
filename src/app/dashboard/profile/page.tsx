@@ -343,6 +343,7 @@ export default function ProfilePage() {
             billingTileSlot={<ClassPlanTile weekBookings={weekBookings} />}
             practiceDoneToday={practiceDoneToday}
             wordDoneToday={wordDoneToday}
+            practiceXp={practiceProgress?.totalXp ?? 0}
           />
         )}
         {/* ──────────── /STUDENT-ONLY ──────────── */}

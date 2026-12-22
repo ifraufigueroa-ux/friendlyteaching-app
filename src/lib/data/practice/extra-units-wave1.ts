@@ -424,7 +424,7 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
     },
     exercises: [
       { id: 'a2-ppi-01', type: 'multiple-choice', prompt: 'Which sentence is correct?', options: ['I have ate pizza yesterday.', 'I eat pizza yesterday.', 'I have eaten pizza yesterday.', 'I ate pizza yesterday.'], correctIndex: 3, explain: '"Yesterday" is a finished time → past simple.' },
-      { id: 'a2-ppi-02', type: 'fill-blank', prompt: 'Complete.', sentence: 'I ___ ___ (never / be) to Paris.', answers: ['have', 'been'], alts: [["'ve"], ['been']] },
+      { id: 'a2-ppi-02', type: 'fill-blank', prompt: 'Complete.', sentence: 'I ___ ___ ___ to Paris. (never / be)', answers: ['have', 'never', 'been'], alts: [["'ve"], [], []] },
       { id: 'a2-ppi-03', type: 'multiple-choice', prompt: 'Have you ___ sushi?', options: ['ever eat', 'eat ever', 'ever eaten', 'eaten ever'], correctIndex: 2 },
       { id: 'a2-ppi-04', type: 'fill-blank', prompt: 'Complete with past participle.', sentence: 'She has ___ the email. (write)', answers: ['written'] },
       { id: 'a2-ppi-05', type: 'multiple-choice', prompt: 'I ___ seen that film three times this year.', options: ['have', 'has', 'am', 'was'], correctIndex: 0 },
