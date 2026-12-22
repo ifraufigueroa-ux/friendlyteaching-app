@@ -79,13 +79,19 @@ function TopicCard({
         {cardImage ? (
           // Illustrated paper-deck flashcard. The art already carries the
           // category title, illustration and FT mascot, so we drop the
-          // TOPIC/SPEAK/"Click to reveal" overlays. The card body is just
-          // the image, rounded to match the deck style and fit to the
-          // container (which was sized to the image aspect so cover
-          // shows the whole artwork without cropping).
+          // TOPIC/SPEAK/"Click to reveal" overlays. The card background
+          // was repainted a uniform pastel by the cropper so there are
+          // no white corner slivers under the rounded clip. We layer a
+          // subtle inset shadow for an "edge" feel + a soft outer drop
+          // shadow to make the card read as a physical paper print.
           <div
-            className="absolute inset-0 rounded-2xl shadow-2xl overflow-hidden group-hover:scale-[1.03] group-disabled:group-hover:scale-100 transition-transform"
-            style={{ backfaceVisibility: 'hidden' }}
+            className={`absolute inset-0 overflow-hidden group-hover:scale-[1.03] group-disabled:group-hover:scale-100 transition-transform ring-1 ring-black/5 ${small ? 'rounded-xl' : 'rounded-2xl'}`}
+            style={{
+              backfaceVisibility: 'hidden',
+              boxShadow: small
+                ? '0 6px 14px -6px rgba(31,22,56,0.25)'
+                : '0 14px 32px -12px rgba(31,22,56,0.32)',
+            }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -93,6 +99,16 @@ function TopicCard({
               alt={`${topic.category} flashcard`}
               draggable={false}
               className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+            />
+            {/* Inner vignette — just enough to lift the edges without
+                dulling the pastel. Sits above the image so it shades
+                the artwork too. */}
+            <div
+              aria-hidden
+              className={`pointer-events-none absolute inset-0 ${small ? 'rounded-xl' : 'rounded-2xl'}`}
+              style={{
+                boxShadow: 'inset 0 0 20px rgba(0,0,0,0.08), inset 0 0 1px rgba(255,255,255,0.4)',
+              }}
             />
           </div>
         ) : (
