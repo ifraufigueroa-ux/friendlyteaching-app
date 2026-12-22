@@ -899,7 +899,7 @@ export const EXTRA_UNITS_WAVE_2: PracticeUnit[] = [
       { id: 'b2p-pr-07', type: 'multiple-choice', prompt: 'Which structure is MORE elegant for news writing?', options: ['It is said that Mary visited Paris.', 'All are equally good.', 'They say Mary visited Paris.', 'Mary is said to have visited Paris.'], correctIndex: 3 },
       { id: 'b2p-pr-08', type: 'fill-blank', prompt: 'Complete.', sentence: "It ___ ___ (report) that the fire was contained quickly.", answers: ['was', 'reported'] },
       { id: 'b2p-pr-09', type: 'multiple-choice', prompt: '"He is said to be very rich." The speaker:', options: ['knows for sure he is rich', 'believes he is poor', 'hears/claims he is rich without personal confirmation', 'is making a joke'], correctIndex: 2 },
-      { id: 'b2p-pr-10', type: 'fill-blank', prompt: 'Complete.', sentence: "The CEO ___ ___ ___ to ___ ___ (step down) by the end of the year.", answers: ['is', 'expected', '', 'step', 'down'], alts: [[], [], [''], [], []] },
+      { id: 'b2p-pr-10', type: 'fill-blank', prompt: 'Complete.', sentence: "The CEO ___ ___ to ___ ___ (step down) by the end of the year.", answers: ['is', 'expected', 'step', 'down'] },
     ],
   },
 

@@ -764,7 +764,7 @@ const BASE_UNITS: PracticeUnit[] = [
         prompt: 'Mixed conditional — past cause, present result.',
         sentence: 'If he ___ (not / miss) the train, he ___ (be) here now.',
         answers: ['had not missed', 'would be'],
-        alts: [['hadn\'t missed', 'hadnt missed'], ['\'d be', 'would be']],
+        alts: [['hadn\'t missed', 'hadnt missed'], ['\'d be']],
       },
       {
         id: 'b2-c-05',
