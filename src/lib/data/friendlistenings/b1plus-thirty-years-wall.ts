@@ -143,7 +143,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen, transcript on.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Helga had been living in that neighbourhood for ___ years.',
-          answers: ['twenty-two', '22'], hint: 'She says the exact number.' },
+          answers: ['twenty-two'], alts: [['22']], hint: 'She says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'How did the news about the border reach Helga?',
           options: [
             { id: 'a', text: 'an official government announcement' },
@@ -163,7 +163,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
           ],
           correct: 'b', explain: '"Must have been" = speculation about the past.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Helga had been living in that neighbourhood for ___ years.',
-          answers: ['twenty-two', '22'], hint: 'The exact number of years.' },
+          answers: ['twenty-two'], alts: [['22']], hint: 'The exact number of years.' },
       ],
     },
     {
@@ -197,7 +197,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
           ],
           correct: 'c', explain: '"Whereas" = direct contrast.' },
         { kind: 'gap-fill', id: 'cp5', sentence: '___ fact, the project cost twice as much as they originally said.',
-          answers: ['In', 'in'], hint: 'B1+ emphasis marker.' },
+          answers: ['In'], hint: 'B1+ emphasis marker.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses the past perfect continuous correctly?',
           options: [
             { id: 'a', text: 'I was been studying for three hours when my phone died.' },

@@ -151,9 +151,9 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Diego used to check his phone every ___ minutes.',
-          answers: ['five', '5'], hint: 'Exact number.' },
+          answers: ['five'], alts: [['5']], hint: 'Exact number.' },
         { kind: 'gap-fill', id: 'd2', sentence: 'He broke the rules ___ times in the first week.',
-          answers: ['twice', 'two', '2'], hint: 'A small number.' },
+          answers: ['two'], alts: [['2']], hint: 'A small number.' },
         { kind: 'mcq', id: 'd3', prompt: 'When Diego stood in the kitchen in the morning with no phone, he thought…',
           options: [
             { id: 'a', text: '"I need breakfast."' },

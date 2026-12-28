@@ -143,7 +143,7 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Martín has been watching the factory shrink for ___ years.',
-          answers: ['ten', '10'], hint: 'A round number.' },
+          answers: ['ten'], alts: [['10']], hint: 'A round number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Martín "used to vote the other way". When did that change?',
           options: [
             { id: 'a', text: 'last month' },

@@ -383,8 +383,8 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
         {
           kind:     'gap-fill',
           id:       'cp1',
-          sentence: '"What ___ ___ seeing is a data freshness issue — the dashboards lag by six hours."',
-          answers:  ['we\'re'],
+          sentence: '"What ___ seeing is a data freshness issue — the dashboards lag by six hours."',
+          answers: ['we\'re'], alts: [['we are']],
           hint:     'Cleft opener. Contraction of "we are".',
         },
         {

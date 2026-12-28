@@ -144,7 +144,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Teo asks Paz to pick a song from the last ___ years.',
-          answers: ['five', '5'], hint: 'A time window.' },
+          answers: ['five'], alts: [['5']], hint: 'A time window.' },
         { kind: 'mcq', id: 'd2', prompt: 'What does Paz say USED to be the filter in her generation?',
           options: [
             { id: 'a', text: 'whatever played when we got drunk at a party' },
@@ -153,7 +153,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
           ],
           correct: 'a', explain: 'The contrast with Teo\'s filter.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The chorus of Teo\'s song is the woman repeating "I\'m ___".',
-          answers: ['okay', 'OK'], hint: 'A simple two-syllable word.' },
+          answers: ['okay'], alts: [['OK']], hint: 'A simple two-syllable word.' },
         { kind: 'true-false', id: 'd4', prompt: 'Paz says she will NOT look for the song later.',
           correct: 'F', explain: 'She says she will find it and listen that night.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Paz says "if I\'d heard a song like that at twenty-three, I would have played it to death", she is using…',
@@ -164,7 +164,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
           ],
           correct: 'c', explain: 'B1+ third conditional.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Teo describes the song by a woman nobody\'s heard of — a small artist with about ___ million plays.',
-          answers: ['twelve', '12'], hint: 'The exact number Teo gives.' },
+          answers: ['twelve'], alts: [['12']], hint: 'The exact number Teo gives.' },
       ],
     },
     {
@@ -190,7 +190,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
           ],
           correct: 'b', explain: 'B1+ agency-flip reversal.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'My aunt and I ___ things differently, but she never pushes back loudly.',
-          answers: ['weigh', 'see'], hint: 'B1+ decision-level verb.' },
+          answers: ['weigh'], alts: [['see']], hint: 'B1+ decision-level verb.' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses the third conditional correctly?',
           options: [
             { id: 'a', text: 'If I would have learned Portuguese earlier, I moved.' },
@@ -208,7 +208,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
           ],
           correct: 'b', explain: 'B1+ meta-observation closer.' },
         { kind: 'gap-fill', id: 'cp7', sentence: 'If I ___ heard this song at twenty, I would have played it to death.',
-          answers: ["'d", 'had'], hint: 'Contraction / past perfect of "hear".' },
+          answers: ['\'d'], alts: [['had']], hint: 'Contraction / past perfect of "hear".' },
       ],
     },
     {

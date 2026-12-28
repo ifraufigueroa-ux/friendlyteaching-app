@@ -148,7 +148,7 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'In roughly ___ of secondary schools Elena tracks, the lecture is now pre-recorded.',
-          answers: ['a third', 'one third', '1/3'], hint: 'A fraction.' },
+          answers: ['a third'], alts: [['one third', '1/3']], hint: 'A fraction.' },
         { kind: 'mcq', id: 'd2', prompt: 'Elena says class time is now used for…',
           options: [
             { id: 'a', text: 'extra tests' },
@@ -168,7 +168,7 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
           ],
           correct: 'a', explain: 'B2+ reframing move.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'In the schools Elena tracks, pre-recorded lectures are now the default in about ___ of secondary schools.',
-          answers: ['a third', 'one third'], hint: 'The exact fraction Elena cites.' },
+          answers: ['a third'], alts: [['one third']], hint: 'The exact fraction Elena cites.' },
       ],
     },
     {

@@ -164,7 +164,7 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
       kind: 'controlled-practice', title: 'Guided practice', intro: 'A1 drills.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: 'My dad stopped ___ coffee last year.',
-          answers: ['drinking', 'having'], hint: 'Verb + -ing after "stop".' },
+          answers: ['drinking'], alts: [['having']], hint: 'Verb + -ing after "stop".' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
           options: [
             { id: 'a', text: 'I stopped smoking.' },

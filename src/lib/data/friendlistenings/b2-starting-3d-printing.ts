@@ -403,7 +403,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
           kind:     'gap-fill',
           id:       'cp3',
           sentence: '"If I\'d known at the start, I ___ budgeted more for accessories."',
-          answers:  ['would have', "would've"],
+          answers: ['would have'], alts: [['would\'ve']],
           hint:     'Third conditional — regret about the past.',
         },
         {

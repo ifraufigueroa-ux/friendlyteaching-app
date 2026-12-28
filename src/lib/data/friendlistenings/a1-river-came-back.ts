@@ -125,7 +125,7 @@ export const lessonA1RiverCameBack: FLLesson = {
       intro: 'Second listen. Focus on small words.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'For ___ years, the river is dry.',
-          answers: ['three', '3'], hint: 'A small number.' },
+          answers: ['three'], alts: [['3']], hint: 'A small number.' },
         { kind: 'mcq', id: 'd2', prompt: 'In which month does the river come back?',
           options: [{ id: 'a', text: 'May' },
 { id: 'b', text: 'January' },

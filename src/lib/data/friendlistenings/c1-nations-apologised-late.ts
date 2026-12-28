@@ -165,7 +165,7 @@ export const lessonC1NationsApologisedLate: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Ingrid\'s book tracks ___ state apologies over six decades.',
-          answers: ['fifty', '50'], hint: 'Exact number.' },
+          answers: ['fifty'], alts: [['50']], hint: 'Exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'The word that took the Federal Republic over a century to say officially was…',
           options: [{ id: 'a', text: '"genocide"' },
 { id: 'b', text: '"apology"' },

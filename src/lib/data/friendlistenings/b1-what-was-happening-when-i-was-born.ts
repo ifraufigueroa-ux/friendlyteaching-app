@@ -143,7 +143,7 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Camila turns ___ next week.',
-          answers: ['28', 'twenty-eight'], hint: 'Exact age.' },
+          answers: ['28'], alts: [['twenty-eight']], hint: 'Exact age.' },
         { kind: 'mcq', id: 'd2', prompt: 'Where did Jorge teach Camila\'s mother to drive?',
           options: [
             { id: 'a', text: 'an empty parking lot near the stadium' },

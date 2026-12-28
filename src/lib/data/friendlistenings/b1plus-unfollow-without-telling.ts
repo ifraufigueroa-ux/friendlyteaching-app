@@ -177,7 +177,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
       allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Luna and Pilar hadn\'t actually spoken in ___ years.',
-          answers: ['three', '3'], hint: 'Luna says the exact number.' },
+          answers: ['three'], alts: [['3']], hint: 'Luna says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'What was Luna and Pilar\'s online interaction like before the unfollow?',
           options: [
             { id: 'a', text: 'long weekly video calls' },
@@ -186,7 +186,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           ],
           correct: 'c', explain: 'Luna lists these exact things.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Rafa says he unfollows about ___ people a month.',
-          answers: ['two', '2'], hint: 'A small number he admits casually.' },
+          answers: ['two'], alts: [['2']], hint: 'A small number he admits casually.' },
         { kind: 'true-false', id: 'd4', prompt: 'Rafa says he would want someone to tell him if they unfollowed him.',
           correct: 'F', explain: 'He says the opposite — "I\'d probably prefer not to hear about it".' },
         { kind: 'mcq', id: 'd5', prompt: 'Luna says the feed made the friendship "look real" to…',
@@ -197,7 +197,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           ],
           correct: 'a', explain: 'She names all three — her brain, Pilar\'s mom, and "everyone else".' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Luna and Pilar had not actually spoken in ___ years.',
-          answers: ['three', '3'], hint: 'The exact number of silent years.' },
+          answers: ['three'], alts: [['3']], hint: 'The exact number of silent years.' },
       ],
     },
 
@@ -276,7 +276,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           ],
           correct: 'a', explain: '"Although" shows unexpected contrast between two clauses.' },
         { kind: 'gap-fill', id: 'cp7', sentence: '___ my brother loves horror movies, I can\'t stand them.',
-          answers: ['whereas', 'Whereas'], hint: 'Direct comparison between two people.' },
+          answers: ['whereas'], hint: 'Direct comparison between two people.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence is the correct second conditional?',
           options: [
             { id: 'a', text: 'If she called me, I would call her back.' },

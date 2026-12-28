@@ -128,7 +128,7 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The boy was maybe ___ years old.',
-          answers: ['five', '5'], hint: 'A small number.' },
+          answers: ['five'], alts: [['5']], hint: 'A small number.' },
         { kind: 'mcq', id: 'd2', prompt: 'How far away was the boy from Daniel\'s house?',
           options: [{ id: 'a', text: '3 miles' },
 { id: 'b', text: '3,000 miles' },
@@ -163,7 +163,7 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
       kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: 'Last night I ___ sleep. I was too worried.',
-          answers: ["couldn't", 'could not'], hint: 'Past negative of "can".' },
+          answers: ['couldn\'t'], alts: [['could not']], hint: 'Past negative of "can".' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
           options: [{ id: 'a', text: 'I went to the bed at eleven.' },
 { id: 'b', text: 'I went bed at eleven.' },

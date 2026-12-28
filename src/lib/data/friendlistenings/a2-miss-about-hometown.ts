@@ -125,7 +125,7 @@ export const lessonA2MissAboutHometown: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Fer moved to Madrid ___ years ago.',
-          answers: ['five', '5'], hint: 'Exact number.' },
+          answers: ['five'], alts: [['5']], hint: 'Exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Mrs. Ana opened her window at…',
           options: [
             { id: 'a', text: 'six' },
@@ -145,7 +145,7 @@ export const lessonA2MissAboutHometown: FLLesson = {
           ],
           correct: 'a', explain: 'She says they expect her to say that, but she says three small things instead.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'In her town, at midnight you could hear the ___.',
-          answers: ['ocean', 'sea'], hint: 'A very big body of salt water.' },
+          answers: ['ocean'], alts: [['sea']], hint: 'A very big body of salt water.' },
       ],
     },
     {

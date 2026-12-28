@@ -153,7 +153,7 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
           ],
           correct: 'a', explain: 'B1+ 3rd conditional.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'His classmate\'s name was ___.',
-          answers: ['Inês', 'Ines'], hint: 'A Portuguese name.' },
+          answers: ['Inês'], alts: [['Ines']], hint: 'A Portuguese name.' },
         { kind: 'true-false', id: 'd4', prompt: 'Pablo could speak enough Portuguese to have a full conversation with Inês\'s grandmother.',
           correct: 'F', explain: '"We mostly nodded at each other."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Pablo says "mind you, that\'s probably the real thing", he is…',
@@ -215,7 +215,7 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
           ],
           correct: 'c', explain: 'The "reject one frame, accept another" structure.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Although the trip was hard, ___ probably one of the most important things I\'ve done.',
-          answers: ["it's", 'it is'], hint: 'Contraction of "it is".' },
+          answers: ['it\'s'], alts: [['it is']], hint: 'Contraction of "it is".' },
       ],
     },
     {

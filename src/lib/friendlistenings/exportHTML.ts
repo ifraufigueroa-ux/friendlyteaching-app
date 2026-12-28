@@ -844,7 +844,10 @@ function renderTF(q, index) {
   const a = state.answers[q.id] && state.answers[q.id].kind === 'true-false' ? state.answers[q.id] : { kind: 'true-false', picked: null, locked: false };
   const labels = { T: 'True', F: 'False', NG: 'Not given' };
   let btns = '';
-  for (const k of ['T', 'F', 'NG']) {
+  const usesNG = LESSON.steps.some(function (s) {
+    return (s.questions || []).some(function (x) { return x.kind === 'true-false' && x.correct === 'NG'; });
+  });
+  for (const k of (usesNG ? ['T', 'F', 'NG'] : ['T', 'F'])) {
     const isPicked = a.picked === k;
     const isCorrect = k === q.correct;
     let cls = 'tf';
@@ -874,6 +877,21 @@ function renderTF(q, index) {
   );
 }
 
+// Mirrors normaliseAnswer / isBlankCorrect in grading.ts (this file is
+// self-contained JS, so it can't import them).
+function normAnswer(v) {
+  return String(v || '')
+    .replace(/[\\u2018\\u2019\\u02BC\\u00B4]/g, "'")
+    .replace(/[\\u2010-\\u2015]/g, '-')
+    .toLowerCase().replace(/\\s+/g, ' ').trim().replace(/[.,!?;:]+$/, '');
+}
+function blankOk(q, i, value) {
+  const got = normAnswer(value);
+  if (!got) return false;
+  const accepted = [q.answers[i]].concat((q.alts && q.alts[i]) || []);
+  return accepted.some(function (x) { return normAnswer(x) === got; });
+}
+
 function renderGap(q, index) {
   const parts = q.sentence.split('___');
   const blankCount = Math.max(0, parts.length - 1);
@@ -882,15 +900,7 @@ function renderGap(q, index) {
     : { kind: 'gap-fill', vals: new Array(blankCount).fill(''), locked: false };
   const vals = a.vals;
 
-  function ok(i) {
-    const want = (q.answers[i] || '').trim().toLowerCase();
-    const got  = (vals[i] || '').trim().toLowerCase();
-    if (!want) return false;
-    if (got === want) return true;
-    const alts = (q.alts && q.alts[i]) || [];
-    for (const x of alts) if (x.trim().toLowerCase() === got) return true;
-    return false;
-  }
+  function ok(i) { return blankOk(q, i, vals[i]); }
 
   let sentence = '<span style="font-weight:900; margin-right:6px">' + index + '.</span>';
   for (let i = 0; i < parts.length; i++) {
@@ -992,14 +1002,7 @@ function scoreLesson() {
       if (a.kind === 'true-false' && a.picked === q.correct) correct++;
     } else if (q.kind === 'gap-fill') {
       if (a.kind === 'gap-fill') {
-        const ok = q.answers.every(function (exp, i) {
-          const got  = ((a.vals[i] || '') + '').trim().toLowerCase();
-          const want = (exp + '').trim().toLowerCase();
-          if (got === want) return true;
-          const alts = (q.alts && q.alts[i]) || [];
-          for (const x of alts) if (x.trim().toLowerCase() === got) return true;
-          return false;
-        });
+        const ok = a.vals.length > 0 && a.vals.every(function (v, i) { return blankOk(q, i, v); });
         if (ok) correct++;
       }
     }
@@ -1149,9 +1152,10 @@ window.addEventListener('keydown', function (e) {
   const t = e.target;
   const typing = t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable);
   const done = idx >= LESSON.steps.length;
-  if (e.key === 'ArrowRight' && !typing && !done) { e.preventDefault(); go(idx + 1); }
-  else if (e.key === 'ArrowLeft' && !typing)      { e.preventDefault(); go(idx - 1); }
-  else if (e.key === 'Enter' && !typing && !done) { e.preventDefault(); go(idx + 1); }
+  if (typing || (t && t.closest && t.closest('button, a, summary, audio, [role="slider"]'))) return;
+  if (e.key === 'ArrowRight' && !done) { e.preventDefault(); go(idx + 1); }
+  else if (e.key === 'ArrowLeft')      { e.preventDefault(); go(idx - 1); }
+  else if (e.key === 'Enter' && !done) { e.preventDefault(); go(idx + 1); }
 });
 
 // ─── audio dock (persistent across steps) ───

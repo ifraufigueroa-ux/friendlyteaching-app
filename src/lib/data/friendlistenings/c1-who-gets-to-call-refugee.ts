@@ -162,7 +162,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The EU activated the Temporary Protection Directive for Ukraine within ___ days in 2022.',
-          answers: ['seven', '7'], hint: 'A single-digit number.' },
+          answers: ['seven'], alts: [['7']], hint: 'A single-digit number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Leila says the Directive existed, unused, for how long before Ukraine?',
           options: [{ id: 'a', text: '70 years' },
 { id: 'b', text: '21 years' },
@@ -170,7 +170,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
           ],
           correct: 'b', explain: 'Verbatim.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The 1951 Convention lists ___ specific grounds: race, religion, nationality, political opinion, membership of a particular social group.',
-          answers: ['five', '5'], hint: 'A single-digit number.' },
+          answers: ['five'], alts: [['5']], hint: 'A single-digit number.' },
         { kind: 'true-false', id: 'd4', prompt: 'Leila says a rising sea level persecutes.',
           correct: 'F', explain: 'The opposite — "it does not persecute. It displaces indiscriminately".' },
         { kind: 'mcq', id: 'd5', prompt: 'In which jurisdictions does Leila say "membership of a particular social group" has been read to cover sexual orientation and gender identity?',

@@ -149,9 +149,9 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen, transcript on.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Emma and Tomás have been married for ___ years.',
-          answers: ['eleven', '11'], hint: 'Emma says the exact number.' },
+          answers: ['eleven'], alts: [['11']], hint: 'Emma says the exact number.' },
         { kind: 'gap-fill', id: 'd2', sentence: 'Emma and Tomás only found out they voted differently ___ weeks later.',
-          answers: ['two', '2'], hint: 'A small number.' },
+          answers: ['two'], alts: [['2']], hint: 'A small number.' },
         { kind: 'mcq', id: 'd3', prompt: 'Since the discovery, Tomás has been…',
           options: [
             { id: 'a', text: 'shouting about politics at dinner' },
@@ -169,7 +169,7 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
           ],
           correct: 'b', explain: 'B1+ qualifier.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Emma and Tomás have been living together for ___ years.',
-          answers: ['eleven', '11'], hint: 'The number Emma gives.' },
+          answers: ['eleven'], alts: [['11']], hint: 'The number Emma gives.' },
       ],
     },
     {

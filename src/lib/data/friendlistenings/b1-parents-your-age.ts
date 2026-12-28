@@ -166,7 +166,7 @@ export const lessonB1ParentsYourAge: FLLesson = {
       allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Diego has changed jobs ___ times in six years.',
-          answers: ['four', '4'], hint: 'He says the exact number.' },
+          answers: ['four'], alts: [['4']], hint: 'He says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Sofía asks about the rent in the letters, Diego says…',
           options: [{ id: 'a', text: 'he doesn\'t remember the number, but it was cheap' },
 { id: 'b', text: 'it was 2,000 dollars' },
@@ -174,7 +174,7 @@ export const lessonB1ParentsYourAge: FLLesson = {
           ],
           correct: 'a', explain: '"I don\'t remember the number, but… cheap. Really cheap."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Sofía says: "If my mom had options at ___, she wouldn\'t have stayed in the same town for forty years."',
-          answers: ['25', 'twenty-five'], hint: 'An age mentioned in the second conditional sentence.' },
+          answers: ['25'], alts: [['twenty-five']], hint: 'An age mentioned in the second conditional sentence.' },
         { kind: 'true-false', id: 'd4', prompt: 'Diego says his dad was "sure of everything".',
           correct: 'T', explain: '"He was sure of everything. The job, the family, the city."' },
         { kind: 'mcq', id: 'd5', prompt: 'What does Sofía mean by "compare the problem, not the score"?',

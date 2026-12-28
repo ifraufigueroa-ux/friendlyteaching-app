@@ -134,7 +134,7 @@ export const lessonA2ExamIFailed: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Carola studied for ___ months before the first exam.',
-          answers: ['two', '2'], hint: 'A small number.' },
+          answers: ['two'], alts: [['2']], hint: 'A small number.' },
         { kind: 'mcq', id: 'd2', prompt: 'On the second exam, what did she forget to do?',
           options: [
             { id: 'a', text: 'look in the mirror' },
@@ -154,7 +154,7 @@ export const lessonA2ExamIFailed: FLLesson = {
           ],
           correct: 'c', explain: '"When I was twenty-four, I wanted my driver\'s license."' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Carola passed the test ___ year later.',
-          answers: ['one', '1'], hint: 'A small number.' },
+          answers: ['one'], alts: [['1']], hint: 'A small number.' },
       ],
     },
     {

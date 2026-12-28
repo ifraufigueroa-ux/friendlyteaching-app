@@ -178,9 +178,9 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
       allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Nora says kinwork adds up to the equivalent of a ___ job for most families.',
-          answers: ['part-time', 'part time'], hint: 'A category of employment.' },
+          answers: ['part-time'], alts: [['part time']], hint: 'A category of employment.' },
         { kind: 'gap-fill', id: 'd2', sentence: 'In roughly ___ out of five families, one person does all the kinwork.',
-          answers: ['four', '4'], hint: 'Nora gives this specific ratio.' },
+          answers: ['four'], alts: [['4']], hint: 'Nora gives this specific ratio.' },
         { kind: 'mcq', id: 'd3', prompt: 'Nora says the person who ends up doing kinwork learned it from…',
           options: [
             { id: 'a', text: 'reading books about family systems' },
@@ -275,7 +275,7 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
           ],
           correct: 'b', explain: '"Admittedly" = I concede this point.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The company had been ___ on three big clients when one of them pulled out.',
-          answers: ['relying', 'depending'], hint: 'Past perfect continuous of a "depend" phrasal verb.' },
+          answers: ['relying'], alts: [['depending']], hint: 'Past perfect continuous of a "depend" phrasal verb.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses "burn out" correctly?',
           options: [
             { id: 'a', text: 'She burned out after three years of sixty-hour weeks.' },

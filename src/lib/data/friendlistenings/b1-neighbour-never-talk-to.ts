@@ -168,9 +168,9 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
       allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The neighbour lives in flat ___.',
-          answers: ['7D', '7d', 'seven D', '7 D'], hint: 'Pato names her apartment at the start.' },
+          answers: ['7D'], alts: [['seven D', '7 D']], hint: 'Pato names her apartment at the start.' },
         { kind: 'gap-fill', id: 'd2', sentence: 'She leaves her flat at ___ every morning.',
-          answers: ['7:40', '7.40', 'seven-forty', 'seven forty'], hint: 'An exact time.' },
+          answers: ['7:40'], alts: [['7.40', 'seven-forty', 'seven forty']], hint: 'An exact time.' },
         { kind: 'mcq', id: 'd3', prompt: 'How does Pato know when the neighbour is sick?',
           options: [{ id: 'a', text: 'she asks him for medicine' },
 { id: 'b', text: 'the dog doesn\'t go out for two days' },
@@ -245,10 +245,10 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
       intro: '7 short items — all drill the B1 structures you just saw.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: 'I\'ve ___ here for three years.',
-          answers: ['lived', 'worked', 'studied', 'been'],
+          answers: ['lived'], alts: [['worked', 'studied', 'been']],
           hint: 'Present perfect — a verb that fits a long duration in a place.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'I ___ into my old teacher at the supermarket yesterday.',
-          answers: ['bumped', 'ran'], hint: 'Phrasal verb for unplanned meetings. Past form.' },
+          answers: ['bumped'], alts: [['ran']], hint: 'Phrasal verb for unplanned meetings. Past form.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which is grammatically correct?',
           options: [
             { id: 'a', text: 'What is stopping you to call her?' },

@@ -133,7 +133,7 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'When the story starts, Álvaro is ___ years old.',
-          answers: ['fifteen', '15'], hint: 'A teenager age.' },
+          answers: ['fifteen'], alts: [['15']], hint: 'A teenager age.' },
         { kind: 'mcq', id: 'd2', prompt: 'What color is the notebook?',
           options: [
             { id: 'a', text: 'red' },
@@ -170,7 +170,7 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
       kind: 'controlled-practice', title: 'Guided practice', intro: 'A2 drills.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: 'When I was a child, I ___ like vegetables.',
-          answers: ["didn't", 'did not'], hint: 'Past negative.' },
+          answers: ['didn\'t'], alts: [['did not']], hint: 'Past negative.' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
           options: [
             { id: 'a', text: 'I didn\'t went to the party.' },

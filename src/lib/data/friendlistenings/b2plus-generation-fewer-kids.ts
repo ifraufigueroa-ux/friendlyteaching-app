@@ -151,7 +151,7 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Korea\'s fertility rate hit ___ last year.',
-          answers: ['0.6', 'zero-point-six', 'zero point six'], hint: 'Exact figure.' },
+          answers: ['0.6'], alts: [['zero-point-six', 'zero point six']], hint: 'Exact figure.' },
         { kind: 'mcq', id: 'd2', prompt: 'Which THREE examples does Soo-jin give of places where measurable infrastructure actually moved the fertility number?',
           options: [
             { id: 'a', text: 'France pre-2015 and Sweden in the early nineties' },
@@ -160,7 +160,7 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
           ],
           correct: 'a', explain: 'France pre-2015 and Sweden early 90s — two examples.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'When a woman defers childbirth repeatedly, by the time "deferral" becomes "not at all", she is around ___.',
-          answers: ['38', 'thirty-eight'], hint: 'Soo-jin gives the exact age.' },
+          answers: ['38'], alts: [['thirty-eight']], hint: 'Soo-jin gives the exact age.' },
         { kind: 'true-false', id: 'd4', prompt: 'Soo-jin says the problem the subsidies are solving IS the problem producing the low birth number.',
           correct: 'F', explain: 'She says the exact opposite.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Soo-jin uses "to the extent that", she is…',
@@ -171,7 +171,7 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
           ],
           correct: 'b', explain: 'Scope subordinator.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Korea\'s fertility rate hit zero-point-___ last year.',
-          answers: ['six', '6'], hint: 'The exact number Diego cites for Korea.' },
+          answers: ['six'], alts: [['6']], hint: 'The exact number Diego cites for Korea.' },
       ],
     },
     {
@@ -212,7 +212,7 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
           ],
           correct: 'a', explain: '"Admittedly" concedes a point before pivoting.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'Everything else is ___ — press releases, hashtags, nothing structural.',
-          answers: ['theatre', 'theater'], hint: 'Performative, not substantive.' },
+          answers: ['theatre'], alts: [['theater']], hint: 'Performative, not substantive.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which B2+ sentence reframes "the subsidies aren\'t working" without blaming anyone?',
           options: [
             { id: 'a', text: 'The problem the subsidies are solving is not the problem producing the number.' },

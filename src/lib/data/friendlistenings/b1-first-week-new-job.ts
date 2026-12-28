@@ -375,14 +375,14 @@ export const lessonB1FirstWeekNewJob: FLLesson = {
           kind:     'gap-fill',
           id:       'cp2',
           sentence: 'I thought he was a tourist, but it ___ out he\'s the new teacher.',
-          answers:  ['turns', 'turned'],
+          answers: ['turns'], alts: [['turned']],
           hint:     'Discourse marker — present or past both work.',
         },
         {
           kind:     'gap-fill',
           id:       'cp3',
           sentence: 'I\'m a bit ___ about the presentation tomorrow — I haven\'t prepared enough.',
-          answers:  ['worried', 'nervous'],
+          answers: ['worried'], alts: [['nervous']],
           hint:     'Soft hedging adjective.',
         },
         {

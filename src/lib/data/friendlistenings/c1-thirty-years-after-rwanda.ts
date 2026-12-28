@@ -162,7 +162,7 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The Gacaca courts processed over ___ cases between 2005 and 2012.',
-          answers: ['a million', 'one million', '1 million'], hint: 'A round large number.' },
+          answers: ['a million'], alts: [['one million', '1 million']], hint: 'A round large number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Why does Francine say the Rwandan composite is "unreproducible"?',
           options: [
             { id: 'a', text: 'because delegations come for the first two outcomes and quietly ignore the political-closure cost of the third' },
@@ -229,7 +229,7 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           ],
           correct: 'a', explain: 'C1 analytical move.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'I would ___ the courage to prioritise reach over doctrinal purity, and I would ___ the assumption that this is only a first-decade problem.',
-          answers: ['lift / leave', 'take / reject', 'borrow / drop'], hint: 'C1 parallel selective-learning structure.' },
+          answers: ['lift', 'leave'], alts: [['take', 'borrow'], ['reject', 'drop']], hint: 'C1 parallel selective-learning structure.' },
         { kind: 'mcq', id: 'cp7', prompt: '"Political space has narrowed severely" means that…',
           options: [
             { id: 'a', text: 'the range of opinions and parties that can function without suppression has shrunk' },

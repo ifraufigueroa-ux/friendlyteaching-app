@@ -101,7 +101,7 @@ export const lessonA2FirstMistakeAtWork: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'On the Tuesday morning, ___ people came at the same time.',
-          answers: ['ten', '10'], hint: 'Exact number.' },
+          answers: ['ten'], alts: [['10']], hint: 'Exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'What did the woman want?',
           options: [{ id: 'a', text: 'a vegan salad' }, { id: 'b', text: 'a chocolate cake' }, { id: 'c', text: 'coffee with milk' }],
           correct: 'a', explain: '"She wanted a vegan salad."' },

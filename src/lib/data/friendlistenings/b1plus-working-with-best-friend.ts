@@ -145,7 +145,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'Elena and Nati\'s first real fight was about hiring Nati\'s ___ part-time.',
           answers: ['sister'], hint: 'A family member.' },
         { kind: 'gap-fill', id: 'd2', sentence: 'The couple argued about it for ___ days.',
-          answers: ['two', '2'], hint: 'A small number.' },
+          answers: ['two'], alts: [['2']], hint: 'A small number.' },
         { kind: 'mcq', id: 'd3', prompt: 'If they had agreed in writing in month one who decides staffing, Elena says they would have solved the sister fight in…',
           options: [
             { id: 'a', text: 'ten hours' },
@@ -205,7 +205,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
           ],
           correct: 'a', explain: 'Mid-paragraph qualifier.' },
         { kind: 'gap-fill', id: 'cp6', sentence: '"We wasted time arguing about hiring my sister." → If we had agreed on staffing rules, we ___ wasted time.',
-          answers: ["wouldn't have", 'would not have'], hint: 'Third conditional main clause.' },
+          answers: ['wouldn\'t have'], alts: [['would not have']], hint: 'Third conditional main clause.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the "not because X, because Y" reframe correctly?',
           options: [
             { id: 'a', text: 'We wrote a prenup because we expected to divorce not because we needed.' },

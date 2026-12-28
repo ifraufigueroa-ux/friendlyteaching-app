@@ -20,6 +20,10 @@ import {
   RotateCcw, CheckCircle2, Sparkles,
 } from 'lucide-react';
 import { getFriendlisteningsLesson } from '@/lib/data/friendlistenings';
+import {
+  blankCount as countBlanks, isBlankCorrect, scoreLesson, trueFalseChoices,
+  type FLAnswer,
+} from '@/lib/friendlistenings/grading';
 import { loadFriendlisteningsAudio } from '@/lib/friendlistenings/audioStore';
 import { useAssignmentGate } from '@/hooks/useAssignmentGate';
 import FullscreenButton from '@/components/ui/FullscreenButton';
@@ -62,13 +66,8 @@ const STEP_META: Record<FLStep['kind'], { label: string; color: string; icon: st
 
 // ─── State shapes ───────────────────────────────────────────
 
-type QAnswer =
-  | { kind: 'mcq';        picked: string | null; locked: boolean }
-  | { kind: 'true-false'; picked: 'T' | 'F' | 'NG' | null; locked: boolean }
-  | { kind: 'gap-fill';   vals: string[]; locked: boolean };
-
 interface RunnerState {
-  answers:    Record<string, QAnswer>;
+  answers:    Record<string, FLAnswer>;
   openText:   Record<string, string>;
   flipped:    Record<string, boolean>;
   transcript: boolean;
@@ -144,7 +143,8 @@ function Runner({ lesson }: { lesson: FLLesson }) {
 
   // Keyboard nav: ←/→ always navigate; Enter advances. Bail if the user is
   // typing into a textarea/input/contenteditable — otherwise Enter would
-  // skip the step while they're still writing.
+  // skip the step while they're still writing. Focused controls keep their
+  // own keys: Enter on "Check" must check, arrows on the audio must seek.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
@@ -153,9 +153,10 @@ function Runner({ lesson }: { lesson: FLLesson }) {
         t.tagName === 'INPUT' ||
         t.isContentEditable
       );
-      if (e.key === 'ArrowRight' && !typing && !done) { e.preventDefault(); goNext(); }
-      else if (e.key === 'ArrowLeft' && !typing)      { e.preventDefault(); goPrev(); }
-      else if (e.key === 'Enter' && !typing && !done) { e.preventDefault(); goNext(); }
+      if (typing || t?.closest('button, a, summary, audio, [role="slider"]')) return;
+      if (e.key === 'ArrowRight' && !done) { e.preventDefault(); goNext(); }
+      else if (e.key === 'ArrowLeft')      { e.preventDefault(); goPrev(); }
+      else if (e.key === 'Enter' && !done) { e.preventDefault(); goNext(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -470,7 +471,7 @@ function PredictionBody({ step, state, setState }: StepProps & { step: FLStepPre
   );
 }
 
-function GistBody({ step, state, setState }: StepProps & { step: FLStepGist }) {
+function GistBody({ step, state, setState, lesson }: StepProps & { step: FLStepGist }) {
   return (
     <div className="space-y-5">
       <Prose>{step.intro}</Prose>
@@ -484,7 +485,7 @@ function GistBody({ step, state, setState }: StepProps & { step: FLStepGist }) {
           </ul>
         </div>
       )}
-      <QuestionList questions={step.questions} state={state} setState={setState} />
+      <QuestionList lesson={lesson} questions={step.questions} state={state} setState={setState} />
     </div>
   );
 }
@@ -508,7 +509,7 @@ function DetailBody({ step, state, setState, lesson }: StepProps & { step: FLSte
 
       {showTranscript && <Transcript lesson={lesson} />}
 
-      <QuestionList questions={step.questions} state={state} setState={setState} />
+      <QuestionList lesson={lesson} questions={step.questions} state={state} setState={setState} />
     </div>
   );
 }
@@ -544,11 +545,11 @@ function ChunkCard({ chunk }: { chunk: FLChunk }) {
   );
 }
 
-function ControlledPracticeBody({ step, state, setState }: StepProps & { step: FLStepControlledPractice }) {
+function ControlledPracticeBody({ step, state, setState, lesson }: StepProps & { step: FLStepControlledPractice }) {
   return (
     <div className="space-y-5">
       <Prose>{step.intro}</Prose>
-      <QuestionList questions={step.activities} state={state} setState={setState} />
+      <QuestionList lesson={lesson} questions={step.activities} state={state} setState={setState} />
     </div>
   );
 }
@@ -627,14 +628,15 @@ function ProductionBody({ step, state, setState, lesson }: StepProps & { step: F
 
 // ─── Question list / dispatchers ─────────────────────────────
 
-function QuestionList({ questions, state, setState }: { questions: FLQuestion[]; state: RunnerState; setState: StepProps['setState'] }) {
+function QuestionList({ lesson, questions, state, setState }: StepProps & { questions: FLQuestion[] }) {
+  const tfChoices = trueFalseChoices(lesson);
   return (
     <div className="space-y-4">
       {questions.map((q, i) => {
         switch (q.kind) {
           case 'mcq':        return <MCQBlock       key={q.id} q={q} index={i + 1} state={state} setState={setState} />;
           case 'gap-fill':   return <GapFillBlock   key={q.id} q={q} index={i + 1} state={state} setState={setState} />;
-          case 'true-false': return <TrueFalseBlock key={q.id} q={q} index={i + 1} state={state} setState={setState} />;
+          case 'true-false': return <TrueFalseBlock key={q.id} q={q} index={i + 1} state={state} setState={setState} choices={tfChoices} />;
         }
       })}
     </div>
@@ -660,7 +662,7 @@ function MCQBlock({ q, index, state, setState, tone }: {
         ...s.answers,
         [q.id]: {
           kind: 'mcq',
-          picked: upd.picked ?? a?.picked ?? null,
+          picked: upd.picked !== undefined ? upd.picked : a?.picked ?? null,
           locked: upd.locked ?? a?.locked ?? false,
         },
       },
@@ -735,8 +737,9 @@ function MCQBlock({ q, index, state, setState, tone }: {
   );
 }
 
-function TrueFalseBlock({ q, index, state, setState }: {
+function TrueFalseBlock({ q, index, state, setState, choices }: {
   q: FLTrueFalse; index: number; state: RunnerState; setState: StepProps['setState'];
+  choices: ('T' | 'F' | 'NG')[];
 }) {
   const current = state.answers[q.id];
   const a = current?.kind === 'true-false' ? current : null;
@@ -751,7 +754,7 @@ function TrueFalseBlock({ q, index, state, setState }: {
         ...s.answers,
         [q.id]: {
           kind: 'true-false',
-          picked: upd.picked ?? a?.picked ?? null,
+          picked: upd.picked !== undefined ? upd.picked : a?.picked ?? null,
           locked: upd.locked ?? a?.locked ?? false,
         },
       },
@@ -763,7 +766,7 @@ function TrueFalseBlock({ q, index, state, setState }: {
         {index}. {q.prompt}
       </p>
       <div className="flex gap-2 flex-wrap">
-        {(['T', 'F', 'NG'] as const).map(k => {
+        {choices.map(k => {
           const isPicked = picked === k;
           const isCorrect = k === q.correct;
           let cls = isPicked
@@ -818,7 +821,7 @@ function GapFillBlock({ q, index, state, setState }: {
   q: FLGapFill; index: number; state: RunnerState; setState: StepProps['setState'];
 }) {
   const parts = q.sentence.split('___');
-  const blankCount = Math.max(0, parts.length - 1);
+  const blankCount = countBlanks(q);
   const current = state.answers[q.id];
   const a = current?.kind === 'gap-fill' ? current : null;
   const vals = a?.vals ?? Array(blankCount).fill('');
@@ -837,13 +840,7 @@ function GapFillBlock({ q, index, state, setState }: {
       },
     }));
 
-  const correctness: boolean[] = vals.map((v, i) => {
-    const expected = (q.answers[i] ?? '').trim().toLowerCase();
-    const got = v.trim().toLowerCase();
-    if (!expected) return false;
-    if (got === expected) return true;
-    return (q.alts?.[i] ?? []).some(x => x.trim().toLowerCase() === got);
-  });
+  const correctness = vals.map((v, i) => isBlankCorrect(q, i, v));
 
   return (
     <div className="rounded-2xl border border-[#E8D8F5] bg-white p-4 space-y-3">
@@ -966,7 +963,7 @@ function CompletionRecap({
   onRestart: () => void;
   onReview:  (stepIdx: number) => void;
 }) {
-  const scores = useMemo(() => scoreLesson(lesson, state), [lesson, state]);
+  const scores = useMemo(() => scoreLesson(lesson, state.answers), [lesson, state.answers]);
   const awareness = lesson.steps.find(s => s.kind === 'language-awareness') as FLStepLanguageAwareness | undefined;
   const chunks = awareness?.chunks ?? [];
 
@@ -1079,53 +1076,4 @@ function StatTile({ label, value, color }: { label: string; value: string; color
       <p className="text-[10px] font-black uppercase tracking-widest text-[#7A7387] mt-1">{label}</p>
     </div>
   );
-}
-
-// ─── Scoring helpers ────────────────────────────────────────
-
-function scoreLesson(lesson: FLLesson, state: RunnerState) {
-  let correct = 0;
-  let total = 0;
-
-  const scoreQ = (q: FLQuestion) => {
-    const a = state.answers[q.id];
-    if (!a || !a.locked) return;
-    total++;
-    switch (q.kind) {
-      case 'mcq': {
-        if (a.kind !== 'mcq' || a.picked === null) return;
-        const corr = Array.isArray(q.correct) ? q.correct : [q.correct];
-        if (corr.includes(a.picked)) correct++;
-        return;
-      }
-      case 'true-false': {
-        if (a.kind !== 'true-false') return;
-        if (a.picked === q.correct) correct++;
-        return;
-      }
-      case 'gap-fill': {
-        if (a.kind !== 'gap-fill') return;
-        const allOk = q.answers.every((exp, i) => {
-          const got = (a.vals[i] ?? '').trim().toLowerCase();
-          const want = exp.trim().toLowerCase();
-          if (got === want) return true;
-          return (q.alts?.[i] ?? []).some(x => x.trim().toLowerCase() === got);
-        });
-        if (allOk) correct++;
-        return;
-      }
-    }
-  };
-
-  for (const step of lesson.steps) {
-    switch (step.kind) {
-      case 'vocab':               step.quiz.forEach(scoreQ); break;
-      case 'gist':                step.questions.forEach(scoreQ); break;
-      case 'detail':              step.questions.forEach(scoreQ); break;
-      case 'controlled-practice': step.activities.forEach(scoreQ); break;
-      default: break;
-    }
-  }
-
-  return { correct, total };
 }

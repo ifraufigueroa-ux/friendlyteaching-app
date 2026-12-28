@@ -143,9 +143,9 @@ export const lessonB2AppWeAllUsed: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The app went from 180 million to under ___ million weekly users.',
-          answers: ['20', 'twenty'], hint: 'A round figure.' },
+          answers: ['20'], alts: [['twenty']], hint: 'A round figure.' },
         { kind: 'gap-fill', id: 'd2', sentence: 'Sofía says the high-signal users\' departure took about ___ months to surface.',
-          answers: ['twelve', '12'], hint: 'A specific number.' },
+          answers: ['twelve'], alts: [['12']], hint: 'A specific number.' },
         { kind: 'mcq', id: 'd3', prompt: 'Why did it take so long to surface?',
           options: [
             { id: 'a', text: 'the team wasn\'t paying attention' },
@@ -163,7 +163,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
           ],
           correct: 'b', explain: 'B2 analytical point.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The app fell from 180 million weekly users to under ___ million in roughly 36 months.',
-          answers: ['20', 'twenty'], hint: 'The exact second number Paul gives in his opening.' },
+          answers: ['20'], alts: [['twenty']], hint: 'The exact second number Paul gives in his opening.' },
       ],
     },
     {
@@ -196,7 +196,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
           ],
           correct: 'c', explain: 'B2 hedged attribution.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'Nobody was ___ at the audit trail on the quarterly review.',
-          answers: ['pointing', 'looking'], hint: 'B2 institutional-blindness verb.' },
+          answers: ['pointing'], alts: [['looking']], hint: 'B2 institutional-blindness verb.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence is a B2 memorable "data signal" closer?',
           options: [
             { id: 'a', text: 'The data is confusing.' },
@@ -205,7 +205,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
           ],
           correct: 'b', explain: 'The signal/attention split.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The app\'s active user base had been ___ for over a year before anyone noticed.',
-          answers: ['falling', 'declining', 'shrinking'], hint: 'Verb-ing for a long gradual change.' },
+          answers: ['falling'], alts: [['declining', 'shrinking']], hint: 'Verb-ing for a long gradual change.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the "didn\'t X. Just Y" reframe correctly?',
           options: [
             { id: 'a', text: 'He didn\'t just departure announce.' },

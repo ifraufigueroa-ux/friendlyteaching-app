@@ -263,15 +263,13 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           kind:     'gap-fill',
           id:       'd2',
           sentence: 'FVRCP had ___ cats out of a hundred with a reaction.',
-          answers:  ['three', '3'],
-          alts:     [['three'], ['3']],
+          answers: ['three'], alts: [['3']],
         },
         {
           kind:     'gap-fill',
           id:       'd3',
           sentence: 'FeLV had ___ cats out of a hundred — mostly swelling.',
-          answers:  ['seven', '7'],
-          alts:     [['seven'], ['7']],
+          answers: ['seven'], alts: [['7']],
         },
         {
           kind: 'mcq',
@@ -385,8 +383,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           kind:     'gap-fill',
           id:       'cp3',
           sentence: '"We ___ seen only one allergic reaction this year."',
-          answers:  ['have', '\'ve'],
-          alts:     [['have'], ['\'ve']],
+          answers: ['have'], alts: [['\'ve']],
           hint:     'Present perfect — the year is still open.',
         },
         {

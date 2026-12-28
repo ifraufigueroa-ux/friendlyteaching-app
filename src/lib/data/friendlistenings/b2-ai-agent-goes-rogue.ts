@@ -421,9 +421,8 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
         {
           kind:     'gap-fill',
           id:       'cp5',
-          sentence: 'They ___ ___ ___ asked more questions before giving the agent that much access.',
-          answers:  ['should', 'have'],
-          alts:     [['should', '\'ve']],
+          sentence: 'They ___ ___ asked more questions before giving the agent that much access.',
+          answers: ['should', 'have'], alts: [[], ['\'ve']],
           hint:     'Critique in hindsight — "deberían haber…". Two words (contraction OK).',
         },
         {

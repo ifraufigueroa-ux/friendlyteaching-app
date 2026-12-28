@@ -155,7 +155,7 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
         { kind: 'gap-fill', id: 'd2', sentence: 'Grocery shops have been converted into ___ outlets.',
           answers: ['souvenir'], hint: 'Tourist-oriented shop type.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The shift is towards the inner ring — ___ in Barcelona, Alfama in Lisbon.',
-          answers: ['Gracia', 'Grácia'], hint: 'A Barcelona neighbourhood.' },
+          answers: ['Gracia'], alts: [['Grácia']], hint: 'A Barcelona neighbourhood.' },
         { kind: 'true-false', id: 'd4', prompt: 'Lara says "more visitors" was treated as self-evidently good for FORTY years.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Lara says "the costs now outweigh the benefits at the margin", she is using…',
@@ -199,7 +199,7 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
           ],
           correct: 'c', explain: 'B2 bounded concession.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'By ___ reading, the trial is still too small to generalise.',
-          answers: ['our', 'my', 'their'], hint: 'B2 hedged attribution.' },
+          answers: ['our'], alts: [['my', 'their']], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses the "doesn\'t make X ungrateful, makes X serious" reframe correctly?',
           options: [
             { id: 'a', text: 'That doesn\'t make the committee weak. It makes the committee careful.' },

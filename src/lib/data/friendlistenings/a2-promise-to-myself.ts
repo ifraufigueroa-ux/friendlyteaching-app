@@ -212,7 +212,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
         {
           kind: 'gap-fill', id: 'd2',
           sentence: 'Marta learned to drive at ___ years old.',
-          answers: ['22', 'twenty-two', 'twentytwo'],
+          answers: ['22'], alts: [['twenty-two', 'twentytwo']],
           hint: 'She wrote "Learn to drive" and she says the exact age in the story.',
         },
         {
@@ -229,7 +229,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
         {
           kind: 'gap-fill', id: 'd4',
           sentence: 'The third promise was to call her ___ every Sunday.',
-          answers: ['grandmother', 'grandma'],
+          answers: ['grandmother'], alts: [['grandma']],
           hint: 'A family member — the mother of your mother or father.',
         },
         {

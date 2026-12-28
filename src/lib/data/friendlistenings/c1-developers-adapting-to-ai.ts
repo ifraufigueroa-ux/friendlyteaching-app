@@ -196,7 +196,7 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Isabel says the 2026 senior spends roughly ___ percent of their time on review.',
-          answers: ['80', 'eighty'], hint: 'Isabel gives the exact proportion.' },
+          answers: ['80'], alts: [['eighty']], hint: 'Isabel gives the exact proportion.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Isabel describes the kind of critique that still pays a premium, she specifies that it is NOT…',
           options: [
             { id: 'a', text: 'measurable or testable' },
@@ -306,7 +306,7 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
           ],
           correct: 'a', explain: 'The it-cleft places emphasis on the surprising element ("the configuration layer") against the expected one ("the hardware").' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ and large, the policy has worked, with a handful of edge cases we\'re still monitoring.',
-          answers: ['By', 'by'], hint: 'C1 hedged generalisation.' },
+          answers: ['By'], hint: 'C1 hedged generalisation.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which word turns "AI has displaced mid-tier engineers" into a C1-register nominalisation?',
           options: [
             { id: 'a', text: 'mid-tier engineers get displaced' },
@@ -325,7 +325,7 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
           explain: 'With a fronted negative adverbial ("Seldom"), the auxiliary comes before the subject.',
         },
         { kind: 'gap-fill', id: 'cp7', sentence: '___ as the data covers only the public cloud, the finding holds; beyond that scope, we can\'t say.',
-          answers: ['Insofar', 'insofar'], hint: 'C1 scope subordinator.' },
+          answers: ['Insofar'], hint: 'C1 scope subordinator.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses the idiom "earn your stripes" correctly?',
           options: [
             { id: 'a', text: 'She earned her stripes on a vacation to Thailand.' },

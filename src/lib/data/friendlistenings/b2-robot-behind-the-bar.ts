@@ -143,7 +143,7 @@ export const lessonB2RobotBehindBar: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The robot has been running for ___ months.',
-          answers: ['eleven', '11'], hint: 'A specific number.' },
+          answers: ['eleven'], alts: [['11']], hint: 'A specific number.' },
         { kind: 'mcq', id: 'd2', prompt: 'What are the new customers mostly?',
           options: [
             { id: 'a', text: 'business executives' },
@@ -163,7 +163,7 @@ export const lessonB2RobotBehindBar: FLLesson = {
           ],
           correct: 'b', explain: 'B2 agreement move.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Revenue from repeat customers is down ___ percent.',
-          answers: ['twenty-eight', '28'], hint: 'Exact number Ismael gives.' },
+          answers: ['twenty-eight'], alts: [['28']], hint: 'Exact number Ismael gives.' },
       ],
     },
     {
@@ -180,7 +180,7 @@ export const lessonB2RobotBehindBar: FLLesson = {
       kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: 'The sales pitch promised five features. I got three ___ the five.',
-          answers: ['of', 'out of'], hint: 'Honest-count structure.' },
+          answers: ['of'], alts: [['out of']], hint: 'Honest-count structure.' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which sentence uses the bounded concession structure correctly?',
           options: [
             { id: 'a', text: 'Granted, speed is only a virtue if you aim at the right thing.' },
@@ -198,7 +198,7 @@ export const lessonB2RobotBehindBar: FLLesson = {
           ],
           correct: 'b', explain: 'B2 acceptance of rephrasing.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'By ___ reading, the trial shows a smaller effect than the press release suggested.',
-          answers: ['my', 'our', 'their'], hint: 'B2 hedged attribution.' },
+          answers: ['my'], alts: [['our', 'their']], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses the "less of the job than I thought" reframe correctly?',
           options: [
             { id: 'a', text: 'The job was replaced thought.' },

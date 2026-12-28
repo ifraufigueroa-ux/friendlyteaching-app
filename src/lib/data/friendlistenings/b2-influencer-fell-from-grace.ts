@@ -147,7 +147,7 @@ export const lessonB2InfluencerFell: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The influencer had ___ million followers.',
-          answers: ['2.3', 'two point three'], hint: 'A specific number.' },
+          answers: ['2.3'], alts: [['two point three']], hint: 'A specific number.' },
         { kind: 'mcq', id: 'd2', prompt: 'How long did sponsors take to disappear?',
           options: [
             { id: 'a', text: 'forty-eight days' },
@@ -156,7 +156,7 @@ export const lessonB2InfluencerFell: FLLesson = {
           ],
           correct: 'b', explain: 'Verbatim time frame.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Aysha says re-entry is driven by "the memory of whoever happens to be watching ___ months later".',
-          answers: ['eighteen', '18'], hint: 'A specific time window.' },
+          answers: ['eighteen'], alts: [['18']], hint: 'A specific time window.' },
         { kind: 'true-false', id: 'd4', prompt: 'Aysha says the social sanction looked roughly PROPORTIONATE to the behaviour the video showed.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Aysha says "collapsing the three is how you make bad rules", she is addressing…',
@@ -167,7 +167,7 @@ export const lessonB2InfluencerFell: FLLesson = {
           ],
           correct: 'a', explain: 'B2 institutional framing.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The influencer lost every sponsor in ___ hours.',
-          answers: ['forty-eight', '48'], hint: 'The exact timeframe the host opens with.' },
+          answers: ['forty-eight'], alts: [['48']], hint: 'The exact timeframe the host opens with.' },
       ],
     },
     {
@@ -191,7 +191,7 @@ export const lessonB2InfluencerFell: FLLesson = {
           ],
           correct: 'b', explain: 'B2 debate move.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'The press ___ three very different events into one story.',
-          answers: ['collapses', 'collapsed'], hint: 'B2 analytical verb.' },
+          answers: ['collapses'], alts: [['collapsed']], hint: 'B2 analytical verb.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the bounded-concession + reframe correctly?',
           options: [
             { id: 'a', text: 'Granted feels event same.' },
@@ -209,7 +209,7 @@ export const lessonB2InfluencerFell: FLLesson = {
           ],
           correct: 'a', explain: 'B2 closer.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'By ___ reading, the sanction was proportionate; the commercial cut-off was not.',
-          answers: ['our', 'my', 'their'], hint: 'B2 hedged attribution.' },
+          answers: ['our'], alts: [['my', 'their']], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses "no process — just time" correctly?',
           options: [
             { id: 'a', text: 'Re-entry time process no.' },

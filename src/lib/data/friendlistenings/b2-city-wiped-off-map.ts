@@ -147,7 +147,7 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Pripyat had ___ thousand residents in 1986.',
-          answers: ['fifty', '50'], hint: 'A round number.' },
+          answers: ['fifty'], alts: [['50']], hint: 'A round number.' },
         { kind: 'mcq', id: 'd2', prompt: 'When were residents told the evacuation would last?',
           options: [
             { id: 'a', text: 'three days' },
@@ -156,7 +156,7 @@ export const lessonB2CityWipedOffMap: FLLesson = {
           ],
           correct: 'a', explain: 'Verbatim detail.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The city was evacuated in ___ hours.',
-          answers: ['three', '3'], hint: 'Exact span.' },
+          answers: ['three'], alts: [['3']], hint: 'Exact span.' },
         { kind: 'true-false', id: 'd4', prompt: 'Pripyat\'s buildings are physically INTACT today.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Irina says "the disappearance was not of buildings. It was of the choosing", she is making…',

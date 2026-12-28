@@ -146,7 +146,7 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The supply shock was mainly ___ to ___.',
-          answers: ['2022 to 2023', '2022-2023', '2022, 2023'], hint: 'A two-year window.' },
+          answers: ['2022', '2023'], hint: 'A two-year window.' },
         { kind: 'mcq', id: 'd2', prompt: 'How many companies control grocery retail "in most of the country" according to Mateo?',
           options: [
             { id: 'a', text: 'two hundred' },

@@ -184,7 +184,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
       allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Ines says the dominant visit is ___ seconds long and ends in a vertical video.',
-          answers: ['forty', '40'], hint: 'The exact length she gives for a modern visit.' },
+          answers: ['forty'], alts: [['40']], hint: 'The exact length she gives for a modern visit.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Marcus asks if a tourist taking a photo is extraction, Ines…',
           options: [
             { id: 'a', text: 'refuses to answer' },
@@ -278,7 +278,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           ],
           correct: 'c', explain: 'Both work: (a) argues qualitative difference, (b) denies it. The phrase is the lens either way.' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ the extent that the pilot produced measurable gains, I\'d concede the point.',
-          answers: ['To', 'to'], hint: 'The bounded-concession opener.' },
+          answers: ['To'], hint: 'The bounded-concession opener.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which linker combination signals concession + pivot?',
           options: [
             { id: 'a', text: 'Admittedly X. But Y.' },
@@ -287,7 +287,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           ],
           correct: 'a', explain: 'Concede + pivot.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'What the data shows is that visibility produces ___, not funding.',
-          answers: ['footfall', 'traffic', 'visitors'], hint: 'The word Ines uses for "volume of people on the site".' },
+          answers: ['footfall'], alts: [['traffic', 'visitors']], hint: 'The word Ines uses for "volume of people on the site".' },
         { kind: 'mcq', id: 'cp7', prompt: 'A speaker says "Insofar as the report covers the US market, the conclusion holds." What is she implicitly signalling?',
           options: [
             { id: 'a', text: 'the conclusion applies globally' },

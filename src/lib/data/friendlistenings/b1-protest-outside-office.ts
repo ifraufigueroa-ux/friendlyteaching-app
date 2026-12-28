@@ -149,9 +149,9 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen, transcript on.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Nico says about ___ people joined the march.',
-          answers: ['300', 'three hundred'], hint: 'A number with "hundred".' },
+          answers: ['300'], alts: [['three hundred']], hint: 'A number with "hundred".' },
         { kind: 'gap-fill', id: 'd2', sentence: 'Nico\'s deadline was at ___ o\'clock.',
-          answers: ['two', '2'], hint: 'The exact time.' },
+          answers: ['two'], alts: [['2']], hint: 'The exact time.' },
         { kind: 'mcq', id: 'd3', prompt: 'How did the police behave?',
           options: [{ id: 'a', text: 'they stopped the march at the second block' },
 { id: 'b', text: 'they were chill — they just walked next to the marchers' },
@@ -167,7 +167,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
           ],
           correct: 'a', explain: 'The small, funny penalty they set.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'They are eating lunch when the ___ starts outside the office.',
-          answers: ['march', 'protest'], hint: 'What the people are doing on the street.' },
+          answers: ['march'], alts: [['protest']], hint: 'What the people are doing on the street.' },
       ],
     },
     {
@@ -209,7 +209,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
           ],
           correct: 'b', explain: '"Deal" accepts a specific small promise.' },
         { kind: 'gap-fill', id: 'cp7', sentence: 'If my boss ___ me a raise, I would stay another year.',
-          answers: ['offered', 'gave'], hint: 'Past simple in the "if" clause.' },
+          answers: ['offered'], alts: [['gave']], hint: 'Past simple in the "if" clause.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses "show up" correctly?',
           options: [
             { id: 'a', text: 'He shown up the meeting ten minutes late.' },

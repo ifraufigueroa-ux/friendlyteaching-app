@@ -144,7 +144,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Book sales are down ___ percent in five years.',
-          answers: ['32', 'thirty-two'], hint: 'Exact figure.' },
+          answers: ['32'], alts: [['thirty-two']], hint: 'Exact figure.' },
         { kind: 'mcq', id: 'd2', prompt: 'Twenty years ago, a paperback cost a minimum-wage worker about…',
           options: [
             { id: 'a', text: 'four hours of work' },
@@ -153,7 +153,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
           ],
           correct: 'c', explain: 'Verbatim contrast.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Lina says books are asking the reader for ___ hours.',
-          answers: ['thirty', '30'], hint: 'Length of reading a typical book.' },
+          answers: ['thirty'], alts: [['30']], hint: 'Length of reading a typical book.' },
         { kind: 'true-false', id: 'd4', prompt: 'Lina says if the industry had held the line on length in 2018, the numbers would be different.',
           correct: 'T', explain: 'Verbatim third conditional.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Lina says "I don\'t say that with pride", she means…',
@@ -164,7 +164,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
           ],
           correct: 'c', explain: 'The honest self-implication.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'For a minimum-wage worker, a paperback now costs nearly ___ hours of work.',
-          answers: ['four', '4'], hint: 'The number Lina gives for today\'s cost.' },
+          answers: ['four'], alts: [['4']], hint: 'The number Lina gives for today\'s cost.' },
       ],
     },
     {
@@ -190,7 +190,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
           ],
           correct: 'b', explain: 'B1+ analytical reframe.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'If we ___ the quality of our customer service, we would still be here.',
-          answers: ["'d held", 'had held'], hint: '"If + had + past participle".' },
+          answers: ['\'d held'], alts: [['had held']], hint: '"If + had + past participle".' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
             { id: 'a', text: 'The report mind you was weak.' },

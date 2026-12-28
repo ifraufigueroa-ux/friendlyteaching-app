@@ -157,7 +157,7 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen, transcript on.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Alma says roughly ___ thousand residential units moved from long-term to short-term listing between 2015 and 2023.',
-          answers: ['fifteen', '15'], hint: 'She gives the exact figure.' },
+          answers: ['fifteen'], alts: [['15']], hint: 'She gives the exact figure.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Mateo asks about the small landlord, Alma\'s response is…',
           options: [
             { id: 'a', text: 'to agree the policy should be scrapped' },
@@ -215,7 +215,7 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
           ],
           correct: 'a', explain: 'Classic B2 calibration.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'By ___ reading, the trial has not reached statistical significance yet.',
-          answers: ['our', 'my', 'their'], hint: 'B2 hedged attribution.' },
+          answers: ['our'], alts: [['my', 'their']], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which word fits? "The ‘small business owner\' narrative polls ___ ; the data on who actually benefits is different."',
           options: [{ id: 'a', text: 'fastly' },
 { id: 'b', text: 'well' },

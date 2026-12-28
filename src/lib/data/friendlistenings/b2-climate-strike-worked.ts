@@ -150,7 +150,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'The organisers refused to announce strike dates for ___ months while they built the coalition.',
-          answers: ['eleven', '11'], hint: 'Exact number.' },
+          answers: ['eleven'], alts: [['11']], hint: 'Exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Why does Noor reject "climate justice" as a demand?',
           options: [
             { id: 'a', text: 'it doesn\'t fit on a parliamentary vote — you can\'t measure whether it was met' },
@@ -170,7 +170,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
         { kind: 'true-false', id: 'd5', prompt: 'The sunset clause was set at seven days: if permits weren\'t rescinded, the action would end anyway.',
           correct: 'T', explain: 'Exact mechanism.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The organisers refused to announce dates for ___ months while they built the coalition.',
-          answers: ['eleven', '11'], hint: 'The exact number Noor gives for the silent-build phase.' },
+          answers: ['eleven'], alts: [['11']], hint: 'The exact number Noor gives for the silent-build phase.' },
       ],
     },
     {
