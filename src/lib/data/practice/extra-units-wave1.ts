@@ -455,12 +455,12 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
           examples: [
             '**If I study**, I **will pass**.',
             'She **will call** you **if she has time**.',
-            '**If you don\'t hurry**, we **\'ll miss** the train.',
+            '**If you don\'t hurry**, we**\'ll miss** the train.',
           ],
           examplesEs: [
             '**If I study**, I **will pass**. (Si estudio, aprobaré.)',
             'She **will call** you **if she has time**. (Ella te llamará si tiene tiempo.)',
-            '**If you don\'t hurry**, we **\'ll miss** the train. (Si no te apuras, perderemos el tren.)',
+            '**If you don\'t hurry**, we**\'ll miss** the train. (Si no te apuras, perderemos el tren.)',
           ],
           tip: 'Never put WILL in the "if" clause: "If it will rain" → ✗',
           tipEs: 'Nunca pongas WILL en la cláusula con "if": "If it will rain" → ✗',
@@ -578,16 +578,16 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
           body: 'have/has + been + verb-ing. Typical with "for / since / all day / lately".',
           examples: [
             'I **have been studying** for three hours.',
-            'She **\'s been living** in Berlin since 2020.',
-            'They **\'ve been waiting** all afternoon.',
+            'She**\'s been living** in Berlin since 2020.',
+            'They**\'ve been waiting** all afternoon.',
           ],
         },
         {
           heading: 'vs Present Perfect simple',
           body: 'Perfect simple = focus on the RESULT / completion. Perfect continuous = focus on the ACTIVITY / its duration.',
           examples: [
-            'I **\'ve written** five emails. (done, countable result)',
-            'I **\'ve been writing** emails all morning. (activity, how long)',
+            'I**\'ve written** five emails. (done, countable result)',
+            'I**\'ve been writing** emails all morning. (activity, how long)',
           ],
           tip: 'Stative verbs (know, believe, love, want) do not usually go in continuous form.',
         },
@@ -759,7 +759,7 @@ export const EXTRA_UNITS_WAVE_1: PracticeUnit[] = [
           body: 'have (or get) + THING + past participle. Focus is on the result on the thing, not the doer.',
           examples: [
             'I **had my hair cut** yesterday. (the hairdresser did it)',
-            'We **\'re getting our car repaired** this week.',
+            'We**\'re getting our car repaired** this week.',
             'She **had her photo taken** at the studio.',
           ],
         },

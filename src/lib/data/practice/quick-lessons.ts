@@ -214,14 +214,14 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
         body: 'The verb "to be" has three forms in the present: am (I), is (he/she/it), are (you/we/they). Use contractions in speech.',
         bodyEs: 'El verbo "to be" tiene tres formas en presente: am (I), is (he/she/it), are (you/we/they). Usa contracciones al hablar.',
         examples: [
-          'I **am** a student. → I **\'m** a student.',
-          'She **is** happy. → She **\'s** happy.',
-          'They **are** from Spain. → They **\'re** from Spain.',
+          'I **am** a student. → I**\'m** a student.',
+          'She **is** happy. → She**\'s** happy.',
+          'They **are** from Spain. → They**\'re** from Spain.',
         ],
         examplesEs: [
-          'I **am** a student. → I **\'m** a student. (Soy estudiante.)',
-          'She **is** happy. → She **\'s** happy. (Ella está feliz.)',
-          'They **are** from Spain. → They **\'re** from Spain. (Son de España.)',
+          'I **am** a student. → I**\'m** a student. (Soy estudiante.)',
+          'She **is** happy. → She**\'s** happy. (Ella está feliz.)',
+          'They **are** from Spain. → They**\'re** from Spain. (Son de España.)',
         ],
       },
       {
@@ -230,13 +230,13 @@ export const QUICK_LESSONS: Record<string, QuickLesson> = {
         body: 'To make a negative, add "not" after the verb. To make a question, put the verb BEFORE the subject.',
         bodyEs: 'Para el negativo, agrega "not" después del verbo. Para la pregunta, pon el verbo ANTES del sujeto.',
         examples: [
-          'I **am not** tired. → I **\'m not** tired.',
+          'I **am not** tired. → I**\'m not** tired.',
           'She **is not** here. → She **isn\'t** here.',
           '**Are** you ready?',
           '**Is** she your teacher?',
         ],
         examplesEs: [
-          'I **am not** tired. → I **\'m not** tired. (No estoy cansado.)',
+          'I **am not** tired. → I**\'m not** tired. (No estoy cansado.)',
           'She **is not** here. → She **isn\'t** here. (Ella no está aquí.)',
           '**Are** you ready? (¿Estás listo?)',
           '**Is** she your teacher? (¿Es ella tu profesora?)',
