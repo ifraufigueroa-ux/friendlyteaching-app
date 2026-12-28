@@ -617,7 +617,7 @@ function ProductionBody({ step, state, setState, lesson, recorderUid }: StepProp
       {chunks.length > 0 && (
         <div className="rounded-2xl border border-[#E8D8F5] bg-[#FFFDF5] p-4">
           <p className="text-[11px] font-black uppercase tracking-widest text-[#9B72B8] mb-2">
-            Try to use these chunks
+            Try to use these
           </p>
           <div className="flex flex-wrap gap-2">
             {chunks.map(c => (
@@ -1039,7 +1039,7 @@ function CompletionRecap({
               You made it!
             </p>
             <p className="font-serif text-2xl font-bold text-[#2E2A33] leading-tight">
-              Nice work on those chunks
+              Nice work today
             </p>
           </div>
         </div>
@@ -1048,7 +1048,7 @@ function CompletionRecap({
           <div className="grid grid-cols-3 gap-3">
             <StatTile label="Correct"  value={`${scores.correct}/${scores.total}`} color={BRAND.green} />
             <StatTile label="Accuracy" value={scores.total === 0 ? '—' : `${Math.round((scores.correct / scores.total) * 100)}%`} color={BRAND.purple} />
-            <StatTile label="Chunks"   value={`${chunks.length}`} color={BRAND.pink} />
+            <StatTile label="Patterns" value={`${chunks.length}`} color={BRAND.pink} />
           </div>
 
           {scores.total < scores.available && (
@@ -1067,7 +1067,7 @@ function CompletionRecap({
           {chunks.length > 0 && (
             <div className="pt-4 border-t border-[#E8D8F5] space-y-2">
               <p className="text-[11px] font-black uppercase tracking-widest text-[#9B72B8] inline-flex items-center gap-1">
-                <Sparkles className="w-3 h-3" strokeWidth={2.5} /> Today&apos;s chunks
+                <Sparkles className="w-3 h-3" strokeWidth={2.5} /> Today&apos;s language
               </p>
               <div className="flex flex-wrap gap-2">
                 {chunks.map(c => (

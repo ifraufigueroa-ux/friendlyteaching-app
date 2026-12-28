@@ -314,7 +314,7 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five chunks that make this sound like a real client meeting, not a B1 textbook.',
+      intro: 'Four chunks that make this sound like a real client meeting, not a B1 textbook.',
       chunks: [
         {
           id:       'c1',
@@ -326,19 +326,11 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
         },
         {
           id:       'c2',
-          chunk:    'turned out to be + comparative',
-          category: 'grammar-pattern',
+          chunk:    'turn out to be…',
+          category: 'phrasal-verb',
           gloss:    'Resultó ser más/menos… de lo esperado',
           example:  '"The master data turned out to be dirtier than my team estimated."',
-          notice:   'Past of "turn out" — reveals a gap between expectation and reality without blaming anyone. A diplomatic way to introduce a surprise.',
-        },
-        {
-          id:       'c3',
-          chunk:    'If we + simple present, we\'d + verb',
-          category: 'grammar-pattern',
-          gloss:    'Primer/mixto condicional para explorar escenarios',
-          example:  '"If we keep the current scope, we\'d hit mid-March at the earliest."',
-          notice:   'Mixing simple present + "would" lets you reason about hypothetical project paths without committing. Very common in planning and consulting.',
+          notice:   'Use "turn out to be" when reality is different from what you expected: "It turned out to be harder", "She turned out to be right".',
         },
         {
           id:       'c4',
@@ -392,13 +384,6 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
           hint:     'Meta-opener for a hard message.',
         },
         {
-          kind:     'gap-fill',
-          id:       'cp4',
-          sentence: '"If we ___ back the SKU set, we ___ hit the February go-live."',
-          answers:  ['scale', 'can'],
-          hint:     'Reduce + consequence.',
-        },
-        {
           kind: 'mcq',
           id: 'cp5',
           prompt: 'The most mature reply to a difficult status update from a consultant is:',
@@ -409,6 +394,13 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
           ],
           correct: 'a', explain: 'It accepts the bad news and rewards honesty, so people keep telling you early.',
         },
+        {
+          kind:     'gap-fill',
+          id:       'cp6',
+          sentence: '"We expected a quick fix, but the problem ___ ___ to be much bigger."',
+          answers:  ['turned', 'out'],
+          hint:     'Reality was different from the plan.',
+        },
       ],
     },
 
@@ -418,8 +410,8 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
       title:        'Now you',
       intro:        'You\'re the consultant. A client project is behind — pick one you know (a network redesign, a transport tender, a warehouse-management rollout, an inventory review). Record 90 seconds giving the client the update + a plan.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) a one-line "I\'ll be straight with you" opener, (2) what turned out to be more complex than expected, (3) the reduced scope you\'re proposing for phase one, (4) what you\'ll deliver by when, (5) a stronger-story line to help your client sell this upward. Use at least 3 of: "I\'ll be straight with you", "turned out to be…", "If we + verb, we\'d/can + verb", "push back on", "I\'d rather hear it now than later".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 90 seconds. Cover: (1) an honest opener, (2) what was more complex than expected, (3) the reduced scope you\'re proposing for phase one, (4) what you\'ll deliver and when, (5) a line to help your client explain this to their boss. Use at least 3 of: "I\'ll be straight with you", "turned out to be…", "push back on", "I\'d rather hear it now than later".',
+      targetChunks: ['c1', 'c2', 'c4', 'c5'],
       minSeconds:   90,
     },
   ],

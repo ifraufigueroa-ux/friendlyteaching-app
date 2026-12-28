@@ -313,16 +313,8 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five chunks that do the heavy lifting in advice conversations like this one — the kind of language partners use with associates, and associates will soon need with clients.',
+      intro: 'Four chunks that do the heavy lifting in advice conversations like this one — the kind of language partners use with associates, and associates will soon need with clients.',
       chunks: [
-        {
-          id:       'c1',
-          chunk:    'would have + past participle',
-          category: 'grammar-pattern',
-          gloss:    'Habría / hubiera + participio — hipotético pasado',
-          example:  '"The model assumes they would have won the Latin American contract."',
-          notice:   'Counterfactual past: a result that didn\'t happen but is assumed for the sake of the argument. In damages work, half the fight is over "would-have" scenarios — what would the client\'s revenue have been if the other side hadn\'t breached?',
-        },
         {
           id:       'c2',
           chunk:    'between the lines',
@@ -365,18 +357,6 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
       intro: 'Reuse the chunks from the previous step. Short exercises, close to the kind of language you\'ll use with a senior lawyer or a client.',
       activities: [
         {
-          kind: 'mcq',
-          id: 'cp1',
-          prompt: 'Which sentence uses the counterfactual "would have" correctly?',
-          options: [
-            { id: 'a', text: 'If they hadn\'t breached, we would win the contract.' },
-            { id: 'b', text: 'If they hadn\'t breached, we would have won the contract.' },
-            { id: 'c', text: 'If they didn\'t breach, we would have won the contract.' },
-          ],
-          correct: 'b',
-          explain: 'Third conditional: If + past perfect, would have + past participle. The standard pattern for "what would have happened if things had been different" — everywhere in damages arguments.',
-        },
-        {
           kind:     'gap-fill',
           id:       'cp2',
           sentence: 'She didn\'t say it outright, but ___ the ___, she\'s already decided to settle.',
@@ -409,6 +389,18 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
           answers:  ['lead', 'with', 'not'],
           hint:     'Framing advice — three slots, one chunk.',
         },
+        {
+          kind: 'mcq',
+          id: 'cp6',
+          prompt: 'Which sentence uses "put it on the table" the way the partner does?',
+          options: [
+            { id: 'a', text: '"Let\'s put the contract on the table, next to the lamp."' },
+            { id: 'b', text: '"Let\'s put the smaller figure on the table and see."' },
+            { id: 'c', text: '"Let\'s put the mediator on the table before eleven."' }
+          ],
+          correct: 'b',
+          explain: 'Here "put on the table" means to offer something in a negotiation.',
+        },
       ],
     },
 
@@ -418,8 +410,8 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
       title:        'Now you',
       intro:        'Think of a real decision you\'ve had to brief someone on — a partner, a client, a manager — where the legal answer and the best outcome didn\'t line up perfectly.',
       mode:         'speaking',
-      prompt:       'Record 60 seconds briefing an imaginary senior partner on a case or decision you\'re working through. Cover: (1) where you are on the legal argument, (2) your realistic estimate of the outcome, (3) what the client / counterparty actually seems to want (reading between the lines), (4) what you plan to put on the table. Use at least 3 of: "would have…", "between the lines", "something like X, maybe Y on a good day", "put it on the table and see who flinches", "lead with X, not Y".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 60 seconds briefing an imaginary senior partner on a case or decision. Cover: (1) where you are on the argument, (2) your realistic estimate, (3) what the other side actually seems to want, (4) what you plan to offer. Use at least 3 of: "between the lines", "something like X, maybe Y on a good day", "put it on the table and see who flinches", "lead with X, not Y".',
+      targetChunks: ['c2', 'c3', 'c4', 'c5'],
       minSeconds:   60,
     },
   ],

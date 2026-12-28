@@ -236,29 +236,8 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: '6 C1 moves this interview leans on hard — all high-transfer to debates, academic writing, and executive-level professional speech.',
+      intro: 'Five expressions Isabel uses to describe a shift precisely, without exaggerating it.',
       chunks: [
-        {
-          id: 'c1', chunk: 'Rarely have we seen (X)',
-          category: 'grammar-pattern',
-          gloss: 'Rara vez hemos visto (X). — inversión para énfasis.',
-          example: 'Rarely have we seen a tool land in a profession and rewrite what counts as competence.',
-          notice: 'C1 inversion with negative adverbials. Syntax: Rarely / Seldom / Never / Not only / Not until + auxiliary + subject + verb. Marks the strength of the claim without raising the voice.',
-        },
-        {
-          id: 'c2', chunk: 'It isn\'t X — it\'s Y (it-cleft)',
-          category: 'grammar-pattern',
-          gloss: 'No es X, es Y. — cleft para contrastar.',
-          example: 'It isn\'t the junior who\'s struggling — it\'s the mid-level.',
-          notice: 'C1 cleft sentence. Structure: "It + be + X + that/who …". Places the whole sentence\'s emphasis on X. Combines well with a contrast ("it isn\'t X — it\'s Y") to overturn the listener\'s assumption cleanly.',
-        },
-        {
-          id: 'c3', chunk: 'Not until (X) will/did (Y)',
-          category: 'grammar-pattern',
-          gloss: 'Hasta que no (X), no (Y). — inversión condicional.',
-          example: 'Not until you internalise that framing will your taste start transferring.',
-          notice: 'Advanced C1 inversion for conditional timing. Structure: "Not until + clause + auxiliary + subject + base verb". Signals "this will only happen AFTER that happens".',
-        },
         {
           id: 'c4', chunk: 'arguably / by and large / insofar as',
           category: 'discourse-marker',
@@ -274,11 +253,28 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
           notice: 'Two high-register idioms integrated into argument, not decoration. "Earn your stripes" = Biblical-cultural idiom for competence earned through visible work. "Writing on the wall" (from Daniel 5) = unmistakeable warning sign. C1 learners should integrate idioms as structural moves, not decoration.',
         },
         {
-          id: 'c6', chunk: 'the (noun-ification) of (noun)',
-          category: 'register',
-          gloss: 'La (nominalización) de (algo) — densidad conceptual C1.',
-          example: 'The reallocation of competence. The commodification of fluency. The displacement of expertise.',
-          notice: 'C1 nominalisation turns verbs into packed nouns. "AI has reallocated competence" → "the reallocation of competence". The nominalised form carries more analytical weight and reads as professional register.',
+          id:       'c11',
+          chunk:    'what passes for (a…)',
+          category: 'collocation',
+          gloss:    'Lo que se considera (un…), con un tono algo crítico',
+          example:  'What passed for a senior engineer in 2022 is quietly disappearing from the market.',
+          notice:   'It suggests that the label was generous. "What passes for coffee here" means it is called coffee, but the speaker has doubts.',
+        },
+        {
+          id:       'c12',
+          chunk:    'to have little to do with X and a great deal to do with Y',
+          category: 'collocation',
+          gloss:    'Tener poco que ver con X y mucho con Y',
+          example:  'The shift has very little to do with layoffs and a great deal to do with what AI tooling has done.',
+          notice:   'It moves the cause from the obvious explanation to the real one in one balanced sentence.',
+        },
+        {
+          id:       'c13',
+          chunk:    'to be paid a premium for (sth)',
+          category: 'collocation',
+          gloss:    'Que te paguen más por algo escaso o valioso',
+          example:  'What you still get paid a premium for is the ability to critique.',
+          notice:   'A premium is an extra amount for something rare. Also: "customers pay a premium for speed".',
         },
       ],
     },
@@ -287,43 +283,10 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: '9 items — all drill the inversion, cleft, hedging and nominalisation moves.',
+      intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'mcq', id: 'cp1', prompt: 'Which sentence is a correct C1 inversion?',
-          options: [
-            { id: 'a', text: 'Rarely we have seen a shift of this magnitude.' },
-            { id: 'b', text: 'Rarely do we see a shift of this magnitude in the past.' },
-            { id: 'c', text: 'Rarely have we seen a shift of this magnitude.' }
-          ],
-          correct: 'c', explain: 'Negative adverbial + inverted auxiliary + subject + verb. "Rarely HAVE WE SEEN".' },
-        { kind: 'gap-fill', id: 'cp2', sentence: 'Not until the new policy took effect ___ the team realise how much had been lost.',
-          answers: ['did'], hint: '"Not until X" triggers inversion with the auxiliary before the subject.' },
-        { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses an it-cleft to overturn an assumption?',
-          options: [
-            { id: 'a', text: 'It isn\'t the hardware — it\'s the configuration layer.' },
-            { id: 'b', text: 'It is cold today in Santiago.' },
-            { id: 'c', text: 'It makes no difference what the configuration looks like.' }
-          ],
-          correct: 'a', explain: 'The it-cleft places emphasis on the surprising element ("the configuration layer") against the expected one ("the hardware").' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ and large, the policy has worked, with a handful of edge cases we\'re still monitoring.',
           answers: ['By'], hint: 'C1 hedged generalisation.' },
-        { kind: 'mcq', id: 'cp5', prompt: 'Which word turns "AI has displaced mid-tier engineers" into a C1-register nominalisation?',
-          options: [
-            { id: 'a', text: 'mid-tier engineers get displaced' },
-            { id: 'b', text: 'AI does displace mid-tier engineers' },
-            { id: 'c', text: 'the displacement of mid-tier engineers by AI' }
-          ],
-          correct: 'c', explain: 'The nominalisation "the displacement of X" carries analytical weight for professional register.' },
-        { kind: 'mcq', id: 'cp6',
-          prompt: 'Which sentence uses C1 inversion correctly?',
-          options: [
-            { id: 'a', text: 'Seldom we see this pattern in production code.' },
-            { id: 'b', text: 'Seldom this pattern we do see in production code.' },
-            { id: 'c', text: 'Seldom do we see this pattern in production code.' }
-          ],
-          correct: 'c',
-          explain: 'With a fronted negative adverbial ("Seldom"), the auxiliary comes before the subject.',
-        },
         { kind: 'gap-fill', id: 'cp7', sentence: '___ as the data covers only the public cloud, the finding holds; beyond that scope, we can\'t say.',
           answers: ['Insofar'], hint: 'C1 scope subordinator.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses the idiom "earn your stripes" correctly?',
@@ -333,15 +296,43 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
             { id: 'c', text: 'She earned her stripes by complaining about the interview process.' }
           ],
           correct: 'b', explain: 'The idiom demands visible, hard, competence-proving work.' },
-        { kind: 'mcq', id: 'cp9',
-          prompt: 'Which it-cleft is correctly formed?',
+        {
+          kind:     'gap-fill',
+          id:       'cp10',
+          sentence: 'What ___ ___ customer service these days is a chatbot and a waiting list.',
+          answers:  ['passes', 'for'],
+          hint:     'It has the name, but the speaker has doubts.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp11',
+          sentence: 'The delay has very little to ___ with the weather and a great ___ to do with planning.',
+          answers:  ['do', 'deal'],
+          hint:     'It moves the cause from one thing to another.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp12',
+          prompt: 'Which sentence uses "a premium" the way Isabel does?',
           options: [
-            { id: 'a', text: 'It is the mid-level who is being overruled by the tool.' },
-            { id: 'b', text: 'It is the mid-level what is being overruled by the tool.' },
-            { id: 'c', text: 'It is the mid-level which being overruled by the tool.' }
+            { id: 'a', text: '"Clients pay a premium because the invoice arrived on a Monday."' },
+            { id: 'b', text: '"Clients pay a premium of nothing for the most basic service."' },
+            { id: 'c', text: '"Clients pay a premium for someone who can explain it clearly."' }
+          ],
+          correct: 'c',
+          explain: 'You pay a premium for something scarce or especially valuable.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp13',
+          prompt: 'Which sentence means that the end is already easy to see?',
+          options: [
+            { id: 'a', text: '"The writing on the wall was clear by spring."' },
+            { id: 'b', text: '"She earned her stripes in the spring."' },
+            { id: 'c', text: '"By and large, the spring was quiet."' }
           ],
           correct: 'a',
-          explain: 'An it-cleft on a person uses "who" (not "what" or bare "which").',
+          explain: 'The writing on the wall is a clear sign that something bad is coming.',
         },
       ],
     },
@@ -352,8 +343,8 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       title:        'Now you',
       intro:        'Two minutes of speaking, or 160–200 words of writing. Your choice.',
       mode:         'speaking',
-      prompt:       'Pick a profession you know well (teaching, medicine, law, journalism, design, music production, accounting — anything). Argue whether AI tooling has reallocated expertise inside that profession the way Isabel describes software engineering — and if so, which tier is paying the cost. Structure your answer as: (1) reframe the question to avoid the "AI will replace us" trap; (2) one inversion sentence describing the shift; (3) one it-cleft identifying the hurt tier; (4) a hedged ("arguably", "by and large") concession to the obvious counter-argument; (5) a one-line closing advice that mirrors Isabel\'s "noticing, not producing".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'],
+      prompt:       'Pick a profession you know well. Argue whether AI tools have moved expertise inside that profession the way Isabel describes, and if so, who is paying the cost. Cover: (1) what people assume is happening; (2) what is really changing; (3) which skill is still valuable; (4) a hedged concession to the obvious counter-argument; (5) one line of advice. Use at least four expressions from Step 6.',
+      targetChunks: ['c4', 'c5', 'c11', 'c12', 'c13'],
       minSeconds:   120,
     },
   ],

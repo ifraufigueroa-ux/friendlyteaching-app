@@ -168,27 +168,39 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B1+ pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'was it worth it?', category: 'collocation', gloss: '¿Valió la pena?', example: 'Was it worth it?', notice: 'B1+ core question. Also: "it\'s worth X" ("it\'s worth the risk").' },
-        { id: 'c2', chunk: 'didn\'t improve as fast as I thought it would', category: 'grammar-pattern', gloss: 'No mejoró tan rápido como pensé que lo haría.', example: 'My Portuguese didn\'t improve as fast as I thought it would.', notice: 'B1+ comparison "as + adj + as + clause". Classic expectation-vs-reality structure.' },
-        { id: 'c3', chunk: 'if I had X, I would have Y', category: 'grammar-pattern', gloss: 'Si hubiera X, habría Y. — condicional 3.', example: 'If I had taken it, I probably wouldn\'t have finished.', notice: 'Third conditional for imagined past outcomes. "If + past perfect" + "would have + past participle".' },
         { id: 'c4', chunk: 'although / mind you', category: 'discourse-marker', gloss: 'Aunque / eso sí.', example: 'Although I want to be honest… Mind you, that\'s probably the real thing.', notice: 'B1+ qualifiers. "Although" hedges an admission; "mind you" adds an important "but" without changing direction.' },
-        { id: 'c5', chunk: 'I wouldn\'t do it again as X, but I\'d do it again to Y', category: 'grammar-pattern', gloss: 'No volvería a hacerlo como X, pero sí lo haría para Y.', example: 'I wouldn\'t do it again as a tourist. But I\'d do it again to have that quiet version of myself for two months.', notice: 'B1+ nuanced closer: reject one frame, accept another.' },
+        {
+          id:       'c5',
+          chunk:    'I wouldn\'t do it again as X, but I\'d do it again to Y',
+          category: 'collocation',
+          gloss:    'No volvería a hacerlo como X, pero sí lo haría para Y.',
+          example:  'I wouldn\'t do it again as a tourist. But I\'d do it again to have that quiet version of myself for two months.',
+          notice:   'B1+ nuanced closer: reject one frame, accept another.',
+        },
+        {
+          id:       'c11',
+          chunk:    'It sounds small, but it wasn\'t',
+          category: 'discourse-marker',
+          gloss:    'Parece poca cosa, pero no lo fue',
+          example:  'I\'ve never missed anyone that much. It sounds small, but it wasn\'t.',
+          notice:   'Use it after a simple fact to show that it mattered a lot to you.',
+        },
+        {
+          id:       'c12',
+          chunk:    'the honest question / the honest version',
+          category: 'collocation',
+          gloss:    'La pregunta sincera / la versión sincera',
+          example:  'Can I ask you the honest question?',
+          notice:   '"Honest" before a noun tells the listener that you want the real story, not the polite one.',
+        },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '8 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the third conditional correctly?',
-          options: [
-            { id: 'a', text: 'If I studied harder, I would have passed.' },
-            { id: 'b', text: 'If I would have studied, I passed.' },
-            { id: 'c', text: 'If I had studied harder, I would have passed.' }
-          ],
-          correct: 'c', explain: '"If + had + past participle, would have + past participle".' },
-        { kind: 'gap-fill', id: 'cp2', sentence: 'My new job isn\'t as hard ___ I thought it would be.',
-          answers: ['as'], hint: 'Comparison structure.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
             { id: 'a', text: 'I loved the film. Mind you, the ending was a mess.' },
@@ -198,15 +210,6 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
           correct: 'a', explain: 'It starts a new sentence, with a comma, and limits what you said before.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'Honestly, Rome was beautiful, but it wasn\'t ___ it. The crowds were impossible.',
           answers: ['worth'], hint: 'An adjective about value: was the result good enough for the effort?' },
-        { kind: 'mcq', id: 'cp5', prompt: 'Which third-conditional sentence is grammatically correct?',
-          options: [
-            { id: 'a', text: 'If she hadn\'t called, I wouldn\'t known.' },
-            { id: 'b', text: 'If she hadn\'t called, I wouldn\'t have known.' },
-            { id: 'c', text: 'If she had not called, I would not know.' }
-          ],
-          correct: 'b', explain: '"had + past participle" + "would have + past participle".' },
-        { kind: 'gap-fill', id: 'cp6', sentence: 'The train wasn\'t ___ crowded as I thought it would be.',
-          answers: ['as'], hint: '"As + adj + as" with a comparison.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which phrase is a classic B1+ nuanced closer?',
           options: [
             { id: 'a', text: 'I don\'t know if I would do it again or not, to be honest with you.' },
@@ -216,14 +219,33 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
           correct: 'c', explain: 'The "reject one frame, accept another" structure.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Although the trip was hard, ___ probably one of the most important things I\'ve done.',
           answers: ['it\'s'], alts: [['it is']], hint: 'Contraction of "it is".' },
+        {
+          kind:     'gap-fill',
+          id:       'cp9',
+          sentence: 'I\'ll give you the ___ version: the first month was awful.',
+          answers:  ['honest'],
+          hint:     'The real story, not the polite one.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp10',
+          prompt: 'You say that nobody remembered your birthday that year. How do you show that it really hurt?',
+          options: [
+            { id: 'a', text: '"It sounds small, but it wasn\'t."' },
+            { id: 'b', text: '"Mind you, it was worth it."' },
+            { id: 'c', text: '"I\'d do it again as a tourist."' }
+          ],
+          correct: 'a',
+          explain: 'It tells the listener that a simple fact had a big effect.',
+        },
       ],
     },
     {
       kind: 'production', title: 'Now you',
       intro: '90–120 seconds speaking or 130 words writing.',
       mode: 'speaking',
-      prompt: 'Think of a place or experience you spent time in for 3+ months — an exchange, a long trip, a first job, a new city. Give the honest version: the postcard chapter, the hard middle, and what (if anything) changed in you. Use: at least one third conditional ("If I had X, I would have Y"), one "mind you" qualifier, and one "I wouldn\'t do it again as X, but I\'d do it again to Y".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt: 'Think of a place or experience you spent three months or more in: an exchange, a long trip, a first job, a new city. Give the honest version: the postcard chapter, the hard middle, and what changed in you, if anything. Use at least 3 of: "was it worth it?", "mind you", "it sounds small, but it wasn\'t", "the honest version", "I wouldn\'t do it again as X, but I\'d do it again to Y".',
+      targetChunks: ['c1', 'c4', 'c5', 'c11', 'c12'],
       minSeconds: 90,
     },
   ],

@@ -186,17 +186,24 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'Granted, X. But Y. / Admittedly, X. But Y.', category: 'discourse-marker', gloss: 'Reconozco X. Pero Y. — concesión + pivote.', example: 'Granted, the measure is popular. But the data isn\'t sentimental.', notice: 'B2 bounded concession. Stops you sounding defensive while refusing to concede the whole point.' },
         { id: 'c2', chunk: 'to be well evidenced / by our reading', category: 'discourse-marker', gloss: 'Está bien documentado / a nuestro juicio.', example: 'The mechanism is well evidenced. By our reading, it doesn\'t.', notice: 'B2 hedged attribution — anchors your claim to evidence or to a specific reading without over-claiming objectivity.' },
         { id: 'c3', chunk: 'to push back on (something)', category: 'phrasal-verb', gloss: 'Objetar / cuestionar (algo).', example: 'Doesn\'t this just push the problem to the suburbs?', notice: 'B2 debate verb. "Push back on X" = to contest X rather than accept it.' },
-        { id: 'c4', chunk: 'that doesn\'t make X (adjective), but it does mean Y', category: 'grammar-pattern', gloss: 'Eso no hace que X sea (adj), pero sí significa Y.', example: 'That doesn\'t make the shift costless, but it does mean the cost is being redistributed.', notice: 'B2 calibration structure. Concedes a limitation and reaffirms the point in one move.' },
+        {
+          id:       'c4',
+          chunk:    'that doesn\'t make X (adjective), but it does mean Y',
+          category: 'discourse-marker',
+          gloss:    'Eso no hace que X sea (adj), pero sí significa Y.',
+          example:  'That doesn\'t make the shift costless, but it does mean the cost is being redistributed.',
+          notice:   'B2 calibration structure. Concedes a limitation and reaffirms the point in one move.',
+        },
         { id: 'c5', chunk: 'to be an easy scapegoat / to poll well', category: 'collocation', gloss: 'Ser un chivo expiatorio fácil / medir bien en las encuestas.', example: 'Tourists are an easy scapegoat. The story polls well.', notice: 'B2 political collocations. Lets you name the dynamic without moralising.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "granted" correctly as concession?',
           options: [

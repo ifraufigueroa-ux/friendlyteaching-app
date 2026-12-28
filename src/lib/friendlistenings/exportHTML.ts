@@ -761,7 +761,7 @@ function renderProduction(step) {
       for (const id of step.targetChunks) {
         if (byId[id]) chips += '<span class="chip">' + esc(byId[id].chunk) + '</span>';
       }
-      if (chips) chunkChips = '<div class="target-chunks"><p>Try to use these chunks</p><div>' + chips + '</div></div>';
+      if (chips) chunkChips = '<div class="target-chunks"><p>Try to use these</p><div>' + chips + '</div></div>';
     }
   }
 
@@ -973,16 +973,16 @@ function renderRecap() {
         '<div class="avatar">🎉</div>' +
         '<div>' +
           '<p class="lab">You made it!</p>' +
-          '<p class="big">Nice work on those chunks</p>' +
+          '<p class="big">Nice work today</p>' +
         '</div>' +
       '</div>' +
       '<div class="body">' +
         '<div class="stat-tiles">' +
           '<div class="stat-tile" style="border-color:#7BC67E55"><p class="v" style="color:#7BC67E">' + scored.correct + '/' + scored.total + '</p><p class="l">Correct</p></div>' +
           '<div class="stat-tile" style="border-color:#9B72B855"><p class="v" style="color:#9B72B8">' + accuracy + '</p><p class="l">Accuracy</p></div>' +
-          '<div class="stat-tile" style="border-color:#E87BAD55"><p class="v" style="color:#E87BAD">' + chunks.length + '</p><p class="l">Chunks</p></div>' +
+          '<div class="stat-tile" style="border-color:#E87BAD55"><p class="v" style="color:#E87BAD">' + chunks.length + '</p><p class="l">Patterns</p></div>' +
         '</div>' +
-        (chunks.length ? '<p class="recap-list-title">✨ Today\\'s chunks</p><div>' + chunkChips + '</div>' : '') +
+        (chunks.length ? '<p class="recap-list-title">✨ Today\\'s language</p><div>' + chunkChips + '</div>' : '') +
         '<p class="recap-list-title">Jump back to any step</p><div>' + reviewChips + '</div>' +
         '<div class="recap-btn-row">' +
           '<button type="button" class="restart" data-restart>↺ Do it again</button>' +

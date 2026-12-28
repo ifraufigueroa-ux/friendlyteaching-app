@@ -174,7 +174,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'let me resist the frame of your question', category: 'discourse-marker', gloss: 'Permíteme rebatir el marco de la pregunta.', example: 'Let me resist the frame of your question for a second.', notice: 'B2 researcher move. You refuse the assumption inside the question before you answer. Keeps you from being trapped into a false binary.' },
         { id: 'c2', chunk: 'strategically poorer, not morally weaker', category: 'collocation', gloss: 'Más pobres estratégicamente, no más débiles moralmente.', example: 'The earlier movements were strategically poorer, not morally weaker.', notice: 'B2 parallel "not X, but Y" move. Separates two dimensions that the questioner was conflating.' },
@@ -184,7 +184,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "hollow out" correctly as an argument move?',
           options: [

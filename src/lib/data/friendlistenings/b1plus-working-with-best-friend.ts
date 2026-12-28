@@ -167,27 +167,39 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B1+ pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
-        { id: 'c1', chunk: 'if we had X, we would have Y', category: 'grammar-pattern', gloss: 'Si hubiéramos X, habríamos Y. — condicional 3.', example: 'If we had agreed in writing, we would have solved it in ten minutes.', notice: 'B1+ third conditional. Alternate past. Structure: "if + past perfect, would have + past participle".' },
-        { id: 'c2', chunk: 'she said we were X', category: 'grammar-pattern', gloss: 'Ella dijo que estábamos X. — reported speech.', example: 'She said we were "making this more complicated".', notice: 'B1+ reported speech. Past reporting verb + "that" clause + verb shifted one step back into the past.' },
         { id: 'c3', chunk: 'by and large', category: 'discourse-marker', gloss: 'En general.', example: 'By and large, it isn\'t money.', notice: 'B1+ hedged generalisation. Signals "in most cases" without claiming "always".' },
         { id: 'c4', chunk: 'mind you', category: 'discourse-marker', gloss: 'Eso sí / dicho esto.', example: 'Mind you, that was the mistake.', notice: 'B1+ mid-paragraph qualifier. Adds an important "but" without changing direction.' },
-        { id: 'c5', chunk: 'not because X, (but) because Y', category: 'grammar-pattern', gloss: 'No porque X, (sino) porque Y.', example: 'Not because you expect to. Because you need to be able to.', notice: 'B1+ clarifying reframe. Rejects the obvious reason, then names the real one.' },
+        {
+          id:       'c11',
+          chunk:    'to burn out',
+          category: 'phrasal-verb',
+          gloss:    'Agotarse por exceso de trabajo',
+          example:  'What happens if one of us burns out?',
+          notice:   'The person burns out; the noun is burnout. It is stronger than "get tired".',
+        },
+        {
+          id:       'c12',
+          chunk:    'to write sth down',
+          category: 'phrasal-verb',
+          gloss:    'Anotar, dejar por escrito',
+          example:  'We didn\'t write any of that down.',
+          notice:   'The object can go in the middle, and a pronoun must go there: "write it down".',
+        },
+        {
+          id:       'c13',
+          chunk:    'to cost (sb) sth',
+          category: 'collocation',
+          gloss:    'Costarle algo a alguien (no solo dinero)',
+          example:  'It did cost us the friendship we had.',
+          notice:   'You can lose more than money: "It cost him his job", "It cost us a year".',
+        },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the third conditional correctly?',
-          options: [
-            { id: 'a', text: 'If we would plan better, we would have finished on time.' },
-            { id: 'b', text: 'If we had planned better, we would have finished on time.' },
-            { id: 'c', text: 'If we planned better, we would have finished on time.' }
-          ],
-          correct: 'b', explain: '"If + had + past participle" + "would have + past participle".' },
-        { kind: 'gap-fill', id: 'cp2', sentence: 'My boss ___ we were working too slowly.',
-          answers: ['said'], hint: 'Past of "say" for reported speech.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "by and large" correctly?',
           options: [
             { id: 'a', text: 'The team meetings are by and large.' },
@@ -195,8 +207,6 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'c', text: 'By and large by, the meetings are good.' }
           ],
           correct: 'b', explain: 'It goes with a complete sentence and says that the idea is true in general.' },
-        { kind: 'gap-fill', id: 'cp4', sentence: 'We don\'t keep things in writing ___ we don\'t trust each other. We do it because we don\'t want to argue later.',
-          answers: ['because'], hint: 'The word that introduces a reason. Here, the reason is the wrong one.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
             { id: 'a', text: 'The job was hard. Mind you, the salary was excellent.' },
@@ -204,23 +214,47 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'c', text: 'Mind you I enjoyed the job and the salary was good.' }
           ],
           correct: 'a', explain: 'The second sentence adds a positive point that balances the first one.' },
-        { kind: 'gap-fill', id: 'cp6', sentence: '"We wasted time arguing about hiring my sister." → If we had agreed on staffing rules, we ___ wasted time.',
-          answers: ['wouldn\'t have'], alts: [['would not have']], hint: 'Third conditional main clause.' },
-        { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the "not because X, because Y" reframe correctly?',
+        {
+          kind:     'gap-fill',
+          id:       'cp8',
+          sentence: 'That mistake nearly ___ me my job.',
+          answers:  ['cost'],
+          hint:     'I almost lost it.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp9',
+          sentence: 'Before you forget the password, write it ___.',
+          answers:  ['down'],
+          hint:     'Put it on paper.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp10',
+          sentence: 'She worked every weekend for a year, and in the end she burned ___.',
+          answers:  ['out'],
+          hint:     'She had no energy left.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp11',
+          prompt: 'Which sentence uses "write down" correctly?',
           options: [
-            { id: 'a', text: 'We wrote a prenup because we expected to divorce not because we needed.' },
-            { id: 'b', text: 'We needed to able to.' },
-            { id: 'c', text: 'We wrote a prenup not because we expected to divorce. Because we needed to be able to.' }
+            { id: 'a', text: '"Here is the plan. Write it down."' },
+            { id: 'b', text: '"Here is the plan. Write down it."' },
+            { id: 'c', text: '"Here is the plan. Down write it."' }
           ],
-          correct: 'c', explain: 'First you reject the reason people expect, then you give the real one, as Elena does at the end.' },
+          correct: 'a',
+          explain: 'A pronoun such as "it" goes between the verb and "down".',
+        },
       ],
     },
     {
       kind: 'production', title: 'Now you',
       intro: '90 seconds speaking or 130 words writing.',
       mode: 'speaking',
-      prompt: 'Think of a project you did (or considered doing) with a close friend or family member. What SMALL daily disagreements did you expect? What "boring decisions" would you (or did you) write down in advance? If it went wrong, what would you do differently? Use at least one third conditional ("If we had X, we would have Y") and one "not because X, because Y" reframe.',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt: 'Think of a project you did, or considered doing, with a close friend or family member. What small daily disagreements did you expect? What "boring decisions" would you put on paper before you start? Use at least 3 of: "by and large", "mind you", "burn out", "write it down", "it cost us…".',
+      targetChunks: ['c3', 'c4', 'c11', 'c12', 'c13'],
       minSeconds: 90,
     },
   ],

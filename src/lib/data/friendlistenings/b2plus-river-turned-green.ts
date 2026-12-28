@@ -332,15 +332,16 @@ export const lessonB2PlusRiverTurnedGreen: FLLesson = {
 
     {
       kind:  'language-awareness',
-      title: 'Notice this language',
-      intro: 'Gwen is careful. She never presents an accusation as a fact, and you can hear exactly how she does it. These five patterns are what careful speakers use when the truth is still being argued about.',
+      title: 'Notice these expressions',
+      intro: 'Four ways to talk about blame and doubt without saying more than you can prove.',
       chunks: [
         {
-          id: 'c1', category: 'grammar-pattern',
-          chunk:   'be alleged / said / believed to have + past participle',
-          gloss:   'Se alega / se dice / se cree que ha hecho…',
-          example: '"Anglo American is also alleged to have handed over incomplete information."',
-          notice:  'The speaker reports a claim without taking responsibility for it. "It handed over incomplete information" is a statement of fact. "It is alleged to have handed over…" is somebody else\'s accusation. Use "to have + participle" because the action is in the past.',
+          id:       'c1',
+          chunk:    'be alleged / said / believed to have…',
+          category: 'register',
+          gloss:    'Se alega / se dice / se cree que ha hecho…',
+          example:  '"Anglo American is also alleged to have handed over incomplete information."',
+          notice:   'Journalists use it to report an accusation without presenting it as a fact. Learn it as a block: "is alleged to have", "is said to have", "is believed to have".',
         },
         {
           id: 'c2', category: 'collocation',
@@ -350,18 +351,12 @@ export const lessonB2PlusRiverTurnedGreen: FLLesson = {
           notice:  'Look at the order. After "blame" comes the guilty party: blame the weather. After "put" comes the problem first, and then the cause: put the spills down to the snowmelt.',
         },
         {
-          id: 'c3', category: 'grammar-pattern',
-          chunk:   'should have + past participle',
-          gloss:   'Debería haber… (y no lo hizo)',
-          example: '"The company should have been prepared."',
-          notice:  'A criticism of the past: it was the right thing to do, and it didn\'t happen. In fast speech "should have" sounds like "should\'ve". Never write "should of".',
-        },
-        {
-          id: 'c4', category: 'grammar-pattern',
-          chunk:   'It\'s not so much X that… as Y',
-          gloss:   'No es tanto X lo que… como Y',
-          example: '"It\'s not so much the accident that worries me as the history."',
-          notice:  'You don\'t deny X. You say Y matters more. The second half begins with "as", not with "but" or "than".',
+          id:       'c4',
+          chunk:    'It\'s not so much X as Y',
+          category: 'discourse-marker',
+          gloss:    'No es tanto X lo que… como Y',
+          example:  '"It\'s not so much the accident that worries me as the history."',
+          notice:   'You don\'t deny X. You say Y matters more. The second half begins with "as", not with "but" or "than".',
         },
         {
           id: 'c5', category: 'discourse-marker',
@@ -376,7 +371,7 @@ export const lessonB2PlusRiverTurnedGreen: FLLesson = {
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: 'Use the patterns from the interview. Pay attention to the difference between a fact and a claim.',
+      intro: 'Use the expressions from Step 6 in short tasks. Pay attention to the difference between a fact and a claim.',
       activities: [
         {
           kind: 'mcq', id: 'cp1',
@@ -395,13 +390,6 @@ export const lessonB2PlusRiverTurnedGreen: FLLesson = {
           answers:  ['puts', 'down', 'buy'],
           alts:     [['put'], [], ['believe']],
           hint:     'First, a three-part expression for naming a cause. Then an informal verb for accepting a story as true.',
-        },
-        {
-          kind: 'gap-fill', id: 'cp3',
-          sentence: 'The storm was forecast a week earlier. They ___ ___ closed the road, but they didn\'t.',
-          answers:  ['should', 'have'],
-          alts:     [['could', 'ought to'], []],
-          hint:     'You are criticising a past decision: it was the right thing to do and it did not happen.',
         },
         {
           kind: 'mcq', id: 'cp4',
@@ -439,8 +427,8 @@ export const lessonB2PlusRiverTurnedGreen: FLLesson = {
       title:        'Now you',
       intro:        'You are a guest on Wes\'s podcast. Your job is to be clear and fair at the same time.',
       mode:         'speaking',
-      prompt:       'Record 60-90 seconds about an environmental problem or an industrial accident you know about (it can be Los Bronces). Say: (1) what happened, (2) what someone is alleged to have done, (3) how the people responsible explain it, (4) what should have been done, and (5) what you would need to see before trusting them again. Use at least three of the patterns from Step 6 and three expressions from the vocabulary list.',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 60-90 seconds about an environmental problem or an industrial accident you know about (it can be Los Bronces). Say: (1) what happened, (2) what someone is alleged to have done, (3) how the people responsible explain it, (4) what should have been done, and (5) what you would need to see before trusting them again. Use at least three of the expressions from Step 6 and three expressions from the vocabulary list.',
+      targetChunks: ['c1', 'c2', 'c4', 'c5'],
       minSeconds:   60,
     },
   ],

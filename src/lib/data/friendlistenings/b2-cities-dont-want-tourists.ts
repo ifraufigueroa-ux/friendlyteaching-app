@@ -170,17 +170,24 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'that framing says more about X than Y', category: 'discourse-marker', gloss: 'Ese planteamiento dice más sobre X que sobre Y.', example: 'That framing says more about the press than about the cities.', notice: 'B2 reframe move. Rejects the metaphor behind a question before answering.' },
         { id: 'c2', chunk: 'costs outweigh benefits at the margin', category: 'collocation', gloss: 'Los costos superan los beneficios al margen.', example: 'The costs now outweigh the benefits at the margin.', notice: 'B2 economics phrase. "At the margin" = at the NEXT decision point, not the overall total.' },
-        { id: 'c3', chunk: 'granted, X; what\'s new is Y', category: 'grammar-pattern', gloss: 'Reconozco X; lo nuevo es Y.', example: 'Granted, those are old complaints; what\'s new is that the data is now hard enough.', notice: 'B2 bounded concession + pivot. Concedes a long-standing point to make space for a fresh one.' },
+        {
+          id:       'c3',
+          chunk:    'granted, X; what\'s new is Y',
+          category: 'discourse-marker',
+          gloss:    'Reconozco X; lo nuevo es Y.',
+          example:  'Granted, those are old complaints; what\'s new is that the data is now hard enough.',
+          notice:   'B2 bounded concession + pivot. Concedes a long-standing point to make space for a fresh one.',
+        },
         { id: 'c4', chunk: 'by our reading, X is Y (not Z)', category: 'collocation', gloss: 'A nuestro juicio, X es Y (no Z).', example: 'By our reading, it\'s a managed redistribution of the externality rather than a cure.', notice: 'B2 hedged attribution. Signals a specific analysis, not objective truth.' },
         { id: 'c5', chunk: 'that doesn\'t make X ungrateful. It makes X serious', category: 'collocation', gloss: 'Eso no hace que X sea ingrato. Hace que X sea serio.', example: 'That doesn\'t make the city ungrateful. It makes the city serious.', notice: 'B2 reframe closer. Rejects a label and names a better one.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "at the margin" correctly?',
           options: [
@@ -200,13 +207,6 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
           correct: 'c', explain: '"Granted" accepts the old part, and "what\'s new is…" moves the attention to the new part.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'By ___ reading, the trial is still too small to generalise.',
           answers: ['our'], alts: [['my', 'their']], hint: 'B2 hedged attribution.' },
-        { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses the "doesn\'t make X ungrateful, makes X serious" reframe correctly?',
-          options: [
-            { id: 'a', text: 'That doesn\'t make the committee weak. It makes the committee careful.' },
-            { id: 'b', text: 'Both are correct, but the two-sentence version is the B2-register one.' },
-            { id: 'c', text: 'The committee is not weak but careful.' }
-          ],
-          correct: 'b', explain: 'The reframe pattern upgrades register and precision.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The extra investment buys us ___ to retrain the team.',
           answers: ['time'], hint: 'B2 phrase: "buys us ___".' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses "carrying capacity" correctly?',
@@ -216,6 +216,18 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
             { id: 'c', text: 'The park has reached its carrying capacity.' }
           ],
           correct: 'c', explain: 'A place "reaches" its carrying capacity, and after that point it starts to suffer damage.' },
+        {
+          kind: 'mcq',
+          id: 'cp8',
+          prompt: 'A reporter calls the new rule "cruel". You think it only shows discipline. Which answer reframes the word?',
+          options: [
+            { id: 'a', text: '"That makes it cruel, and it makes it consistent too."' },
+            { id: 'b', text: '"That doesn\'t make it cruel. It makes it consistent."' },
+            { id: 'c', text: '"By our reading, the reporter outweighs the new rule."' }
+          ],
+          correct: 'b',
+          explain: 'You reject the label and replace it with a better one in two short sentences.',
+        },
       ],
     },
     {

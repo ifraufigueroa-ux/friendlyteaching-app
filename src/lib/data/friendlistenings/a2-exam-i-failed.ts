@@ -159,17 +159,24 @@ export const lessonA2ExamIFailed: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 A2 pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'to be ready (to + verb)', category: 'collocation', gloss: 'Estar listo/a (para + verbo).', example: 'I was ready. / I was not ready to drive.', notice: '"Ready" + "to + verb" — one of the most useful A2 phrases.' },
-        { id: 'c2', chunk: 'to forget to + base verb', category: 'grammar-pattern', gloss: 'Olvidarse de + verbo.', example: 'I forgot to look in the mirror.', notice: '"Forget" + "to + verb" = failed to do it. Different from "forget" + verb-ing.' },
+        {
+          id:       'c2',
+          chunk:    'to forget to (do something)',
+          category: 'collocation',
+          gloss:    'Olvidarse de + verbo.',
+          example:  'I forgot to look in the mirror.',
+          notice:   '"Forget" + "to + verb" = failed to do it. Different from "forget" + verb-ing.',
+        },
         { id: 'c3', chunk: 'and that is okay', category: 'discourse-marker', gloss: 'Y está bien eso. — frase de aceptación.', example: 'Maybe I am not ready to drive. And that is okay.', notice: 'A2 reflective closer — accepts a difficult reality without drama.' },
         { id: 'c4', chunk: 'one year later / a month later', category: 'collocation', gloss: 'Un año después / un mes después.', example: 'I took the test again one year later.', notice: '"(Number) + time word + later" — classic A2 time connector.' },
         { id: 'c5', chunk: 'you know you can + verb', category: 'collocation', gloss: 'Sabes que puedes + verbo.', example: 'Now you know you can survive it.', notice: 'A2 confidence-building phrase. Use with "survive", "do it", "get through".' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: 'A2 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: 'My little sister is ___ to go to school.',
           answers: ['ready'], hint: 'A2 "prepared" adjective.' },

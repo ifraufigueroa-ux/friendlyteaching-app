@@ -354,7 +354,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five B2+ moves that lift this from "textbook incident" to "how finance and security actually talk to each other".',
+      intro: 'Four B2+ moves that lift this from "textbook incident" to "how finance and security actually talk to each other".',
       chunks: [
         {
           id:       'c1',
@@ -367,18 +367,10 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
         {
           id:       'c2',
           chunk:    'that\'s the part that caught her out',
-          category: 'grammar-pattern',
+          category: 'discourse-marker',
           gloss:    'Cleft con "that\'s the part that…" — señala qué elemento específico fue el engaño',
           example:  '"That\'s the part that caught her out for twenty minutes."',
           notice:   'Cleft structure "that\'s the part that + V". Isolates one element from a chain of events and marks it as the pivotal one. Compare: "The subdomain caught her out" (flat) vs. "That\'s the part that caught her out" (I\'m zooming in). High-value in debriefs.',
-        },
-        {
-          id:       'c3',
-          chunk:    'if she hadn\'t spotted the IBAN mismatch, you\'d have wired it',
-          category: 'grammar-pattern',
-          gloss:    'Tercer condicional: situación hipotética en el pasado con consecuencia hipotética en el pasado',
-          example:  '"Easily. If Elena hadn\'t spotted the IBAN mismatch, you\'d have wired it."',
-          notice:   'Classic third conditional for near-miss storytelling. "If + past perfect, would have + past participle." Finance and security teams lean on this structure constantly when writing up a close call. Delivery is matter-of-fact, not dramatic.',
         },
         {
           id:       'c4',
@@ -433,24 +425,23 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
           hint:     'Phrasal verb from the vocab list — succeed at a difficult plan.',
         },
         {
-          kind: 'mcq',
-          id: 'cp4',
-          prompt: 'Which sentence uses the third conditional of near-miss correctly?',
-          options: [
-            { id: 'a', text: 'If she don\'t spot the mismatch, we would have wired the money.' },
-            { id: 'b', text: 'If she hasn\'t spotted the mismatch, we would have wired the money.' },
-            { id: 'c', text: 'If she hadn\'t spotted the mismatch, we\'d have wired the money.' },
-            { id: 'd', text: 'If she wouldn\'t have spotted the mismatch, we\'d wire the money.' },
-          ],
-          correct: 'c',
-          explain: 'Third conditional: "If + past perfect, would have + past participle." Standard near-miss narrative.',
-        },
-        {
           kind:     'gap-fill',
           id:       'cp5',
           sentence: '"The moment we suspected the mailbox was compromised, I asked IT to ___ ___ the shared inbox and pull the headers."',
           answers:  ['lock', 'down'],
           hint:     'Phrasal verb from the vocab list — urgently restrict access.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp6',
+          prompt: 'Which sentence points to the exact detail that gave the attacker away?',
+          options: [
+            { id: 'a', text: '"The bank name was wrong. That\'s the one that keeps me up."' },
+            { id: 'b', text: '"The bank name was wrong. That\'s the part that caught him out."' },
+            { id: 'c', text: '"The bank name was wrong. Walk me through the bank, please."' }
+          ],
+          correct: 'b',
+          explain: '"Catch out" means to show that someone made a mistake or is lying.',
         },
       ],
     },
@@ -461,8 +452,8 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
       title:        'Now you',
       intro:        'Step into the role of someone briefing a friend who runs a small business, or telling the story at a dinner table. You\'re describing an invoice-fraud near-miss — one from the news, one a friend told you, or one you make up that feels real.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) what the fake request looked like and why it was convincing, (2) the one detail that didn\'t fit — what caught the attacker out at the last moment, (3) your best guess at how long the attacker had been quietly inside, learning the rhythm, (4) the very first thing someone should do in the next hour (what gets locked down, who gets phoned on a known number), (5) the one new habit you\'d tell anyone to adopt after a story like this. Use at least 3 of: "walk me through", "that\'s the part that caught them out", "the one that keeps me up", "if X hadn\'t spotted Y, we\'d have…", "I\'d rather be having this call than writing an insurance claim".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 90 seconds. Cover: (1) what the fake request looked like and why it was convincing, (2) the one detail that didn\'t fit, (3) how long the attacker had been inside, (4) the first thing to do in the next hour, (5) one new habit you\'d recommend. Use at least 3 of: "walk me through", "that\'s the part that caught them out", "the one that keeps me up", "I\'d rather be having this call than writing an insurance claim".',
+      targetChunks: ['c1', 'c2', 'c4', 'c5'],
       minSeconds:   90,
     },
   ],

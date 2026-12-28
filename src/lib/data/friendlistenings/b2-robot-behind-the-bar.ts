@@ -167,17 +167,24 @@ export const lessonB2RobotBehindBar: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'I got X of the Y', category: 'collocation', gloss: 'Obtuve X de los Y.', example: 'I got one and a half of the three.', notice: 'B2 honest-count phrase. Lets you give a precise, partial yes.' },
-        { id: 'c2', chunk: 'granted, X is only Y if Z', category: 'grammar-pattern', gloss: 'Reconozco que X solo es Y si Z.', example: 'Granted, that\'s only an advantage if "the same" is also "good".', notice: 'B2 bounded concession with embedded condition. High analytical register.' },
+        {
+          id:       'c2',
+          chunk:    'granted, X is only Y if Z',
+          category: 'discourse-marker',
+          gloss:    'Reconozco que X solo es Y si Z.',
+          example:  'Granted, that\'s only an advantage if "the same" is also "good".',
+          notice:   'B2 bounded concession with embedded condition. High analytical register.',
+        },
         { id: 'c3', chunk: 'they just stopped. Quietly.', category: 'collocation', gloss: 'Simplemente dejaron de venir. Sin decir nada.', example: 'They just stopped. Quietly. No complaints.', notice: 'B2 three-beat sentence structure. Signals a silent, costly event.' },
         { id: 'c4', chunk: 'that\'s exactly how I\'d put it now', category: 'discourse-marker', gloss: 'Así mismo lo diría yo ahora.', example: 'That\'s exactly how I\'d put it now.', notice: 'B2 agreement move — accept someone else\'s rephrasing of your own point.' },
         { id: 'c5', chunk: 'what X replaced was less of the job than I thought', category: 'collocation', gloss: 'Lo que reemplazó X era menos parte del trabajo de lo que pensaba.', example: 'What the robot replaced was less of the job than I thought.', notice: 'B2 reflective reframe — acknowledges hidden parts of a task after the fact.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: 'The sales pitch promised five features. I got three ___ the five.',
           answers: ['of'], alts: [['out of']], hint: 'Honest-count structure.' },

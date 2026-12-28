@@ -155,7 +155,14 @@ export const lessonB2PlusFourDayWorkWeek: FLLesson = {
       intro: 'Five C1 moves for arguing about evidence without over- or under-claiming.',
       chunks: [
         { id: 'c1', chunk: 'Concede-then-pivot: "Granted. But…"', category: 'discourse-marker', gloss: 'conceder un punto educadamente antes de pivotear', example: '"Granted. But the pilot cluster is suspicious to me."', notice: 'Short, decisive concession + sharp pivot. Alternatives: "Fair enough.", "Also fair."' },
-        { id: 'c2', chunk: 'Insofar as X, Y — bounded claim', category: 'grammar-pattern', gloss: 'subordinador C1 que limita el alcance', example: '"Insofar as a firm\'s output is cognitive, compressing the week into four days seems to work."', notice: 'Scopes the claim. One per paragraph is plenty.' },
+        {
+          id:       'c2',
+          chunk:    'Insofar as…',
+          category: 'discourse-marker',
+          gloss:    'subordinador C1 que limita el alcance',
+          example:  '"Insofar as a firm\'s output is cognitive, compressing the week into four days seems to work."',
+          notice:   'Scopes the claim. One per paragraph is plenty.',
+        },
         { id: 'c3', chunk: 'Hedged quantification: "largely / substantially / in most cases"', category: 'register', gloss: 'cuantificación con cautela — ni absoluta ni vaga', example: '"Productivity was flat or up in most cases."', notice: 'Signals confidence in direction without overclaiming magnitude. Sibling: "approximately", "on average", "largely but not universally".' },
         { id: 'c4', chunk: 'Calibrated three-way summary', category: 'register', gloss: 'resumir evidencia en tres niveles de fuerza — fuerte / decente / débil', example: '"We have strong evidence that it works in one kind of firm, decent evidence it holds up over multi-year horizons, and weak evidence about scale-up in very different economies."', notice: 'Signals a researcher who has actually read the literature. Gives three reliability tiers, not a binary "we know / we don\'t know".' },
         { id: 'c5', chunk: 'Push back on + framing', category: 'collocation', gloss: 'oponerse al framing, no al contenido', example: '"I\'d push back on anyone who says it works universally."', notice: 'Challenge the premise/scope before challenging the data. C1 move.' },

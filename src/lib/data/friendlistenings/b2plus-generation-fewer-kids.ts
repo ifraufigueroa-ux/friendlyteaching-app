@@ -175,9 +175,16 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2+ moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
-        { id: 'c1', chunk: 'insofar as / to the extent that', category: 'grammar-pattern', gloss: 'En la medida en que.', example: 'Insofar as a cash transfer compensates the direct cost of a child, it works. To the extent that a government is serious, it is willing to pay for THOSE things.', notice: 'B2+ scope subordinators. Signal "true within this range only" — let you concede partially without conceding fully.' },
+        {
+          id:       'c1',
+          chunk:    'insofar as / to the extent that',
+          category: 'discourse-marker',
+          gloss:    'En la medida en que.',
+          example:  'Insofar as a cash transfer compensates the direct cost of a child, it works. To the extent that a government is serious, it is willing to pay for THOSE things.',
+          notice:   'B2+ scope subordinators. Signal "true within this range only" — let you concede partially without conceding fully.',
+        },
         { id: 'c2', chunk: 'the problem (X) is solving is not the problem (Y) is producing', category: 'collocation', gloss: 'El problema que X resuelve no es el problema que Y produce.', example: 'The problem the subsidies are solving is not the problem that\'s producing the number.', notice: 'High-impact B2+ reframe. Separates intended target from actual cause in one sentence.' },
         { id: 'c3', chunk: 'in practice, not in principle', category: 'discourse-marker', gloss: 'En la práctica, no en el principio.', example: 'How much of the domestic labour will actually be shared, in practice, not in principle.', notice: 'B2+ reality check. Lets you point at the gap between stated commitments and lived arrangements.' },
         { id: 'c4', chunk: 'the timing is the uncomfortable evidence', category: 'collocation', gloss: 'El tiempo es la evidencia incómoda.', example: 'The timing is the uncomfortable evidence most responses skip.', notice: 'B2+ analytical move. Uses an empirical anchor (timing) to force readers back to the evidence they\'d rather not weigh.' },
@@ -185,7 +192,7 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "insofar as" correctly?',
           options: [

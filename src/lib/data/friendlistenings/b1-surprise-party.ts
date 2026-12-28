@@ -299,15 +299,15 @@ export const lessonB1SurpriseParty: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Go back to the transcript and spot these five chunks. They\'re what make this sound like real planning, not a textbook dialogue.',
+      intro: 'Go back to the transcript and spot these four chunks. They\'re what make this sound like real planning, not a textbook dialogue.',
       chunks: [
         {
           id:       'c1',
-          chunk:    'What if we + simple present?',
-          category: 'grammar-pattern',
+          chunk:    'What if we…?',
+          category: 'collocation',
           gloss:    '¿Y si nosotros…? — sugerencia suave',
           example:  '"What if we do something at my place?"',
-          notice:   'Followed by SIMPLE PRESENT, not "will" ("What if we do" not "What if we will do"). Invites the other person to agree.',
+          notice:   'To suggest a plan without pushing: "What if we…?" sounds softer than "Let\'s…". The other person can easily say no.',
         },
         {
           id:       'c2',
@@ -319,19 +319,11 @@ export const lessonB1SurpriseParty: FLLesson = {
         },
         {
           id:       'c3',
-          chunk:    'I was thinking of + -ing',
-          category: 'grammar-pattern',
+          chunk:    'I was thinking of…',
+          category: 'discourse-marker',
           gloss:    'Estaba pensando en + -ing (anunciar una idea)',
           example:  '"I was thinking of ordering from that Thai place."',
-          notice:   'Past continuous softens a proposal. "I\'ll order from Thai" is a decision; "I was thinking of ordering" opens it for discussion.',
-        },
-        {
-          id:       'c4',
-          chunk:    'If + simple present, (subject) will + verb',
-          category: 'grammar-pattern',
-          gloss:    'Primer condicional — causa/consecuencia',
-          example:  '"If I say it\'s just us, she\'ll show up without expecting anyone."',
-          notice:   'FIRST conditional: real/possible future. If-clause stays in present even when talking about the future.',
+          notice:   'A gentle way to share an idea that is not decided yet. It invites the other person\'s opinion: "I was thinking of ordering Thai. Any good?"',
         },
         {
           id:       'c5',
@@ -358,18 +350,6 @@ export const lessonB1SurpriseParty: FLLesson = {
           hint:     'Soft suggestion opener.',
         },
         {
-          kind: 'mcq',
-          id: 'cp2',
-          prompt: 'Which sentence uses the first conditional correctly?',
-          options: [
-            { id: 'a', text: 'If we will leave now, we\'ll catch the train.' },
-            { id: 'b', text: 'If we leave now, we catch the train.' },
-            { id: 'c', text: 'If we leave now, we\'ll catch the train.' },
-          ],
-          correct: 'c',
-          explain: 'IF + simple present, SUBJECT + will. Never "if + will".',
-        },
-        {
           kind:     'gap-fill',
           id:       'cp3',
           sentence: 'A: "Let\'s meet at 6." — B: "Yeah, that ___ work."',
@@ -394,6 +374,18 @@ export const lessonB1SurpriseParty: FLLesson = {
           ],
           correct: 'a', explain: '"Deal" is a short, friendly way to accept a plan you have just agreed.',
         },
+        {
+          kind: 'mcq',
+          id: 'cp6',
+          prompt: 'Your friend suggests a picnic. You like the idea, but you want to check the weather. What do you say?',
+          options: [
+            { id: 'a', text: '"Deal. I don\'t want to go if it\'s raining."' },
+            { id: 'b', text: '"What if we suggest a picnic for Sunday?"' },
+            { id: 'c', text: '"That could work. Let me check the weather."' }
+          ],
+          correct: 'c',
+          explain: '"That could work" is a positive answer that leaves space to check.',
+        },
       ],
     },
 
@@ -403,8 +395,8 @@ export const lessonB1SurpriseParty: FLLesson = {
       title:        'Now you',
       intro:        'Your turn. Plan a mini-event out loud. You can pick: a friend\'s birthday, a going-away dinner, a weekend day out, or a flatmate\'s Sunday roast. Try to use at least 3 of the chunks from this lesson.',
       mode:         'speaking',
-      prompt:       'Record 60 seconds planning an event. Include: where / when / how many people / what you\'ll handle / what you want the other person to handle. Use at least 3 of: "What if we…?", "That could work", "I was thinking of…", "If + simple present, …will…", "Deal".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 60 seconds planning an event. Include where, when, how many people, what you\'ll handle and what you want the other person to handle. Use at least 3 of: "What if we…?", "That could work", "I was thinking of…", "Deal".',
+      targetChunks: ['c1', 'c2', 'c3', 'c5'],
       minSeconds:   60,
     },
   ],

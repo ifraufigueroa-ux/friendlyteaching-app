@@ -322,7 +322,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five meeting-English moves you will reuse every time you sit in an OGMP update, report an emissions number, or flag a risk.',
+      intro: 'Four meeting-English moves you will reuse every time you sit in an OGMP update, report an emissions number, or flag a risk.',
       chunks: [
         {
           id:       'c1',
@@ -333,20 +333,12 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           notice:   'Classic opener for program-level reporting. Compare "we work on" (weaker) or "we deal with" (reactive). "Focus on" says we chose this priority.',
         },
         {
-          id:       'c2',
-          chunk:    'If the volume is above X, we…; if it is below, we…',
-          category: 'grammar-pattern',
-          gloss:    'Condicional operativo (first conditional) para reglas de decisión',
-          example:  '"If the volume is above our threshold, we recover it. If it is below, we flare the rest."',
-          notice:   'First conditional is the standard structure for decision rules in O&M meetings. You can also use "otherwise": "…above the threshold we recover it, otherwise we flare the rest."',
-        },
-        {
           id:       'c3',
-          chunk:    'Compared to our YYYY baseline, X is down about N%',
-          category: 'grammar-pattern',
+          chunk:    'to be down about N%',
+          category: 'collocation',
           gloss:    'Patrón estándar para reportar reducción contra año base',
           example:  '"Compared to our 2023 baseline, purging and venting emissions are down about fifty percent."',
-          notice:   'Three moves in one sentence: anchor the baseline, name the metric, report the change. Always say "about" or "roughly" unless the number is audited — avoids false precision.',
+          notice:   'To report a reduction, say what is down, by how much, and compared to what: "Emissions are down about fifty percent compared to our 2023 baseline." "About" keeps the number honest.',
         },
         {
           id:       'c4',
@@ -371,7 +363,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: 'Reuse the 8 concepts and the 5 meeting chunks in short tasks.',
+      intro: 'Reuse the 8 concepts and the 4 meeting chunks in short tasks.',
       activities: [
         {
           kind:     'gap-fill',
@@ -426,8 +418,8 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
       title:        'Now you',
       intro:        'You are the environmental engineer. Record a 90-second post-meeting status update (think: follow-up voice note to the ops director) about ONE mitigation measure from today — vent recovery, orifice-plate replacement, or mobile flaring.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) the measure you chose and what it does in one line, (2) the decision rule in "if the volume is above X, we…; if it is below, we…" form, (3) the DRE or expected impact with "about / roughly" so you do not over-claim, (4) where you stand against the 2023 baseline, (5) one operational limitation you want on the risk register. Use at least 3 of: "focus on", first-conditional operating rule, "Compared to our 2023 baseline…", "on track to", "one operational limitation is…".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 90 seconds. Cover: (1) the measure you chose and what it does in one line, (2) when you recover the gas and when you flare it, (3) the expected impact with "about" or "roughly", (4) where you stand against the 2023 baseline, (5) one limitation for the risk register. Use at least 3 of: "focus on", "is down about N%", "on track to", "one operational limitation is…".',
+      targetChunks: ['c1', 'c3', 'c4', 'c5'],
       minSeconds:   90,
     },
   ],

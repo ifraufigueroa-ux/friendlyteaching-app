@@ -168,17 +168,23 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B1+ pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Four expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'in hindsight', category: 'discourse-marker', gloss: 'En retrospectiva.', example: 'We only realised in hindsight.', notice: 'B1+ reflective phrase. Signals that the speaker\'s view relies on time having passed.' },
-        { id: 'c2', chunk: 'we didn\'t X — it X-ed us', category: 'grammar-pattern', gloss: 'No fuimos nosotros los que X — fue X lo que nos eligió a nosotros.', example: 'We didn\'t pick it. It picked us.', notice: 'B1+ reversal sentence — rhetorically flips agency to make a point about chance or fate.' },
+        {
+          id:       'c2',
+          chunk:    'we didn\'t X — it X-ed us',
+          category: 'collocation',
+          gloss:    'No fuimos nosotros los que X — fue X lo que nos eligió a nosotros.',
+          example:  'We didn\'t pick it. It picked us.',
+          notice:   'B1+ reversal sentence — rhetorically flips agency to make a point about chance or fate.',
+        },
         { id: 'c3', chunk: 'that\'s a generational shift in itself', category: 'collocation', gloss: 'Eso ya es un cambio generacional en sí mismo.', example: 'Now it\'s what you play at 3 a.m. That\'s a generational shift in itself.', notice: 'B1+ meta-observation closer — labels something as evidence of a broader cultural change.' },
         { id: 'c4', chunk: 'you might be right', category: 'discourse-marker', gloss: 'Puede que tengas razón.', example: 'You might be right.', notice: 'B1+ hedged concession. Opens the door to agreement without closing it.' },
-        { id: 'c5', chunk: 'if I had heard X at Y, I would have Z', category: 'grammar-pattern', gloss: 'Si hubiera escuchado X a los Y, habría Z. — condicional 3.', example: 'If I\'d heard a song like that at twenty-three, I would have played it to death.', notice: 'B1+ third conditional — a very warm way to acknowledge someone else\'s taste as plausible.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: '___ hindsight, we probably should have left earlier.',
           answers: ['In'], hint: 'B1+ reflective phrase.' },
@@ -191,13 +197,6 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
           correct: 'b', explain: 'The subject and the object change places: we / the city, then the city / us.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'My aunt and I ___ things differently, but she never pushes back loudly.',
           answers: ['weigh'], alts: [['see']], hint: 'B1+ decision-level verb.' },
-        { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses the third conditional correctly?',
-          options: [
-            { id: 'a', text: 'If I would have learned Portuguese earlier, I moved.' },
-            { id: 'b', text: 'If I learned Portuguese earlier, I would have moved.' },
-            { id: 'c', text: 'If I\'d learned Portuguese earlier, I would have moved to Lisbon.' }
-          ],
-          correct: 'c', explain: '"If + had + past participle" + "would have + past participle".' },
         { kind: 'gap-fill', id: 'cp5', sentence: '"I think you might ___ right."',
           answers: ['be'], hint: 'B1+ hedged concession.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses "in itself" correctly?',
@@ -207,16 +206,26 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
             { id: 'c', text: 'Mothers in itself trust their teens to walk home alone.' }
           ],
           correct: 'b', explain: '"In itself" goes after the noun and means that this fact alone is important.' },
-        { kind: 'gap-fill', id: 'cp7', sentence: 'If I ___ heard this song at twenty, I would have played it to death.',
-          answers: ['\'d'], alts: [['had']], hint: 'Contraction / past perfect of "hear".' },
+        {
+          kind: 'mcq',
+          id: 'cp8',
+          prompt: 'Your nephew says a quiet song will be remembered more than a famous one. You start to believe it. What do you say?',
+          options: [
+            { id: 'a', text: '"In hindsight."' },
+            { id: 'b', text: '"That\'s not how you play."' },
+            { id: 'c', text: '"You might be right."' }
+          ],
+          correct: 'c',
+          explain: 'It accepts that the other person\'s idea is possible, without full agreement.',
+        },
       ],
     },
     {
       kind: 'production', title: 'Now you',
       intro: '90 seconds speaking or 130 words writing.',
       mode: 'speaking',
-      prompt: 'Pick one song you would nominate as "the song of my generation" — not the most famous one, the one that would survive the hindsight test. What filter would you use (the one you stream when you can\'t sleep, the one you play when you miss someone, etc.)? If you could play it to someone 20 years older, how would you introduce it? Use at least one third conditional and one "in hindsight".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt: 'Pick one song you would nominate as "the song of my generation": not the most famous one, but the one that people will remember. What filter would you use? How would you introduce it to someone 20 years older? Use at least 3 of: "in hindsight", "we didn\'t pick it, it picked us", "that\'s a generational shift in itself", "you might be right".',
+      targetChunks: ['c1', 'c2', 'c3', 'c4'],
       minSeconds: 90,
     },
   ],

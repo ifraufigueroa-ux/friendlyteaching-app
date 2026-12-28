@@ -192,28 +192,14 @@ export const lessonB1ParentsYourAge: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five B1 pieces from the conversation. These are high-frequency structures you can reuse.',
+      intro: 'Five B1 pieces from the conversation. You can use them in many other conversations.',
       chunks: [
-        {
-          id: 'c1', chunk: 'I\'ve been thinking (about …)',
-          category: 'grammar-pattern',
-          gloss: 'He estado pensando (en…).',
-          example: 'I\'ve been thinking about them all week.',
-          notice: 'Present perfect continuous: "have / has + been + verb-ing". We use it for things that started some days ago and continue now.',
-        },
         {
           id: 'c2', chunk: 'what\'s wrong with (me / this)?',
           category: 'collocation',
           gloss: '¿Qué me pasa? / ¿Qué está mal conmigo?',
           example: 'What\'s wrong with me?',
           notice: 'Common B1 self-doubt expression. The structure is "what\'s wrong with + pronoun/noun".',
-        },
-        {
-          id: 'c3', chunk: 'if + past, would + base verb',
-          category: 'grammar-pattern',
-          gloss: 'Condicional 2: hablar de situaciones imaginarias.',
-          example: 'If my mom had options, she wouldn\'t have stayed.',
-          notice: 'We use the second conditional for imagined past or present situations. "If I HAD time, I WOULD help you."',
         },
         {
           id: 'c4', chunk: 'that\'s a fair point',
@@ -229,23 +215,30 @@ export const lessonB1ParentsYourAge: FLLesson = {
           example: 'Your dad was doing his best with the rules he had.',
           notice: 'Common B1 phrase of empathy. "She\'s doing her best." / "I did my best."',
         },
+        {
+          id:       'c11',
+          chunk:    'to have (got) no choice',
+          category: 'collocation',
+          gloss:    'No tener opción',
+          example:  'Or did he just not have a choice?',
+          notice:   '"Have a choice" is almost always negative or a question: "I didn\'t have a choice", "Do we have a choice?"',
+        },
+        {
+          id:       'c12',
+          chunk:    'It\'s not only about…',
+          category: 'discourse-marker',
+          gloss:    'No se trata solo de…',
+          example:  'But it\'s not only about the money.',
+          notice:   'Use it to add a deeper reason. The next sentence says what else matters: "It\'s not only about the money. He was sure of everything."',
+        },
       ],
     },
 
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: 'Short drills. All reuse the structures you just saw.',
+      intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'gap-fill', id: 'cp1', sentence: 'I\'ve ___ thinking about this problem all morning.',
-          answers: ['been'], hint: 'Present perfect continuous: "have/has + ___ + verb-ing".' },
-        { kind: 'mcq', id: 'cp2', prompt: 'Which sentence is a correct second conditional?',
-          options: [
-            { id: 'a', text: 'If I will have time, I would call her.' },
-            { id: 'b', text: 'If I had time, I would call her.' },
-            { id: 'c', text: 'If I had time, I will call her.' }
-          ],
-          correct: 'b', explain: 'Second conditional: "if + past, would + base verb".' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'That\'s a fair ___ — I hadn\'t thought about it that way.',
           answers: ['point'], hint: 'The word that completes the expression Sofía uses.' },
         { kind: 'mcq', id: 'cp4', prompt: 'If a friend says "I don\'t know, what\'s wrong with me?", what are they expressing?',
@@ -256,15 +249,32 @@ export const lessonB1ParentsYourAge: FLLesson = {
           correct: 'a', explain: 'It\'s a B1 way of expressing self-doubt — they probably want you to listen.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'She may not be perfect, but she\'s ___ her best.',
           answers: ['doing'], hint: '"___ your best" = trying hard.' },
-        { kind: 'mcq', id: 'cp6', prompt: 'Which one uses present perfect continuous correctly?',
+        {
+          kind:     'gap-fill',
+          id:       'cp8',
+          sentence: 'I had to sell the car. I didn\'t have a ___.',
+          answers:  ['choice'],
+          hint:     'There was only one option.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp9',
+          prompt: 'Your friend says you want a new job because of the salary. You have more reasons. What do you say?',
           options: [
-            { id: 'a', text: 'I have reading this book for a week.' },
-            { id: 'b', text: 'I have been read this book for a week.' },
-            { id: 'c', text: 'I have been reading this book for a week.' }
+            { id: 'a', text: '"What\'s wrong with the salary?"' },
+            { id: 'b', text: '"I\'m doing my best with the salary."' },
+            { id: 'c', text: '"It\'s not only about the salary."' }
           ],
-          correct: 'c', explain: 'Structure: have/has + been + verb-ing.' },
-        { kind: 'gap-fill', id: 'cp7', sentence: 'If I ___ enough money, I would buy a house in the countryside.',
-          answers: ['had'], hint: 'Second conditional: the "if" part uses the past simple.' },
+          correct: 'c',
+          explain: '"It\'s not only about…" accepts the first reason and opens the door to another one.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp10',
+          sentence: 'It\'s not only ___ the grades. I want to enjoy what I study.',
+          answers:  ['about'],
+          hint:     'A small word that completes the expression.',
+        },
       ],
     },
 
@@ -273,8 +283,8 @@ export const lessonB1ParentsYourAge: FLLesson = {
       title:        'Now you',
       intro:        'Imagine you are telling a friend about this. Speak for 60–90 seconds.',
       mode:         'speaking',
-      prompt:       'Think about ONE of your parents at YOUR age. What were they doing? What was one thing they had that you don\'t, and one thing you have that they didn\'t? End with: do you think you have it easier or harder than them, and why? Use the second conditional at least once.',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Think about ONE of your parents at YOUR age. What were they doing? What was one thing they had that you don\'t, and one thing you have that they didn\'t? Who has it easier, and why? Use at least 3 of: "It\'s not only about…", "to have no choice", "doing their best", "that\'s a fair point", "what\'s wrong with…?".',
+      targetChunks: ['c2', 'c4', 'c5', 'c11', 'c12'],
       minSeconds:   60,
     },
   ],

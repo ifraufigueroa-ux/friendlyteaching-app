@@ -167,25 +167,32 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B1+ pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
-        { id: 'c1', chunk: 'if X were the only thing, I\'d have voted Y', category: 'grammar-pattern', gloss: 'Si X fuera la única cuestión, habría votado Y.', example: 'If the factory were the only thing, I\'d probably have voted with you.', notice: 'B1+ mixed conditional. Hypothetical present/past + past outcome. A gentle way to concede partial agreement.' },
         { id: 'c2', chunk: 'to weigh X differently', category: 'collocation', gloss: 'Sopesar X distinto.', example: 'Something real that I just weighed differently.', notice: 'B1+ decision-level verb. Lets you acknowledge another argument is real without accepting it.' },
         { id: 'c3', chunk: 'I don\'t have a good answer for that', category: 'collocation', gloss: 'No tengo una buena respuesta para eso.', example: 'I don\'t have a good answer for that. I\'m being honest.', notice: 'B1+ honest-admission closer. Preferable to a defensive excuse.' },
-        { id: 'c4', chunk: 'I used to vote the other way', category: 'grammar-pattern', gloss: 'Yo solía votar al otro lado.', example: 'I used to vote the other way. I didn\'t until about three years ago.', notice: '"Used to + base verb" for a past habit that is no longer true.' },
         { id: 'c5', chunk: 'we keep showing up', category: 'collocation', gloss: 'Seguimos presentándonos. — fórmula de compromiso familiar.', example: 'We keep showing up. The election is one day. We\'re here for all the others.', notice: 'B1+ commitment phrase. "Keep + verb-ing" with "show up" signals sustained, chosen presence.' },
+        {
+          id:       'c11',
+          chunk:    'to speed (sth) up',
+          category: 'phrasal-verb',
+          gloss:    'Acelerar algo',
+          example:  'A plan that would speed that up.',
+          notice:   'The object can go in the middle: "speed it up". The opposite is "slow it down".',
+        },
+        {
+          id:       'c12',
+          chunk:    'for me, that trumped…',
+          category: 'collocation',
+          gloss:    'Para mí, eso pesó más que…',
+          example:  'For me that trumped the factory argument.',
+          notice:   '"Trump" means to be more important than another reason. It comes from card games.',
+        },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the second conditional correctly?',
-          options: [
-            { id: 'a', text: 'If I will have more time, I would learn to cook.' },
-            { id: 'b', text: 'If I had more time, I would learn to cook.' },
-            { id: 'c', text: 'If I have more time, I learn to cook.' }
-          ],
-          correct: 'b', explain: '"If + past, would + base verb".' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'My aunt and I ___ things very differently when it comes to money.',
           answers: ['weigh'], hint: 'B1+ decision-level verb.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which phrase is a B1+ honest-admission closer?',
@@ -195,15 +202,6 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
             { id: 'c', text: '"I don\'t have a good answer for that."' }
           ],
           correct: 'c', explain: 'Martín says this about Lu. He admits a limit instead of defending himself.' },
-        { kind: 'gap-fill', id: 'cp4', sentence: 'My dad ___ to work at the same bank for thirty years. Then he quit.',
-          answers: ['used'], hint: 'Past habit.' },
-        { kind: 'mcq', id: 'cp5', prompt: 'Which sentence is a correct mixed conditional (past outcome from hypothetical present)?',
-          options: [
-            { id: 'a', text: 'If the house were cheaper, we\'d have bought it last month.' },
-            { id: 'b', text: 'If the house will be cheaper, we buy it last month.' },
-            { id: 'c', text: 'If the house is cheaper, we would bought it.' }
-          ],
-          correct: 'a', explain: 'B1+ mixed conditional for a commitment that would have been different.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'We don\'t always agree, but we keep ___ up for each other.',
           answers: ['showing'], hint: 'B1+ family commitment phrase.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence says: "the climate argument was more important than the economic one, for me"?',
@@ -213,14 +211,28 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
             { id: 'c', text: 'For me, the climate issue was next to the economic one.' }
           ],
           correct: 'b', explain: 'If X trumps Y, X wins. Here the climate issue decided the vote.' },
+        {
+          kind:     'gap-fill',
+          id:       'cp8',
+          sentence: 'The new machines will ___ up the process.',
+          answers:  ['speed'],
+          hint:     'It will take less time.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp9',
+          sentence: 'I liked the salary, but for me the free time ___ everything else.',
+          answers:  ['trumped'],
+          hint:     'It was more important than the rest.',
+        },
       ],
     },
     {
       kind: 'production', title: 'Now you',
       intro: '90 seconds speaking or 130 words writing.',
       mode: 'speaking',
-      prompt: 'Think of a serious disagreement with someone in your family (political, religious, professional, about how to raise kids). Try to describe YOUR reason AND their reason — both honestly, both weighed at their real weight. Use at least one "I used to…" (if your view has changed), one "if X were the only thing, I\'d have Y", and one "I don\'t have a good answer for that".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt: 'Think of a serious disagreement with someone in your family: political, religious, professional, about how to raise kids. Describe YOUR reason and THEIR reason, both honestly. Use at least 3 of: "weigh something differently", "for me, that trumped…", "I don\'t have a good answer for that", "speed something up", "we keep showing up".',
+      targetChunks: ['c2', 'c3', 'c5', 'c11', 'c12'],
       minSeconds: 90,
     },
   ],

@@ -171,27 +171,32 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B1 pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
-        { id: 'c1', chunk: 'I\'ve never seen (X) so (adj)', category: 'grammar-pattern', gloss: 'Nunca he visto a (X) tan (adj).', example: 'I\'ve never seen the police so chill about it.', notice: 'Present perfect with "never" + comparative adjective. B1 standard for a reaction to something unusual.' },
-        { id: 'c2', chunk: 'if + past, would + base verb', category: 'grammar-pattern', gloss: 'Condicional 2.', example: 'If I knew the march would change the decision, I\'d show up every time.', notice: 'Second conditional — imagined / hypothetical situation. "If + past, would + base verb".' },
         { id: 'c3', chunk: 'to show up / to back out', category: 'phrasal-verb', gloss: 'Presentarse / echarse para atrás.', example: 'Somebody has to show up. If we back out…', notice: 'Opposite-pair B1 phrasal verbs. Both are intransitive — no object needed.' },
         { id: 'c4', chunk: 'that\'s where I get stuck', category: 'collocation', gloss: 'Ahí me quedo atascado/a.', example: 'That\'s where I get stuck too.', notice: 'B1 way to admit you don\'t have a clean answer. Honest, not weak.' },
         { id: 'c5', chunk: 'Deal.', category: 'register', gloss: 'Trato. / Hecho.', example: 'Deal.', notice: 'One-word informal agreement. Common in friends and small professional conversations. Followed by a short promise.' },
+        {
+          id:       'c11',
+          chunk:    'a clean answer',
+          category: 'collocation',
+          gloss:    'Una respuesta clara y simple',
+          example:  'I\'ve been thinking about this for years and I don\'t have a clean answer.',
+          notice:   '"Clean" means simple, without contradictions. Say "I don\'t have a clean answer" when you are being honest about a difficult question.',
+        },
+        {
+          id:       'c12',
+          chunk:    'That\'s one way to look at it',
+          category: 'discourse-marker',
+          gloss:    'Es una forma de verlo',
+          example:  'That\'s one way to look at it. The other way is: next time, we go down for twenty minutes.',
+          notice:   'It accepts an opinion without agreeing completely. Then you can add your own: "The other way is…"',
+        },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '8 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'gap-fill', id: 'cp1', sentence: 'I\'ve never ___ the beach so empty in summer.',
-          answers: ['seen'], hint: 'Present perfect of "to see".' },
-        { kind: 'mcq', id: 'cp2', prompt: 'Which sentence is a correct second conditional?',
-          options: [
-            { id: 'a', text: 'If I will have more time, I would learn Portuguese.' },
-            { id: 'b', text: 'If I had more time, I would learn Portuguese.' },
-            { id: 'c', text: 'If I have more time, I learn Portuguese.' }
-          ],
-          correct: 'b', explain: '"If + past, would + base verb".' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'The whole band ___ up on time for the rehearsal yesterday.',
           answers: ['showed'], hint: 'Past of "show up".' },
         { kind: 'mcq', id: 'cp4', prompt: '"To back out of a promise" means to…',
@@ -208,8 +213,6 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
 { id: 'c', text: 'Right.' }
           ],
           correct: 'b', explain: '"Deal" accepts a specific small promise.' },
-        { kind: 'gap-fill', id: 'cp7', sentence: 'If my boss ___ me a raise, I would stay another year.',
-          answers: ['offered'], alts: [['gave']], hint: 'Past simple in the "if" clause.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses "show up" correctly?',
           options: [
             { id: 'a', text: 'He shown up the meeting ten minutes late.' },
@@ -217,14 +220,40 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
             { id: 'c', text: 'He showed up to the meeting ten minutes late.' }
           ],
           correct: 'c', explain: '"Show up" + "to" + event.' },
+        {
+          kind:     'gap-fill',
+          id:       'cp9',
+          sentence: 'I\'ve read a lot about it, but there isn\'t a ___ answer.',
+          answers:  ['clean'], alts: [['clear', 'simple']],
+          hint:     'It means simple and without contradictions.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp10',
+          prompt: 'Your friend says the march was useless. You see it differently, but you want to be polite. What do you say?',
+          options: [
+            { id: 'a', text: '"That\'s one way to look at it."' },
+            { id: 'b', text: '"Deal. The march was useless."' },
+            { id: 'c', text: '"That\'s where you back out of it."' }
+          ],
+          correct: 'a',
+          explain: 'It shows respect for the opinion and prepares a different one.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp11',
+          sentence: 'She promised to help, but she backed ___ at the last minute.',
+          answers:  ['out'],
+          hint:     'She decided not to do it.',
+        },
       ],
     },
     {
       kind: 'production', title: 'Now you',
       intro: '90 seconds speaking or 120 words writing.',
       mode: 'speaking',
-      prompt: 'Think of a cause (anything — climate, transport, school fees, workers\' rights). If you knew for sure that going to ONE march would change one specific decision, would you go? Would you go anyway, even without that certainty? Be honest with yourself. Use one second conditional, one present-perfect sentence with "never", and either "show up" or "back out".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt: 'Think of a cause: climate, transport, school fees, workers\' rights. Would you go to a march about it on a work day? Tell us what stops you and what would make you go. Use at least 3 of: "show up", "back out", "that\'s where I get stuck", "a clean answer", "that\'s one way to look at it".',
+      targetChunks: ['c3', 'c4', 'c5', 'c11', 'c12'],
       minSeconds: 90,
     },
   ],

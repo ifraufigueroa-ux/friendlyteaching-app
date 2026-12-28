@@ -216,7 +216,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: '5 B2+ argument moves this debate uses. All transfer to professional meetings, essays, and policy writing.',
+      intro: 'Five B2+ argument moves this debate uses. All transfer to professional meetings, essays, and policy writing.',
       chunks: [
         {
           id: 'c1', chunk: 'I\'d push back on the framing',
@@ -226,11 +226,12 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           notice: 'B2+ debate move. Instead of answering a loaded question, you contest the question itself. Use "the framing", not "the question" — more precise.',
         },
         {
-          id: 'c2', chunk: 'insofar as / to the extent that',
-          category: 'grammar-pattern',
-          gloss: 'En la medida en que — delimita el alcance de una afirmación.',
-          example: 'Insofar as a traveller stayed three days, we were in one kind of relationship.',
-          notice: 'Scope subordinator. Lets you concede PART of a claim without conceding the whole thing. "To the extent that X, Y. Past that line, not."',
+          id:       'c2',
+          chunk:    'insofar as / to the extent that',
+          category: 'discourse-marker',
+          gloss:    'En la medida en que — delimita el alcance de una afirmación.',
+          example:  'Insofar as a traveller stayed three days, we were in one kind of relationship.',
+          notice:   'Scope subordinator. Lets you concede PART of a claim without conceding the whole thing. "To the extent that X, Y. Past that line, not."',
         },
         {
           id: 'c3', chunk: 'not a difference of degree, but of kind',
@@ -259,7 +260,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: '8 items — drill the scope subordinators, bounded concessions, and reframe-the-question moves.',
+      intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "insofar as" correctly?',
           options: [
@@ -270,13 +271,6 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           correct: 'b', explain: 'Scope subordinator — holds within THIS range, not beyond.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'I\'d push back ___ the framing — we\'re not debating whether tourism exists, we\'re debating what counts as "visiting".',
           answers: ['on'], hint: 'The preposition that follows "push back".' },
-        { kind: 'mcq', id: 'cp3', prompt: 'Which sentence makes the "degree vs kind" distinction correctly?',
-          options: [
-            { id: 'a', text: 'It\'s not a difference of degree, it\'s a difference of kind.' },
-            { id: 'b', text: 'It\'s just more of the same, no difference of kind.' },
-            { id: 'c', text: 'Both answers above are equally valid uses.' }
-          ],
-          correct: 'c', explain: 'Both work: (a) argues qualitative difference, (b) denies it. The phrase is the lens either way.' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ the extent that the pilot produced measurable gains, I\'d concede the point.',
           answers: ['To'], hint: 'The bounded-concession opener.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which linker combination signals concession + pivot?',
@@ -297,6 +291,18 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           correct: 'b', explain: 'Scope subordinators simultaneously assert and LIMIT the claim.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Before you make the call, ask who in the room hasn\'t ___ asked.',
           answers: ['been'], hint: 'Passive voice — the structure Ines uses to shift weight to the unnamed.' },
+        {
+          kind: 'mcq',
+          id: 'cp9',
+          prompt: 'Which sentence says that something has changed completely, not just increased?',
+          options: [
+            { id: 'a', text: '"It isn\'t a difference of kind, it\'s a difference of degree."' },
+            { id: 'b', text: '"It\'s a small difference of degree, and it grows each year."' },
+            { id: 'c', text: '"It isn\'t a difference of degree, it\'s a difference of kind."' }
+          ],
+          correct: 'c',
+          explain: 'Degree is "more or less of the same"; kind means it is now a different thing.',
+        },
       ],
     },
 

@@ -175,17 +175,31 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'I\'d push back on that binary', category: 'discourse-marker', gloss: 'Rebatiría ese planteamiento binario.', example: 'I\'d push back on that binary.', notice: 'B2 debate move. Contests the framing of the question before answering.' },
         { id: 'c2', chunk: 'by and large, X; granted, Y', category: 'discourse-marker', gloss: 'En general, X; reconozco Y.', example: 'By and large, rate rises did what they do. Granted, you can\'t generalise.', notice: 'B2 hedged-generalisation + bounded-concession pair. Common analytical cadence.' },
-        { id: 'c3', chunk: 'it\'s not proof of X; it\'s evidence of Y', category: 'grammar-pattern', gloss: 'No es prueba de X; es evidencia de Y.', example: 'That\'s not proof of malice; it\'s evidence of market power meeting opportunity.', notice: 'B2 analytical distinction. Lets you report a pattern without making an accusation.' },
-        { id: 'c4', chunk: 'that doesn\'t make it less X; it makes it harder to Y', category: 'grammar-pattern', gloss: 'Eso no hace que sea menos X; lo hace más difícil de Y.', example: 'That doesn\'t make the structure less real. It makes the structure politically harder to touch.', notice: 'B2 calibration structure. Concedes implicit objection, then reframes consequence.' },
+        {
+          id:       'c3',
+          chunk:    'it\'s not proof of X; it\'s evidence of Y',
+          category: 'discourse-marker',
+          gloss:    'No es prueba de X; es evidencia de Y.',
+          example:  'That\'s not proof of malice; it\'s evidence of market power meeting opportunity.',
+          notice:   'B2 analytical distinction. Lets you report a pattern without making an accusation.',
+        },
+        {
+          id:       'c4',
+          chunk:    'that doesn\'t make it less X; it makes it harder to Y',
+          category: 'discourse-marker',
+          gloss:    'Eso no hace que sea menos X; lo hace más difícil de Y.',
+          example:  'That doesn\'t make the structure less real. It makes the structure politically harder to touch.',
+          notice:   'B2 calibration structure. Concedes implicit objection, then reframes consequence.',
+        },
         { id: 'c5', chunk: 'people march against X, not Y', category: 'collocation', gloss: 'La gente se manifiesta contra X, no contra Y.', example: 'People march against faces. Not structures.', notice: 'B2 political-vocabulary framing. "March against" + visible target.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "push back on the framing" correctly?',
           options: [

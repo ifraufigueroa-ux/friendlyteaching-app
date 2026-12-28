@@ -176,29 +176,39 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B1 pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
-        { id: 'c1', chunk: 'I used to + base verb', category: 'grammar-pattern', gloss: 'Yo solía + verbo.', example: 'I used to check it every five minutes.', notice: 'Past habit no longer true. Structure: "used to + base verb". Negative: "didn\'t use to".' },
-        { id: 'c2', chunk: 'You haven\'t + past participle', category: 'grammar-pattern', gloss: 'No has + participio.', example: 'You haven\'t touched your phone in the last twenty minutes.', notice: 'Present perfect negative with a time window. Marks the ABSENCE of an expected action.' },
-        { id: 'c3', chunk: 'if + present, I\'ll + base verb', category: 'grammar-pattern', gloss: 'Si + presente, voy a + verbo. — condicional 1.', example: 'If I go back to the old habit, I\'ll lose that again.', notice: 'First conditional: realistic future. "If" clause uses present, main clause uses "will".' },
         { id: 'c4', chunk: 'then it got weird', category: 'collocation', gloss: 'Ahí se puso raro.', example: 'Then it got weird.', notice: 'B1 narrative turn. "Then it got + adjective" marks a shift in the story.' },
         { id: 'c5', chunk: 'for the first time', category: 'collocation', gloss: 'Por primera vez.', example: 'But for the first time, I want to find out.', notice: 'Common B1 closer when a change makes something new possible.' },
+        {
+          id:       'c11',
+          chunk:    'What\'s going on with you?',
+          category: 'collocation',
+          gloss:    '¿Qué pasa contigo?',
+          example:  'What\'s going on with you?',
+          notice:   'Friendly and informal. You ask it when someone is acting differently, and you want to know why.',
+        },
+        {
+          id:       'c12',
+          chunk:    'to break a rule',
+          category: 'collocation',
+          gloss:    'Romper una regla',
+          example:  'I broke the rules twice in the first week.',
+          notice:   'You make a rule, follow a rule and break a rule. Also: "break a promise", "break a habit".',
+        },
+        {
+          id:       'c13',
+          chunk:    'to go back to an old habit',
+          category: 'collocation',
+          gloss:    'Volver a un viejo hábito',
+          example:  'If I go back to the old habit, I\'ll lose that again.',
+          notice:   '"Go back to" + noun: "go back to sugar", "go back to my old job".',
+        },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'gap-fill', id: 'cp1', sentence: 'My grandmother ___ to write letters every week.',
-          answers: ['used'], hint: 'Past habit.' },
-        { kind: 'mcq', id: 'cp2', prompt: 'Which sentence is correct?',
-          options: [
-            { id: 'a', text: 'You haven\'t called me since three days.' },
-            { id: 'b', text: 'You didn\'t call me in three days.' },
-            { id: 'c', text: 'You haven\'t called me in three days.' }
-          ],
-          correct: 'c', explain: 'Present perfect negative with "in" + a time window.' },
-        { kind: 'gap-fill', id: 'cp3', sentence: 'If it ___ tomorrow, we\'ll stay home.',
-          answers: ['rains'], hint: 'First conditional: "if + present simple".' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses the narrative turn correctly?',
           options: [
             { id: 'a', text: 'Then it got weird because her phone was.' },
@@ -206,8 +216,6 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'c', text: 'Then it got weird. Her phone rang alone.' }
           ],
           correct: 'c', explain: '"Then it got + adjective" + what happened next.' },
-        { kind: 'gap-fill', id: 'cp5', sentence: 'I didn\'t ___ to eat vegetables when I was a kid.',
-          answers: ['use'], hint: 'Negative past habit: "didn\'t ___ to".' },
         { kind: 'mcq', id: 'cp6', prompt: 'A friend tells you about a new hobby. Which sentence is a good closer?',
           options: [
             { id: 'a', text: 'The first time I enjoy exercise is now.' },
@@ -215,16 +223,47 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'c', text: 'First time I enjoy exercise in my life.' }
           ],
           correct: 'b', explain: '"For the first time" goes at the beginning, with a comma, and shows that something has changed.' },
-        { kind: 'gap-fill', id: 'cp7', sentence: 'If I ___ my promise, I will tell her directly.',
-          answers: ['break'], hint: 'First conditional with "if" + present.' },
+        {
+          kind:     'gap-fill',
+          id:       'cp8',
+          sentence: 'We made one rule: no phones at dinner. My dad ___ it on the first night.',
+          answers:  ['broke'],
+          hint:     'He didn\'t follow it.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp9',
+          sentence: 'I stopped smoking in May, and I don\'t want to go ___ to it.',
+          answers:  ['back'],
+          hint:     'Return to something from before.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp10',
+          prompt: 'Your friend is always late, but this week they arrive early every day. What do you say?',
+          options: [
+            { id: 'a', text: '"What\'s going on with you?"' },
+            { id: 'b', text: '"What are you going with?"' },
+            { id: 'c', text: '"What goes on you there?"' }
+          ],
+          correct: 'a',
+          explain: 'This question shows friendly surprise at a change.',
+        },
+        {
+          kind:     'gap-fill',
+          id:       'cp11',
+          sentence: 'I turned off my phone, and for the ___ ___ in years, I was bored.',
+          answers:  ['first', 'time'],
+          hint:     'It never happened before in that period.',
+        },
       ],
     },
     {
       kind: 'production', title: 'Now you',
       intro: '90 seconds speaking or 100 words writing.',
       mode: 'speaking',
-      prompt: 'Think of a phone habit of yours. Describe how often you check it. Then invent (or borrow Diego\'s) three small rules you could try for a month. What would be hard? What would you probably find? Use one "I used to…" sentence and one first conditional ("If I…, I\'ll…").',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt: 'Think of a phone habit of yours. Describe it. Then invent, or borrow from Diego, three small rules for one month. What would be hard? What would you probably find? Use at least 3 of: "break a rule", "go back to the old habit", "then it got weird", "for the first time", "what\'s going on with…?".',
+      targetChunks: ['c4', 'c5', 'c11', 'c12', 'c13'],
       minSeconds: 90,
     },
   ],

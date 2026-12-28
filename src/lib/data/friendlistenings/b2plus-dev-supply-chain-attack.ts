@@ -337,7 +337,7 @@ export const lessonB2PlusDevSupplyChainAttack: FLLesson = {
         {
           id:       'c1',
           chunk:    'that\'s what saved us',
-          category: 'grammar-pattern',
+          category: 'discourse-marker',
           gloss:    'Cleft con "what" para destacar la causa del rescate',
           example:  '"No — that\'s what saved us. Our lock-file policy flagged a new dependency."',
           notice:   'Cleft structure: "X is what did Y." Lets you spotlight the single thing that mattered. Compare: "The lock-file policy saved us." (flat) vs. "That\'s what saved us." (dramatic emphasis). Classic incident-review language.',

@@ -205,7 +205,7 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: '5 B2 moves that this interview leans on — all high-transfer to debate, meetings, and academic writing.',
+      intro: 'Four B2 moves that this interview leans on — all high-transfer to debate, meetings, and academic writing.',
       chunks: [
         {
           id: 'c1', chunk: 'Granted, X. But Y.',
@@ -220,13 +220,6 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
           gloss: 'Suma hasta llegar a (X).',
           example: 'It adds up to the equivalent of a part-time job.',
           notice: 'Used to reveal that small, invisible items TOTAL something significant. Classic B2 move when quantifying unseen work.',
-        },
-        {
-          id: 'c3', chunk: 'she wouldn\'t have been praised for refusing',
-          category: 'grammar-pattern',
-          gloss: 'Condicional 3 + pasiva.',
-          example: 'She wouldn\'t have been praised for refusing, whereas her brother wouldn\'t have been punished.',
-          notice: 'Third conditional in passive voice. "Would have been + past participle" — imagined past outcome done TO someone.',
         },
         {
           id: 'c4', chunk: 'what\'s striking is (that)',
@@ -248,7 +241,7 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: '8 items — all drill the concession, quantification and third-conditional moves.',
+      intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "granted" correctly as a concession?',
           options: [
@@ -259,13 +252,6 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
           correct: 'c', explain: 'Concede-then-pivot: concede the good salary, pivot to still looking.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'Five minutes a day for ten years ___ up to a lot of hours.',
           answers: ['adds'], hint: '"___ up to" = totals.' },
-        { kind: 'mcq', id: 'cp3', prompt: 'Which sentence is a correct third conditional in the passive?',
-          options: [
-            { id: 'a', text: 'If she had applied, she would have been hired.' },
-            { id: 'b', text: 'If she applied, she would be hired.' },
-            { id: 'c', text: 'If she had applied, she would have hired.' }
-          ],
-          correct: 'a', explain: '"would have been + past participle" — passive of the third conditional.' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___\'s striking is that the pattern repeats across cultures.',
           answers: ['What'], hint: 'B2 highlight starter.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which linker signals a concession?',
@@ -285,6 +271,13 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
           correct: 'a', explain: '"Burn out" = become exhausted from sustained pressure.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Granted the first version was rushed, ___ the final report was thorough.',
           answers: ['but'], hint: 'The pivot word after a concession.' },
+        {
+          kind:     'gap-fill',
+          id:       'cp9',
+          sentence: 'What\'s ___ is that nobody in the family had noticed it.',
+          answers:  ['striking'],
+          hint:     'It gets your attention.',
+        },
       ],
     },
 
@@ -293,8 +286,8 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
       title:        'Now you',
       intro:        '90 seconds speaking or 120 words writing — pick one.',
       mode:         'speaking',
-      prompt:       'Who does the kinwork in YOUR family? Describe what they do in a typical month — not the big things (weddings, funerals) but the small, repetitive ones. Then use a concession ("Granted, …") before you answer: do you think this is a gift, a learned script, or a system that relies on them too much? Use at least one third conditional.',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Who does the kinwork in YOUR family? Describe what they do in a typical month: not the big things (weddings, funerals) but the small, repetitive ones. Do you think this is a gift, a learned script, or a system that relies on them too much? Use at least 3 of: "Granted, … But…", "it adds up to", "what\'s striking is", "rely on".',
+      targetChunks: ['c1', 'c2', 'c4', 'c5'],
       minSeconds:   90,
     },
   ],

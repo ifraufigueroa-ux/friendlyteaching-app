@@ -119,7 +119,14 @@ export const lessonB2PlusAIDiagnosisDoctor: FLLesson = {
       chunks: [
         { id: 'c1', chunk: 'Name the symmetric trap', category: 'register', gloss: 'nombrar una situación en la que todas las opciones tienen un costo similar', example: '"If I follow the model and it\'s wrong, I harmed a patient. If I ignore the model and it was right, I harmed a patient."', notice: 'Instead of arguing for one side, show that the structure of the decision is itself unfair. Moves the debate from "what should she do" to "the system is broken". Powerful in liability/policy conversations.' },
         { id: 'c2', chunk: 'Distinction between "X" and the opposite of X', category: 'register', gloss: 'contradecir una falsa oposición — X y no-X pueden ser la misma cosa', example: '"Distrust is not the opposite of over-reliance. Both are forms of automation bias."', notice: 'C1 move that dissolves a false binary. "X is not the opposite of Y — both are instances of Z". Very common in ethics writing. Use when an opponent frames your choice as X-or-not-X.' },
-        { id: 'c3', chunk: 'Insofar as X, Y. In Z, it isn\'t.', category: 'grammar-pattern', gloss: 'conceder dentro de un alcance y marcar explícitamente el contexto donde deja de aplicar', example: '"Insofar as the clinician has time and the model exposes its uncertainty clearly, calibrated trust is achievable. In a crashing patient at 3am, it isn\'t."', notice: 'Extended version of "insofar as" with a concrete counter-example. The counter-example makes the scope tangible. More memorable than the abstract rule.' },
+        {
+          id:       'c3',
+          chunk:    'Insofar as X, Y. In Z, it isn\'t.',
+          category: 'discourse-marker',
+          gloss:    'conceder dentro de un alcance y marcar explícitamente el contexto donde deja de aplicar',
+          example:  '"Insofar as the clinician has time and the model exposes its uncertainty clearly, calibrated trust is achievable. In a crashing patient at 3am, it isn\'t."',
+          notice:   'Extended version of "insofar as" with a concrete counter-example. The counter-example makes the scope tangible. More memorable than the abstract rule.',
+        },
         { id: 'c4', chunk: 'Call out the pretence', category: 'register', gloss: 'nombrar algo como una ficción institucional cuando lo es', example: '"\'Clinician-approves-every-call\' is a pretence."', notice: 'Direct, uncomfortable label. Reserved for cases where everyone knows the stated process doesn\'t reflect actual practice. Earns the right to propose a replacement.' },
         { id: 'c5', chunk: 'Up to a point X, past that point Y', category: 'register', gloss: 'conceder hasta un umbral y marcar explícitamente dónde el balance cambia', example: '"Up to a point, clinicians should remain accountable. Past that point — when the model is miscalibrated, black-box opaque — the vendor\'s share should be larger."', notice: 'Bounded concession with a specific breaking-point and a reason. Shows you\'ve thought about where your own position stops holding.' },
       ],

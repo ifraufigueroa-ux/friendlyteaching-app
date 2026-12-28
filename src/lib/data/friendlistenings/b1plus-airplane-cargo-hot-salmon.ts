@@ -339,7 +339,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five chunks that make this sound like a real air-cargo control-room call, not a textbook roleplay.',
+      intro: 'Four chunks that make this sound like a real air-cargo control-room call, not a textbook roleplay.',
       chunks: [
         {
           id:       'c1',
@@ -348,14 +348,6 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           gloss:    '"Rápido una cosa" — señala que la llamada es urgente y breve',
           example:  '"Omar, Marcela at SCL cargo. Quick one — we have a problem with tonight\'s Miami freighter."',
           notice:   'Front-loads urgency without panic. The industry uses "Quick one" / "Heads up" / "Flagging early" to open a time-sensitive call. Compare: "Hi, how are you?" — wrong register here.',
-        },
-        {
-          id:       'c2',
-          chunk:    'If we + simple present, we\'d + verb',
-          category: 'grammar-pattern',
-          gloss:    'Primer condicional "mixto" para explorar escenarios operacionales',
-          example:  '"If we keep the full manifest… we\'d be about forty minutes short."',
-          notice:   'Classic planning structure under pressure. Lets you reason about a scenario without committing. Very frequent in air cargo, supply chain, and operations English.',
         },
         {
           id:       'c3',
@@ -413,13 +405,6 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
         },
         {
           kind:     'gap-fill',
-          id:       'cp3',
-          sentence: '"If we ___ to force all six on, we ___ miss the ramp cut-off by forty minutes."',
-          answers:  ['try', 'would'],
-          hint: 'A real possibility and its result: present simple after "if", then a softer form of "will".',
-        },
-        {
-          kind:     'gap-fill',
           id:       'cp4',
           sentence: '"I\'d ___ roll two pallets ___ break out of cold chain on all eighteen tonnes."',
           answers:  ['rather', 'than'],
@@ -438,6 +423,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           ],
           correct: 'a', explain: 'It is short, says what is wrong and names the flight, so the other person can act at once.',
         },
+        {
+          kind:     'gap-fill',
+          id:       'cp6',
+          sentence: '"Before we decide, can you ___ me through the options?"',
+          answers:  ['walk'],
+          hint:     'Explain them one by one.',
+        },
       ],
     },
 
@@ -447,8 +439,8 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
       title:        'Now you',
       intro:        'You\'re the duty manager. Pick a hot-shipment scenario you know (cherries at season peak, pharma with a dry-ice timer, an AOG part for a grounded aircraft). Record 90 seconds calling your airline with an update and a plan.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) a one-line "Quick one — flagging" opener, (2) what slipped and by how much, (3) your proposal for what makes this flight and what rolls, (4) how you\'re protecting the cold chain / cargo integrity for the rolled portion, (5) what you\'ll send to whom and by when. Use at least 3 of: "Quick one — ", "If we + verb, we\'d + verb", "I\'d rather X than Y", "walk me through…", "Good call + verb-ing".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 90 seconds. Cover: (1) a one-line opener, (2) what slipped and by how much, (3) what makes this flight and what rolls, (4) how you\'re protecting the cargo that waits, (5) what you\'ll send, to whom and by when. Use at least 3 of: "Quick one —", "I\'d rather X than Y", "walk me through…", "Good call…".',
+      targetChunks: ['c1', 'c3', 'c4', 'c5'],
       minSeconds:   90,
     },
   ],

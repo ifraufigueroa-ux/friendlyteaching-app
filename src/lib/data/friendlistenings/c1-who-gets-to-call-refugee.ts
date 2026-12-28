@@ -190,28 +190,24 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '6 C1 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Four expressions from the conversation that you can reuse.',
       chunks: [
-        { id: 'c1', chunk: 'Rarely have we seen X; what we\'ve seen is Y', category: 'grammar-pattern', gloss: 'Rara vez hemos visto X; lo que hemos visto es Y.', example: 'Rarely have we seen a doctrinal expansion; what we\'ve seen is a selective reading.', notice: 'C1 inversion combined with an immediate reframe. Signals both scope and correction in one move.' },
-        { id: 'c2', chunk: 'what has moved isn\'t X; it\'s Y (it-cleft)', category: 'grammar-pattern', gloss: 'Lo que ha cambiado no es X; es Y.', example: 'What has shifted is the politics of recognition. What determines the outcome isn\'t the harm — it\'s how legible the harm is.', notice: 'C1 analytical cleft. Separates surface movement from actual mechanism.' },
-        { id: 'c3', chunk: 'insofar as X is a signal, Y', category: 'grammar-pattern', gloss: 'En la medida en que X sea una señal, Y.', example: 'Insofar as speed is a signal, that case told us the Directive was always politically contingent.', notice: 'C1 scope subordinator used to draw inferences from evidence without over-claiming certainty.' },
+        {
+          id:       'c3',
+          chunk:    'insofar as X is a signal, Y',
+          category: 'discourse-marker',
+          gloss:    'En la medida en que X sea una señal, Y.',
+          example:  'Insofar as speed is a signal, that case told us the Directive was always politically contingent.',
+          notice:   'C1 scope subordinator used to draw inferences from evidence without over-claiming certainty.',
+        },
         { id: 'c4', chunk: 'that\'s the limit written into the original text', category: 'collocation', gloss: 'Ese es el límite inscrito en el texto original.', example: 'That\'s not a scandal; that\'s the limit written into the original text.', notice: 'C1 analytical reframe — distinguishes intentional design from arbitrary failure. High analytical density.' },
         { id: 'c5', chunk: 'paradoxically', category: 'discourse-marker', gloss: 'Paradójicamente.', example: 'A rising sea level displaces indiscriminately, which — paradoxically — is not what the Convention protects against.', notice: 'C1 hedge signalling an unexpected but documentable outcome. Use sparingly, with a clear example immediately after.' },
         { id: 'c6', chunk: 'where I would watch is (X)', category: 'collocation', gloss: 'Donde yo prestaría atención es a (X).', example: 'That\'s where I would watch, and that\'s where most of the uncertainty will play out.', notice: 'C1 forecasting move. Lets you offer a hedged prediction without pretending to certainty.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '9 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses C1 inversion correctly?',
-          options: [
-            { id: 'a', text: 'Rarely we have observed a trend this consistent across decades.' },
-            { id: 'b', text: 'Rarely have we observed a trend this consistent across decades.' },
-            { id: 'c', text: 'Rarely do we observed a trend across decades.' }
-          ],
-          correct: 'b', explain: 'Auxiliary + subject + past participle.' },
-        { kind: 'gap-fill', id: 'cp2', sentence: '___ determines the outcome isn\'t the headline figure; it\'s the cohort breakdown.',
-          answers: ['What'], hint: 'C1 cleft starter.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "insofar as X is a signal, Y" correctly?',
           options: [
             { id: 'a', text: 'Insofar as speed is a signal, the will was there from the start.' },
@@ -238,21 +234,26 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
           correct: 'a', explain: '"Legible" means that the audience can read and understand it. Leila uses it for harm.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'The flood displaces people ___ — it doesn\'t pick winners or losers, which is precisely why the Convention does not cover it.',
           answers: ['indiscriminately'], hint: 'Without distinction.' },
-        { kind: 'mcq', id: 'cp9', prompt: 'Which sentence uses the full "Rarely have we seen X; what we\'ve seen is Y" structure correctly?',
+        {
+          kind: 'mcq',
+          id: 'cp10',
+          prompt: 'A critic says a rule is unfair because it covers too few people. You think the text was always narrow. What do you say?',
           options: [
-            { id: 'a', text: 'Rarely do we see a change; what we have seen is a political reclassification.' },
-            { id: 'b', text: 'Rarely we have seen a change; what we see political.' },
-            { id: 'c', text: 'Rarely have we seen a technical change; what we\'ve seen is a political reclassification.' }
+            { id: 'a', text: '"Paradoxically, that\'s a scandal written into the original critic."' },
+            { id: 'b', text: '"That\'s where I would watch the original text for a scandal."' },
+            { id: 'c', text: '"That\'s not a scandal; that\'s the limit written into the original text."' }
           ],
-          correct: 'c', explain: 'Classic C1 scope + reframe combo.' },
+          correct: 'c',
+          explain: 'It accepts the fact and explains it: the restriction was there from the start.',
+        },
       ],
     },
     {
       kind: 'production', title: 'Now you',
       intro: '2 minutes speaking or 170 words writing.',
       mode: 'speaking',
-      prompt: 'Pick a legal or administrative category you know (asylum status, disability, "key worker", student visa, "small business"). Argue what has moved in your country over the last five years — the law, the politics of recognition, or the word itself. Use: one C1 inversion, one it-cleft ("what has moved isn\'t X; it\'s Y"), one scope subordinator ("insofar as"), and the "limit written into the original text" framing where relevant. Close with the question: whose interests does the current reading protect, and whose does it expose?',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'],
+      prompt: 'Pick a legal or administrative category you know: asylum status, disability, "key worker", student visa, "small business". Argue what has moved in your country over the last five years: the law, the politics, or the word itself. Close with the question: whose interests does the current reading protect, and whose does it expose? Use at least 3 of: "insofar as…", "that\'s the limit written into the original text", "paradoxically", "where I would watch is…".',
+      targetChunks: ['c3', 'c4', 'c5', 'c6'],
       minSeconds: 120,
     },
   ],

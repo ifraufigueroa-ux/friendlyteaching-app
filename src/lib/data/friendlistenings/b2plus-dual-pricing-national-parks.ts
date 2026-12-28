@@ -362,7 +362,7 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five C1 moves that let you argue like Camila — concede what deserves conceding, push back without flat rejection, hedge the limits of your own claim. Lift them straight into your Writing or Speaking.',
+      intro: 'Four C1 moves that let you argue like Camila — concede what deserves conceding, push back without flat rejection, hedge the limits of your own claim. Lift them straight into your Writing or Speaking.',
       chunks: [
         {
           id:       'c1',
@@ -382,19 +382,11 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
         },
         {
           id:       'c3',
-          chunk:    'Insofar as X, Y — bounded claim',
-          category: 'grammar-pattern',
+          chunk:    'Insofar as…',
+          category: 'discourse-marker',
           gloss:    'subordinador C1 que marca el rango dentro del cual una afirmación es válida',
           example:  '"Insofar as the US can rely on federal tax revenue, it doesn\'t have to."',
-          notice:   'Marks the scope within which your claim holds. Formal, precise, impossible to mistake for casual register. Siblings: "to the extent that…", "provided that…", "where X holds". One per paragraph is plenty — overuse sounds academic-performative.',
-        },
-        {
-          id:       'c4',
-          chunk:    'Nominalisation for intellectual authority',
-          category: 'register',
-          gloss:    'pasar un verbo o adjetivo a sustantivo para sonar más técnico y preciso (p. ej. "pricing against two demand curves", "the carrying capacity")',
-          example:  '"The capture of foreign willingness-to-pay directly subsidises local access."',
-          notice:   'Three nominalisations stacked — "the capture", "willingness-to-pay", "local access". Raw verb version would be: "When we charge foreigners more, locals get in cheaper." Both are true; the nominalised version signals expertise. Use it when you want to hedge contested claims as if they were technical facts.',
+          notice:   '"Insofar as" limits a claim: it is true only to that extent. Use it when you want to agree with part of an idea and keep the rest open.',
         },
         {
           id:       'c5',
@@ -441,18 +433,6 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
         },
         {
           kind: 'mcq',
-          id: 'cp4',
-          prompt: 'Which version sounds most like a C1 policy analyst?',
-          options: [
-            { id: 'a', text: '"The thing that gets captured is the money people would pay anyway."' },
-            { id: 'b', text: '"The capture of consumer surplus is the point of the policy."' },
-            { id: 'c', text: '"The policy captures money from people, basically."' },
-          ],
-          correct: 'b',
-          explain: 'Nominalisation ("the capture of consumer surplus") + technical noun phrase gives the sentence intellectual authority. See chunk c4.',
-        },
-        {
-          kind: 'mcq',
           id: 'cp5',
           prompt: 'A colleague asks: "Should we raise the fee again next year?" The most C1 bounded-concession answer is:',
           options: [
@@ -479,8 +459,8 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
       title:        'Now you',
       intro:        'Take a side. Not the side you think is right — the side that will push your English hardest. Pick the position you find yourself resisting instinctively, and argue it. 90 seconds.',
       mode:         'speaking',
-      prompt:       'Pick ONE position and defend it for 90 seconds: either (a) dual pricing is a legitimate tool of conservation economics and should be used more widely, or (b) dual pricing is a form of discrimination that happens to be convenient for governments. Cover: (1) your position in one sentence; (2) the strongest argument on your side; (3) ONE concession to the other side (what they get right); (4) your bounded-concession line — up to what point you agree, past what point you don\'t; (5) a one-sentence close. Use at least THREE of: "Granted. But…", "I\'d push back on that framing", "insofar as X, Y", nominalisation ("the capture of X", "the X of Y"), "Up to a point, yes. Past a point, no".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Pick ONE position and defend it for 90 seconds: either (a) dual pricing is a legitimate tool of conservation economics and should be used more widely, or (b) dual pricing is a form of discrimination that happens to be convenient for governments. Cover: (1) your position in one sentence; (2) your strongest argument; (3) ONE concession to the other side; (4) up to what point you agree; (5) a one-sentence close. Use at least THREE of: "Granted. But…", "I\'d push back on that framing", "insofar as…", "Up to a point, yes. Past a point, no".',
+      targetChunks: ['c1', 'c2', 'c3', 'c5'],
       minSeconds:   90,
     },
   ],

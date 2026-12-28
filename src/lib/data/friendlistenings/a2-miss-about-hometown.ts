@@ -150,17 +150,24 @@ export const lessonA2MissAboutHometown: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 A2 pieces.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'first / second / third (listing)', category: 'discourse-marker', gloss: 'Primero / segundo / tercero.', example: 'First: the sound. Second: the bakery smell. Third: the quiet.', notice: 'A2 list opener. Use at the start of each item with a colon or comma after.' },
         { id: 'c2', chunk: 'the sound of (something)', category: 'collocation', gloss: 'El sonido de (algo).', example: 'The sound of my neighbours in the morning.', notice: '"Sound" + "of" + noun. Use for specific audible memories.' },
-        { id: 'c3', chunk: 'I never thought I would miss X', category: 'grammar-pattern', gloss: 'Nunca pensé que extrañaría X.', example: 'I never thought I would miss the quiet.', notice: 'A2 surprise structure. "Never thought" + "I would" + base verb.' },
+        {
+          id:       'c3',
+          chunk:    'I never thought I would miss…',
+          category: 'collocation',
+          gloss:    'Nunca pensé que extrañaría X.',
+          example:  'I never thought I would miss the quiet.',
+          notice:   'A2 surprise structure. "Never thought" + "I would" + base verb.',
+        },
         { id: 'c4', chunk: 'at night / at midnight / in the morning', category: 'collocation', gloss: 'De noche / a medianoche / en la mañana.', example: 'At night, Madrid talks all the time.', notice: '"At" for specific moments (night, noon, midnight); "in" for larger blocks (the morning, the afternoon).' },
         { id: 'c5', chunk: 'when I close my eyes', category: 'collocation', gloss: 'Cuando cierro los ojos.', example: 'When I close my eyes, I can hear it.', notice: 'A2 memory trigger phrase. Pair with "I can hear / see / smell".' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: 'A2 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'gap-fill', id: 'cp1', sentence: '___, I need coffee. Second, I need breakfast.',
           answers: ['First'], hint: 'List opener.' },

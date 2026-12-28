@@ -332,7 +332,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five B1+ chunks that make this sound like a real dispatch-vendor call, not a textbook.',
+      intro: 'Four B1+ chunks that make this sound like a real dispatch-vendor call, not a textbook.',
       chunks: [
         {
           id:       'c1',
@@ -341,14 +341,6 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           gloss:    'Estar al límite / a tope — capacidad llena, sin margen',
           example:  '"My dispatchers are maxed out juggling six portals."',
           notice:   'Direct way to say "we\'ve hit the ceiling". Works for people AND systems. The passive form is the standard business usage — "dispatchers are maxed out", "the dock is maxed out" — not "dispatchers max out".',
-        },
-        {
-          id:       'c2',
-          chunk:    'If X had been Y, we\'d already be Z',
-          category: 'grammar-pattern',
-          gloss:    'Condicional mixto: pasado irreal → presente irreal',
-          example:  '"If we\'d rolled this out last quarter, we wouldn\'t be chasing reschedules every morning now."',
-          notice:   'Past perfect in the if-clause + "would + base verb" in the main clause. Lets you say "a different past would have given us a different present" — classic post-mortem language in a dispatch review.',
         },
         {
           id:       'c3',
@@ -391,19 +383,6 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           hint:     'Capacity is full, no room left.',
         },
         {
-          kind: 'mcq',
-          id: 'cp2',
-          prompt: 'Which sentence uses the mixed conditional correctly?',
-          options: [
-            { id: 'a', text: 'If we had integrated the portals last year, we wouldn\'t have lost all those slots now.' },
-            { id: 'b', text: 'If we integrate the portals last year, we wouldn\'t be losing slots now.' },
-            { id: 'c', text: 'If we had integrated the portals last year, we wouldn\'t be losing slots now.' },
-            { id: 'd', text: 'If we would have integrated the portals last year, we wouldn\'t be losing slots now.' },
-          ],
-          correct: 'c',
-          explain: '"If + past perfect, would + base verb" maps a past change to a present result.',
-        },
-        {
           kind:     'gap-fill',
           id:       'cp3',
           sentence: '"I\'m ___ ___ the per-appointment fee, Dev. Can we cap it?"',
@@ -430,6 +409,13 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
           answers:  ['walk', 'back'],
           hint:     'Present it in person to someone upstream.',
         },
+        {
+          kind:     'gap-fill',
+          id:       'cp6',
+          sentence: '"Don\'t worry about the backup. That\'s ___."',
+          answers:  ['covered'],
+          hint:     'Somebody is already taking care of it.',
+        },
       ],
     },
 
@@ -439,8 +425,8 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
       title:        'Now you',
       intro:        'You\'re the dispatch lead at a 3PL (or any operations role you know — pick one). A manual, high-volume process you own is eating people\'s time and costing real money. Record 90 seconds explaining the situation and the plan to a vendor you\'re on a call with.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) a one-line "we\'re maxed out on…" opener, (2) a mixed-conditional "if we\'d done X last quarter, we\'d already be Y" sentence, (3) what is slipping today and what it costs you, (4) one concern you want them to address ("I\'m not loving…"), (5) what you need from them to walk it back to your CFO. Use at least 3 of: "to be maxed out", "If X had been Y, we\'d already be Z", "I\'m not loving…", "that\'s covered", "walk it back to".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 90 seconds. Cover: (1) who or what is at the limit, (2) what is slipping today and what it costs you, (3) one concern you want the vendor to address, (4) something they don\'t need to worry about, (5) what you need so you can explain it to your CFO. Use at least 3 of: "to be maxed out", "I\'m not loving…", "that\'s covered", "walk it back to".',
+      targetChunks: ['c1', 'c3', 'c4', 'c5'],
       minSeconds:   90,
     },
   ],

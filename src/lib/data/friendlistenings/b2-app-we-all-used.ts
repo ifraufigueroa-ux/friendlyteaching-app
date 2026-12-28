@@ -167,17 +167,24 @@ export const lessonB2AppWeAllUsed: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'three things in sequence, and they rhyme with X', category: 'collocation', gloss: 'Tres cosas en secuencia, que se parecen a X.', example: 'Three things in sequence, and they rhyme with almost every social app that has died quietly.', notice: 'B2 analytical structure. "Rhyme with" = share the shape of a known pattern. High-density professional phrasing.' },
-        { id: 'c2', chunk: 'they didn\'t X. They just Y', category: 'grammar-pattern', gloss: 'No hicieron X. Simplemente Y.', example: 'They didn\'t rage-quit. They just stopped posting.', notice: 'B2 negation + reframe. Rejects the obvious description to name the real one.' },
+        {
+          id:       'c2',
+          chunk:    'they didn\'t X. They just Y',
+          category: 'collocation',
+          gloss:    'No hicieron X. Simplemente Y.',
+          example:  'They didn\'t rage-quit. They just stopped posting.',
+          notice:   'B2 negation + reframe. Rejects the obvious description to name the real one.',
+        },
         { id: 'c3', chunk: 'by our reading, this is the mistake nearly every X makes', category: 'discourse-marker', gloss: 'A nuestro juicio, este es el error que casi todo X comete.', example: 'By our reading, this is the mistake nearly every late-stage team makes.', notice: 'B2 hedged generalisation + professional claim.' },
         { id: 'c4', chunk: 'nobody was pointing at X on the quarterly review', category: 'collocation', gloss: 'Nadie señalaba X en la revisión trimestral.', example: 'Nobody was pointing at it on the quarterly review.', notice: 'B2 institutional-blindness framing. Used to name what a team looked past.' },
         { id: 'c5', chunk: 'the warning was in the data the whole time. Nobody was reading it.', category: 'collocation', gloss: 'La advertencia estuvo en los datos todo el tiempo. Nadie la leía.', example: 'The eighteen-month warning was in the data the whole time. Nobody was reading it.', notice: 'B2 memorable closer. Separates the existence of a signal from whether anyone was looking at it.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "rhyme with" as an analytical verb correctly?',
           options: [

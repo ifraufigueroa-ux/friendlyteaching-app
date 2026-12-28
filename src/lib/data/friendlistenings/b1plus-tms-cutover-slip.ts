@@ -329,7 +329,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
-      intro: 'Five B1+ chunks that make this sound like a real client meeting, not a textbook.',
+      intro: 'Four B1+ chunks that make this sound like a real client meeting, not a textbook.',
       chunks: [
         {
           id:       'c1',
@@ -338,14 +338,6 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
           gloss:    'Lo que estamos viendo es… — cleft opener para enmarcar un problema',
           example:  '"What we\'re seeing is a feed issue on the carrier side."',
           notice:   'A cleft-emphasis opener. It buys you a half-second to frame bad news precisely. Compare: "The problem is…" (blunt), "Honestly…" (hedge), "What we\'re seeing is…" (analytical / professional).',
-        },
-        {
-          id:       'c2',
-          chunk:    'If X had been Y, we\'d already be Z',
-          category: 'grammar-pattern',
-          gloss:    'Condicional mixto: pasado irreal → presente irreal',
-          example:  '"If the EDI feeds had been stable from day one, we\'d already be running live shipments."',
-          notice:   'Past perfect in the if-clause + "would + be + -ing" in the main clause. Lets you say "a different past would have given us a different present" — classic post-mortem language.',
         },
         {
           id:       'c3',
@@ -388,19 +380,6 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
           hint:     'Cleft opener. Contraction of "we are".',
         },
         {
-          kind: 'mcq',
-          id: 'cp2',
-          prompt: 'Which sentence uses the mixed conditional correctly?',
-          options: [
-            { id: 'a', text: 'If the carriers had sent the feed on time, we\'ll already be live.' },
-            { id: 'b', text: 'If the carriers sent the feed on time, we\'d already been live.' },
-            { id: 'c', text: 'If the carriers would have sent the feed on time, we\'d already live.' },
-            { id: 'd', text: 'If the carriers had sent the feed on time, we\'d already be live.' },
-          ],
-          correct: 'd',
-          explain: '"If + past perfect, would + verb" lets a past change map to a present result.',
-        },
-        {
           kind:     'gap-fill',
           id:       'cp3',
           sentence: '"The visibility module has a ___ ___ on carrier EDI — nothing we can do about that from our side."',
@@ -427,6 +406,18 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
           answers:  ['walk', 'back'],
           hint:     'Present it in person to someone upstream.',
         },
+        {
+          kind: 'mcq',
+          id: 'cp6',
+          prompt: 'Your client asks why the dashboard is late. Which answer explains it without blaming anyone?',
+          options: [
+            { id: 'a', text: '"What we\'re seeing is that your team is too slow."' },
+            { id: 'b', text: '"What we\'re seeing is a delay in the carrier feed."' },
+            { id: 'c', text: '"I\'m not loving your question about the dashboard."' }
+          ],
+          correct: 'b',
+          explain: '"What we\'re seeing is…" describes the problem as an observation, so nobody feels attacked.',
+        },
       ],
     },
 
@@ -436,8 +427,8 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
       title:        'Now you',
       intro:        'You\'re the consultant. A SaaS or systems rollout you own (TMS, WMS, ERP, CRM, procurement tool — pick one you know) is going to go live partial. Record 90 seconds giving your client the honest version and a plan.',
       mode:         'speaking',
-      prompt:       'Record 90 seconds. Cover: (1) a one-line "What we\'re seeing is…" opener, (2) a "if X had been Y, we\'d already be Z" sentence to describe the gap, (3) the modules you\'ll cutover on time, (4) the fallback for what isn\'t ready, (5) when the missing piece will realistically land. Use at least 3 of: "What we\'re seeing is…", "If X had been Y, we\'d already be Z", "a hard dependency on", "walk it back to", "I\'m not loving…".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 90 seconds. Cover: (1) a one-line description of the problem, (2) what the project depends on, (3) the modules that will go live on time, (4) the fallback for what isn\'t ready, (5) when the missing piece will realistically land. Use at least 3 of: "What we\'re seeing is…", "a hard dependency on", "walk it back to", "I\'m not loving…".',
+      targetChunks: ['c1', 'c3', 'c4', 'c5'],
       minSeconds:   90,
     },
   ],

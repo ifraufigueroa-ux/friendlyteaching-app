@@ -191,28 +191,24 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '6 C1 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Four expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'you can\'t transfer the composite — you have to disaggregate it', category: 'collocation', gloss: 'No se puede transferir el compuesto — hay que desagregarlo.', example: 'You can\'t transfer the composite — you have to disaggregate it.', notice: 'C1 analytical move. "Composite" + "disaggregate" are high-register verbs for separating bundled outcomes into their components. Essential for serious comparative analysis.' },
-        { id: 'c2', chunk: 'Rarely has X succeeded without Y', category: 'grammar-pattern', gloss: 'Rara vez ha triunfado X sin Y.', example: 'Rarely has a reconciliation model succeeded at scale without closing some political space.', notice: 'C1 inversion with a negative qualifier — "the trade-off is structural, not optional". Powerful for making a conditional point without sounding deterministic.' },
-        { id: 'c3', chunk: 'Not until X did I appreciate Y', category: 'grammar-pattern', gloss: 'No fue hasta X que aprecié Y.', example: 'Not until I did fieldwork in rural prefectures did I appreciate how far the framing had penetrated.', notice: 'C1 inversion for a delayed realisation. Anchored in your own evidence — elegant way to make an empirical point without boasting.' },
         { id: 'c4', chunk: 'what\'s under-examined is whether X is still Y', category: 'collocation', gloss: 'Lo que está poco examinado es si X todavía es Y.', example: 'What\'s under-examined is whether the closure that was defensible in 2004 is still defensible in 2024.', notice: 'C1 academic register. Opens a question that the field has been avoiding, without accusing anyone.' },
-        { id: 'c5', chunk: 'I would lift X — I would leave Y', category: 'grammar-pattern', gloss: 'Yo adoptaría X — yo dejaría Y.', example: 'I would lift the courage to prioritise scale… What I would leave is the assumption…', notice: 'C1 parallel-structure advice. Signals both selective learning and selective refusal from a model.' },
+        {
+          id:       'c5',
+          chunk:    'I would lift X — I would leave Y',
+          category: 'collocation',
+          gloss:    'Yo adoptaría X — yo dejaría Y.',
+          example:  'I would lift the courage to prioritise scale… What I would leave is the assumption…',
+          notice:   'C1 parallel-structure advice. Signals both selective learning and selective refusal from a model.',
+        },
         { id: 'c6', chunk: 'that is the piece the literature is finally ready to ask about', category: 'register', gloss: 'Esa es la pieza sobre la cual la literatura por fin está lista para preguntar.', example: 'That is the piece the comparative literature is finally ready to ask about.', notice: 'C1 academic framing. Compact way to signal both intellectual community and the arrival of a question that has been maturing.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '8 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
-        { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses C1 inversion correctly?',
-          options: [
-            { id: 'a', text: 'Not until the reform passed we saw a measurable effect.' },
-            { id: 'b', text: 'Not until did the reform pass we saw a measurable effect.' },
-            { id: 'c', text: 'Not until the reform passed did we see a measurable effect.' }
-          ],
-          correct: 'c', explain: 'Auxiliary + subject + base verb after "not until".' },
-        { kind: 'gap-fill', id: 'cp2', sentence: '___ has an intervention succeeded at scale without displacing some other outcome.',
-          answers: ['Rarely'], hint: 'C1 negative adverbial for inversion.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "disaggregate" correctly?',
           options: [
             { id: 'a', text: 'We need to disaggregate the headline figure into a bowl.' },
@@ -250,8 +246,8 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       kind: 'production', title: 'Now you',
       intro: '2 minutes speaking or 170 words writing.',
       mode: 'speaking',
-      prompt: 'Pick a country or an institution whose "model" has been held up internationally as a success (Singapore\'s civil service, Finland\'s education, New Zealand\'s pandemic response, Rwanda\'s reconciliation, etc.). Disaggregate the composite into three distinct outcomes, and name honestly which of those a visiting delegation would want to quietly ignore. Use: one C1 inversion ("Rarely has X succeeded without Y"), one "not until I did X did I appreciate Y" sentence drawn from your own experience, and one "what\'s under-examined is whether X is still Y" question. Close with your own "lift / leave" advice to a country at the start of transition.',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'],
+      prompt: 'Pick a country or institution whose "model" is praised internationally: Singapore\'s civil service, Finland\'s education, New Zealand\'s pandemic response. Separate the composite into three distinct outcomes, and say which one a visiting delegation would prefer to ignore. Close with your own "lift / leave" advice. Use at least 3 of: "you have to disaggregate it", "what\'s under-examined is whether…", "I would lift X — I would leave Y", "that is the piece … is finally ready to ask about".',
+      targetChunks: ['c1', 'c4', 'c5', 'c6'],
       minSeconds: 120,
     },
   ],

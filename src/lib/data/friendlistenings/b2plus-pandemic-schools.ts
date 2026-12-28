@@ -172,17 +172,24 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2+ moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'I want to be narrow on purpose', category: 'discourse-marker', gloss: 'Quiero ser acotada/o a propósito.', example: 'I want to be narrow on purpose.', notice: 'B2+ credibility move. Pre-empts the "you\'re being modest" counter by claiming narrowness as a deliberate choice.' },
         { id: 'c2', chunk: 'to bed down / to tail off / to walk back', category: 'phrasal-verb', gloss: 'Consolidarse / desaparecer gradualmente / dar marcha atrás.', example: 'Three practices have bedded down. Everything else has tailed off. A cohort has walked back their unpaid hours.', notice: 'Three high-density B2+ institutional phrasal verbs. All figurative; all usable in professional and academic register.' },
-        { id: 'c3', chunk: 'granted, and it probably IS X. But if you believe…, then Y', category: 'grammar-pattern', gloss: 'Reconozco que probablemente SEA X. Pero si uno cree… entonces Y.', example: 'Granted, and it probably IS a loss for the system. But if you believe the unpaid cushion was always a hidden subsidy, then its removal is a price signal.', notice: 'B2+ deep concession. Fully concedes the surface point, then builds an alternative frame underneath.' },
+        {
+          id:       'c3',
+          chunk:    'granted, and it probably IS X. But if you believe…, then Y',
+          category: 'discourse-marker',
+          gloss:    'Reconozco que probablemente SEA X. Pero si uno cree… entonces Y.',
+          example:  'Granted, and it probably IS a loss for the system. But if you believe the unpaid cushion was always a hidden subsidy, then its removal is a price signal.',
+          notice:   'B2+ deep concession. Fully concedes the surface point, then builds an alternative frame underneath.',
+        },
         { id: 'c4', chunk: 'what the number is telling us is', category: 'collocation', gloss: 'Lo que el número nos está diciendo es…', example: 'What the number is telling us is that we were running a programme the budget never properly paid for.', notice: 'B2+ data-attribution. Lets you build an interpretation while keeping evidence in the foreground.' },
         { id: 'c5', chunk: 'comfortable framing on top of an uncomfortable number', category: 'collocation', gloss: 'Un enfoque cómodo encima de un número incómodo.', example: 'Mostly comfortable framing on top of that uncomfortable number.', notice: 'B2+ metaphor-as-analysis. Two abstract nouns in tension — classic C1-adjacent register.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "bed down" correctly?',
           options: [

@@ -171,17 +171,24 @@ export const lessonB2InfluencerFell: FLLesson = {
       ],
     },
     {
-      kind: 'language-awareness', title: 'Notice these expressions', intro: '5 B2 moves.',
+      kind: 'language-awareness', title: 'Notice these expressions', intro: 'Five expressions from the conversation that you can reuse.',
       chunks: [
         { id: 'c1', chunk: 'none of those labels does the work', category: 'discourse-marker', gloss: 'Ninguna de esas etiquetas cumple la función.', example: 'None of those labels does the work.', notice: 'B2 debate move. Rejects multiple framings in one short line before offering a better one.' },
         { id: 'c2', chunk: 'collapses X into Y', category: 'collocation', gloss: 'Agrupa / fusiona X en Y.', example: 'A shorthand that collapses three very different things into one event.', notice: 'B2 analytical verb. "Collapse X into Y" = oversimplify by merging categories.' },
-        { id: 'c3', chunk: 'granted, X. But if your job is Y', category: 'grammar-pattern', gloss: 'Reconozco X. Pero si tu trabajo es Y.', example: 'Granted, if your job is to lose your sponsors, the distinction feels academic. But if your job is to design a platform…', notice: 'B2 bounded concession + professional reframe.' },
+        {
+          id:       'c3',
+          chunk:    'granted, X. But if your job is Y',
+          category: 'discourse-marker',
+          gloss:    'Reconozco X. Pero si tu trabajo es Y.',
+          example:  'Granted, if your job is to lose your sponsors, the distinction feels academic. But if your job is to design a platform…',
+          notice:   'B2 bounded concession + professional reframe.',
+        },
         { id: 'c4', chunk: 'calibrated to X, not to Y', category: 'collocation', gloss: 'Calibrado a X, no a Y.', example: 'Calibrated to fear of being named, not to proportionality.', notice: 'B2 distinction. Names what a mechanism was tuned for versus what it should have been tuned for.' },
         { id: 'c5', chunk: 'that argument should happen in clear language before the next event', category: 'collocation', gloss: 'Esa discusión debería darse en lenguaje claro antes del próximo evento.', example: 'I\'d rather that argument happen now, in clear language, than during the next event.', notice: 'B2 closer. Separates the right conversation from the right moment to have it.' },
       ],
     },
     {
-      kind: 'controlled-practice', title: 'Guided practice', intro: '7 drills.',
+      kind: 'controlled-practice', title: 'Guided practice', intro: 'Use the expressions from Step 6 in short tasks.',
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "none of those labels does the work" correctly?',
           options: [

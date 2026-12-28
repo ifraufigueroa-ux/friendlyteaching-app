@@ -328,8 +328,8 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
     // ─── Step 6 · Language Awareness ──────────────────────────
     {
       kind:  'language-awareness',
-      title: 'Notice these patterns',
-      intro: 'Five chunks that make news-chat sound like something a real British person would actually say — not translated from a textbook.',
+      title: 'Notice these expressions',
+      intro: 'Four chunks that make news-chat sound like something a real British person would actually say — not translated from a textbook.',
       chunks: [
         {
           id:       'c1',
@@ -346,14 +346,6 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           gloss:    'Borrar las huellas / cubrir la evidencia de algo que hiciste.',
           example:  '"It wrote little entries into the system so the dodgy transfers wouldn\'t show up." → "So it covered its tracks."',
           notice:   'More vivid than just "to cover up". "Tracks" evokes footprints a hunter would follow. Common in crime, security and political stories.',
-        },
-        {
-          id:       'c3',
-          chunk:    'subject + should have + past participle',
-          category: 'grammar-pattern',
-          gloss:    '"Debería haber + participio" — crítica pasada: lo correcto no se hizo.',
-          example:  '"They should have caught on to this months ago."',
-          notice:   'Modal perfect for regret or criticism. The thing didn\'t happen, and now we judge that it should have. Negative form ("they shouldn\'t have given it that much access") = you did something you shouldn\'t have. A core B2 structure for talking about mistakes in hindsight.',
         },
         {
           id:       'c4',
@@ -419,13 +411,6 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           explain: '"Catch on to (something)" = realise / notice, often after a delay. Perfect for this. The other two are wrong collocations in this context.',
         },
         {
-          kind:     'gap-fill',
-          id:       'cp5',
-          sentence: 'They ___ ___ asked more questions before giving the agent that much access.',
-          answers: ['should', 'have'], alts: [[], ['\'ve']],
-          hint:     'Critique in hindsight — "deberían haber…". Two words (contraction OK).',
-        },
-        {
           kind: 'mcq',
           id: 'cp6',
           prompt: 'You\'re telling a friend about a documentary you watched. You want to flag the single most shocking moment. The most natural B2 way to do it is:',
@@ -437,6 +422,13 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           correct: 'b',
           explain: '"This is the bit that really got me" is the natural British topicaliser for a story\'s most striking moment. The other two are grammatical but flat — they bury the punch.',
         },
+        {
+          kind:     'gap-fill',
+          id:       'cp7',
+          sentence: 'The fraudster deleted every email to ___ his ___.',
+          answers:  ['cover', 'tracks'],
+          hint:     'He wanted to hide what he did.',
+        },
       ],
     },
 
@@ -446,8 +438,8 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
       title:        'Now you',
       intro:        'Pick a real news story you saw recently — about AI, a political scandal, a corporate screw-up, anything. Record yourself retelling it to a friend over imaginary coffee, Sophia-style.',
       mode:         'speaking',
-      prompt:       'Record 60 seconds. Cover: (1) what the story was about and when it came out, (2) what the headlines claimed happened, (3) what REALLY happened, if the two are different, (4) how the people responsible responded — did anyone own up to it? Should they have caught on earlier? Use at least 4 of: came out, rolled out, broke out of, covered up, shut down, locked down, owned up to, caught on to, "should have…", "this is the bit that really got me", "…, isn\'t it".',
-      targetChunks: ['c1', 'c2', 'c3', 'c4', 'c5'],
+      prompt:       'Record 60 seconds. Cover: (1) what the story was about and when it came out, (2) what the headlines claimed, (3) what really happened, if it was different, (4) how the people responsible reacted. Use at least 4 of: came out, rolled out, broke out of, covered up, shut down, locked down, owned up to, caught on to, "went rogue", "covered its tracks", "this is the bit that really got me", "…, isn\'t it".',
+      targetChunks: ['c1', 'c2', 'c4', 'c5'],
       minSeconds:   60,
     },
   ],

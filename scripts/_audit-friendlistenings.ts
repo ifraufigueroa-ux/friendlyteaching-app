@@ -16,6 +16,18 @@ for (const lesson of FRIENDLISTENINGS_LESSONS) {
   const questions = gradedQuestions(lesson);
   const prediction = lesson.steps.flatMap(s => s.kind === 'prediction' ? s.questions : []);
 
+  // Teacher rule (2026-12-28): Step 6 teaches ONE grammar structure or a set
+  // of chunks, never both.
+  for (const step of lesson.steps) {
+    if (step.kind !== 'language-awareness') continue;
+    const grammar = step.chunks.filter(c => c.category === 'grammar-pattern').length;
+    if (grammar > 0 && grammar < step.chunks.length) block(`language awareness mixes grammar (${grammar}) and chunks (${step.chunks.length - grammar})`);
+    for (const s of lesson.steps) {
+      if (s.kind !== 'production') continue;
+      for (const id of s.targetChunks ?? []) if (!step.chunks.some(c => c.id === id)) block(`production targets ${id}, which is not in step 6`);
+    }
+  }
+
   const ids = new Set<string>();
   const prompts = new Set<string>();
   const slots = [0, 0, 0, 0];
