@@ -27,10 +27,20 @@ interface Work {
   speaking: FLSpeaking | null;
 }
 
+type AssignmentRef = { id: string; teacherId: string; status: FriendlyAssignmentStatus };
+
+function syncAssignments(assignments: AssignmentRef[], status: FLProgressData['status']) {
+  return Promise.all(
+    assignments
+      .filter(a => a.status !== status && a.status !== 'completed')
+      .map(a => setListeningAssignmentStatus(a.id, status)),
+  );
+}
+
 export function useListeningProgress({ lesson, studentId, assignments, idx, work, onRestore }: {
   lesson:      FLLesson;
   studentId:   string;
-  assignments: { id: string; teacherId: string; status: FriendlyAssignmentStatus }[];
+  assignments: AssignmentRef[];
   idx:         number;
   work:        Work;
   onRestore:   (saved: FLProgress) => void;
@@ -68,7 +78,13 @@ export function useListeningProgress({ lesson, studentId, assignments, idx, work
           // Opening the lesson is not work yet; the first change is.
           lastSaved.current = JSON.stringify([0, {}, {}, null]);
         }
-        if (!claims?.impersonatedBy) { setCanSave(true); setSaveState('saved'); }
+        if (!claims?.impersonatedBy) {
+          setCanSave(true);
+          setSaveState('saved');
+          // The tab may have closed between the two writes last time.
+          if (saved) syncAssignments(assignmentsRef.current, saved.status).catch(err =>
+            console.warn('[useListeningProgress] status sync failed:', err));
+        }
       } catch (err) {
         console.warn('[useListeningProgress] load failed:', err);
         if (alive) setSaveState('error');
@@ -105,11 +121,7 @@ export function useListeningProgress({ lesson, studentId, assignments, idx, work
       pending.current = null;
       lastSaved.current = snapshot;
       saveProgress(data)
-        .then(() => Promise.all(
-          assignmentsRef.current
-            .filter(a => a.status !== status && a.status !== 'completed')
-            .map(a => setListeningAssignmentStatus(a.id, status)),
-        ))
+        .then(() => syncAssignments(assignmentsRef.current, status))
         .then(() => { if (lastSaved.current === snapshot) setSaveState('saved'); })
         .catch(err => {
           console.warn('[useListeningProgress] save failed:', err);

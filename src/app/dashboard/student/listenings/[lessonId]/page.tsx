@@ -988,7 +988,7 @@ function SaveBadge({ state }: { state: SaveState }) {
   if (state === 'off') return null;
   const failed = state === 'error';
   return (
-    <span role="status" className={`text-[11px] font-bold flex-shrink-0 ${failed ? 'text-[#B23A5E]' : 'text-[#7A7387]'}`}>
+    <span role="status" className={`mr-10 text-[11px] font-bold flex-shrink-0 ${failed ? 'text-[#B23A5E]' : 'text-[#7A7387]'}`}>
       {failed ? 'Not saved — check your connection' : state === 'saving' ? 'Saving…' : '✓ Saved'}
     </span>
   );
