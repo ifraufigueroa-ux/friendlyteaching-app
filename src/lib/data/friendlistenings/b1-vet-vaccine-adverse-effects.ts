@@ -1,46 +1,30 @@
 // Friendlistenings® — B1 · The reaction rates
 //
-// A short, ~2-minute professional exchange between two vets at a
-// small-animal clinic. Dr. Lena, a veterinarian who tracks the
-// clinic's vaccine-safety numbers, walks Dr. Omar through this year's
-// adverse-effect rates for three common pet vaccines — FVRCP and
-// FeLV for cats, DHPP for dogs. The numbers are mostly mild; the one
-// serious case this year was an allergic reaction to DHPP in a dog
-// that recovered the same evening.
+// A short professional exchange between two vets at a small-animal
+// clinic. Dr. Lena has just finished this year's vaccine side-effect
+// report (FVRCP and FeLV for cats, DHPP for dogs) and Dr. Omar asks
+// about it. One dog had a serious allergic reaction in March.
 //
-// Register is clean B1 — short sentences, concrete nouns, comparatives
-// ("higher than", "the safest"), proportions ("three out of a hundred"),
-// present perfect with "this year", and a first conditional for
-// commitment ("if I see one, I'll call you"). No hedging, no cleft
-// openers, no mixed conditionals — those live in the B1+ lessons.
+// Rewritten 2026-12-28 at the teacher's request: the script now carries
+// the present perfect in its affirmative, negative and question forms,
+// next to past simple for finished moments. Steps 6-8 are built on that
+// contrast, so keep them in sync with the script.
 //
-// Targeted at vet-researcher students who want to talk about
-// comparative safety data in English. Specialist vocabulary is
-// introduced gently: injection site, allergic reaction, sarcoma
-// (glossed as "a type of tumour"), core vs. non-core vaccine.
+// The rates are invented for the lesson; they are not clinical data.
 //
-// 8-step arc, ~35-minute slot:
-//   1. Lead-in     · 3 min — vaccines keep pets safe; side-effects exist
-//   2. Vocab       · 6 min — 8 veterinary chunks + 3 checks
-//   3. Prediction  · 2 min — who will say what?
-//   4. Gist        · 5 min — the big picture
-//   5. Detail      · 8 min — specific rates, cases, commitments
-//   6. Awareness   · 5 min — 4 B1 patterns (comparatives, proportions,
-//                            present perfect, first conditional)
-//   7. Controlled  · 4 min — reuse the chunks
-//   8. Production  · 60 s speaking — talk about one side-effect you saw
+// 8-step arc, ~40-minute slot.
 
 import type { FLLesson } from '@/types/friendlistenings';
 
 export const lessonB1VetVaccineAdverseEffects: FLLesson = {
   id:           'b1-vet-vaccine-adverse-effects',
   title:        'The reaction rates',
-  subtitle:     'Two vets compare vaccine side-effects at the clinic',
+  subtitle:     'Two vets talk about what has happened at the clinic this year',
   level:        'B1',
   topic:        'Veterinary vaccines · adverse effects · cats vs. dogs comparison',
-  scenario:     'Dr. Lena shares this year\'s vaccine side-effect numbers with Dr. Omar. She compares three vaccines — FVRCP and FeLV for cats, DHPP for dogs — and explains why FeLV sits a little higher than FVRCP, and how the one serious case this year was a dog with an allergic reaction to DHPP that recovered the same evening.',
-  estimatedMin: 35,
-  tags:         ['veterinary', 'health', 'science', 'comparatives', 'present-perfect'],
+  scenario:     'Dr. Lena has just finished this year\'s report on vaccine side-effects, and Dr. Omar wants to know what she has found. They compare three vaccines — FVRCP and FeLV for cats, DHPP for dogs — and talk about the one serious case, a dog that had an allergic reaction in March.',
+  estimatedMin: 40,
+  tags:         ['veterinary', 'health', 'science', 'present-perfect', 'past-simple'],
   createdAt:    '2026-11-30',
 
   cover: {
@@ -49,7 +33,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
   },
 
   audio: {
-    durationSec: 100,
+    durationSec: 127,
     speed: 0.78,
     speakers: [
       {
@@ -62,24 +46,28 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
       },
     ],
     script: [
-      { speakerId: 'lena', approxStartSec:   0, text: 'Omar, I pulled this year\'s numbers on vaccine side-effects. Have a minute?' },
-      { speakerId: 'omar', approxStartSec:   8, text: 'Yes, go ahead.' },
-      { speakerId: 'lena', approxStartSec:  11, text: 'I compared three vaccines — FVRCP and FeLV for cats, DHPP for dogs. Mild cases only for now.' },
-      { speakerId: 'omar', approxStartSec:  22, text: 'What counts as mild for you?' },
-      { speakerId: 'lena', approxStartSec:  26, text: 'A short fever for a day. A little swelling at the injection site. The animal is tired but still eating.' },
-      { speakerId: 'omar', approxStartSec:  36, text: 'OK. What did you see?' },
-      { speakerId: 'lena', approxStartSec:  39, text: 'FVRCP is the safest. Only three cats out of a hundred had any reaction.' },
-      { speakerId: 'omar', approxStartSec:  47, text: 'And FeLV?' },
-      { speakerId: 'lena', approxStartSec:  49, text: 'Higher — seven out of a hundred. Mostly swelling. Nothing serious.' },
-      { speakerId: 'omar', approxStartSec:  57, text: 'DHPP?' },
-      { speakerId: 'lena', approxStartSec:  59, text: 'Five out of a hundred for dogs. A short fever, a sore leg. All better in two days.' },
-      { speakerId: 'omar', approxStartSec:  69, text: 'So FeLV has the highest rate this year.' },
-      { speakerId: 'lena', approxStartSec:  75, text: 'Yes, but it\'s a non-core vaccine. We only give it to cats that go outside. We give fewer of them overall.' },
-      { speakerId: 'omar', approxStartSec:  87, text: 'Any serious cases?' },
-      { speakerId: 'lena', approxStartSec:  90, text: 'Only one. A dog had an allergic reaction to DHPP two hours after the shot. We treated him and he was home that evening.' },
-      { speakerId: 'omar', approxStartSec: 104, text: 'And sarcomas at the injection site?' },
-      { speakerId: 'lena', approxStartSec: 108, text: 'None this year. If I see one, I\'ll call you.' },
-      { speakerId: 'omar', approxStartSec: 114, text: 'Thanks. I\'ll share the numbers with the team on Monday.' },
+      { speakerId: 'lena', approxStartSec:   0, text: 'Omar, I\'ve just finished this year\'s report on vaccine side-effects. Do you have a minute?' },
+      { speakerId: 'omar', approxStartSec:   6, text: 'Sure. Have you found any problems?' },
+      { speakerId: 'lena', approxStartSec:   9, text: 'No, I haven\'t. Most reactions have been mild. A short fever, or a little swelling at the injection site.' },
+      { speakerId: 'omar', approxStartSec:  19, text: 'Good. Which vaccines have you compared?' },
+      { speakerId: 'lena', approxStartSec:  22, text: 'Three so far. FVRCP and FeLV for cats, and DHPP for dogs.' },
+      { speakerId: 'omar', approxStartSec:  31, text: 'And how have the cats done?' },
+      { speakerId: 'lena', approxStartSec:  33, text: 'FVRCP has been the safest. Only three cats out of a hundred have had a reaction this year.' },
+      { speakerId: 'omar', approxStartSec:  42, text: 'What about FeLV?' },
+      { speakerId: 'lena', approxStartSec:  44, text: 'The rate has been higher. Seven out of a hundred. But it\'s a non-core vaccine. We only give it to cats that go outside.' },
+      { speakerId: 'omar', approxStartSec:  55, text: 'I see. And the dogs?' },
+      { speakerId: 'lena', approxStartSec:  57, text: 'Five out of a hundred. Most of them had a short fever, and they got better in two days.' },
+      { speakerId: 'omar', approxStartSec:  66, text: 'Has the clinic had any serious cases this year?' },
+      { speakerId: 'lena', approxStartSec:  69, text: 'Yes, it has. Just one. In March, a dog had an allergic reaction to DHPP.' },
+      { speakerId: 'omar', approxStartSec:  79, text: 'Oh no. When did it start?' },
+      { speakerId: 'lena', approxStartSec:  81, text: 'It started two hours after the shot. The owner called us, we treated him, and he went home that evening.' },
+      { speakerId: 'omar', approxStartSec:  90, text: 'Have you seen him again?' },
+      { speakerId: 'lena', approxStartSec:  92, text: 'Yes, I have. He came back last month for a check-up. He hasn\'t had any problems since March.' },
+      { speakerId: 'omar', approxStartSec: 101, text: 'That\'s great. And have you seen any sarcomas at the injection site?' },
+      { speakerId: 'lena', approxStartSec: 106, text: 'No, we haven\'t seen any this year. We saw one two years ago. If I see another one, I\'ll call you.' },
+      { speakerId: 'omar', approxStartSec: 115, text: 'Thanks. Have you told the team yet?' },
+      { speakerId: 'lena', approxStartSec: 118, text: 'No, I haven\'t told them yet. I only finished the report this morning.' },
+      { speakerId: 'omar', approxStartSec: 123, text: 'No problem. I\'ll share the numbers with them on Monday.' },
     ],
   },
 
@@ -88,10 +76,10 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      intro:     'Vaccines protect cats and dogs from serious illness, but a small number of animals have side-effects after the shot. Most are mild — a short fever, a sore leg, some swelling at the injection site. Today you\'ll hear two vets compare the rates for three common pet vaccines this year.',
+      intro:     'Vaccines protect cats and dogs from serious illness, but a small number of animals have side-effects after the shot. Most are mild — a short fever, a sore leg, some swelling at the injection site. Today you\'ll hear two vets talk about what has happened at their clinic this year.',
       hookEmoji: '🐾',
       openQuestions: [
-        { id: 'li1', prompt: 'Have you ever vaccinated a pet (yours or a patient)? Did the animal have any reaction?' },
+        { id: 'li1', prompt: 'Have you ever vaccinated a pet (yours or a patient)? If you have, when was it, and did the animal have any reaction?' },
         { id: 'li2', prompt: 'When a pet has a side-effect after a vaccine, who should the owner call first — the vet or the pharmacy?' },
         { id: 'li3', prompt: 'If a vaccine causes a reaction in 7 out of 100 animals, is that high, low, or normal? Why?', hint: 'It depends on how serious the reaction is — not just the number.' },
       ],
@@ -106,17 +94,17 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
         { id: 'v1', word: 'a vaccine',                    pos: 'noun',      translation: 'Una vacuna — la preparación que se da para prevenir una enfermedad.',                                   example: 'FVRCP is a vaccine for cats.',                             definition: 'a medical preparation that protects against a disease' },
         { id: 'v2', word: 'a side-effect / adverse effect', pos: 'noun',    translation: 'Un efecto secundario — una reacción no deseada después de un medicamento o vacuna.',                    example: 'Most side-effects are mild.',                              definition: 'an unwanted reaction to a medicine or vaccine' },
         { id: 'v3', word: 'the injection site',           pos: 'noun',      translation: 'El lugar donde se puso la inyección (típicamente en la piel).',                                         example: 'A little swelling at the injection site.',                 definition: 'the place on the body where a shot was given' },
-        { id: 'v4', word: 'mild (vs serious)',            pos: 'adjective', translation: 'Suave / leve. Lo opuesto de "serious" (grave).',                                                        example: 'Mild cases only — a short fever, a sore leg.',             definition: 'light, not severe' },
-        { id: 'v5', word: 'swelling',                     pos: 'noun',      translation: 'Hinchazón — cuando una parte del cuerpo se pone más grande por una reacción.',                          example: 'Mostly swelling. Nothing serious.',                        definition: 'a part of the body becoming larger because of a reaction' },
-        { id: 'v6', word: 'an allergic reaction',         pos: 'noun',      translation: 'Una reacción alérgica — el sistema inmune responde más fuerte de lo normal.',                            example: 'A dog had an allergic reaction to DHPP.',                  definition: 'when the immune system reacts strongly to something' },
+        { id: 'v4', word: 'mild (vs serious)',            pos: 'adjective', translation: 'Suave / leve. Lo opuesto de "serious" (grave).',                                                        example: 'Most reactions have been mild.',             definition: 'light, not severe' },
+        { id: 'v5', word: 'swelling',                     pos: 'noun',      translation: 'Hinchazón — cuando una parte del cuerpo se pone más grande por una reacción.',                          example: 'A little swelling is common after a shot.',                        definition: 'a part of the body becoming larger because of a reaction' },
+        { id: 'v6', word: 'an allergic reaction',         pos: 'noun',      translation: 'Una reacción alérgica — el sistema inmune responde más fuerte de lo normal.',                            example: 'In March, a dog had an allergic reaction.',                  definition: 'when the immune system reacts strongly to something' },
         { id: 'v7', word: 'a core vaccine (vs non-core)', pos: 'noun',      translation: 'Una vacuna "core" es la que se da a TODOS los animales. Una "non-core" solo a algunos (según riesgo).', example: 'FeLV is a non-core vaccine — only for cats that go outside.', definition: 'a vaccine every animal should have (core), vs. one only for some animals' },
-        { id: 'v8', word: 'a sarcoma',                    pos: 'noun',      translation: 'Un sarcoma — un tipo de tumor. En gatos puede aparecer raramente en el sitio de inyección.',              example: 'Any sarcomas at the injection site?',                     definition: 'a type of tumour; a rare risk at feline injection sites' },
+        { id: 'v8', word: 'a sarcoma',                    pos: 'noun',      translation: 'Un sarcoma — un tipo de tumor. En gatos puede aparecer raramente en el sitio de inyección.',              example: 'Have you seen any sarcomas this year?',                     definition: 'a type of tumour; a rare risk at feline injection sites' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"Mild cases only" means the side-effects are…',
+          prompt: '"Most reactions have been mild" means the side-effects were usually…',
           options: [
             { id: 'a', text: 'light — not severe' },
             { id: 'b', text: 'long-lasting — many months' },
@@ -159,12 +147,12 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Lena has the numbers. Guess how the conversation will go.',
+      intro: 'Lena has a new report. Guess how the conversation will go.',
       questions: [
         {
           kind: 'mcq',
           id: 'p1',
-          prompt: 'What will Lena compare?',
+          prompt: 'What will Lena\'s report compare?',
           options: [
             { id: 'a', text: 'Which vaccine her patients prefer' },
             { id: 'b', text: 'Prices of three vaccines' },
@@ -222,26 +210,26 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
             { id: 'c', text: 'They were all the same' },
             { id: 'd', text: 'FeLV — 7 out of 100 cats' }
           ],
-          correct: 'b', explain: 'Lena says "FVRCP is the safest. Only three cats out of a hundred had any reaction."',
+          correct: 'b', explain: 'Lena says "FVRCP has been the safest. Only three cats out of a hundred have had a reaction this year."',
         },
         {
           kind: 'mcq',
           id: 'g2',
-          prompt: 'How did the one serious case end?',
+          prompt: 'What happened to the dog with the serious reaction?',
           options: [
             { id: 'a', text: 'The dog did not recover' },
-            { id: 'b', text: 'The dog was fine the same evening' },
+            { id: 'b', text: 'The dog went home the same day' },
             { id: 'c', text: 'The dog needed surgery' },
             { id: 'd', text: 'The dog was hospitalised for a week' }
           ],
-          correct: 'b', explain: 'Lena says "We treated him and he was home that evening."',
+          correct: 'b', explain: 'Lena says "We treated him, and he went home that evening."',
         },
         {
           kind:    'true-false',
           id:      'g3',
           prompt:  'Lena has seen sarcomas at the injection site this year.',
           correct: 'F',
-          explain: 'She says "None this year" when Omar asks about sarcomas.',
+          explain: 'She says "No, we haven\'t seen any this year." The last one was two years ago.',
         },
       ],
     },
@@ -256,24 +244,18 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
         {
           kind:     'gap-fill',
           id:       'd1',
-          sentence: 'For Lena, a mild case is a short ___ for a day, a little swelling, but the animal is still eating.',
+          sentence: 'Most reactions have been mild: a short ___, or a little swelling at the injection site.',
           answers:  ['fever'],
         },
         {
           kind:     'gap-fill',
           id:       'd2',
-          sentence: 'FVRCP had ___ cats out of a hundred with a reaction.',
-          answers: ['three'], alts: [['3']],
-        },
-        {
-          kind:     'gap-fill',
-          id:       'd3',
-          sentence: 'FeLV had ___ cats out of a hundred — mostly swelling.',
+          sentence: 'With FeLV, ___ cats out of a hundred have had a reaction.',
           answers: ['seven'], alts: [['7']],
         },
         {
           kind: 'mcq',
-          id: 'd4',
+          id: 'd3',
           prompt: 'Why does Lena say FeLV is a non-core vaccine?',
           options: [
             { id: 'a', text: 'Because it is a very old vaccine' },
@@ -284,30 +266,41 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           correct: 'b', explain: 'Lena says "We only give it to cats that go outside."',
         },
         {
+          kind:     'gap-fill',
+          id:       'd4',
+          sentence: 'The dog\'s allergic reaction started ___ hours after the shot.',
+          answers:  ['two'], alts: [['2']],
+        },
+        {
           kind: 'mcq',
           id: 'd5',
-          prompt: 'When the dog had the allergic reaction to DHPP, how long AFTER the shot did it happen?',
+          prompt: 'What do we know about the dog since March?',
           options: [
-            { id: 'a', text: 'A few minutes after' },
-            { id: 'b', text: 'Two hours after' },
-            { id: 'c', text: 'The next morning' },
-            { id: 'd', text: 'A week after' }
+            { id: 'a', text: 'He has had two more reactions' },
+            { id: 'b', text: 'He has moved to another clinic' },
+            { id: 'c', text: 'Nobody has seen him again' },
+            { id: 'd', text: 'He has been well since then' }
           ],
-          correct: 'b', explain: 'The dog had the reaction "two hours after the shot".',
+          correct: 'd', explain: 'Lena says "He hasn\'t had any problems since March."',
         },
         {
           kind:    'true-false',
           id:      'd6',
-          prompt:  'Lena promises to call Omar if she sees a sarcoma this year.',
-          correct: 'T',
-          explain: '"If I see one, I\'ll call you." First conditional for a clear commitment.',
+          prompt:  'The clinic has never had a sarcoma case.',
+          correct: 'F',
+          explain: 'Lena says "We saw one two years ago." They haven\'t seen any THIS year.',
         },
         {
-          kind:     'gap-fill',
-          id:       'd7',
-          sentence: 'Omar will share the numbers with the team on ___.',
-          answers:  ['Monday'],
-          alts:     [['monday']],
+          kind: 'mcq',
+          id: 'd7',
+          prompt: 'What does the team know about the report?',
+          options: [
+            { id: 'a', text: 'Nothing yet — Omar will tell them on Monday' },
+            { id: 'b', text: 'Everything — Lena told them this morning' },
+            { id: 'c', text: 'Only the numbers for the dogs' },
+            { id: 'd', text: 'Only the story of the serious case' }
+          ],
+          correct: 'a', explain: 'Lena says "I haven\'t told them yet", and Omar offers to share the numbers on Monday.',
         },
       ],
     },
@@ -315,40 +308,40 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     // ─── Step 6 · Language Awareness ─────────────────────────
     {
       kind:  'language-awareness',
-      title: 'Notice these patterns',
-      intro: 'Four B1 patterns that make this conversation easy to follow.',
+      title: 'Present perfect: yes, no and questions',
+      intro: 'Lena and Omar use the present perfect in three forms. Look at each one, then see when they change to the past simple.',
       chunks: [
         {
           id:       'c1',
-          chunk:    'X out of a hundred',
-          category: 'collocation',
-          gloss:    'X de cada cien — una proporción, no un porcentaje',
-          example:  '"Only three cats out of a hundred had any reaction."',
-          notice:   'Natural B1 way to talk about rates without saying "percent". "Three out of a hundred" is the same as "3%", but it sounds friendlier and more spoken. You can also use "ten out of fifty", "one out of ten", etc.',
+          chunk:    '(+) have / has + past participle',
+          category: 'grammar-pattern',
+          gloss:    'Forma afirmativa — algo que ha pasado en un período que todavía no termina',
+          example:  'Most reactions have been mild. · FVRCP has been the safest.',
+          notice:   'I / you / we / they + have. He / she / it + has. Then the past participle: finish → finished, be → been, have → had. In speech we make it short: "I\'ve just finished", "it\'s been safe".',
         },
         {
           id:       'c2',
-          chunk:    'the safest / the highest / the lowest + noun',
+          chunk:    '(–) haven\'t / hasn\'t + past participle',
           category: 'grammar-pattern',
-          gloss:    'El superlativo con "the + -est" para la posición #1',
-          example:  '"FVRCP is the safest." · "FeLV has the highest rate this year."',
-          notice:   'Short adjectives take "-est" (safe → the safest; high → the highest; low → the lowest). Use the superlative when you want to point at ONE item in a group of three or more.',
+          gloss:    'Forma negativa — algo que no ha pasado hasta ahora',
+          example:  'We haven\'t seen any this year. · He hasn\'t had any problems since March.',
+          notice:   'Put "not" after have / has: have not → haven\'t, has not → hasn\'t. The past participle does not change. Add "yet" at the end when you still expect it to happen: "I haven\'t told them yet."',
         },
         {
           id:       'c3',
-          chunk:    'present perfect with "only" / "this year"',
+          chunk:    '(?) Have / Has + subject + past participle?',
           category: 'grammar-pattern',
-          gloss:    'Present perfect para contar algo que pasó dentro de un período que todavía sigue (este año)',
-          example:  '"Only one case this year." · "We\'ve already lost one drive this quarter." (from a related lesson)',
-          notice:   'Use the present perfect when the time period (this year, this week, today) is still open. "I saw one last year" (finished time → past simple); "I\'ve seen one this year" (open time → present perfect).',
+          gloss:    'Forma interrogativa — preguntar si algo ha pasado, y responder corto',
+          example:  'Have you seen him again? — Yes, I have. · Has the clinic had any serious cases? — Yes, it has.',
+          notice:   'Have / has moves before the subject. Do not use "do" or "did" here. Short answers repeat have / has: "Yes, I have." / "No, I haven\'t." With a question word, it goes first: "Which vaccines have you compared?"',
         },
         {
           id:       'c4',
-          chunk:    'If I see X, I\'ll Y',
+          chunk:    'present perfect → past simple',
           category: 'grammar-pattern',
-          gloss:    'Primer condicional — compromiso o promesa realista',
-          example:  '"If I see a sarcoma, I\'ll call you."',
-          notice:   'First conditional: "If + present simple, will + base verb". Use it for realistic future situations — a promise, a plan, a commitment. Not a wish, not a dream.',
+          gloss:    'Primero la noticia (present perfect), después el detalle de cuándo o cómo pasó (past simple)',
+          example:  'We haven\'t seen any this year. We saw one two years ago.',
+          notice:   'Time still open (this year, so far, yet, since March) → present perfect. Time finished (in March, last month, two years ago) → past simple. Omar asks "Have you seen him again?", and Lena gives the detail: "He came back last month."',
         },
       ],
     },
@@ -357,54 +350,87 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     {
       kind:  'controlled-practice',
       title: 'Guided practice',
-      intro: 'Reuse the chunks in short tasks.',
+      intro: 'Affirmative, negative, question — and then choose between present perfect and past simple.',
       activities: [
         {
           kind:     'gap-fill',
           id:       'cp1',
-          sentence: '"Only four cats ___ ___ ___ hundred had swelling at the injection site."',
-          answers:  ['out', 'of', 'a'],
-          hint:     'Proportion — not percent.',
+          sentence: 'FVRCP ___ been the safest vaccine this year.',
+          answers:  ['has'], alts: [['\'s']],
+          hint:     'Affirmative. Look at the subject: one vaccine.',
         },
         {
-          kind: 'mcq',
-          id: 'cp2',
-          prompt: 'Which sentence uses the superlative correctly?',
-          options: [
-            { id: 'a', text: 'This vaccine is the safest of the three.' },
-            { id: 'b', text: 'This vaccine is more safer than the others.' },
-            { id: 'c', text: 'This vaccine is safer than the all.' },
-            { id: 'd', text: 'This vaccine is the most safe one.' }
-          ],
-          correct: 'a',
-          explain: 'Short adjectives like "safe" take "the + -est": the safest.',
+          kind:     'gap-fill',
+          id:       'cp2',
+          sentence: 'Two cats ___ had a reaction so far this month.',
+          answers:  ['have'], alts: [['\'ve']],
+          hint:     'Affirmative. Look at the subject: more than one.',
         },
         {
           kind:     'gap-fill',
           id:       'cp3',
-          sentence: '"We ___ seen only one allergic reaction this year."',
-          answers: ['have'], alts: [['\'ve']],
-          hint:     'Present perfect — the year is still open.',
+          sentence: 'Good news! The dog ___ had any problems since March.',
+          answers:  ['hasn\'t'], alts: [['has not']],
+          hint:     'Negative form. The word "any" helps you.',
         },
         {
           kind: 'mcq',
           id: 'cp4',
-          prompt: 'Which sentence is a first conditional?',
+          prompt: 'Which negative sentence is correct?',
           options: [
-            { id: 'a', text: 'If I saw a sarcoma, I would call you.' },
-            { id: 'b', text: 'If I had seen a sarcoma, I would have called you.' },
-            { id: 'c', text: 'If I see a sarcoma, I will call you.' },
-            { id: 'd', text: 'If I will see a sarcoma, I call you.' }
+            { id: 'a', text: 'We didn\'t have told the owner yet.' },
+            { id: 'b', text: 'We haven\'t tell the owner yet.' },
+            { id: 'c', text: 'We haven\'t told the owner yet.' },
+            { id: 'd', text: 'We hasn\'t told the owner yet.' }
           ],
           correct: 'c',
-          explain: 'First conditional = real, realistic future: "If + present simple, will + base verb".',
+          explain: '"We" takes haven\'t, and then you need the past participle: tell → told.',
         },
         {
           kind:     'gap-fill',
           id:       'cp5',
-          sentence: '"FeLV had ___ highest reaction rate of the three vaccines this year."',
-          answers:  ['the'],
-          hint:     'Superlative needs this before it.',
+          sentence: '"___ Omar read the report yet?" — "No, he ___."',
+          answers:  ['has', 'hasn\'t'], alts: [[], ['has not']],
+          hint:     'A question and its short answer. Look at the subject.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp6',
+          prompt: 'You want to know about this year, and the year is not finished. Which question is correct?',
+          options: [
+            { id: 'a', text: 'Have you seen any serious cases this year?' },
+            { id: 'b', text: 'Did you seen any serious cases this year?' },
+            { id: 'c', text: 'Do you have see any serious cases this year?' },
+            { id: 'd', text: 'You have saw any serious cases this year?' }
+          ],
+          correct: 'a',
+          explain: 'Have + subject + past participle. No "do" or "did", and see → seen.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp7',
+          prompt: 'Complete the detail: "We\'ve had one serious case this year. It ___ in March."',
+          options: [
+            { id: 'a', text: 'has happened' },
+            { id: 'b', text: 'happens' },
+            { id: 'c', text: 'has happen' },
+            { id: 'd', text: 'happened' }
+          ],
+          correct: 'd',
+          explain: '"In March" is a finished time, so use the past simple.',
+        },
+        {
+          kind: 'mcq',
+          id: 'cp8',
+          prompt: 'Complete the news: "I ___ three cats so far today, and there are two more this afternoon."',
+          options: [
+            { id: 'a', text: 'vaccinated' },
+            { id: 'b', text: '\'ve vaccinated' },
+            { id: 'c', text: 'did vaccinate' },
+            { id: 'd', text: 'was vaccinating' }
+          ],
+          correct: 'b',
+          explain: '"So far today" means the day is still open, so use the present perfect.',
         },
       ],
     },
@@ -413,9 +439,9 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
-      intro:        'Think of one time an animal had a side-effect from a vaccine or a medicine — at your clinic, your home, or a story you heard. Record 60 seconds explaining it simply and clearly.',
+      intro:        'You are the vet now. Tell a colleague about your year at work — with animals, or in your own job. First give the news, then the details.',
       mode:         'speaking',
-      prompt:       'Record 60 seconds. Cover: (1) which animal it was (species, age), (2) the vaccine or medicine, (3) what the side-effect looked like (fever, swelling, etc.), (4) was it mild or serious, (5) what you did next. Use at least 2 of: "X out of a hundred", "the safest / the highest", present perfect with "this year", "If X, I\'ll Y".',
+      prompt:       'Record 60 seconds. Include: (1) two things you have done this year, (2) one thing you haven\'t done yet, (3) one detail with a finished time, like "in March" or "last week", (4) one question for your colleague that starts with "Have you…?".',
       targetChunks: ['c1', 'c2', 'c3', 'c4'],
       minSeconds:   60,
     },
