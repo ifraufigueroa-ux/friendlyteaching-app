@@ -157,9 +157,9 @@ function SlideView({ slide, unit, es }: { slide: QuickSlide; unit: PracticeUnit;
         <div className="text-center">
           {slide.heading && <Heading>{slide.heading}</Heading>}
           {slide.words.length > 0 && (
-            <ul className="mt-5 flex flex-wrap justify-center gap-2">
+            <ul className={`mt-5 flex flex-wrap justify-center ${slide.words.length > 9 ? 'gap-1.5' : 'gap-2'}`}>
               {slide.words.map(w => (
-                <li key={w} className="px-3.5 py-2 rounded-2xl bg-white border-2 border-[#e5d9f2] text-[#4b3869] font-semibold text-[15px]">
+                <li key={w} className={`rounded-2xl bg-white border-2 border-[#e5d9f2] text-[#4b3869] font-semibold ${slide.words.length > 9 ? 'px-3 py-1.5 text-sm' : 'px-3.5 py-2 text-[15px]'}`}>
                   {w}
                 </li>
               ))}
