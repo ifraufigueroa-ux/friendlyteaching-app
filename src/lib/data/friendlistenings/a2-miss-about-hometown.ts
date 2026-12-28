@@ -57,25 +57,45 @@ export const lessonA2MissAboutHometown: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"The quiet" is…',
-          options: [{ id: 'a', text: 'lots of noise' }, { id: 'b', text: 'the absence of sound' }, { id: 'c', text: 'a dark place' }],
+          options: [
+            { id: 'a', text: 'a dark place' },
+            { id: 'b', text: 'the absence of sound' },
+            { id: 'c', text: 'lots of noise' }
+          ],
           correct: 'b', explain: 'Quiet = no sound.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "bakery" sells…',
-          options: [{ id: 'a', text: 'phones' }, { id: 'b', text: 'bread' }, { id: 'c', text: 'flowers' }],
-          correct: 'b', explain: 'Bakery = bread shop.' },
+          options: [
+            { id: 'a', text: 'phones' },
+            { id: 'b', text: 'flowers' },
+            { id: 'c', text: 'bread' }
+          ],
+          correct: 'c', explain: 'Bakery = bread shop.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To miss" something means…',
-          options: [{ id: 'a', text: 'to not see it anymore and feel sad about that' }, { id: 'b', text: 'to throw it away' }, { id: 'c', text: 'to remember to buy it' }],
-          correct: 'a', explain: 'Miss = feel its absence.' },
+          options: [
+            { id: 'a', text: 'to remember to buy it' },
+            { id: 'b', text: 'to not see it anymore and feel sad about that' },
+            { id: 'c', text: 'to throw it away' }
+          ],
+          correct: 'b', explain: 'Miss = feel its absence.' },
       ],
     },
     {
       kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Fer say she misses the beach and the food?',
-          options: [{ id: 'a', text: 'yes, both' }, { id: 'b', text: 'no, she will miss smaller specific things' }, { id: 'c', text: 'she will not answer' }],
-          correct: 'b', explain: 'The scenario hints at specific small things.' },
+          options: [
+            { id: 'a', text: 'no, she will miss smaller specific things' },
+            { id: 'b', text: 'yes, both' },
+            { id: 'c', text: 'she will not answer' }
+          ],
+          correct: 'a', explain: 'The scenario hints at specific small things.' },
         { kind: 'mcq', id: 'p2', prompt: 'How many specific things will she list?',
-          options: [{ id: 'a', text: 'one' }, { id: 'b', text: 'three' }, { id: 'c', text: 'seven' }],
-          correct: 'b', explain: '"First… Second… Third…"' },
+          options: [
+            { id: 'a', text: 'three' },
+            { id: 'b', text: 'seven' },
+            { id: 'c', text: 'one' }
+          ],
+          correct: 'a', explain: '"First… Second… Third…"' },
       ],
     },
     {
@@ -85,13 +105,17 @@ export const lessonA2MissAboutHometown: FLLesson = {
         { kind: 'mcq', id: 'g1', prompt: 'What are her three things?',
           options: [
             { id: 'a', text: 'her neighbours\' sounds, the Sunday bakery smell, the quiet with the ocean' },
-            { id: 'b', text: 'the beach, the food, the weather' },
-            { id: 'c', text: 'her family, her friends, her school' },
+            { id: 'b', text: 'her family, her friends, her school' },
+            { id: 'c', text: 'the beach, the food, the weather' }
           ],
           correct: 'a', explain: 'The three concrete items.' },
         { kind: 'mcq', id: 'g2', prompt: 'What do people expect her to say she misses?',
-          options: [{ id: 'a', text: 'the beach or the food' }, { id: 'b', text: 'the weather' }, { id: 'c', text: 'her old job' }],
-          correct: 'a', explain: 'Verbatim.' },
+          options: [
+            { id: 'a', text: 'her old job' },
+            { id: 'b', text: 'the weather' },
+            { id: 'c', text: 'the beach or the food' }
+          ],
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'g3', prompt: 'At night in Madrid, Fer can hear the ocean.',
           correct: 'F', explain: 'Madrid "talks all the time". Only when she closes her eyes does she still hear the ocean.' },
       ],
@@ -103,18 +127,23 @@ export const lessonA2MissAboutHometown: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'Fer moved to Madrid ___ years ago.',
           answers: ['five', '5'], hint: 'Exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Mrs. Ana opened her window at…',
-          options: [{ id: 'a', text: 'six' }, { id: 'b', text: 'seven' }, { id: 'c', text: 'eight' }],
-          correct: 'b', explain: '"Mrs. Ana opened her window at seven."' },
+          options: [
+            { id: 'a', text: 'six' },
+            { id: 'b', text: 'eight' },
+            { id: 'c', text: 'seven' }
+          ],
+          correct: 'c', explain: '"Mrs. Ana opened her window at seven."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Fer misses the ___ smell on Sunday.',
           answers: ['bakery'], hint: 'Where bread is made.' },
         { kind: 'true-false', id: 'd4', prompt: 'Fer never thought she would miss the quiet.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When people ask Fer what she misses, she does NOT say…',
-          options: [{ id: 'a', text: 'the sound of her neighbours' },
+          options: [
+            { id: 'a', text: 'the beach or the food' },
             { id: 'b', text: 'the bakery smell on Sunday' },
-            { id: 'c', text: 'the beach or the food' }
+            { id: 'c', text: 'the sound of her neighbours' }
           ],
-          correct: 'c', explain: 'She says they expect her to say that, but she says three small things instead.' },
+          correct: 'a', explain: 'She says they expect her to say that, but she says three small things instead.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'In her town, at midnight you could hear the ___.',
           answers: ['ocean', 'sea'], hint: 'A very big body of salt water.' },
       ],
@@ -138,16 +167,20 @@ export const lessonA2MissAboutHometown: FLLesson = {
           answers: ['of'], hint: '"The sound ___ X".' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence is correct?',
           options: [
-            { id: 'a', text: 'I never thought I would miss my old school.' },
-            { id: 'b', text: 'I never thought I will miss my old school.' },
-            { id: 'c', text: 'I never think I would miss my old school.' },
+            { id: 'a', text: 'I never thought I will miss my old school.' },
+            { id: 'b', text: 'I never thought I would miss my old school.' },
+            { id: 'c', text: 'I never think I would miss my old school.' }
           ],
-          correct: 'a', explain: '"Never thought" (past) + "I would".' },
+          correct: 'b', explain: '"Never thought" (past) + "I would".' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ midnight, the city is quiet.',
           answers: ['At'], hint: 'Preposition for a specific moment.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which preposition fits? "___ the morning, I drink tea."',
-          options: [{ id: 'a', text: 'at' }, { id: 'b', text: 'in' }, { id: 'c', text: 'on' }],
-          correct: 'b', explain: '"In the morning" for big time blocks.' },
+          options: [
+            { id: 'a', text: 'on' },
+            { id: 'b', text: 'at' },
+            { id: 'c', text: 'in' }
+          ],
+          correct: 'c', explain: '"In the morning" for big time blocks.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'When I close my eyes, I can ___ my grandmother\'s voice.',
           answers: ['hear'], hint: 'Verb for sound.' },
       ],

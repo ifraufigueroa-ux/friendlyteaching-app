@@ -72,14 +72,26 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a city is "evacuated", its residents are…',
-          options: [{ id: 'a', text: 'ordered to leave because of an emergency' }, { id: 'b', text: 'given awards' }, { id: 'c', text: 'arrested' }],
+          options: [
+            { id: 'a', text: 'ordered to leave because of an emergency' },
+            { id: 'b', text: 'arrested' },
+            { id: 'c', text: 'given awards' }
+          ],
           correct: 'a', explain: 'B2 crisis vocabulary.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Scaffolding" as Irina uses it is…',
-          options: [{ id: 'a', text: 'a support structure that isn\'t the real thing' }, { id: 'b', text: 'a type of staircase' }, { id: 'c', text: 'metal tubes used for building' }],
-          correct: 'a', explain: 'B2 metaphor.' },
+          options: [
+            { id: 'a', text: 'metal tubes used for building' },
+            { id: 'b', text: 'a support structure that isn\'t the real thing' },
+            { id: 'c', text: 'a type of staircase' }
+          ],
+          correct: 'b', explain: 'B2 metaphor.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Irina says "by any architectural measure", she means…',
-          options: [{ id: 'a', text: 'according to any way of measuring architecture' }, { id: 'b', text: 'if you use a specific ruler' }, { id: 'c', text: 'if an architect agrees' }],
-          correct: 'a', explain: 'B2 analytical phrase.' },
+          options: [
+            { id: 'a', text: 'if you use a specific ruler' },
+            { id: 'b', text: 'according to any way of measuring architecture' },
+            { id: 'c', text: 'if an architect agrees' }
+          ],
+          correct: 'b', explain: 'B2 analytical phrase.' },
       ],
     },
     {
@@ -89,14 +101,14 @@ export const lessonB2CityWipedOffMap: FLLesson = {
           options: [
             { id: 'a', text: 'Pripyat — because it was simply left, not destroyed or dismantled' },
             { id: 'b', text: 'Dresden' },
-            { id: 'c', text: 'Palmyra' },
+            { id: 'c', text: 'Palmyra' }
           ],
           correct: 'a', explain: 'The B2 contrarian choice.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will her main claim be about what a city really is?',
           options: [
             { id: 'a', text: 'a city is the ongoing decisions by its people — infrastructure is just scaffolding' },
-            { id: 'b', text: 'a city is its monuments' },
-            { id: 'c', text: 'a city is its roads' },
+            { id: 'b', text: 'a city is its roads' },
+            { id: 'c', text: 'a city is its monuments' }
           ],
           correct: 'a', explain: 'The reframe.' },
       ],
@@ -107,25 +119,25 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Why does Irina pick Pripyat?',
           options: [
-            { id: 'a', text: 'because it was simply LEFT (not bombed, not dismantled) — a fully functioning city with no people' },
-            { id: 'b', text: 'because it was the most famous' },
-            { id: 'c', text: 'because she has family from there' },
+            { id: 'a', text: 'because she has family from there' },
+            { id: 'b', text: 'because it was simply LEFT (not bombed, not dismantled) — a fully functioning city with no people' },
+            { id: 'c', text: 'because it was the most famous' }
           ],
-          correct: 'a', explain: 'Verbatim reasoning.' },
+          correct: 'b', explain: 'Verbatim reasoning.' },
         { kind: 'mcq', id: 'g2', prompt: 'What does the "day after" the evacuation show historians?',
           options: [
-            { id: 'a', text: 'a fully functioning city with no one in it — food in the fridge, laundry on the line, bicycles against the stairs' },
+            { id: 'a', text: 'piles of money left behind' },
             { id: 'b', text: 'collapsed buildings' },
-            { id: 'c', text: 'piles of money left behind' },
+            { id: 'c', text: 'a fully functioning city with no one in it — food in the fridge, laundry on the line, bicycles against the stairs' }
           ],
-          correct: 'a', explain: 'Verbatim detail.' },
+          correct: 'c', explain: 'Verbatim detail.' },
         { kind: 'true-false', id: 'g3', prompt: 'Irina argues that a city is its architecture.',
           correct: 'F', explain: 'She says the opposite — a city is "millions of small ongoing decisions by half a million people".' },
         { kind: 'mcq', id: 'g4', prompt: 'What is Irina\'s closing distinction?',
           options: [
             { id: 'a', text: 'Pripyat kept the buildings and lost "the choosing"; that\'s the real disappearance' },
             { id: 'b', text: 'Pripyat kept the people and lost the buildings' },
-            { id: 'c', text: 'Pripyat lost both' },
+            { id: 'c', text: 'Pripyat lost both' }
           ],
           correct: 'a', explain: 'The key analytical distinction.' },
       ],
@@ -137,7 +149,11 @@ export const lessonB2CityWipedOffMap: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'Pripyat had ___ thousand residents in 1986.',
           answers: ['fifty', '50'], hint: 'A round number.' },
         { kind: 'mcq', id: 'd2', prompt: 'When were residents told the evacuation would last?',
-          options: [{ id: 'a', text: 'three days' }, { id: 'b', text: 'three weeks' }, { id: 'c', text: 'forever' }],
+          options: [
+            { id: 'a', text: 'three days' },
+            { id: 'b', text: 'three weeks' },
+            { id: 'c', text: 'forever' }
+          ],
           correct: 'a', explain: 'Verbatim detail.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The city was evacuated in ___ hours.',
           answers: ['three', '3'], hint: 'Exact span.' },
@@ -145,11 +161,11 @@ export const lessonB2CityWipedOffMap: FLLesson = {
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Irina says "the disappearance was not of buildings. It was of the choosing", she is making…',
           options: [
-            { id: 'a', text: 'a B2 analytical distinction between physical and social existence' },
-            { id: 'b', text: 'a legal argument' },
-            { id: 'c', text: 'a joke' },
+            { id: 'a', text: 'a legal argument' },
+            { id: 'b', text: 'a joke' },
+            { id: 'c', text: 'a B2 analytical distinction between physical and social existence' }
           ],
-          correct: 'a', explain: 'The central reframe.' },
+          correct: 'c', explain: 'The central reframe.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The Ferris wheel in Pripyat had been scheduled to open on ___ Day.',
           answers: ['May'], hint: 'A spring holiday mentioned by Irina.' },
       ],
@@ -169,34 +185,38 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the passive-voice triplet correctly?',
           options: [
-            { id: 'a', text: 'Hiroshima was bombed; Angkor was abandoned; Carthage was dismantled.' },
-            { id: 'b', text: 'Hiroshima was bombed Angkor and Carthage.' },
-            { id: 'c', text: 'Bombed abandoned dismantled were Hiroshima.' },
+            { id: 'a', text: 'Hiroshima was bombed Angkor and Carthage.' },
+            { id: 'b', text: 'Bombed abandoned dismantled were Hiroshima.' },
+            { id: 'c', text: 'Hiroshima was bombed; Angkor was abandoned; Carthage was dismantled.' }
           ],
-          correct: 'a', explain: 'B2 passive-voice triplet.' },
+          correct: 'c', explain: 'B2 passive-voice triplet.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'The abandoned village tells us what it ___ to be a village.',
           answers: ['used'], hint: '"Used to + base verb".' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the "by any X measure" framing correctly?',
           options: [
-            { id: 'a', text: 'By any economic measure, the policy worked. By any human measure, it did not.' },
-            { id: 'b', text: 'By any measure.' },
-            { id: 'c', text: 'Measure by any economic.' },
+            { id: 'a', text: 'By any measure.' },
+            { id: 'b', text: 'Measure by any economic.' },
+            { id: 'c', text: 'By any economic measure, the policy worked. By any human measure, it did not.' }
           ],
-          correct: 'a', explain: 'B2 scope-and-contrast.' },
+          correct: 'c', explain: 'B2 scope-and-contrast.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'The disappearance was not ___ language. It was of the speakers.',
           answers: ['of'], hint: 'Negation-plus-reframe pattern.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses "X teaches us the distinction because Y" correctly?',
           options: [
-            { id: 'a', text: 'Finland teaches us the distinction because it rebuilt infrastructure without rebuilding trust.' },
+            { id: 'a', text: 'Teaches distinction because Finland.' },
             { id: 'b', text: 'Finland distinction teaches rebuilt because.' },
-            { id: 'c', text: 'Teaches distinction because Finland.' },
+            { id: 'c', text: 'Finland teaches us the distinction because it rebuilt infrastructure without rebuilding trust.' }
           ],
-          correct: 'a', explain: 'B2 analytical closer.' },
+          correct: 'c', explain: 'B2 analytical closer.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The city was ___ in three hours and never repopulated.',
           answers: ['evacuated'], hint: 'B2 passive crisis verb.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which word fits the gap? "Infrastructure, she says, is just ___ — the real city is the ongoing choices of its people."',
-          options: [{ id: 'a', text: 'scaffolding' }, { id: 'b', text: 'traffic' }, { id: 'c', text: 'weather' }],
-          correct: 'a', explain: 'B2 metaphor.' },
+          options: [
+            { id: 'a', text: 'weather' },
+            { id: 'b', text: 'scaffolding' },
+            { id: 'c', text: 'traffic' }
+          ],
+          correct: 'b', explain: 'B2 metaphor.' },
       ],
     },
     {

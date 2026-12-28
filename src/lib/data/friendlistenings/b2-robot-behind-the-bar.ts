@@ -68,13 +68,25 @@ export const lessonB2RobotBehindBar: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Unpaid relationship infrastructure" refers to…',
-          options: [{ id: 'a', text: 'invisible human work that holds loyalty but isn\'t counted in salary' }, { id: 'b', text: 'the internet connection' }, { id: 'c', text: 'free coffee for employees' }],
-          correct: 'a', explain: 'B2 analytical framing.' },
+          options: [
+            { id: 'a', text: 'the internet connection' },
+            { id: 'b', text: 'free coffee for employees' },
+            { id: 'c', text: 'invisible human work that holds loyalty but isn\'t counted in salary' }
+          ],
+          correct: 'c', explain: 'B2 analytical framing.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A customer who leaves "quietly" is one who…',
-          options: [{ id: 'a', text: 'stops coming without complaining' }, { id: 'b', text: 'speaks in a low voice' }, { id: 'c', text: 'leaves a tip' }],
-          correct: 'a', explain: '"Quietly" = without public exit.' },
+          options: [
+            { id: 'a', text: 'speaks in a low voice' },
+            { id: 'b', text: 'leaves a tip' },
+            { id: 'c', text: 'stops coming without complaining' }
+          ],
+          correct: 'c', explain: '"Quietly" = without public exit.' },
         { kind: 'mcq', id: 'vq3', prompt: '"By my reading" is a B2 way of saying…',
-          options: [{ id: 'a', text: 'according to my analysis of the evidence' }, { id: 'b', text: 'because I am reading a book' }, { id: 'c', text: 'I disagree' }],
+          options: [
+            { id: 'a', text: 'according to my analysis of the evidence' },
+            { id: 'b', text: 'because I am reading a book' },
+            { id: 'c', text: 'I disagree' }
+          ],
           correct: 'a', explain: 'B2 hedged attribution.' },
       ],
     },
@@ -82,15 +94,19 @@ export const lessonB2RobotBehindBar: FLLesson = {
       kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Of the three promises, how many did Ismael actually get?',
-          options: [{ id: 'a', text: 'one and a half out of three' }, { id: 'b', text: 'all three' }, { id: 'c', text: 'zero' }],
-          correct: 'a', explain: 'The honest tally.' },
+          options: [
+            { id: 'a', text: 'zero' },
+            { id: 'b', text: 'one and a half out of three' },
+            { id: 'c', text: 'all three' }
+          ],
+          correct: 'b', explain: 'The honest tally.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will Ismael do next?',
           options: [
-            { id: 'a', text: 'hire a HOST (not a barista), keep the robot' },
-            { id: 'b', text: 'remove the robot and go back to two baristas' },
-            { id: 'c', text: 'add a second robot' },
+            { id: 'a', text: 'remove the robot and go back to two baristas' },
+            { id: 'b', text: 'hire a HOST (not a barista), keep the robot' },
+            { id: 'c', text: 'add a second robot' }
           ],
-          correct: 'a', explain: 'The nuanced closer.' },
+          correct: 'b', explain: 'The nuanced closer.' },
       ],
     },
     {
@@ -100,20 +116,24 @@ export const lessonB2RobotBehindBar: FLLesson = {
         { kind: 'mcq', id: 'g1', prompt: 'Which of the three promises was NOT fully delivered?',
           options: [
             { id: 'a', text: '"no HR headaches" — the regulars quietly stopped coming' },
-            { id: 'b', text: '"consistent coffee"' },
-            { id: 'c', text: '"lower costs"' },
+            { id: 'b', text: '"lower costs"' },
+            { id: 'c', text: '"consistent coffee"' }
           ],
           correct: 'a', explain: 'The uncomfortable one.' },
         { kind: 'mcq', id: 'g2', prompt: 'How much did revenue from repeat customers fall?',
-          options: [{ id: 'a', text: '28%' }, { id: 'b', text: '5%' }, { id: 'c', text: '60%' }],
+          options: [
+            { id: 'a', text: '28%' },
+            { id: 'b', text: '60%' },
+            { id: 'c', text: '5%' }
+          ],
           correct: 'a', explain: 'Verbatim figure.' },
         { kind: 'true-false', id: 'g3', prompt: 'Ismael says Luis was running a "small-scale identification system" — remembering customers by name.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'What will Ismael do?',
           options: [
             { id: 'a', text: 'keep the robot and hire a HUMAN HOST with a different role' },
-            { id: 'b', text: 'return to two baristas' },
-            { id: 'c', text: 'close the café' },
+            { id: 'b', text: 'close the café' },
+            { id: 'c', text: 'return to two baristas' }
           ],
           correct: 'a', explain: 'His reversal is partial, not full.' },
       ],
@@ -125,15 +145,23 @@ export const lessonB2RobotBehindBar: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'The robot has been running for ___ months.',
           answers: ['eleven', '11'], hint: 'A specific number.' },
         { kind: 'mcq', id: 'd2', prompt: 'What are the new customers mostly?',
-          options: [{ id: 'a', text: 'curious tourists' }, { id: 'b', text: 'business executives' }, { id: 'c', text: 'students' }],
-          correct: 'a', explain: 'Verbatim.' },
+          options: [
+            { id: 'a', text: 'business executives' },
+            { id: 'b', text: 'students' },
+            { id: 'c', text: 'curious tourists' }
+          ],
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The regulars who stopped used to know Luis by ___.',
           answers: ['name'], hint: 'Social intimacy marker.' },
         { kind: 'true-false', id: 'd4', prompt: 'Ismael claims he didn\'t see the "loyalty department" value on any spreadsheet.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'Clara reformulates Ismael\'s point as "the HR department you removed was actually a loyalty department". Ismael…',
-          options: [{ id: 'a', text: 'accepts her phrasing — "that\'s exactly how I\'d put it now"' }, { id: 'b', text: 'rejects it' }, { id: 'c', text: 'ignores it' }],
-          correct: 'a', explain: 'B2 agreement move.' },
+          options: [
+            { id: 'a', text: 'rejects it' },
+            { id: 'b', text: 'accepts her phrasing — "that\'s exactly how I\'d put it now"' },
+            { id: 'c', text: 'ignores it' }
+          ],
+          correct: 'b', explain: 'B2 agreement move.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Revenue from repeat customers is down ___ percent.',
           answers: ['twenty-eight', '28'], hint: 'Exact number Ismael gives.' },
       ],
@@ -157,27 +185,27 @@ export const lessonB2RobotBehindBar: FLLesson = {
           options: [
             { id: 'a', text: 'Granted, speed is only a virtue if you aim at the right thing.' },
             { id: 'b', text: 'Granted speed virtue right thing.' },
-            { id: 'c', text: 'Speed granted virtue.' },
+            { id: 'c', text: 'Speed granted virtue.' }
           ],
           correct: 'a', explain: 'B2 concession with embedded condition.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'A quarter of our clients just ___ renewing. No complaints.',
           answers: ['stopped'], hint: 'Quiet exit verb.' },
         { kind: 'mcq', id: 'cp4', prompt: 'A friend rephrases your point better than you did. What is a B2 agreement move?',
           options: [
-            { id: 'a', text: 'That\'s exactly how I\'d put it now.' },
-            { id: 'b', text: 'No, that\'s not what I meant.' },
-            { id: 'c', text: 'Let me think about it.' },
+            { id: 'a', text: 'No, that\'s not what I meant.' },
+            { id: 'b', text: 'That\'s exactly how I\'d put it now.' },
+            { id: 'c', text: 'Let me think about it.' }
           ],
-          correct: 'a', explain: 'B2 acceptance of rephrasing.' },
+          correct: 'b', explain: 'B2 acceptance of rephrasing.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'By ___ reading, the trial shows a smaller effect than the press release suggested.',
           answers: ['my', 'our', 'their'], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses the "less of the job than I thought" reframe correctly?',
           options: [
-            { id: 'a', text: 'What the software replaced was less of the job than I thought.' },
-            { id: 'b', text: 'The software was less job thought.' },
-            { id: 'c', text: 'The job was replaced thought.' },
+            { id: 'a', text: 'The job was replaced thought.' },
+            { id: 'b', text: 'What the software replaced was less of the job than I thought.' },
+            { id: 'c', text: 'The software was less job thought.' }
           ],
-          correct: 'a', explain: 'B2 reflective reframe.' },
+          correct: 'b', explain: 'B2 reflective reframe.' },
         { kind: 'gap-fill', id: 'cp7', sentence: 'Revenue is ___ twelve percent year-on-year.',
           answers: ['down'], hint: 'B2 data phrase.' },
       ],

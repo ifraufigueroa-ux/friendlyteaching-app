@@ -59,38 +59,43 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"To stop watching" means…',
-          options: [{ id: 'a', text: 'to watch more' },
-{ id: 'b', text: 'to not watch anymore' },
-{ id: 'c', text: 'to watch quickly' }
+          options: [
+            { id: 'a', text: 'to watch quickly' },
+            { id: 'b', text: 'to not watch anymore' },
+            { id: 'c', text: 'to watch more' }
           ],
           correct: 'b', explain: 'Stop + verb-ing = not do it anymore.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Different" is the opposite of…',
-          options: [{ id: 'a', text: 'happy' },
-{ id: 'b', text: 'new' },
-{ id: 'c', text: 'the same' }
+          options: [
+            { id: 'a', text: 'happy' },
+            { id: 'b', text: 'the same' },
+            { id: 'c', text: 'new' }
           ],
-          correct: 'c', explain: 'Different = not the same.' },
+          correct: 'b', explain: 'Different = not the same.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If you are "not sure", you…',
-          options: [{ id: 'a', text: 'have no doubt' },
-{ id: 'b', text: 'have doubt — maybe yes, maybe no' },
-{ id: 'c', text: 'are very tired' }
+          options: [
+            { id: 'a', text: 'have no doubt' },
+            { id: 'b', text: 'are very tired' },
+            { id: 'c', text: 'have doubt — maybe yes, maybe no' }
           ],
-          correct: 'b', explain: 'Not sure = with doubt.' },
+          correct: 'c', explain: 'Not sure = with doubt.' },
       ],
     },
     {
       kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How does the first week probably feel for Carla?',
-          options: [{ id: 'a', text: 'easy' },
-{ id: 'b', text: 'hard' },
-{ id: 'c', text: 'boring' }
+          options: [
+            { id: 'a', text: 'hard' },
+            { id: 'b', text: 'easy' },
+            { id: 'c', text: 'boring' }
           ],
-          correct: 'b', explain: 'Stopping a habit is hard at first.' },
+          correct: 'a', explain: 'Stopping a habit is hard at first.' },
         { kind: 'mcq', id: 'p2', prompt: 'After one month, what does Carla probably decide?',
-          options: [{ id: 'a', text: 'back to the same, many hours of news' },
-{ id: 'b', text: 'some news, but less' },
-{ id: 'c', text: 'no news forever' }
+          options: [
+            { id: 'a', text: 'back to the same, many hours of news' },
+            { id: 'b', text: 'some news, but less' },
+            { id: 'c', text: 'no news forever' }
           ],
           correct: 'b', explain: 'A middle way is the most common answer.' },
       ],
@@ -100,15 +105,17 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
       intro: 'One listen. Just the main idea.', listenFor: ['How long with no news', 'What was hard', 'What they decided after'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'How long did Carla\'s family stop the news?',
-          options: [{ id: 'a', text: 'one week' },
-{ id: 'b', text: 'one month' },
-{ id: 'c', text: 'one year' }
+          options: [
+            { id: 'a', text: 'one year' },
+            { id: 'b', text: 'one week' },
+            { id: 'c', text: 'one month' }
           ],
-          correct: 'b', explain: '"After one month, we talked."' },
+          correct: 'c', explain: '"After one month, we talked."' },
         { kind: 'mcq', id: 'g2', prompt: 'What was hard for Carla?',
-          options: [{ id: 'a', text: 'her hand wanted the phone' },
-{ id: 'b', text: 'the rain' },
-{ id: 'c', text: 'the food' }
+          options: [
+            { id: 'a', text: 'her hand wanted the phone' },
+            { id: 'b', text: 'the rain' },
+            { id: 'c', text: 'the food' }
           ],
           correct: 'a', explain: '"My hand wanted the phone."' },
         { kind: 'true-false', id: 'g3', prompt: 'Now, Carla\'s family watches the news many hours every day.',
@@ -122,21 +129,23 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'Carla\'s husband was ___ sure about the plan.',
           answers: ['not'], hint: 'He had doubts.' },
         { kind: 'mcq', id: 'd2', prompt: 'In the second week, Carla\'s son…',
-          options: [{ id: 'a', text: 'went to the park' },
-{ id: 'b', text: 'bought a TV' },
-{ id: 'c', text: 'read a book' }
+          options: [
+            { id: 'a', text: 'went to the park' },
+            { id: 'b', text: 'read a book' },
+            { id: 'c', text: 'bought a TV' }
           ],
-          correct: 'c', explain: '"My son read a book. A real book."' },
+          correct: 'b', explain: '"My son read a book. A real book."' },
         { kind: 'true-false', id: 'd3', prompt: 'Now Carla watches the news one hour, one time a day.',
           correct: 'T', explain: 'Verbatim from the story.' },
         { kind: 'gap-fill', id: 'd4', sentence: 'The ___ was good for us.',
           answers: ['silence'], hint: 'When there is no sound.' },
         { kind: 'mcq', id: 'd5', prompt: 'What was the first week like?',
-          options: [{ id: 'a', text: 'happy and easy' },
-            { id: 'b', text: 'hard — Carla\'s hand wanted the phone' },
-            { id: 'c', text: 'boring, so they quit' }
+          options: [
+            { id: 'a', text: 'hard — Carla\'s hand wanted the phone' },
+            { id: 'b', text: 'boring, so they quit' },
+            { id: 'c', text: 'happy and easy' }
           ],
-          correct: 'b', explain: '"The first week was hard. I was nervous. My hand wanted the phone."' },
+          correct: 'a', explain: '"The first week was hard. I was nervous. My hand wanted the phone."' },
         { kind: 'true-false', id: 'd6', prompt: 'In the second week, they talked more and cooked more.',
           correct: 'T', explain: '"We talked more. We cooked more."' },
       ],
@@ -157,9 +166,10 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
         { kind: 'gap-fill', id: 'cp1', sentence: 'My dad stopped ___ coffee last year.',
           answers: ['drinking', 'having'], hint: 'Verb + -ing after "stop".' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
-          options: [{ id: 'a', text: 'I stopped smoking.' },
-{ id: 'b', text: 'I stopped smoke.' },
-{ id: 'c', text: 'I stopped to smoke.' }
+          options: [
+            { id: 'a', text: 'I stopped smoking.' },
+            { id: 'b', text: 'I stopped to smoke.' },
+            { id: 'c', text: 'I stopped smoke.' }
           ],
           correct: 'a', explain: '"Stop" + verb-ING = not do it anymore.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'Sleep is ___ for your brain.',
@@ -167,11 +177,12 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
         { kind: 'gap-fill', id: 'cp4', sentence: '___ if it rains tomorrow? We can go inside.',
           answers: ['What'], hint: 'Asking about a possible future.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which is correct?',
-          options: [{ id: 'a', text: 'I run more now.' },
-{ id: 'b', text: 'I more run now.' },
-{ id: 'c', text: 'More I run now.' }
+          options: [
+            { id: 'a', text: 'More I run now.' },
+            { id: 'b', text: 'I more run now.' },
+            { id: 'c', text: 'I run more now.' }
           ],
-          correct: 'a', explain: 'Verb + "more". "I RUN MORE."' },
+          correct: 'c', explain: 'Verb + "more". "I RUN MORE."' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'My sister is not ___ about her new job. Maybe yes, maybe no.',
           answers: ['sure'], hint: 'With doubt.' },
       ],

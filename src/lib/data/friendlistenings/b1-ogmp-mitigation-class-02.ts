@@ -123,11 +123,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'vq1',
           prompt: 'Which pair of words best describes capturing gas that would otherwise be released?',
           options: [
-            { id: 'a', text: 'vent recovery' },
-            { id: 'b', text: 'blowdown' },
-            { id: 'c', text: 'seal replacement' },
+            { id: 'a', text: 'seal replacement' },
+            { id: 'b', text: 'vent recovery' },
+            { id: 'c', text: 'blowdown' }
           ],
-          correct: 'a',
+          correct: 'b',
           explain: '"Vent recovery" = recovering the vented gas instead of releasing it. "Blowdown" is a type of release.',
         },
         {
@@ -137,7 +137,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           options: [
             { id: 'a', text: 'runs for 98% of the year' },
             { id: 'b', text: 'destroys 98% of the methane sent to it' },
-            { id: 'c', text: 'captures 98% of the gas for reinjection' },
+            { id: 'c', text: 'captures 98% of the gas for reinjection' }
           ],
           correct: 'b',
           explain: 'DRE = destruction and removal efficiency. It is the percentage the flare actually burns off.',
@@ -147,11 +147,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'vq3',
           prompt: 'If your baseline year is 2023 and 2026 emissions are down 50%, your baseline is…',
           options: [
-            { id: 'a', text: 'the current year (2026)' },
-            { id: 'b', text: 'the reference point you compare against (2023)' },
-            { id: 'c', text: 'the target year (2030)' },
+            { id: 'a', text: 'the target year (2030)' },
+            { id: 'b', text: 'the current year (2026)' },
+            { id: 'c', text: 'the reference point you compare against (2023)' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'The baseline is the reference year, not the current year or the target year.',
         },
       ],
@@ -168,20 +168,20 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'p1',
           prompt: 'If the gas volume is HIGH, what will Marion say they do?',
           options: [
-            { id: 'a', text: 'Vent it directly' },
-            { id: 'b', text: 'Recompress it with a mobile unit' },
-            { id: 'c', text: 'Flare it' },
+            { id: 'a', text: 'Recompress it with a mobile unit' },
+            { id: 'b', text: 'Vent it directly' },
+            { id: 'c', text: 'Flare it' }
           ],
-          correct: 'b',
+          correct: 'a',
         },
         {
           kind: 'mcq',
           id: 'p2',
           prompt: 'If the mobile compressor is NOT available, the fallback is…',
           options: [
-            { id: 'a', text: 'postpone the maintenance stop' },
-            { id: 'b', text: 'vent directly, no mitigation' },
-            { id: 'c', text: 'use a portable flare' },
+            { id: 'a', text: 'vent directly, no mitigation' },
+            { id: 'b', text: 'postpone the maintenance stop' },
+            { id: 'c', text: 'use a portable flare' }
           ],
           correct: 'c',
         },
@@ -190,9 +190,9 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'p3',
           prompt: 'What operational limitation is Thibault most likely to flag?',
           options: [
-            { id: 'a', text: 'DRE is too low' },
+            { id: 'a', text: 'the baseline year is wrong' },
             { id: 'b', text: 'mobile equipment availability / logistics' },
-            { id: 'c', text: 'the baseline year is wrong' },
+            { id: 'c', text: 'DRE is too low' }
           ],
           correct: 'b',
         },
@@ -216,20 +216,20 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'g1',
           prompt: 'What is Marion\'s decision rule?',
           options: [
-            { id: 'a', text: 'Always recompress, never flare' },
-            { id: 'b', text: 'Above the volume threshold → recompress; below → flare' },
-            { id: 'c', text: 'Always flare, never recompress' },
+            { id: 'a', text: 'Above the volume threshold → recompress; below → flare' },
+            { id: 'b', text: 'Always recompress, never flare' },
+            { id: 'c', text: 'Always flare, never recompress' }
           ],
-          correct: 'b',
+          correct: 'a',
         },
         {
           kind: 'mcq',
           id: 'g2',
           prompt: 'What does Marion promise about the 98% DRE claim?',
           options: [
-            { id: 'a', text: 'That it is already proven in the field' },
-            { id: 'b', text: 'That the vendor will guarantee it in writing' },
-            { id: 'c', text: 'That her team is running field measurements on the next two stops to confirm' },
+            { id: 'a', text: 'That the vendor will guarantee it in writing' },
+            { id: 'b', text: 'That it is already proven in the field' },
+            { id: 'c', text: 'That her team is running field measurements on the next two stops to confirm' }
           ],
           correct: 'c',
         },
@@ -262,22 +262,22 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'd2',
           prompt: 'What DRE does the new high-efficiency flare reach, per the vendor?',
           options: [
-            { id: 'a', text: '85%' },
+            { id: 'a', text: '98%' },
             { id: 'b', text: '95%' },
-            { id: 'c', text: '98%' },
+            { id: 'c', text: '85%' }
           ],
-          correct: 'c',
+          correct: 'a',
         },
         {
           kind: 'mcq',
           id: 'd3',
           prompt: 'What is the minimum field DRE Marion needs to confirm before trusting the flare as the default?',
           options: [
-            { id: 'a', text: 'above 90%' },
-            { id: 'b', text: 'above 95%' },
-            { id: 'c', text: 'exactly 98%' },
+            { id: 'a', text: 'exactly 98%' },
+            { id: 'b', text: 'above 90%' },
+            { id: 'c', text: 'above 95%' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind:     'gap-fill',
@@ -291,11 +291,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'd5',
           prompt: 'What operational limitation does Thibault want flagged in the slide pack?',
           options: [
-            { id: 'a', text: 'DRE below vendor claim' },
-            { id: 'b', text: 'mobile unit availability / logistics' },
-            { id: 'c', text: 'orifice-plate replacement cost' },
+            { id: 'a', text: 'mobile unit availability / logistics' },
+            { id: 'b', text: 'orifice-plate replacement cost' },
+            { id: 'c', text: 'DRE below vendor claim' }
           ],
-          correct: 'b',
+          correct: 'a',
         },
         {
           kind:    'true-false',
@@ -309,11 +309,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'd7',
           prompt: 'What three things does Thibault want called out for the ops director?',
           options: [
-            { id: 'a', text: 'DRE field number, 50% reduction vs. 2023, availability risk' },
-            { id: 'b', text: 'capex, DRE, next vendor shortlist' },
-            { id: 'c', text: 'headcount, maintenance schedule, 2030 target' },
+            { id: 'a', text: 'headcount, maintenance schedule, 2030 target' },
+            { id: 'b', text: 'DRE field number, 50% reduction vs. 2023, availability risk' },
+            { id: 'c', text: 'capex, DRE, next vendor shortlist' }
           ],
-          correct: 'a',
+          correct: 'b',
         },
       ],
     },
@@ -385,11 +385,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'cp2',
           prompt: 'The most natural way to report an emissions reduction in a meeting is:',
           options: [
-            { id: 'a', text: '"Our methane went down." (too vague)' },
-            { id: 'b', text: '"Compared to our 2023 baseline, purging emissions are down about fifty percent."' },
-            { id: 'c', text: '"We did a good job on emissions." (too soft)' },
+            { id: 'a', text: '"Compared to our 2023 baseline, purging emissions are down about fifty percent."' },
+            { id: 'b', text: '"We did a good job on emissions." (too soft)' },
+            { id: 'c', text: '"Our methane went down." (too vague)' }
           ],
-          correct: 'b',
+          correct: 'a',
         },
         {
           kind:     'gap-fill',
@@ -403,9 +403,9 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'cp4',
           prompt: 'Which sentence uses "DRE" correctly?',
           options: [
-            { id: 'a', text: 'The DRE of the baseline is 2023.' },
+            { id: 'a', text: 'The DRE of the mobile compressor is 500 cubic metres.' },
             { id: 'b', text: 'The high-efficiency flare reaches a 98% DRE.' },
-            { id: 'c', text: 'The DRE of the mobile compressor is 500 cubic metres.' },
+            { id: 'c', text: 'The DRE of the baseline is 2023.' }
           ],
           correct: 'b',
           explain: 'DRE = destruction and removal efficiency, applied to flares. Not to baselines or to compressors.',

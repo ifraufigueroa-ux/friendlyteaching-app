@@ -68,14 +68,26 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "burn out" means to…',
-          options: [{ id: 'a', text: 'physically catch fire' }, { id: 'b', text: 'become exhausted from sustained pressure' }, { id: 'c', text: 'resign dramatically' }],
+          options: [
+            { id: 'a', text: 'resign dramatically' },
+            { id: 'b', text: 'become exhausted from sustained pressure' },
+            { id: 'c', text: 'physically catch fire' }
+          ],
           correct: 'b', explain: 'B1+ work-life phrasal.' },
         { kind: 'mcq', id: 'vq2', prompt: '"By and large" at the start of a sentence signals…',
-          options: [{ id: 'a', text: 'a strict exact claim' }, { id: 'b', text: 'a general tendency, with exceptions implicitly acknowledged' }, { id: 'c', text: 'a change of topic' }],
-          correct: 'b', explain: 'B1+ hedge.' },
+          options: [
+            { id: 'a', text: 'a strict exact claim' },
+            { id: 'b', text: 'a change of topic' },
+            { id: 'c', text: 'a general tendency, with exceptions implicitly acknowledged' }
+          ],
+          correct: 'c', explain: 'B1+ hedge.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If something is "in writing", it is…',
-          options: [{ id: 'a', text: 'written down' }, { id: 'b', text: 'said out loud' }, { id: 'c', text: 'imagined' }],
-          correct: 'a', explain: '"In writing" = recorded in a written form.' },
+          options: [
+            { id: 'a', text: 'imagined' },
+            { id: 'b', text: 'said out loud' },
+            { id: 'c', text: 'written down' }
+          ],
+          correct: 'c', explain: '"In writing" = recorded in a written form.' },
       ],
     },
     {
@@ -83,14 +95,18 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What will Elena say killed the friendship?',
           options: [
-            { id: 'a', text: 'not writing down the boring decisions in advance' },
-            { id: 'b', text: 'a big fight about money' },
-            { id: 'c', text: 'Nati\'s sister' },
+            { id: 'a', text: 'Nati\'s sister' },
+            { id: 'b', text: 'not writing down the boring decisions in advance' },
+            { id: 'c', text: 'a big fight about money' }
           ],
-          correct: 'a', explain: 'The core reframe.' },
+          correct: 'b', explain: 'The core reframe.' },
         { kind: 'mcq', id: 'p2', prompt: 'How many "I would do differently" items will Elena list?',
-          options: [{ id: 'a', text: 'one' }, { id: 'b', text: 'three' }, { id: 'c', text: 'ten' }],
-          correct: 'b', explain: 'Classic pedagogical triplet.' },
+          options: [
+            { id: 'a', text: 'three' },
+            { id: 'b', text: 'ten' },
+            { id: 'c', text: 'one' }
+          ],
+          correct: 'a', explain: 'Classic pedagogical triplet.' },
       ],
     },
     {
@@ -101,25 +117,25 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
           options: [
             { id: 'a', text: 'money or ego — it was the small daily disagreements that had no procedure' },
             { id: 'b', text: 'the quality of the coffee' },
-            { id: 'c', text: 'the location of the cafe' },
+            { id: 'c', text: 'the location of the cafe' }
           ],
           correct: 'a', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g2', prompt: 'What did Nati say about writing things down?',
           options: [
-            { id: 'a', text: 'they were "making this more complicated than it needs to be"' },
+            { id: 'a', text: 'she wanted a lawyer' },
             { id: 'b', text: 'she agreed immediately' },
-            { id: 'c', text: 'she wanted a lawyer' },
+            { id: 'c', text: 'they were "making this more complicated than it needs to be"' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'g3', prompt: 'Elena\'s third recommendation is to plan how you want to END the partnership BEFORE you begin it.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'When Elena says "your friendship is the thing that makes you believe her", she means…',
           options: [
-            { id: 'a', text: 'the friendship itself made her trust a dismissal that turned out to be the mistake' },
+            { id: 'a', text: 'she wishes they had never been friends' },
             { id: 'b', text: 'friendships always lie' },
-            { id: 'c', text: 'she wishes they had never been friends' },
+            { id: 'c', text: 'the friendship itself made her trust a dismissal that turned out to be the mistake' }
           ],
-          correct: 'a', explain: 'The painful insight.' },
+          correct: 'c', explain: 'The painful insight.' },
       ],
       allowTranscript: false,
     },
@@ -131,15 +147,19 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
         { kind: 'gap-fill', id: 'd2', sentence: 'The couple argued about it for ___ days.',
           answers: ['two', '2'], hint: 'A small number.' },
         { kind: 'mcq', id: 'd3', prompt: 'If they had agreed in writing in month one who decides staffing, Elena says they would have solved the sister fight in…',
-          options: [{ id: 'a', text: 'ten minutes' }, { id: 'b', text: 'ten hours' }, { id: 'c', text: 'ten days' }],
-          correct: 'a', explain: 'Verbatim 3rd conditional outcome.' },
+          options: [
+            { id: 'a', text: 'ten hours' },
+            { id: 'b', text: 'ten minutes' },
+            { id: 'c', text: 'ten days' }
+          ],
+          correct: 'b', explain: 'Verbatim 3rd conditional outcome.' },
         { kind: 'true-false', id: 'd4', prompt: 'The cafe is still open.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Elena says "if we had agreed in writing… we would have solved it in ten minutes", she is using…',
           options: [
             { id: 'a', text: 'the third conditional' },
             { id: 'b', text: 'the first conditional' },
-            { id: 'c', text: 'the present perfect' },
+            { id: 'c', text: 'the present perfect' }
           ],
           correct: 'a', explain: 'B1+ 3rd conditional.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The first real fight at the cafe was about whether to hire Nati\'s sister ___.',
@@ -161,38 +181,38 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the third conditional correctly?',
           options: [
-            { id: 'a', text: 'If we had planned better, we would have finished on time.' },
-            { id: 'b', text: 'If we planned better, we would have finished on time.' },
-            { id: 'c', text: 'If we would plan better, we would have finished on time.' },
+            { id: 'a', text: 'If we would plan better, we would have finished on time.' },
+            { id: 'b', text: 'If we had planned better, we would have finished on time.' },
+            { id: 'c', text: 'If we planned better, we would have finished on time.' }
           ],
-          correct: 'a', explain: '"If + had + past participle" + "would have + past participle".' },
+          correct: 'b', explain: '"If + had + past participle" + "would have + past participle".' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'My boss ___ we were working too slowly.',
           answers: ['said'], hint: 'Past of "say" for reported speech.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "by and large" correctly?',
           options: [
-            { id: 'a', text: 'By and large, our team meetings are productive.' },
-            { id: 'b', text: 'By and large by.' },
-            { id: 'c', text: 'The meetings are by and large.' },
+            { id: 'a', text: 'The meetings are by and large.' },
+            { id: 'b', text: 'By and large, our team meetings are productive.' },
+            { id: 'c', text: 'By and large by.' }
           ],
-          correct: 'a', explain: 'B1+ hedged generalisation.' },
+          correct: 'b', explain: 'B1+ hedged generalisation.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'We don\'t keep things in writing ___ we don\'t trust each other. We do it because we don\'t want to argue later.',
           answers: ['because'], hint: '"Not because X, (but) because Y".' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
             { id: 'a', text: 'The job was hard. Mind you, the salary was excellent.' },
-            { id: 'b', text: 'Mind you I enjoyed the job.' },
-            { id: 'c', text: 'The job mind you was hard.' },
+            { id: 'b', text: 'The job mind you was hard.' },
+            { id: 'c', text: 'Mind you I enjoyed the job.' }
           ],
           correct: 'a', explain: 'Mid-paragraph qualifier.' },
         { kind: 'gap-fill', id: 'cp6', sentence: '"We wasted time arguing about hiring my sister." → If we had agreed on staffing rules, we ___ wasted time.',
           answers: ["wouldn't have", 'would not have'], hint: 'Third conditional main clause.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the "not because X, because Y" reframe correctly?',
           options: [
-            { id: 'a', text: 'We wrote a prenup not because we expected to divorce. Because we needed to be able to.' },
-            { id: 'b', text: 'We wrote a prenup because we expected to divorce not because we needed.' },
-            { id: 'c', text: 'We needed to able to.' },
+            { id: 'a', text: 'We wrote a prenup because we expected to divorce not because we needed.' },
+            { id: 'b', text: 'We needed to able to.' },
+            { id: 'c', text: 'We wrote a prenup not because we expected to divorce. Because we needed to be able to.' }
           ],
-          correct: 'a', explain: 'B1+ reframe.' },
+          correct: 'c', explain: 'B1+ reframe.' },
       ],
     },
     {

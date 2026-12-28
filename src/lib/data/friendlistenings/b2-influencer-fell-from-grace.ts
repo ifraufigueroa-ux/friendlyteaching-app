@@ -72,13 +72,25 @@ export const lessonB2InfluencerFell: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Brand safety" refers to…',
-          options: [{ id: 'a', text: 'the practice of keeping brands away from controversial figures' }, { id: 'b', text: 'physical safety of brand products' }, { id: 'c', text: 'trademark law' }],
-          correct: 'a', explain: 'B2 media vocabulary.' },
+          options: [
+            { id: 'a', text: 'physical safety of brand products' },
+            { id: 'b', text: 'the practice of keeping brands away from controversial figures' },
+            { id: 'c', text: 'trademark law' }
+          ],
+          correct: 'b', explain: 'B2 media vocabulary.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Calibrated to proportionality" means…',
-          options: [{ id: 'a', text: 'matched to the severity of what happened' }, { id: 'b', text: 'measured in meters' }, { id: 'c', text: 'adjusted by lawyers' }],
+          options: [
+            { id: 'a', text: 'matched to the severity of what happened' },
+            { id: 'b', text: 'adjusted by lawyers' },
+            { id: 'c', text: 'measured in meters' }
+          ],
           correct: 'a', explain: 'B2 critical phrase.' },
         { kind: 'mcq', id: 'vq3', prompt: '"No process — just time" means there is…',
-          options: [{ id: 'a', text: 'no designed mechanism; whoever is still watching later decides' }, { id: 'b', text: 'a long legal process' }, { id: 'c', text: 'no real consequences' }],
+          options: [
+            { id: 'a', text: 'no designed mechanism; whoever is still watching later decides' },
+            { id: 'b', text: 'no real consequences' },
+            { id: 'c', text: 'a long legal process' }
+          ],
           correct: 'a', explain: 'B2 absence-of-design framing.' },
       ],
     },
@@ -87,16 +99,16 @@ export const lessonB2InfluencerFell: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Aysha accept "cancellation" as the right word?',
           options: [
-            { id: 'a', text: 'no — she will split the event into three different things' },
+            { id: 'a', text: 'she will refuse to engage' },
             { id: 'b', text: 'yes' },
-            { id: 'c', text: 'she will refuse to engage' },
+            { id: 'c', text: 'no — she will split the event into three different things' }
           ],
-          correct: 'a', explain: 'The B2 move.' },
+          correct: 'c', explain: 'The B2 move.' },
         { kind: 'mcq', id: 'p2', prompt: 'Which of the three will she call the unexamined one?',
           options: [
             { id: 'a', text: 'the possibility of re-entry' },
             { id: 'b', text: 'the social sanction' },
-            { id: 'c', text: 'the commercial cut-off' },
+            { id: 'c', text: 'the commercial cut-off' }
           ],
           correct: 'a', explain: 'The honest reframe.' },
       ],
@@ -107,27 +119,27 @@ export const lessonB2InfluencerFell: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Aysha\'s three things?',
           options: [
-            { id: 'a', text: 'social sanction · commercial cut-off · possibility of re-entry' },
-            { id: 'b', text: 'guilt · trial · punishment' },
-            { id: 'c', text: 'audience · sponsors · platform' },
+            { id: 'a', text: 'audience · sponsors · platform' },
+            { id: 'b', text: 'social sanction · commercial cut-off · possibility of re-entry' },
+            { id: 'c', text: 'guilt · trial · punishment' }
           ],
-          correct: 'a', explain: 'The exact three.' },
+          correct: 'b', explain: 'The exact three.' },
         { kind: 'mcq', id: 'g2', prompt: 'According to Aysha, the commercial cut-off was calibrated to…',
           options: [
-            { id: 'a', text: 'fear of being named on a trending timeline, NOT to proportionality' },
-            { id: 'b', text: 'legal risk' },
-            { id: 'c', text: 'moral responsibility' },
+            { id: 'a', text: 'legal risk' },
+            { id: 'b', text: 'moral responsibility' },
+            { id: 'c', text: 'fear of being named on a trending timeline, NOT to proportionality' }
           ],
-          correct: 'a', explain: 'A sharp distinction.' },
+          correct: 'c', explain: 'A sharp distinction.' },
         { kind: 'true-false', id: 'g3', prompt: 'Aysha says the industry has a well-designed process for re-entry.',
           correct: 'F', explain: 'She says there is no process — just time.' },
         { kind: 'mcq', id: 'g4', prompt: 'Why does Aysha prefer this conversation NOW?',
           options: [
-            { id: 'a', text: 'to design the rules "in clear language" before the next event, not during one' },
-            { id: 'b', text: 'to monetise the moment' },
-            { id: 'c', text: 'she prefers to wait' },
+            { id: 'a', text: 'to monetise the moment' },
+            { id: 'b', text: 'to design the rules "in clear language" before the next event, not during one' },
+            { id: 'c', text: 'she prefers to wait' }
           ],
-          correct: 'a', explain: 'The closer.' },
+          correct: 'b', explain: 'The closer.' },
       ],
       allowTranscript: false,
     },
@@ -137,8 +149,12 @@ export const lessonB2InfluencerFell: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'The influencer had ___ million followers.',
           answers: ['2.3', 'two point three'], hint: 'A specific number.' },
         { kind: 'mcq', id: 'd2', prompt: 'How long did sponsors take to disappear?',
-          options: [{ id: 'a', text: 'forty-eight hours' }, { id: 'b', text: 'forty-eight days' }, { id: 'c', text: 'a week' }],
-          correct: 'a', explain: 'Verbatim time frame.' },
+          options: [
+            { id: 'a', text: 'forty-eight days' },
+            { id: 'b', text: 'forty-eight hours' },
+            { id: 'c', text: 'a week' }
+          ],
+          correct: 'b', explain: 'Verbatim time frame.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Aysha says re-entry is driven by "the memory of whoever happens to be watching ___ months later".',
           answers: ['eighteen', '18'], hint: 'A specific time window.' },
         { kind: 'true-false', id: 'd4', prompt: 'Aysha says the social sanction looked roughly PROPORTIONATE to the behaviour the video showed.',
@@ -146,8 +162,8 @@ export const lessonB2InfluencerFell: FLLesson = {
         { kind: 'mcq', id: 'd5', prompt: 'When Aysha says "collapsing the three is how you make bad rules", she is addressing…',
           options: [
             { id: 'a', text: 'platform designers, brand-policy teams, and public-conversation hosts' },
-            { id: 'b', text: 'individual users only' },
-            { id: 'c', text: 'lawyers only' },
+            { id: 'b', text: 'lawyers only' },
+            { id: 'c', text: 'individual users only' }
           ],
           correct: 'a', explain: 'B2 institutional framing.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The influencer lost every sponsor in ___ hours.',
@@ -169,38 +185,38 @@ export const lessonB2InfluencerFell: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "none of those labels does the work" correctly?',
           options: [
-            { id: 'a', text: 'None of those labels does the work — the situation is more layered than that.' },
-            { id: 'b', text: 'None label works does.' },
-            { id: 'c', text: 'The label does work none.' },
+            { id: 'a', text: 'The label does work none.' },
+            { id: 'b', text: 'None of those labels does the work — the situation is more layered than that.' },
+            { id: 'c', text: 'None label works does.' }
           ],
-          correct: 'a', explain: 'B2 debate move.' },
+          correct: 'b', explain: 'B2 debate move.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'The press ___ three very different events into one story.',
           answers: ['collapses', 'collapsed'], hint: 'B2 analytical verb.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the bounded-concession + reframe correctly?',
           options: [
-            { id: 'a', text: 'Granted, it feels like the same event. But if your job is to design rules, you need to separate them.' },
-            { id: 'b', text: 'Granted feels event same.' },
-            { id: 'c', text: 'Rules design separate granted.' },
+            { id: 'a', text: 'Granted feels event same.' },
+            { id: 'b', text: 'Rules design separate granted.' },
+            { id: 'c', text: 'Granted, it feels like the same event. But if your job is to design rules, you need to separate them.' }
           ],
-          correct: 'a', explain: 'B2 concession + professional reframe.' },
+          correct: 'c', explain: 'B2 concession + professional reframe.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'The policy was ___ to speed, not to accuracy.',
           answers: ['calibrated'], hint: 'B2 critical phrase.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses the "in clear language" closer correctly?',
           options: [
             { id: 'a', text: 'I\'d rather we settle this in clear language now, not during the next crisis.' },
             { id: 'b', text: 'Clear language settle rather.' },
-            { id: 'c', text: 'Settle now clear.' },
+            { id: 'c', text: 'Settle now clear.' }
           ],
           correct: 'a', explain: 'B2 closer.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'By ___ reading, the sanction was proportionate; the commercial cut-off was not.',
           answers: ['our', 'my', 'their'], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses "no process — just time" correctly?',
           options: [
-            { id: 'a', text: 'There is no process for re-entry — just time, and whoever happens to be watching later.' },
+            { id: 'a', text: 'Re-entry time process no.' },
             { id: 'b', text: 'Time just no process re-entry.' },
-            { id: 'c', text: 'Re-entry time process no.' },
+            { id: 'c', text: 'There is no process for re-entry — just time, and whoever happens to be watching later.' }
           ],
-          correct: 'a', explain: 'B2 absence-of-design framing.' },
+          correct: 'c', explain: 'B2 absence-of-design framing.' },
       ],
     },
     {

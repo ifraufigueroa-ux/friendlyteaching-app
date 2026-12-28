@@ -118,12 +118,12 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'vq1',
           prompt: '"Mild cases only" means the side-effects are…',
           options: [
-            { id: 'a', text: 'very dangerous' },
-            { id: 'b', text: 'light — not severe' },
-            { id: 'c', text: 'long-lasting — many months' },
-            { id: 'd', text: 'only in older animals' },
+            { id: 'a', text: 'light — not severe' },
+            { id: 'b', text: 'long-lasting — many months' },
+            { id: 'c', text: 'only in older animals' },
+            { id: 'd', text: 'very dangerous' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: '"Mild" = light / not severe. The opposite is "serious".',
         },
         {
@@ -131,12 +131,12 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'vq2',
           prompt: '"FeLV is a non-core vaccine" means it is given to…',
           options: [
-            { id: 'a', text: 'every cat, no exceptions' },
-            { id: 'b', text: 'only some cats, based on risk (for example, outdoor cats)' },
-            { id: 'c', text: 'only kittens under six months' },
-            { id: 'd', text: 'only dogs, not cats' },
+            { id: 'a', text: 'only kittens under six months' },
+            { id: 'b', text: 'only dogs, not cats' },
+            { id: 'c', text: 'only some cats, based on risk (for example, outdoor cats)' },
+            { id: 'd', text: 'every cat, no exceptions' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'A "core" vaccine goes to every animal. A "non-core" is optional and based on lifestyle or risk.',
         },
         {
@@ -144,12 +144,12 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'vq3',
           prompt: '"A little swelling at the injection site" means…',
           options: [
-            { id: 'a', text: 'the animal\'s whole body is swollen' },
-            { id: 'b', text: 'the spot on the skin where the shot went in is a bit bigger than normal' },
-            { id: 'c', text: 'there is bleeding from the mouth' },
-            { id: 'd', text: 'the animal is thinner than before' },
+            { id: 'a', text: 'there is bleeding from the mouth' },
+            { id: 'b', text: 'the animal is thinner than before' },
+            { id: 'c', text: 'the animal\'s whole body is swollen' },
+            { id: 'd', text: 'the spot on the skin where the shot went in is a bit bigger than normal' }
           ],
-          correct: 'b',
+          correct: 'd',
           explain: '"Injection site" = the exact spot on the skin where the shot was given. "Swelling" there is a common mild reaction.',
         },
       ],
@@ -166,12 +166,12 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'p1',
           prompt: 'What will Lena compare?',
           options: [
-            { id: 'a', text: 'Prices of three vaccines' },
-            { id: 'b', text: 'Side-effect rates for three vaccines — two for cats and one for dogs' },
+            { id: 'a', text: 'Which vaccine her patients prefer' },
+            { id: 'b', text: 'Prices of three vaccines' },
             { id: 'c', text: 'The time it takes to give each vaccine' },
-            { id: 'd', text: 'Which vaccine her patients prefer' },
+            { id: 'd', text: 'Side-effect rates for three vaccines — two for cats and one for dogs' }
           ],
-          correct: 'b',
+          correct: 'd',
         },
         {
           kind: 'mcq',
@@ -179,23 +179,23 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           prompt: 'Which vaccine will probably have the HIGHEST reaction rate?',
           options: [
             { id: 'a', text: 'FVRCP (cat core)' },
-            { id: 'b', text: 'FeLV (cat non-core)' },
-            { id: 'c', text: 'DHPP (dog)' },
-            { id: 'd', text: 'All the same' },
+            { id: 'b', text: 'All the same' },
+            { id: 'c', text: 'FeLV (cat non-core)' },
+            { id: 'd', text: 'DHPP (dog)' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind: 'mcq',
           id: 'p3',
           prompt: 'Will there be any SERIOUS cases this year?',
           options: [
-            { id: 'a', text: 'Many — at least ten' },
-            { id: 'b', text: 'Only one or two' },
-            { id: 'c', text: 'None at all' },
-            { id: 'd', text: 'The number will stay secret' },
+            { id: 'a', text: 'Only one or two' },
+            { id: 'b', text: 'None at all' },
+            { id: 'c', text: 'Many — at least ten' },
+            { id: 'd', text: 'The number will stay secret' }
           ],
-          correct: 'b',
+          correct: 'a',
         },
       ],
     },
@@ -217,24 +217,24 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'g1',
           prompt: 'Which vaccine had the lowest reaction rate?',
           options: [
-            { id: 'a', text: 'FVRCP — only 3 out of 100 cats' },
-            { id: 'b', text: 'FeLV — 7 out of 100 cats' },
-            { id: 'c', text: 'DHPP — 5 out of 100 dogs' },
-            { id: 'd', text: 'They were all the same' },
+            { id: 'a', text: 'DHPP — 5 out of 100 dogs' },
+            { id: 'b', text: 'FVRCP — only 3 out of 100 cats' },
+            { id: 'c', text: 'They were all the same' },
+            { id: 'd', text: 'FeLV — 7 out of 100 cats' }
           ],
-          correct: 'a',
+          correct: 'b',
         },
         {
           kind: 'mcq',
           id: 'g2',
           prompt: 'How did the one serious case end?',
           options: [
-            { id: 'a', text: 'The dog was fine the same evening' },
-            { id: 'b', text: 'The dog needed surgery' },
-            { id: 'c', text: 'The dog was hospitalised for a week' },
-            { id: 'd', text: 'The dog did not recover' },
+            { id: 'a', text: 'The dog did not recover' },
+            { id: 'b', text: 'The dog was fine the same evening' },
+            { id: 'c', text: 'The dog needed surgery' },
+            { id: 'd', text: 'The dog was hospitalised for a week' }
           ],
-          correct: 'a',
+          correct: 'b',
         },
         {
           kind:    'true-false',
@@ -280,8 +280,8 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           options: [
             { id: 'a', text: 'Because it is very old' },
             { id: 'b', text: 'Because they only give it to cats that go outside' },
-            { id: 'c', text: 'Because it is cheaper than the others' },
-            { id: 'd', text: 'Because only kittens receive it' },
+            { id: 'c', text: 'Because only kittens receive it' },
+            { id: 'd', text: 'Because it is cheaper than the others' }
           ],
           correct: 'b',
         },
@@ -293,7 +293,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
             { id: 'a', text: 'A few minutes after' },
             { id: 'b', text: 'Two hours after' },
             { id: 'c', text: 'The next morning' },
-            { id: 'd', text: 'A week after' },
+            { id: 'd', text: 'A week after' }
           ],
           correct: 'b',
         },
@@ -373,12 +373,12 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'cp2',
           prompt: 'Which sentence uses the superlative correctly?',
           options: [
-            { id: 'a', text: 'This vaccine is more safer than the others.' },
-            { id: 'b', text: 'This vaccine is the most safe one.' },
-            { id: 'c', text: 'This vaccine is the safest of the three.' },
-            { id: 'd', text: 'This vaccine is safer than the all.' },
+            { id: 'a', text: 'This vaccine is the safest of the three.' },
+            { id: 'b', text: 'This vaccine is more safer than the others.' },
+            { id: 'c', text: 'This vaccine is safer than the all.' },
+            { id: 'd', text: 'This vaccine is the most safe one.' }
           ],
-          correct: 'c',
+          correct: 'a',
           explain: 'Short adjectives like "safe" take "the + -est": the safest.',
         },
         {
@@ -395,11 +395,11 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           prompt: 'Which sentence is a first conditional?',
           options: [
             { id: 'a', text: 'If I saw a sarcoma, I would call you.' },
-            { id: 'b', text: 'If I see a sarcoma, I will call you.' },
-            { id: 'c', text: 'If I had seen a sarcoma, I would have called you.' },
-            { id: 'd', text: 'If I will see a sarcoma, I call you.' },
+            { id: 'b', text: 'If I had seen a sarcoma, I would have called you.' },
+            { id: 'c', text: 'If I see a sarcoma, I will call you.' },
+            { id: 'd', text: 'If I will see a sarcoma, I call you.' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: 'First conditional = real, realistic future: "If + present simple, will + base verb".',
         },
         {

@@ -69,16 +69,32 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If something is "dramatic", it is…',
-          options: [{ id: 'a', text: 'small and quiet' }, { id: 'b', text: 'big and emotional' }, { id: 'c', text: 'always boring' }],
+          options: [
+            { id: 'a', text: 'small and quiet' },
+            { id: 'b', text: 'big and emotional' },
+            { id: 'c', text: 'always boring' }
+          ],
           correct: 'b', explain: 'Dramatic = big and emotional.' },
         { kind: 'mcq', id: 'vq2', prompt: 'If you "avoid" something, you…',
-          options: [{ id: 'a', text: 'stay away from it' }, { id: 'b', text: 'walk toward it' }, { id: 'c', text: 'buy it quickly' }],
+          options: [
+            { id: 'a', text: 'stay away from it' },
+            { id: 'b', text: 'buy it quickly' },
+            { id: 'c', text: 'walk toward it' }
+          ],
           correct: 'a', explain: 'Avoid = keep away.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Diego says "my head used to be loud", he means…',
-          options: [{ id: 'a', text: 'he screamed a lot' }, { id: 'b', text: 'his mind was busy with thoughts all the time' }, { id: 'c', text: 'he listened to music' }],
-          correct: 'b', explain: 'B1 metaphor for a busy mind.' },
+          options: [
+            { id: 'a', text: 'he listened to music' },
+            { id: 'b', text: 'he screamed a lot' },
+            { id: 'c', text: 'his mind was busy with thoughts all the time' }
+          ],
+          correct: 'c', explain: 'B1 metaphor for a busy mind.' },
         { kind: 'mcq', id: 'vq4', prompt: 'To "go back to" a habit means to…',
-          options: [{ id: 'a', text: 'start doing it again after stopping' }, { id: 'b', text: 'walk backwards' }, { id: 'c', text: 'remember when you started it' }],
+          options: [
+            { id: 'a', text: 'start doing it again after stopping' },
+            { id: 'b', text: 'remember when you started it' },
+            { id: 'c', text: 'walk backwards' }
+          ],
           correct: 'a', explain: 'Return to the old behaviour.' },
       ],
     },
@@ -87,16 +103,16 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What are Diego\'s three rules probably?',
           options: [
-            { id: 'a', text: 'no phone in the bedroom, no phone at dinner, no phone the first hour after waking' },
+            { id: 'a', text: 'only use the phone at the office' },
             { id: 'b', text: 'delete all apps, change the phone number, buy a Nokia' },
-            { id: 'c', text: 'only use the phone at the office' },
+            { id: 'c', text: 'no phone in the bedroom, no phone at dinner, no phone the first hour after waking' }
           ],
-          correct: 'a', explain: 'The teacher hint suggests small, specific rules.' },
+          correct: 'c', explain: 'The teacher hint suggests small, specific rules.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will Diego discover about himself?',
           options: [
             { id: 'a', text: 'he was using the phone to avoid boredom for years' },
             { id: 'b', text: 'his phone was broken' },
-            { id: 'c', text: 'he hates his girlfriend' },
+            { id: 'c', text: 'he hates his girlfriend' }
           ],
           correct: 'a', explain: 'The honest reveal.' },
       ],
@@ -107,27 +123,27 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are the three rules?',
           options: [
-            { id: 'a', text: 'no phone in the bedroom / at dinner / the first hour after waking' },
-            { id: 'b', text: 'no phone at work / on weekends / at family lunches' },
-            { id: 'c', text: 'no messaging / no social media / no games' },
+            { id: 'a', text: 'no phone at work / on weekends / at family lunches' },
+            { id: 'b', text: 'no messaging / no social media / no games' },
+            { id: 'c', text: 'no phone in the bedroom / at dinner / the first hour after waking' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g2', prompt: 'What made Diego take the rules seriously?',
           options: [
             { id: 'a', text: 'Sofía said she would stop checking her phone too, "and we\'ll see what happens"' },
             { id: 'b', text: 'his boss told him to' },
-            { id: 'c', text: 'his phone broke' },
+            { id: 'c', text: 'his phone broke' }
           ],
           correct: 'a', explain: 'The pivotal moment.' },
         { kind: 'true-false', id: 'g3', prompt: 'Diego says his head "used to be loud" and is now "quieter".',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'When Mariana asks "will you go back to the old habit?", Diego says…',
           options: [
-            { id: 'a', text: '"I don\'t know. But for the first time, I want to find out."' },
-            { id: 'b', text: '"Never. I\'ve beaten it."' },
-            { id: 'c', text: '"Definitely yes, sorry."' },
+            { id: 'a', text: '"Never. I\'ve beaten it."' },
+            { id: 'b', text: '"I don\'t know. But for the first time, I want to find out."' },
+            { id: 'c', text: '"Definitely yes, sorry."' }
           ],
-          correct: 'a', explain: 'The honest closing line.' },
+          correct: 'b', explain: 'The honest closing line.' },
       ],
       allowTranscript: false,
     },
@@ -139,17 +155,21 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
         { kind: 'gap-fill', id: 'd2', sentence: 'He broke the rules ___ times in the first week.',
           answers: ['twice', 'two', '2'], hint: 'A small number.' },
         { kind: 'mcq', id: 'd3', prompt: 'When Diego stood in the kitchen in the morning with no phone, he thought…',
-          options: [{ id: 'a', text: '"This is boring."' }, { id: 'b', text: '"I need breakfast."' }, { id: 'c', text: '"Sofía is wrong."' }],
-          correct: 'a', explain: 'Verbatim.' },
+          options: [
+            { id: 'a', text: '"I need breakfast."' },
+            { id: 'b', text: '"This is boring."' },
+            { id: 'c', text: '"Sofía is wrong."' }
+          ],
+          correct: 'b', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'd4', prompt: 'Diego says he realised he had been using the phone to avoid his own boredom for years.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Diego uses "I\'d been using", that\'s…',
           options: [
-            { id: 'a', text: 'past perfect continuous — an action going on for a long time up to a past moment' },
-            { id: 'b', text: 'present perfect' },
-            { id: 'c', text: 'simple past' },
+            { id: 'a', text: 'present perfect' },
+            { id: 'b', text: 'past perfect continuous — an action going on for a long time up to a past moment' },
+            { id: 'c', text: 'simple past' }
           ],
-          correct: 'a', explain: 'B1+ time layer.' },
+          correct: 'b', explain: 'B1+ time layer.' },
         { kind: 'true-false', id: 'd6', prompt: 'In the first week, Diego broke the three phone rules twice.',
           correct: 'T', explain: '"I broke the rules twice in the first week."' },
       ],
@@ -171,29 +191,29 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
           answers: ['used'], hint: 'Past habit.' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which sentence is correct?',
           options: [
-            { id: 'a', text: 'You haven\'t called me in three days.' },
+            { id: 'a', text: 'You haven\'t called me since three days.' },
             { id: 'b', text: 'You didn\'t call me in three days.' },
-            { id: 'c', text: 'You haven\'t called me since three days.' },
+            { id: 'c', text: 'You haven\'t called me in three days.' }
           ],
-          correct: 'a', explain: 'Present perfect negative with "in" + a time window.' },
+          correct: 'c', explain: 'Present perfect negative with "in" + a time window.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'If it ___ tomorrow, we\'ll stay home.',
           answers: ['rains'], hint: 'First conditional: "if + present simple".' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses the narrative turn correctly?',
           options: [
-            { id: 'a', text: 'Then it got weird — her phone started ringing on its own.' },
-            { id: 'b', text: 'Then it got weird because her phone was.' },
-            { id: 'c', text: 'Then it got weird her phone.' },
+            { id: 'a', text: 'Then it got weird because her phone was.' },
+            { id: 'b', text: 'Then it got weird her phone.' },
+            { id: 'c', text: 'Then it got weird — her phone started ringing on its own.' }
           ],
-          correct: 'a', explain: '"Then it got + adjective" + what happened next.' },
+          correct: 'c', explain: '"Then it got + adjective" + what happened next.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'I didn\'t ___ to eat vegetables when I was a kid.',
           answers: ['use'], hint: 'Negative past habit: "didn\'t ___ to".' },
         { kind: 'mcq', id: 'cp6', prompt: 'A friend tells you about a new hobby. Which sentence is a good closer?',
           options: [
-            { id: 'a', text: 'For the first time, I feel I actually enjoy exercise.' },
-            { id: 'b', text: 'First time I enjoy exercise.' },
-            { id: 'c', text: 'The first time I enjoy exercise is now.' },
+            { id: 'a', text: 'The first time I enjoy exercise is now.' },
+            { id: 'b', text: 'For the first time, I feel I actually enjoy exercise.' },
+            { id: 'c', text: 'First time I enjoy exercise.' }
           ],
-          correct: 'a', explain: 'Classic B1 closer.' },
+          correct: 'b', explain: 'Classic B1 closer.' },
         { kind: 'gap-fill', id: 'cp7', sentence: 'If I ___ my promise, I will tell her directly.',
           answers: ['break'], hint: 'First conditional with "if" + present.' },
       ],

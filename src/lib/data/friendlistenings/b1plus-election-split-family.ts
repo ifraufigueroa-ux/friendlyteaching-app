@@ -68,18 +68,26 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If X "trumps" Y, X is…',
-          options: [{ id: 'a', text: 'less important than Y' }, { id: 'b', text: 'more important than Y' }, { id: 'c', text: 'equal to Y' }],
-          correct: 'b', explain: 'B1+ decision verb.' },
+          options: [
+            { id: 'a', text: 'equal to Y' },
+            { id: 'b', text: 'less important than Y' },
+            { id: 'c', text: 'more important than Y' }
+          ],
+          correct: 'c', explain: 'B1+ decision verb.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A policy program is…',
-          options: [{ id: 'a', text: 'a specific TV show' }, { id: 'b', text: 'a political party\'s plan of government' }, { id: 'c', text: 'a type of software' }],
-          correct: 'b', explain: 'Program = policy plan.' },
+          options: [
+            { id: 'a', text: 'a political party\'s plan of government' },
+            { id: 'b', text: 'a specific TV show' },
+            { id: 'c', text: 'a type of software' }
+          ],
+          correct: 'a', explain: 'Program = policy plan.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To weigh something differently" means to…',
           options: [
-            { id: 'a', text: 'use a different scale' },
-            { id: 'b', text: 'give a factor more or less importance than another person does' },
-            { id: 'c', text: 'completely agree' },
+            { id: 'a', text: 'completely agree' },
+            { id: 'b', text: 'use a different scale' },
+            { id: 'c', text: 'give a factor more or less importance than another person does' }
           ],
-          correct: 'b', explain: 'B1+ decision-framing verb.' },
+          correct: 'c', explain: 'B1+ decision-framing verb.' },
       ],
     },
     {
@@ -87,18 +95,18 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Clara and Martín fight?',
           options: [
-            { id: 'a', text: 'yes, loudly' },
-            { id: 'b', text: 'no — they will try to understand each other without raising their voices' },
-            { id: 'c', text: 'they will stop talking entirely' },
+            { id: 'a', text: 'no — they will try to understand each other without raising their voices' },
+            { id: 'b', text: 'they will stop talking entirely' },
+            { id: 'c', text: 'yes, loudly' }
           ],
-          correct: 'b', explain: 'The teacher hint — the hardest kind of conversation.' },
+          correct: 'a', explain: 'The teacher hint — the hardest kind of conversation.' },
         { kind: 'mcq', id: 'p2', prompt: 'What reason will Clara probably give for her vote?',
           options: [
-            { id: 'a', text: 'a promise to her trans cousin Lu' },
-            { id: 'b', text: 'her own factory job' },
-            { id: 'c', text: 'an economic study she read' },
+            { id: 'a', text: 'her own factory job' },
+            { id: 'b', text: 'a promise to her trans cousin Lu' },
+            { id: 'c', text: 'an economic study she read' }
           ],
-          correct: 'a', explain: 'The personal-political link.' },
+          correct: 'b', explain: 'The personal-political link.' },
       ],
     },
     {
@@ -107,25 +115,25 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Why does Martín say he voted the way he did?',
           options: [
-            { id: 'a', text: 'the factory in town has been shrinking, and the other candidate\'s program numbers would speed that up' },
-            { id: 'b', text: 'he always votes that way' },
-            { id: 'c', text: 'his boss told him to' },
+            { id: 'a', text: 'his boss told him to' },
+            { id: 'b', text: 'the factory in town has been shrinking, and the other candidate\'s program numbers would speed that up' },
+            { id: 'c', text: 'he always votes that way' }
           ],
-          correct: 'a', explain: 'Verbatim reasoning.' },
+          correct: 'b', explain: 'Verbatim reasoning.' },
         { kind: 'mcq', id: 'g2', prompt: 'Why does Clara say she voted the way she did?',
           options: [
-            { id: 'a', text: 'a promise to her trans cousin Lu, whose existence the other party has been hostile to' },
-            { id: 'b', text: 'she disliked the other candidate\'s face' },
-            { id: 'c', text: 'climate policy' },
+            { id: 'a', text: 'she disliked the other candidate\'s face' },
+            { id: 'b', text: 'climate policy' },
+            { id: 'c', text: 'a promise to her trans cousin Lu, whose existence the other party has been hostile to' }
           ],
-          correct: 'a', explain: 'The personal-political link she makes explicit.' },
+          correct: 'c', explain: 'The personal-political link she makes explicit.' },
         { kind: 'true-false', id: 'g3', prompt: 'Martín says he doesn\'t have a good answer for the Lu consideration, and he\'s being honest about it.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'How do they close the conversation?',
           options: [
             { id: 'a', text: 'they tell mom they talked and they\'re okay; they will keep showing up for family events' },
             { id: 'b', text: 'they stop speaking' },
-            { id: 'c', text: 'they call a lawyer' },
+            { id: 'c', text: 'they call a lawyer' }
           ],
           correct: 'a', explain: 'The closing commitment.' },
       ],
@@ -137,19 +145,23 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'Martín has been watching the factory shrink for ___ years.',
           answers: ['ten', '10'], hint: 'A round number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Martín "used to vote the other way". When did that change?',
-          options: [{ id: 'a', text: 'about three years ago' }, { id: 'b', text: 'ten years ago' }, { id: 'c', text: 'last month' }],
-          correct: 'a', explain: 'Verbatim time marker.' },
+          options: [
+            { id: 'a', text: 'last month' },
+            { id: 'b', text: 'about three years ago' },
+            { id: 'c', text: 'ten years ago' }
+          ],
+          correct: 'b', explain: 'Verbatim time marker.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Clara\'s trans cousin\'s name is ___.',
           answers: ['Lu'], hint: 'Short name.' },
         { kind: 'true-false', id: 'd4', prompt: 'Clara says "if the factory were the only thing, I\'d probably have voted with you".',
           correct: 'T', explain: 'Second conditional — hypothetical concession.' },
         { kind: 'mcq', id: 'd5', prompt: 'Who will drive whom to Lu\'s birthday next year?',
           options: [
-            { id: 'a', text: 'Martín will drive Clara because the road is bad' },
+            { id: 'a', text: 'they will take an Uber' },
             { id: 'b', text: 'Clara will drive Martín' },
-            { id: 'c', text: 'they will take an Uber' },
+            { id: 'c', text: 'Martín will drive Clara because the road is bad' }
           ],
-          correct: 'a', explain: 'The symbolic closing act.' },
+          correct: 'c', explain: 'The symbolic closing act.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Martín has watched the local factory in town ___ for ten years.',
           answers: ['shrink'], hint: 'The opposite of grow.' },
       ],
@@ -169,38 +181,38 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the second conditional correctly?',
           options: [
-            { id: 'a', text: 'If I had more time, I would learn to cook.' },
-            { id: 'b', text: 'If I will have more time, I would learn to cook.' },
-            { id: 'c', text: 'If I have more time, I learn to cook.' },
+            { id: 'a', text: 'If I will have more time, I would learn to cook.' },
+            { id: 'b', text: 'If I had more time, I would learn to cook.' },
+            { id: 'c', text: 'If I have more time, I learn to cook.' }
           ],
-          correct: 'a', explain: '"If + past, would + base verb".' },
+          correct: 'b', explain: '"If + past, would + base verb".' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'My aunt and I ___ things very differently when it comes to money.',
           answers: ['weigh'], hint: 'B1+ decision-level verb.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which phrase is a B1+ honest-admission closer?',
           options: [
-            { id: 'a', text: 'I don\'t have a good answer for that.' },
+            { id: 'a', text: 'Let\'s change the subject.' },
             { id: 'b', text: 'It\'s not my fault anyway.' },
-            { id: 'c', text: 'Let\'s change the subject.' },
+            { id: 'c', text: 'I don\'t have a good answer for that.' }
           ],
-          correct: 'a', explain: 'Preferable to a defensive excuse.' },
+          correct: 'c', explain: 'Preferable to a defensive excuse.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'My dad ___ to work at the same bank for thirty years. Then he quit.',
           answers: ['used'], hint: 'Past habit.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence is a correct mixed conditional (past outcome from hypothetical present)?',
           options: [
             { id: 'a', text: 'If the house were cheaper, we\'d have bought it last month.' },
             { id: 'b', text: 'If the house will be cheaper, we buy it last month.' },
-            { id: 'c', text: 'If the house is cheaper, we would bought it.' },
+            { id: 'c', text: 'If the house is cheaper, we would bought it.' }
           ],
           correct: 'a', explain: 'B1+ mixed conditional for a commitment that would have been different.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'We don\'t always agree, but we keep ___ up for each other.',
           answers: ['showing'], hint: 'B1+ family commitment phrase.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence says: "the climate argument was more important than the economic one, for me"?',
           options: [
-            { id: 'a', text: 'For me, the climate issue trumped the economic one.' },
-            { id: 'b', text: 'For me, the climate issue was next to the economic one.' },
-            { id: 'c', text: 'For me, the climate issue did not count.' },
+            { id: 'a', text: 'For me, the climate issue did not count.' },
+            { id: 'b', text: 'For me, the climate issue trumped the economic one.' },
+            { id: 'c', text: 'For me, the climate issue was next to the economic one.' }
           ],
-          correct: 'a', explain: 'B1+ "trump".' },
+          correct: 'b', explain: 'B1+ "trump".' },
       ],
     },
     {

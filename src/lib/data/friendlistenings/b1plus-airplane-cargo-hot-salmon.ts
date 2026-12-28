@@ -110,10 +110,12 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: '"We rolled the pallet to Thursday" means the pallet…',
           options: [
             { id: 'a', text: 'was damaged and thrown away' },
-            { id: 'b', text: 'moved to the next scheduled flight' },
-            { id: 'c', text: 'went by road instead of by air' },
+
+            { id: 'b', text: 'went by road instead of by air' },
+
+            { id: 'c', text: 'moved to the next scheduled flight' }
           ],
-          correct: 'b',
+          correct: 'c',
           explain: '"To roll" cargo = defer it to the next flight on the same route. Essential air-cargo verb.',
         },
         {
@@ -121,11 +123,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'vq2',
           prompt: 'A "reefer" in air cargo is…',
           options: [
-            { id: 'a', text: 'a type of forklift' },
-            { id: 'b', text: 'a refrigerated truck or container' },
-            { id: 'c', text: 'a pilot licence category' },
+            { id: 'a', text: 'a refrigerated truck or container' },
+
+            { id: 'b', text: 'a type of forklift' },
+
+            { id: 'c', text: 'a pilot licence category' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: '"Reefer" = refrigerated unit. Core cold-chain chunk.',
         },
         {
@@ -134,8 +138,10 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: '"We can\'t break out of cold chain" means we must NOT…',
           options: [
             { id: 'a', text: 'let the temperature go out of range' },
+
             { id: 'b', text: 'change the customs broker' },
-            { id: 'c', text: 'use a different airline' },
+
+            { id: 'c', text: 'use a different airline' }
           ],
           correct: 'a',
           explain: '"Break out of cold chain" = fall out of the controlled-temperature state. A single temperature excursion can ruin perishable cargo.',
@@ -155,8 +161,10 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: 'What will Marcela propose?',
           options: [
             { id: 'a', text: 'Delay the whole flight to wait for all the cargo' },
+
             { id: 'b', text: 'Put four pallets on the flight and roll two to the next service' },
-            { id: 'c', text: 'Switch the salmon to ocean freight on the spot' },
+
+            { id: 'c', text: 'Switch the salmon to ocean freight on the spot' }
           ],
           correct: 'b',
         },
@@ -166,8 +174,10 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: 'What will Omar most likely do about the customer?',
           options: [
             { id: 'a', text: 'Ignore the customer until after the flight leaves' },
+
             { id: 'b', text: 'Call the customer\'s forwarder himself to explain' },
-            { id: 'c', text: 'Ask Marcela to send a generic email in the morning' },
+
+            { id: 'c', text: 'Ask Marcela to send a generic email in the morning' }
           ],
           correct: 'b',
         },
@@ -177,10 +187,12 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: 'Why is protecting the cold chain the priority?',
           options: [
             { id: 'a', text: 'Because Miami customs refuses warm cargo' },
-            { id: 'b', text: 'Because salmon can only be shipped at night' },
-            { id: 'c', text: 'Because a single temperature excursion ruins the shipment' },
+
+            { id: 'b', text: 'Because a single temperature excursion ruins the shipment' },
+
+            { id: 'c', text: 'Because salmon can only be shipped at night' }
           ],
-          correct: 'c',
+          correct: 'b',
         },
       ],
     },
@@ -202,11 +214,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'g1',
           prompt: 'What is Marcela\'s core proposal?',
           options: [
-            { id: 'a', text: 'Hold the flight 40 minutes to fit everything' },
-            { id: 'b', text: 'Ship four pallets tonight and roll two to Thursday to protect the cold chain' },
-            { id: 'c', text: 'Cancel the Miami freighter entirely' },
+            { id: 'a', text: 'Cancel the Miami freighter entirely' },
+
+            { id: 'b', text: 'Hold the flight 40 minutes to fit everything' },
+
+            { id: 'c', text: 'Ship four pallets tonight and roll two to Thursday to protect the cold chain' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind: 'mcq',
@@ -214,8 +228,10 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: 'What does Omar personally commit to?',
           options: [
             { id: 'a', text: 'Calling AquaChile\'s forwarder himself to explain the roll' },
-            { id: 'b', text: 'Driving to the airport that night' },
-            { id: 'c', text: 'Changing the aircraft type' },
+
+            { id: 'b', text: 'Changing the aircraft type' },
+
+            { id: 'c', text: 'Driving to the airport that night' }
           ],
           correct: 'a',
         },
@@ -248,11 +264,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'd2',
           prompt: 'What stopped the trucks from arriving on time?',
           options: [
-            { id: 'a', text: 'Customs holding the plants' },
-            { id: 'b', text: 'Traffic south of Chillán' },
-            { id: 'c', text: 'A reefer breakdown' },
+            { id: 'a', text: 'A reefer breakdown' },
+
+            { id: 'b', text: 'Customs holding the plants' },
+
+            { id: 'c', text: 'Traffic south of Chillán' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind:     'gap-fill',
@@ -266,11 +284,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'd4',
           prompt: 'How many pallets does Marcela commit to putting on tonight\'s flight?',
           options: [
-            { id: 'a', text: 'All six' },
-            { id: 'b', text: 'Four' },
-            { id: 'c', text: 'Two' },
+            { id: 'a', text: 'Two' },
+
+            { id: 'b', text: 'All six' },
+
+            { id: 'c', text: 'Four' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind: 'mcq',
@@ -278,8 +298,10 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: 'Which customer owns the two rolled pallets?',
           options: [
             { id: 'a', text: 'AquaChile' },
-            { id: 'b', text: 'The airline itself' },
-            { id: 'c', text: 'Multiple customers — it\'s a consolidated AWB' },
+
+            { id: 'b', text: 'Multiple customers — it\'s a consolidated AWB' },
+
+            { id: 'c', text: 'The airline itself' }
           ],
           correct: 'a',
         },
@@ -288,9 +310,11 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'd6',
           prompt: 'What does Marcela promise for the two rolled pallets while they wait?',
           options: [
-            { id: 'a', text: 'A ground-freight contingency to Miami' },
+            { id: 'a', text: 'A refund to the customer' },
+
             { id: 'b', text: 'Storage in reefer cells with temperature logger on' },
-            { id: 'c', text: 'A refund to the customer' },
+
+            { id: 'c', text: 'A ground-freight contingency to Miami' }
           ],
           correct: 'b',
         },
@@ -378,11 +402,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'cp2',
           prompt: 'Which sentence uses "roll (cargo)" correctly?',
           options: [
-            { id: 'a', text: 'We rolled two pallets to the next flight.' },
+            { id: 'a', text: 'We rolled the aircraft type.' },
+
             { id: 'b', text: 'We rolled the customer invoice.' },
-            { id: 'c', text: 'We rolled the aircraft type.' },
+
+            { id: 'c', text: 'We rolled two pallets to the next flight.' }
           ],
-          correct: 'a',
+          correct: 'c',
           explain: '"Roll" applies to a shipment / pallet moving to the next scheduled flight. Not used for invoices or aircraft types.',
         },
         {
@@ -405,8 +431,10 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           prompt: 'The most professional open to a time-critical call to your airline is:',
           options: [
             { id: 'a', text: '"Quick one — flagging a problem on tonight\'s freighter."' },
+
             { id: 'b', text: '"Hey, you won\'t believe what happened!"' },
-            { id: 'c', text: '"Sorry to bother you, this is probably nothing…"' },
+
+            { id: 'c', text: '"Sorry to bother you, this is probably nothing…"' }
           ],
           correct: 'a',
         },

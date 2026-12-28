@@ -59,13 +59,25 @@ export const lessonA2ExamIFailed: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you are "ready" for a test, you are…',
-          options: [{ id: 'a', text: 'prepared to do it' }, { id: 'b', text: 'late for it' }, { id: 'c', text: 'afraid to start' }],
+          options: [
+            { id: 'a', text: 'prepared to do it' },
+            { id: 'b', text: 'afraid to start' },
+            { id: 'c', text: 'late for it' }
+          ],
           correct: 'a', explain: 'Ready = prepared.' },
         { kind: 'mcq', id: 'vq2', prompt: 'To "pass" an exam means to…',
-          options: [{ id: 'a', text: 'walk around it' }, { id: 'b', text: 'succeed in it, with a good score' }, { id: 'c', text: 'give it to another student' }],
-          correct: 'b', explain: 'Pass = succeed.' },
+          options: [
+            { id: 'a', text: 'succeed in it, with a good score' },
+            { id: 'b', text: 'walk around it' },
+            { id: 'c', text: 'give it to another student' }
+          ],
+          correct: 'a', explain: 'Pass = succeed.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To survive" something means to…',
-          options: [{ id: 'a', text: 'avoid it completely' }, { id: 'b', text: 'continue after a hard experience' }, { id: 'c', text: 'repeat it twice' }],
+          options: [
+            { id: 'a', text: 'avoid it completely' },
+            { id: 'b', text: 'continue after a hard experience' },
+            { id: 'c', text: 'repeat it twice' }
+          ],
           correct: 'b', explain: 'Survive = keep living through.' },
       ],
     },
@@ -73,10 +85,18 @@ export const lessonA2ExamIFailed: FLLesson = {
       kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How many times does Carola fail the driving test?',
-          options: [{ id: 'a', text: 'one' }, { id: 'b', text: 'three' }, { id: 'c', text: 'she does not fail' }],
+          options: [
+            { id: 'a', text: 'one' },
+            { id: 'b', text: 'three' },
+            { id: 'c', text: 'she does not fail' }
+          ],
           correct: 'b', explain: 'The title says "the exam I failed", and she will use three examples.' },
         { kind: 'mcq', id: 'p2', prompt: 'At the end, what will Carola probably learn?',
-          options: [{ id: 'a', text: 'to say "don\'t worry" to friends' }, { id: 'b', text: 'that failing is survivable and that\'s useful to know' }, { id: 'c', text: 'that she should not drive' }],
+          options: [
+            { id: 'a', text: 'to say "don\'t worry" to friends' },
+            { id: 'b', text: 'that failing is survivable and that\'s useful to know' },
+            { id: 'c', text: 'that she should not drive' }
+          ],
           correct: 'b', explain: 'The reflective ending.' },
       ],
     },
@@ -85,22 +105,26 @@ export const lessonA2ExamIFailed: FLLesson = {
       listenFor: ['How many times she failed', 'What she thought on the third fail', 'What she tells friends now'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'On the first exam, Carola couldn\'t…',
-          options: [{ id: 'a', text: 'find the handbrake' }, { id: 'b', text: 'start the car' }, { id: 'c', text: 'open the door' }],
-          correct: 'a', explain: 'Verbatim detail.' },
+          options: [
+            { id: 'a', text: 'open the door' },
+            { id: 'b', text: 'start the car' },
+            { id: 'c', text: 'find the handbrake' }
+          ],
+          correct: 'c', explain: 'Verbatim detail.' },
         { kind: 'mcq', id: 'g2', prompt: 'On the third exam, what did she think when she got out of the car?',
           options: [
-            { id: 'a', text: '"Maybe I am not ready to drive. And that is okay."' },
+            { id: 'a', text: '"The examiner is unfair."' },
             { id: 'b', text: '"I will never drive again."' },
-            { id: 'c', text: '"The examiner is unfair."' },
+            { id: 'c', text: '"Maybe I am not ready to drive. And that is okay."' }
           ],
-          correct: 'a', explain: 'The pivotal line.' },
+          correct: 'c', explain: 'The pivotal line.' },
         { kind: 'true-false', id: 'g3', prompt: 'Carola passed the test on her fourth try, one year later.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'What does Carola now say to friends who fail an exam?',
           options: [
             { id: 'a', text: '"Good. Now you know you can survive it."' },
             { id: 'b', text: '"Don\'t worry, it\'s nothing."' },
-            { id: 'c', text: '"Try harder next time."' },
+            { id: 'c', text: '"Try harder next time."' }
           ],
           correct: 'a', explain: 'The closing line.' },
       ],
@@ -112,18 +136,23 @@ export const lessonA2ExamIFailed: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'Carola studied for ___ months before the first exam.',
           answers: ['two', '2'], hint: 'A small number.' },
         { kind: 'mcq', id: 'd2', prompt: 'On the second exam, what did she forget to do?',
-          options: [{ id: 'a', text: 'look in the mirror' }, { id: 'b', text: 'use the handbrake' }, { id: 'c', text: 'sign the form' }],
+          options: [
+            { id: 'a', text: 'look in the mirror' },
+            { id: 'b', text: 'use the handbrake' },
+            { id: 'c', text: 'sign the form' }
+          ],
           correct: 'a', explain: '"I forgot to look in the mirror."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'On the third exam, Carola parked at the ___ side of the street.',
           answers: ['wrong'], hint: 'The opposite of "right".' },
         { kind: 'true-false', id: 'd4', prompt: 'Carola now says "don\'t worry" to friends who fail an exam.',
           correct: 'F', explain: 'She says the opposite.' },
         { kind: 'mcq', id: 'd5', prompt: 'How old was Carola when she wanted her driver\'s licence?',
-          options: [{ id: 'a', text: 'twenty-four' },
-            { id: 'b', text: 'fourteen' },
-            { id: 'c', text: 'thirty-four' }
+          options: [
+            { id: 'a', text: 'fourteen' },
+            { id: 'b', text: 'thirty-four' },
+            { id: 'c', text: 'twenty-four' }
           ],
-          correct: 'a', explain: '"When I was twenty-four, I wanted my driver\'s license."' },
+          correct: 'c', explain: '"When I was twenty-four, I wanted my driver\'s license."' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Carola passed the test ___ year later.',
           answers: ['one', '1'], hint: 'A small number.' },
       ],
@@ -144,26 +173,30 @@ export const lessonA2ExamIFailed: FLLesson = {
         { kind: 'gap-fill', id: 'cp1', sentence: 'My little sister is ___ to go to school.',
           answers: ['ready'], hint: 'A2 "prepared" adjective.' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
-          options: [{ id: 'a', text: 'I forgot to call my mom.' }, { id: 'b', text: 'I forgot call my mom.' }, { id: 'c', text: 'I forgot calling my mom.' }],
-          correct: 'a', explain: '"Forget + to + base verb" = failed to do it.' },
+          options: [
+            { id: 'a', text: 'I forgot call my mom.' },
+            { id: 'b', text: 'I forgot to call my mom.' },
+            { id: 'c', text: 'I forgot calling my mom.' }
+          ],
+          correct: 'b', explain: '"Forget + to + base verb" = failed to do it.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'My aunt moved to Spain, and two years ___, she was fluent in Spanish.',
           answers: ['later'], hint: 'A2 time connector.' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence is a good A2 "acceptance closer"?',
           options: [
-            { id: 'a', text: 'I am not fast. And that is okay.' },
+            { id: 'a', text: 'I am not fast. Because of running.' },
             { id: 'b', text: 'I am not fast. That\'s terrible.' },
-            { id: 'c', text: 'I am not fast. Because of running.' },
+            { id: 'c', text: 'I am not fast. And that is okay.' }
           ],
-          correct: 'a', explain: 'The reflective, calm closer.' },
+          correct: 'c', explain: 'The reflective, calm closer.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'It\'s a hard class, but you know you ___ pass it if you study.',
           answers: ['can'], hint: 'The modal that fits.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses "ready" correctly?',
           options: [
-            { id: 'a', text: 'She was ready to start the race.' },
-            { id: 'b', text: 'She ready was to start the race.' },
-            { id: 'c', text: 'She was ready for start the race.' },
+            { id: 'a', text: 'She ready was to start the race.' },
+            { id: 'b', text: 'She was ready for start the race.' },
+            { id: 'c', text: 'She was ready to start the race.' }
           ],
-          correct: 'a', explain: '"Was ready" + "to + base verb".' },
+          correct: 'c', explain: '"Was ready" + "to + base verb".' },
       ],
     },
     {

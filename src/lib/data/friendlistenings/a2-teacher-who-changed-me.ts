@@ -58,13 +58,25 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a person is "quiet", they…',
-          options: [{ id: 'a', text: 'talk a lot' }, { id: 'b', text: 'do not talk much' }, { id: 'c', text: 'sing loudly' }],
-          correct: 'b', explain: 'Quiet = not talking.' },
+          options: [
+            { id: 'a', text: 'do not talk much' },
+            { id: 'b', text: 'sing loudly' },
+            { id: 'c', text: 'talk a lot' }
+          ],
+          correct: 'a', explain: 'Quiet = not talking.' },
         { kind: 'mcq', id: 'vq2', prompt: 'An "empty" notebook has…',
-          options: [{ id: 'a', text: 'many drawings' }, { id: 'b', text: 'nothing inside' }, { id: 'c', text: 'ten pages' }],
+          options: [
+            { id: 'a', text: 'ten pages' },
+            { id: 'b', text: 'nothing inside' },
+            { id: 'c', text: 'many drawings' }
+          ],
           correct: 'b', explain: 'Empty = with nothing.' },
         { kind: 'mcq', id: 'vq3', prompt: 'A "researcher" is a person who…',
-          options: [{ id: 'a', text: 'studies things to learn' }, { id: 'b', text: 'sells things' }, { id: 'c', text: 'builds houses' }],
+          options: [
+            { id: 'a', text: 'studies things to learn' },
+            { id: 'b', text: 'sells things' },
+            { id: 'c', text: 'builds houses' }
+          ],
           correct: 'a', explain: 'Research = study.' },
       ],
     },
@@ -72,11 +84,19 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
       kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What will the teacher give Álvaro?',
-          options: [{ id: 'a', text: 'a notebook with an instruction' }, { id: 'b', text: 'a book he already read' }, { id: 'c', text: 'money' }],
+          options: [
+            { id: 'a', text: 'a notebook with an instruction' },
+            { id: 'b', text: 'money' },
+            { id: 'c', text: 'a book he already read' }
+          ],
           correct: 'a', explain: 'The title and first part point to a notebook.' },
         { kind: 'mcq', id: 'p2', prompt: 'How does the story probably end?',
-          options: [{ id: 'a', text: 'Álvaro still uses the method many years later' }, { id: 'b', text: 'Álvaro lost the notebook' }, { id: 'c', text: 'Álvaro gave the notebook away' }],
-          correct: 'a', explain: 'The reflective ending.' },
+          options: [
+            { id: 'a', text: 'Álvaro gave the notebook away' },
+            { id: 'b', text: 'Álvaro lost the notebook' },
+            { id: 'c', text: 'Álvaro still uses the method many years later' }
+          ],
+          correct: 'c', explain: 'The reflective ending.' },
       ],
     },
     {
@@ -86,18 +106,26 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
         { kind: 'mcq', id: 'g1', prompt: 'What was Mr. Gálvez\'s instruction?',
           options: [
             { id: 'a', text: 'write one question every day, not the answer' },
-            { id: 'b', text: 'read one book every week' },
-            { id: 'c', text: 'draw a picture every afternoon' },
+            { id: 'b', text: 'draw a picture every afternoon' },
+            { id: 'c', text: 'read one book every week' }
           ],
           correct: 'a', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g2', prompt: 'How did Álvaro feel about the instruction at first?',
-          options: [{ id: 'a', text: 'he thought it was strange, but he did it' }, { id: 'b', text: 'he was angry' }, { id: 'c', text: 'he was excited immediately' }],
-          correct: 'a', explain: 'Verbatim.' },
+          options: [
+            { id: 'a', text: 'he was angry' },
+            { id: 'b', text: 'he was excited immediately' },
+            { id: 'c', text: 'he thought it was strange, but he did it' }
+          ],
+          correct: 'c', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'g3', prompt: 'Álvaro is a researcher today.',
           correct: 'T', explain: '"I am a researcher now."' },
         { kind: 'mcq', id: 'g4', prompt: 'How long has Álvaro been using the method?',
-          options: [{ id: 'a', text: '25 years' }, { id: 'b', text: '5 years' }, { id: 'c', text: '1 year' }],
-          correct: 'a', explain: '"Twenty-five years later, I still have the notebook."' },
+          options: [
+            { id: 'a', text: '1 year' },
+            { id: 'b', text: '5 years' },
+            { id: 'c', text: '25 years' }
+          ],
+          correct: 'c', explain: '"Twenty-five years later, I still have the notebook."' },
       ],
       allowTranscript: false,
     },
@@ -107,14 +135,22 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'When the story starts, Álvaro is ___ years old.',
           answers: ['fifteen', '15'], hint: 'A teenager age.' },
         { kind: 'mcq', id: 'd2', prompt: 'What color is the notebook?',
-          options: [{ id: 'a', text: 'green' }, { id: 'b', text: 'blue' }, { id: 'c', text: 'red' }],
-          correct: 'a', explain: '"He gave me a small green notebook."' },
+          options: [
+            { id: 'a', text: 'red' },
+            { id: 'b', text: 'blue' },
+            { id: 'c', text: 'green' }
+          ],
+          correct: 'c', explain: '"He gave me a small green notebook."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'One of Álvaro\'s questions was: "Why is my sister always ___?"',
           answers: ['angry'], hint: 'Negative feeling.' },
         { kind: 'true-false', id: 'd4', prompt: 'Álvaro\'s first notebook is now full, and he started a new one.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'What subject did Mr. Gálvez teach?',
-          options: [{ id: 'a', text: 'history' }, { id: 'b', text: 'physics' }, { id: 'c', text: 'art' }],
+          options: [
+            { id: 'a', text: 'history' },
+            { id: 'b', text: 'physics' },
+            { id: 'c', text: 'art' }
+          ],
           correct: 'b', explain: '"My physics teacher was Mr. Gálvez."' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Álvaro is a ___ now.',
           answers: ['researcher'], hint: 'A person who studies and asks questions for a job.' },
@@ -136,7 +172,11 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
         { kind: 'gap-fill', id: 'cp1', sentence: 'When I was a child, I ___ like vegetables.',
           answers: ["didn't", 'did not'], hint: 'Past negative.' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which is correct?',
-          options: [{ id: 'a', text: 'I didn\'t went to the party.' }, { id: 'b', text: 'I didn\'t go to the party.' }, { id: 'c', text: 'I not went to the party.' }],
+          options: [
+            { id: 'a', text: 'I didn\'t went to the party.' },
+            { id: 'b', text: 'I didn\'t go to the party.' },
+            { id: 'c', text: 'I not went to the party.' }
+          ],
           correct: 'b', explain: '"Didn\'t + base verb". Not "didn\'t went".' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'The movie was long and slow. I ___ it was boring.',
           answers: ['thought'], hint: 'Past of "think".' },
@@ -144,11 +184,11 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
           answers: ['later'], hint: 'Time connector.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence is a good A2 reflective closer?',
           options: [
-            { id: 'a', text: 'That small decision changed my life.' },
-            { id: 'b', text: 'That small decision was fine.' },
-            { id: 'c', text: 'Because small decision.' },
+            { id: 'a', text: 'Because small decision.' },
+            { id: 'b', text: 'That small decision changed my life.' },
+            { id: 'c', text: 'That small decision was fine.' }
           ],
-          correct: 'a', explain: '"That + noun + changed my life".' },
+          correct: 'b', explain: '"That + noun + changed my life".' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The teacher ___ me after class and asked if everything was okay.',
           answers: ['called'], hint: 'Past of "call".' },
       ],

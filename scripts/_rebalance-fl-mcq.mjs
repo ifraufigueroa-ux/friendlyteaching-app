@@ -17,30 +17,9 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join, basename } from 'path';
 
-const LESSONS = [
-  'a2-promise-to-myself.ts',
-  'b1-parents-your-age.ts',
-  'b1-neighbour-never-talk-to.ts',
-  'b1plus-unfollow-without-telling.ts',
-  'b2-who-keeps-family-together.ts',
-  'b2plus-heritage-becomes-content.ts',
-  'c1-developers-adapting-to-ai.ts',
-  'a1-river-came-back.ts',
-  'a1-first-time-voting.ts',
-  'a1-stopped-watching-news.ts',
-  'a2-couldnt-sleep-from-news.ts',
-  'a2-great-grandmother-teacher.ts',
-  'b1-protest-outside-office.ts',
-  'b1plus-voted-differently.ts',
-  'b1plus-thirty-years-wall.ts',
-  'b2-city-said-no-airbnb.ts',
-  'b2-climate-strike-worked.ts',
-  'b2plus-generation-fewer-kids.ts',
-  'b2plus-pandemic-schools.ts',
-  'c1-nations-apologised-late.ts',
-  'c1-who-gets-to-call-refugee.ts',
-  'c1-thirty-years-after-rwanda.ts',
-];
+// Lessons to rebalance: file names passed as arguments, e.g.
+//   node scripts/_rebalance-fl-mcq.mjs b2-app-we-all-used.ts --write
+const LESSONS = process.argv.slice(2).filter(a => a.endsWith('.ts'));
 const DIR = 'src/lib/data/friendlistenings';
 const APPLY = process.argv.includes('--write');
 const LETTERS = ['a', 'b', 'c', 'd'];
@@ -226,37 +205,40 @@ function processFile(filepath) {
 }
 
 // ─── Balance checker ──────────────────────────────────────────
-// Count correct-answer slots in a file's rewritten source. Returns
-// the maximum share (0-1) at a single slot.
-function balanceMaxPct(src) {
+// Returns the maximum share (0-1) at a single slot, plus whether any of
+// the first three slots is never correct.
+function balance(src) {
   const re = /kind:\s*'mcq'[\s\S]*?correct:\s*'([abcd])'/g;
   const count = { a: 0, b: 0, c: 0, d: 0 };
   let m;
   while ((m = re.exec(src)) !== null) count[m[1]]++;
   const total = count.a + count.b + count.c + count.d;
-  if (total === 0) return 0;
-  const max = Math.max(count.a, count.b, count.c, count.d);
-  return max / total;
+  if (total === 0) return { max: 0, emptySlot: false };
+  return {
+    max: Math.max(count.a, count.b, count.c, count.d) / total,
+    emptySlot: Math.min(count.a, count.b, count.c) === 0,
+  };
 }
 
 // ─── Main ──────────────────────────────────────────────────────
-// Per lesson, retry with incremental salts until the max slot is ≤50%.
+// Per lesson, retry with incremental salts and keep the most even split
+// (an empty slot counts as worse than any non-empty split).
 // Hard cap at 32 attempts to avoid pathological loops on tiny MCQ sets.
 
-const ORIG_HASH = hashStr;
-let totalMcq = 0, totalMoved = 0, totalFlags = 0, totalRetries = 0;
+let totalMcq = 0, totalMoved = 0, totalFlags = 0;
 for (const f of LESSONS) {
   const filepath = join(DIR, f);
   let best = null;
   let bestMax = Infinity;
+  let bestScore = Infinity;
   for (let salt = 0; salt < 32; salt++) {
     // Monkey-patch hashStr to add the salt — purely functional, no state.
     const saltSuffix = salt === 0 ? '' : `#salt-${salt}`;
     globalThis.__mcqSalt = saltSuffix;
     const r = processFile(filepath);
-    const maxPct = balanceMaxPct(r.out);
-    if (maxPct <= 0.5) { best = r; bestMax = maxPct; totalRetries += salt; break; }
-    if (maxPct < bestMax) { best = r; bestMax = maxPct; }
+    const { max, emptySlot } = balance(r.out);
+    const score = max + (emptySlot ? 1 : 0);
+    if (score < bestScore) { best = r; bestScore = score; bestMax = max; }
   }
   const { mcqCount, movedCount, explainFlagCount, changed, out } = best;
   totalMcq += mcqCount;
@@ -267,5 +249,5 @@ for (const f of LESSONS) {
   console.log(`${tag} ${flag} ${f.padEnd(42)} mcqs=${mcqCount}  moved=${movedCount}  top=${(bestMax * 100).toFixed(0)}%`);
   if (APPLY && changed) writeFileSync(filepath, out);
 }
-console.log(`\ntotal MCQs scanned: ${totalMcq}  · moved: ${totalMoved}  · retries: ${totalRetries}  · explain-flags: ${totalFlags}`);
+console.log(`\ntotal MCQs scanned: ${totalMcq}  · moved: ${totalMoved}  · explain-flags: ${totalFlags}`);
 if (!APPLY) console.log('(dry-run — pass --write to apply)');

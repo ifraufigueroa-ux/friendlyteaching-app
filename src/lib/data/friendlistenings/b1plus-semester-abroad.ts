@@ -70,21 +70,25 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Mind you" is used to…',
           options: [
-            { id: 'a', text: 'add an important qualification mid-paragraph' },
-            { id: 'b', text: 'close the conversation' },
-            { id: 'c', text: 'ask a question' },
+            { id: 'a', text: 'ask a question' },
+            { id: 'b', text: 'add an important qualification mid-paragraph' },
+            { id: 'c', text: 'close the conversation' }
           ],
-          correct: 'a', explain: 'B1+ mid-paragraph qualifier.' },
+          correct: 'b', explain: 'B1+ mid-paragraph qualifier.' },
         { kind: 'mcq', id: 'vq2', prompt: 'If someone "half-speaks" a language, they…',
-          options: [{ id: 'a', text: 'speak it fluently' }, { id: 'b', text: 'understand and speak partially, not fluently' }, { id: 'c', text: 'only write it, never speak it' }],
-          correct: 'b', explain: 'Half-speak = partial fluency.' },
+          options: [
+            { id: 'a', text: 'understand and speak partially, not fluently' },
+            { id: 'b', text: 'only write it, never speak it' },
+            { id: 'c', text: 'speak it fluently' }
+          ],
+          correct: 'a', explain: 'Half-speak = partial fluency.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Pablo says he was "outside every conversation", he means…',
           options: [
-            { id: 'a', text: 'he was physically outdoors' },
-            { id: 'b', text: 'he was socially excluded even when he was there' },
-            { id: 'c', text: 'he refused to talk' },
+            { id: 'a', text: 'he refused to talk' },
+            { id: 'b', text: 'he was physically outdoors' },
+            { id: 'c', text: 'he was socially excluded even when he was there' }
           ],
-          correct: 'b', explain: 'Classic B1+ social metaphor.' },
+          correct: 'c', explain: 'Classic B1+ social metaphor.' },
       ],
     },
     {
@@ -93,17 +97,17 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
         { kind: 'mcq', id: 'p1', prompt: 'Which version of Lisbon will Pablo give Agus?',
           options: [
             { id: 'a', text: 'postcard only' },
-            { id: 'b', text: 'honest — both the postcard chapter AND the hard middle one' },
-            { id: 'c', text: 'he will refuse to answer' },
+            { id: 'b', text: 'he will refuse to answer' },
+            { id: 'c', text: 'honest — both the postcard chapter AND the hard middle one' }
           ],
-          correct: 'b', explain: 'He explicitly promises both parts.' },
+          correct: 'c', explain: 'He explicitly promises both parts.' },
         { kind: 'mcq', id: 'p2', prompt: 'How will Pablo answer "was it worth it?"',
           options: [
-            { id: 'a', text: '"Yes, but not for the reasons you\'ll see on the website"' },
-            { id: 'b', text: '"No, don\'t go"' },
-            { id: 'c', text: '"I don\'t know"' },
+            { id: 'a', text: '"I don\'t know"' },
+            { id: 'b', text: '"Yes, but not for the reasons you\'ll see on the website"' },
+            { id: 'c', text: '"No, don\'t go"' }
           ],
-          correct: 'a', explain: 'The nuanced yes.' },
+          correct: 'b', explain: 'The nuanced yes.' },
       ],
     },
     {
@@ -112,27 +116,27 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What happened in October (his hard middle)?',
           options: [
-            { id: 'a', text: 'weather changed, Portuguese didn\'t improve fast enough, he missed his sister, he was always a little outside conversations' },
-            { id: 'b', text: 'his bike was stolen' },
-            { id: 'c', text: 'he lost his scholarship' },
+            { id: 'a', text: 'he lost his scholarship' },
+            { id: 'b', text: 'weather changed, Portuguese didn\'t improve fast enough, he missed his sister, he was always a little outside conversations' },
+            { id: 'c', text: 'his bike was stolen' }
           ],
-          correct: 'a', explain: 'The accumulation of small things.' },
+          correct: 'b', explain: 'The accumulation of small things.' },
         { kind: 'mcq', id: 'g2', prompt: 'What finally shifted things for him?',
           options: [
             { id: 'a', text: 'a classmate\'s grandmother invited him to a Christmas dinner, and he stopped feeling "outside"' },
-            { id: 'b', text: 'he started a new job' },
-            { id: 'c', text: 'he found a Chilean community' },
+            { id: 'b', text: 'he found a Chilean community' },
+            { id: 'c', text: 'he started a new job' }
           ],
           correct: 'a', explain: 'The pivotal small moment.' },
         { kind: 'true-false', id: 'g3', prompt: 'Pablo says the real thing from the whole semester was probably the last two quiet months, not the first six postcard weeks.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Would Pablo do it again?',
           options: [
-            { id: 'a', text: 'yes, to have "that quiet version of myself for two months"' },
-            { id: 'b', text: 'no, never' },
-            { id: 'c', text: 'only if someone paid him' },
+            { id: 'a', text: 'only if someone paid him' },
+            { id: 'b', text: 'yes, to have "that quiet version of myself for two months"' },
+            { id: 'c', text: 'no, never' }
           ],
-          correct: 'a', explain: 'The honest closing line.' },
+          correct: 'b', explain: 'The honest closing line.' },
       ],
       allowTranscript: false,
     },
@@ -144,8 +148,8 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
         { kind: 'mcq', id: 'd2', prompt: 'When Pablo says "If I had taken it, I probably wouldn\'t have finished the semester", he is using…',
           options: [
             { id: 'a', text: 'third conditional — imagined past' },
-            { id: 'b', text: 'first conditional' },
-            { id: 'c', text: 'past simple' },
+            { id: 'b', text: 'past simple' },
+            { id: 'c', text: 'first conditional' }
           ],
           correct: 'a', explain: 'B1+ 3rd conditional.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'His classmate\'s name was ___.',
@@ -154,11 +158,11 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
           correct: 'F', explain: '"We mostly nodded at each other."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Pablo says "mind you, that\'s probably the real thing", he is…',
           options: [
-            { id: 'a', text: 'adding an important qualification before his conclusion' },
+            { id: 'a', text: 'closing the conversation' },
             { id: 'b', text: 'saying he changed his mind' },
-            { id: 'c', text: 'closing the conversation' },
+            { id: 'c', text: 'adding an important qualification before his conclusion' }
           ],
-          correct: 'a', explain: 'B1+ qualifier.' },
+          correct: 'c', explain: 'B1+ qualifier.' },
         { kind: 'true-false', id: 'd6', prompt: 'Pablo spent Christmas at the home of a Portuguese classmate\'s grandmother.',
           correct: 'T', explain: '"A Portuguese classmate, Inês, invited me to her grandmother\'s house for Christmas."' },
       ],
@@ -178,38 +182,38 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the third conditional correctly?',
           options: [
-            { id: 'a', text: 'If I had studied harder, I would have passed.' },
-            { id: 'b', text: 'If I studied harder, I would have passed.' },
-            { id: 'c', text: 'If I would have studied, I passed.' },
+            { id: 'a', text: 'If I studied harder, I would have passed.' },
+            { id: 'b', text: 'If I would have studied, I passed.' },
+            { id: 'c', text: 'If I had studied harder, I would have passed.' }
           ],
-          correct: 'a', explain: '"If + had + past participle, would have + past participle".' },
+          correct: 'c', explain: '"If + had + past participle, would have + past participle".' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'My new job isn\'t as hard ___ I thought it would be.',
           answers: ['as'], hint: 'Comparison structure.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
             { id: 'a', text: 'I loved the film. Mind you, the ending was a mess.' },
-            { id: 'b', text: 'Mind you I loved the film.' },
-            { id: 'c', text: 'The film mind you ending was mess.' },
+            { id: 'b', text: 'The film mind you ending was mess.' },
+            { id: 'c', text: 'Mind you I loved the film.' }
           ],
           correct: 'a', explain: 'Mid-paragraph qualifier.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'Honestly, Rome was beautiful, but it wasn\'t ___ it. The crowds were impossible.',
           answers: ['worth'], hint: 'B1+ phrase: "worth it".' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which third-conditional sentence is grammatically correct?',
           options: [
-            { id: 'a', text: 'If she hadn\'t called, I wouldn\'t have known.' },
-            { id: 'b', text: 'If she hadn\'t called, I wouldn\'t known.' },
-            { id: 'c', text: 'If she had not called, I would not know.' },
+            { id: 'a', text: 'If she hadn\'t called, I wouldn\'t known.' },
+            { id: 'b', text: 'If she hadn\'t called, I wouldn\'t have known.' },
+            { id: 'c', text: 'If she had not called, I would not know.' }
           ],
-          correct: 'a', explain: '"had + past participle" + "would have + past participle".' },
+          correct: 'b', explain: '"had + past participle" + "would have + past participle".' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The train wasn\'t ___ crowded as I thought it would be.',
           answers: ['as'], hint: '"As + adj + as" with a comparison.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which phrase is a classic B1+ nuanced closer?',
           options: [
-            { id: 'a', text: 'I wouldn\'t do it again as a tourist, but I\'d do it again to learn.' },
+            { id: 'a', text: 'I don\'t know if I would.' },
             { id: 'b', text: 'I would do it only once.' },
-            { id: 'c', text: 'I don\'t know if I would.' },
+            { id: 'c', text: 'I wouldn\'t do it again as a tourist, but I\'d do it again to learn.' }
           ],
-          correct: 'a', explain: 'The "reject one frame, accept another" structure.' },
+          correct: 'c', explain: 'The "reject one frame, accept another" structure.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Although the trip was hard, ___ probably one of the most important things I\'ve done.',
           answers: ["it's", 'it is'], hint: 'Contraction of "it is".' },
       ],

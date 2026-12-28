@@ -115,11 +115,11 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'vq1',
           prompt: 'A passenger is described as "unresponsive". This most likely means…',
           options: [
-            { id: 'a', text: 'they are angry and refusing to answer questions.' },
-            { id: 'b', text: 'they will not react to voice or touch.' },
-            { id: 'c', text: 'they are using headphones and can\'t hear the crew.' },
+            { id: 'a', text: 'they will not react to voice or touch.' },
+            { id: 'b', text: 'they are using headphones and can\'t hear the crew.' },
+            { id: 'c', text: 'they are angry and refusing to answer questions.' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: '"Unresponsive" is the standard clinical word for "not reacting to any stimulus" — used on medical calls precisely because it is unambiguous.',
         },
         {
@@ -127,11 +127,11 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'vq2',
           prompt: '"He came round about four cycles later." Here, "came round" means…',
           options: [
-            { id: 'a', text: 'he walked around the cabin.' },
-            { id: 'b', text: 'he regained consciousness.' },
-            { id: 'c', text: 'he changed his opinion.' },
+            { id: 'a', text: 'he regained consciousness.' },
+            { id: 'b', text: 'he walked around the cabin.' },
+            { id: 'c', text: 'he changed his opinion.' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: '"Come round" (sometimes "come to") = regain consciousness after fainting, anaesthesia, or a cardiac event.',
         },
         {
@@ -139,11 +139,11 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'vq3',
           prompt: 'Which sentence uses "by any stretch" correctly?',
           options: [
-            { id: 'a', text: 'He is, by any stretch, one of the most reliable engineers on the team.' },
+            { id: 'a', text: 'The flight was by any stretch three hours long.' },
             { id: 'b', text: 'By any stretch, please pass me the salt.' },
-            { id: 'c', text: 'The flight was by any stretch three hours long.' },
+            { id: 'c', text: 'He is, by any stretch, one of the most reliable engineers on the team.' }
           ],
-          correct: 'a',
+          correct: 'c',
           explain: '"By any stretch" intensifies an evaluation. It does not mean "approximately" and it does not fit polite requests or neutral measurements.',
         },
         {
@@ -151,11 +151,11 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'vq4',
           prompt: 'In a high-pressure moment, your training "kicks in". This means…',
           options: [
-            { id: 'a', text: 'it stops working under pressure.' },
-            { id: 'b', text: 'it starts to take effect automatically, before you have time to think.' },
-            { id: 'c', text: 'it causes you to react emotionally.' },
+            { id: 'a', text: 'it starts to take effect automatically, before you have time to think.' },
+            { id: 'b', text: 'it causes you to react emotionally.' },
+            { id: 'c', text: 'it stops working under pressure.' }
           ],
-          correct: 'b',
+          correct: 'a',
           explain: '"Kick in" = start to take effect, often suddenly. Common with training, medication, adrenaline, instincts.',
         },
       ],
@@ -173,19 +173,19 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           prompt: 'How will Nadia most likely open the debrief?',
           options: [
             { id: 'a', text: 'By listing every mistake Kai made during the emergency.' },
-            { id: 'b', text: 'By telling Kai he held it together, before walking through the sequence.' },
-            { id: 'c', text: 'By blaming the captain for diverting instead of continuing.' },
+            { id: 'b', text: 'By blaming the captain for diverting instead of continuing.' },
+            { id: 'c', text: 'By telling Kai he held it together, before walking through the sequence.' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind: 'mcq',
           id: 'p2',
           prompt: 'Who will probably take over the clinical care of the passenger on board?',
           options: [
-            { id: 'a', text: 'Kai, because he was closest when it started.' },
+            { id: 'a', text: 'The captain, by leaving the flight deck.' },
             { id: 'b', text: 'A doctor from among the passengers.' },
-            { id: 'c', text: 'The captain, by leaving the flight deck.' },
+            { id: 'c', text: 'Kai, because he was closest when it started.' }
           ],
           correct: 'b',
         },
@@ -196,7 +196,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           options: [
             { id: 'a', text: 'He was out of his depth and should not have been on the flight.' },
             { id: 'b', text: 'He did what his training trained him to do, and the outcome is what they wanted.' },
-            { id: 'c', text: 'It\'s too early to say — she wants a supervisor to review the recording first.' },
+            { id: 'c', text: 'It\'s too early to say — she wants a supervisor to review the recording first.' }
           ],
           correct: 'b',
         },
@@ -221,23 +221,23 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           prompt: 'What is the outcome by the end of the debrief?',
           options: [
             { id: 'a', text: 'The passenger did not survive the event and the handoff was to a mortician.' },
-            { id: 'b', text: 'The passenger regained consciousness and was talking by the time paramedics reached the aircraft.' },
-            { id: 'c', text: 'The flight continued to its original destination after the passenger stabilised.' },
-            { id: 'd', text: 'The captain chose not to divert and the passenger was treated on the ground at destination.' },
+            { id: 'b', text: 'The flight continued to its original destination after the passenger stabilised.' },
+            { id: 'c', text: 'The passenger regained consciousness and was talking by the time paramedics reached the aircraft.' },
+            { id: 'd', text: 'The captain chose not to divert and the passenger was treated on the ground at destination.' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind: 'mcq',
           id: 'g2',
           prompt: 'According to Nadia, who made the decision to divert the aircraft?',
           options: [
-            { id: 'a', text: 'Kai, because he was managing the patient at that moment.' },
-            { id: 'b', text: 'Dr. Reeves, the passenger who volunteered as a doctor.' },
-            { id: 'c', text: 'The captain, acting on Medlink\'s advice.' },
-            { id: 'd', text: 'Nadia herself, after consulting the first officer.' },
+            { id: 'a', text: 'Nadia herself, after consulting the first officer.' },
+            { id: 'b', text: 'The captain, acting on Medlink\'s advice.' },
+            { id: 'c', text: 'Kai, because he was managing the patient at that moment.' },
+            { id: 'd', text: 'Dr. Reeves, the passenger who volunteered as a doctor.' }
           ],
-          correct: 'c',
+          correct: 'b',
         },
         {
           kind:    'true-false',
@@ -268,12 +268,12 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'd2',
           prompt: 'Kai says he "froze for maybe two seconds" before he spoke. How does Nadia respond to that?',
           options: [
-            { id: 'a', text: 'She tells him two seconds is a serious lapse and he should reflect on it.' },
-            { id: 'b', text: 'She tells him two seconds is nothing, and she describes the correct sequence he then performed.' },
+            { id: 'a', text: 'She tells him two seconds is nothing, and she describes the correct sequence he then performed.' },
+            { id: 'b', text: 'She doesn\'t respond — she changes the subject.' },
             { id: 'c', text: 'She tells him to mention it in his written report as a weakness.' },
-            { id: 'd', text: 'She doesn\'t respond — she changes the subject.' },
+            { id: 'd', text: 'She tells him two seconds is a serious lapse and he should reflect on it.' }
           ],
-          correct: 'b',
+          correct: 'a',
         },
         {
           kind: 'mcq',
@@ -281,11 +281,11 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           prompt: 'Who made the PA announcement calling for medical assistance?',
           options: [
             { id: 'a', text: 'Kai, from the galley interphone.' },
-            { id: 'b', text: 'The captain, from the flight deck.' },
-            { id: 'c', text: 'Nadia, who said it twice, calmly.' },
-            { id: 'd', text: 'Dr. Reeves, before she identified herself.' },
+            { id: 'b', text: 'Nadia, who said it twice, calmly.' },
+            { id: 'c', text: 'Dr. Reeves, before she identified herself.' },
+            { id: 'd', text: 'The captain, from the flight deck.' }
           ],
-          correct: 'c',
+          correct: 'b',
         },
         {
           kind:     'gap-fill',
@@ -298,12 +298,12 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'd5',
           prompt: 'Why did the AED NOT deliver a shock?',
           options: [
-            { id: 'a', text: 'Kai placed the pads in the wrong position, so the device could not analyse the rhythm.' },
-            { id: 'b', text: 'The device decided the passenger\'s heart rhythm was one it could not shock — a clinical call the machine makes.' },
-            { id: 'c', text: 'The batteries in the aircraft AED had expired that morning.' },
-            { id: 'd', text: 'Dr. Reeves asked Kai to turn the device off before it analysed.' },
+            { id: 'a', text: 'Dr. Reeves asked Kai to turn the device off before it analysed.' },
+            { id: 'b', text: 'Kai placed the pads in the wrong position, so the device could not analyse the rhythm.' },
+            { id: 'c', text: 'The device decided the passenger\'s heart rhythm was one it could not shock — a clinical call the machine makes.' },
+            { id: 'd', text: 'The batteries in the aircraft AED had expired that morning.' }
           ],
-          correct: 'b',
+          correct: 'c',
         },
         {
           kind: 'mcq',
@@ -311,11 +311,11 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           prompt: 'How long after the AED cycle did the passenger come round?',
           options: [
             { id: 'a', text: 'Immediately, on the first shock.' },
-            { id: 'b', text: 'Roughly twenty seconds later.' },
-            { id: 'c', text: 'Around four cycles of chest compressions later.' },
-            { id: 'd', text: 'Only after landing, in the ambulance.' },
+            { id: 'b', text: 'Only after landing, in the ambulance.' },
+            { id: 'c', text: 'Roughly twenty seconds later.' },
+            { id: 'd', text: 'Around four cycles of chest compressions later.' }
           ],
-          correct: 'c',
+          correct: 'd',
         },
         {
           kind:    'true-false',
@@ -404,7 +404,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           options: [
             { id: 'a', text: '"Tell me everything you did wrong today."' },
             { id: 'b', text: '"Before you head home — sit for a minute. I want to walk through it with you while it\'s still fresh."' },
-            { id: 'c', text: '"I will write the incident report; you can go."' },
+            { id: 'c', text: '"I will write the incident report; you can go."' }
           ],
           correct: 'b',
           explain: 'Compare directly with Nadia\'s opening. The invitation to walk through it together, while it\'s still fresh, is the hallmark of a constructive debrief.',
@@ -436,7 +436,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           options: [
             { id: 'a', text: '"If I\'m being candid, the vendor should never have been onboarded in the first place."' },
             { id: 'b', text: '"To be brutally frank with everyone here, the vendor…"' },
-            { id: 'c', text: '"To tell you the truth all along, the vendor…"' },
+            { id: 'c', text: '"To tell you the truth all along, the vendor…"' }
           ],
           correct: 'a',
           explain: '"If I\'m being candid" is the measured B2+ hedge for a personal, strongly held opinion. The other two either overstate ("brutally frank") or are ungrammatical as openers.',

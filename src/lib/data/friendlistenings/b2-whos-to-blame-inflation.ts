@@ -71,14 +71,26 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Empirically supported" means…',
-          options: [{ id: 'a', text: 'confirmed by data, not just theory' }, { id: 'b', text: 'approved by an emperor' }, { id: 'c', text: 'written in a textbook' }],
-          correct: 'a', explain: 'B2 academic register.' },
+          options: [
+            { id: 'a', text: 'written in a textbook' },
+            { id: 'b', text: 'confirmed by data, not just theory' },
+            { id: 'c', text: 'approved by an emperor' }
+          ],
+          correct: 'b', explain: 'B2 academic register.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "concentrated market" is one in which…',
-          options: [{ id: 'a', text: 'very few firms dominate' }, { id: 'b', text: 'many small firms compete' }, { id: 'c', text: 'the government runs everything' }],
-          correct: 'a', explain: 'B2 economics vocabulary.' },
+          options: [
+            { id: 'a', text: 'many small firms compete' },
+            { id: 'b', text: 'very few firms dominate' },
+            { id: 'c', text: 'the government runs everything' }
+          ],
+          correct: 'b', explain: 'B2 economics vocabulary.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To work off" a monetary overhang means to…',
-          options: [{ id: 'a', text: 'slowly reduce a stock or burden over time' }, { id: 'b', text: 'exercise physically' }, { id: 'c', text: 'ignore completely' }],
-          correct: 'a', explain: 'B2 figurative phrasal verb.' },
+          options: [
+            { id: 'a', text: 'exercise physically' },
+            { id: 'b', text: 'ignore completely' },
+            { id: 'c', text: 'slowly reduce a stock or burden over time' }
+          ],
+          correct: 'c', explain: 'B2 figurative phrasal verb.' },
       ],
     },
     {
@@ -88,14 +100,14 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
           options: [
             { id: 'a', text: 'no — he will push back and name three mechanisms' },
             { id: 'b', text: 'yes, he will take sides' },
-            { id: 'c', text: 'he will refuse to answer' },
+            { id: 'c', text: 'he will refuse to answer' }
           ],
           correct: 'a', explain: 'The B2 move.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will his "third mechanism" be?',
           options: [
             { id: 'a', text: 'concentrated-market firms raising prices more than costs warranted (sellers\' inflation)' },
             { id: 'b', text: 'labour unions' },
-            { id: 'c', text: 'immigration' },
+            { id: 'c', text: 'immigration' }
           ],
           correct: 'a', explain: 'The honest reframe.' },
       ],
@@ -108,19 +120,23 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
           options: [
             { id: 'a', text: 'supply shock (mostly passed) · monetary overhang (still working off) · concentrated-market firms raising prices above cost pressure' },
             { id: 'b', text: 'war · labour unions · taxes' },
-            { id: 'c', text: 'commodities · housing · interest rates' },
+            { id: 'c', text: 'commodities · housing · interest rates' }
           ],
           correct: 'a', explain: 'The exact three.' },
         { kind: 'mcq', id: 'g2', prompt: 'In which sector does Mateo say "sellers\' inflation" is clearest?',
-          options: [{ id: 'a', text: 'grocery retail' }, { id: 'b', text: 'air travel' }, { id: 'c', text: 'construction' }],
-          correct: 'a', explain: 'Verbatim.' },
+          options: [
+            { id: 'a', text: 'air travel' },
+            { id: 'b', text: 'grocery retail' },
+            { id: 'c', text: 'construction' }
+          ],
+          correct: 'b', explain: 'Verbatim.' },
         { kind: 'true-false', id: 'g3', prompt: 'Mateo says concentrated-market pricing doesn\'t have a face — it\'s a structure.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Why does the public conversation stop at "supermarket vs. central bank"?',
           options: [
             { id: 'a', text: 'binaries are easier than mechanisms; the two actors are visible; structures without a face are politically harder to touch' },
-            { id: 'b', text: 'people don\'t care' },
-            { id: 'c', text: 'economists have refused to explain' },
+            { id: 'b', text: 'economists have refused to explain' },
+            { id: 'c', text: 'people don\'t care' }
           ],
           correct: 'a', explain: 'Verbatim framing.' },
       ],
@@ -132,20 +148,28 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'The supply shock was mainly ___ to ___.',
           answers: ['2022 to 2023', '2022-2023', '2022, 2023'], hint: 'A two-year window.' },
         { kind: 'mcq', id: 'd2', prompt: 'How many companies control grocery retail "in most of the country" according to Mateo?',
-          options: [{ id: 'a', text: 'three or four' }, { id: 'b', text: 'fifty' }, { id: 'c', text: 'two hundred' }],
-          correct: 'a', explain: 'Verbatim concentration figure.' },
+          options: [
+            { id: 'a', text: 'two hundred' },
+            { id: 'b', text: 'fifty' },
+            { id: 'c', text: 'three or four' }
+          ],
+          correct: 'c', explain: 'Verbatim concentration figure.' },
         { kind: 'true-false', id: 'd3', prompt: 'Mateo says margin data in 2024 was unusually high for a period supposedly dominated by cost pressure.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd4', prompt: 'Does Mateo claim it\'s PROOF OF MALICE?',
-          options: [{ id: 'a', text: 'no — "it\'s evidence of market power meeting opportunity"' }, { id: 'b', text: 'yes' }, { id: 'c', text: 'he says it\'s unknowable' }],
-          correct: 'a', explain: 'A careful distinction.' },
+          options: [
+            { id: 'a', text: 'yes' },
+            { id: 'b', text: 'he says it\'s unknowable' },
+            { id: 'c', text: 'no — "it\'s evidence of market power meeting opportunity"' }
+          ],
+          correct: 'c', explain: 'A careful distinction.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Mateo says "people march against faces, not structures", he is using…',
           options: [
-            { id: 'a', text: 'B2 metaphor to explain a political mechanism' },
+            { id: 'a', text: 'a joke' },
             { id: 'b', text: 'a literal fact about protests' },
-            { id: 'c', text: 'a joke' },
+            { id: 'c', text: 'B2 metaphor to explain a political mechanism' }
           ],
-          correct: 'a', explain: 'B2 figurative framing.' },
+          correct: 'c', explain: 'B2 figurative framing.' },
         { kind: 'true-false', id: 'd6', prompt: 'Mateo says grocery retail in most of the country is concentrated in three or four companies.',
           correct: 'T', explain: '"Grocery retail is three or four companies in most of the country."' },
       ],
@@ -165,27 +189,27 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "push back on the framing" correctly?',
           options: [
-            { id: 'a', text: 'I\'d push back on that binary — the question hides a third option.' },
-            { id: 'b', text: 'I\'d push back the binary office.' },
-            { id: 'c', text: 'The binary is pushed.' },
+            { id: 'a', text: 'I\'d push back the binary office.' },
+            { id: 'b', text: 'The binary is pushed.' },
+            { id: 'c', text: 'I\'d push back on that binary — the question hides a third option.' }
           ],
-          correct: 'a', explain: 'B2 debate move.' },
+          correct: 'c', explain: 'B2 debate move.' },
         { kind: 'gap-fill', id: 'cp2', sentence: '___ and large, the policy has worked, with some exceptions.',
           answers: ['By'], hint: 'B2 hedged generalisation.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "not proof of X; evidence of Y" correctly?',
           options: [
-            { id: 'a', text: 'That\'s not proof of fraud; it\'s evidence of weak controls.' },
+            { id: 'a', text: 'Evidence not proof of fraud weak.' },
             { id: 'b', text: 'That\'s proof of fraud not evidence weak.' },
-            { id: 'c', text: 'Evidence not proof of fraud weak.' },
+            { id: 'c', text: 'That\'s not proof of fraud; it\'s evidence of weak controls.' }
           ],
-          correct: 'a', explain: 'B2 analytical distinction.' },
+          correct: 'c', explain: 'B2 analytical distinction.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'The central bank is still ___ off the excess liquidity from 2020.',
           answers: ['working'], hint: 'B2 phrasal verb.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses the "doesn\'t make less X, makes harder to Y" calibration correctly?',
           options: [
             { id: 'a', text: 'That doesn\'t make the problem less serious. It makes the solution harder to design.' },
             { id: 'b', text: 'That makes less serious harder design.' },
-            { id: 'c', text: 'Problem less harder design solution.' },
+            { id: 'c', text: 'Problem less harder design solution.' }
           ],
           correct: 'a', explain: 'B2 calibration structure.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'People march against ___, not against structures.',
@@ -193,8 +217,8 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses "empirically supported" correctly?',
           options: [
             { id: 'a', text: 'The hypothesis is empirically supported by three independent studies.' },
-            { id: 'b', text: 'The hypothesis supports an empire.' },
-            { id: 'c', text: 'The empirical is not supported.' },
+            { id: 'b', text: 'The empirical is not supported.' },
+            { id: 'c', text: 'The hypothesis supports an empire.' }
           ],
           correct: 'a', explain: 'B2 academic register.' },
       ],
