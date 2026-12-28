@@ -27,7 +27,8 @@ export function useAssignmentGate(product: Product, lessonId: string) {
 
   const { assignments, loading } = product === 'listening' ? listening : writing;
 
-  const hasAssignment = assignments.some(a => a.lessonId === lessonId);
+  const matching = assignments.filter(a => a.lessonId === lessonId);
+  const hasAssignment = matching.length > 0;
   const ready = isInitialized && (!isStudent || !loading);
   const allowed = !isStudent || hasAssignment;
 
@@ -37,5 +38,5 @@ export function useAssignmentGate(product: Product, lessonId: string) {
     router.replace('/dashboard/student/lessons');
   }, [ready, allowed, router]);
 
-  return { ready, allowed };
+  return { ready, allowed, assignments: matching, studentId: isStudent ? uid : '' };
 }

@@ -51,6 +51,19 @@ service firebase.storage {
       allow delete: if false;
     }
 
+    // ── Friendlistenings speaking recordings (student answers) ────────────────
+    // Path shape: audio/friendlistenings-speaking/{studentUid}/{file}
+    // Only the student and teachers can read; the transcript route fetches
+    // the tokenised download URL, which does not go through these rules.
+    match /audio/friendlistenings-speaking/{studentUid}/{fileName} {
+      allow read:   if isAuthenticated() && (request.auth.uid == studentUid || isTeacher());
+      allow create: if isAuthenticated()
+        && request.auth.uid == studentUid
+        && request.resource.size < 30 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*');
+      allow update, delete: if false;
+    }
+
     // ── Images (for cover, free_text, image_label slides) ────────────────────
     match /images/{fileName} {
       allow read: if isAuthenticated();

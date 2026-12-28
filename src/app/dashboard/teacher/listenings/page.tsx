@@ -156,6 +156,12 @@ export default function FriendlisteningsTeacherIndex() {
           <>
             {/* View toggle — list (vertical stack) vs grid (2-col mosaic). */}
             <div className="mt-6 flex items-center justify-end gap-2">
+              <Link
+                href="/dashboard/teacher/listenings/results"
+                className="mr-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-wider text-white bg-[#5A3D7A] shadow-sm active:scale-95 transition-all"
+              >
+                Student results <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+              </Link>
               <span className="text-[10px] font-black uppercase tracking-widest text-[#7A7387]">View</span>
               <div className="inline-flex rounded-full border border-[#C8A8DC]/50 bg-white/60 p-0.5 shadow-sm">
                 <button

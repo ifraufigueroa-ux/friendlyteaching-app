@@ -682,8 +682,36 @@ service cloud.firestore {
       allow get:    if isTeacher() ||
                       (isAuthenticated() && resource.data.studentId == request.auth.uid);
       allow create: if isTeacher() && request.resource.data.teacherId == request.auth.uid;
-      allow update: if isTeacher() && resource.data.teacherId == request.auth.uid;
+      // The student's runner moves its own assignment forward, nothing else.
+      allow update: if (isTeacher() && resource.data.teacherId == request.auth.uid)
+                      || (isAuthenticated()
+                          && resource.data.studentId == request.auth.uid
+                          && request.resource.data.status in ['in_progress', 'completed']
+                          && request.resource.data.diff(resource.data).affectedKeys()
+                               .hasOnly(['status', 'completedAt']));
       allow delete: if isTeacher() && resource.data.teacherId == request.auth.uid;
+    }
+
+    // Friendlistenings progress — one doc per student + lesson, id
+    // `${uid}_${lessonId}` (checked by id so a student can also get() a doc
+    // that does not exist yet). The student owns the work; only a teacher
+    // writes teacherFeedback / reviewedAt.
+    match /friendlisteningProgress/{progressId} {
+      function ownsProgress() {
+        return isAuthenticated() && progressId.matches('^' + request.auth.uid + '_.*');
+      }
+      allow read:   if isTeacher() || ownsProgress();
+      allow create: if ownsProgress()
+                      && request.resource.data.studentId == request.auth.uid
+                      && !request.resource.data.keys().hasAny(['teacherFeedback', 'reviewedAt']);
+      allow update: if (ownsProgress()
+                        && request.resource.data.studentId == request.auth.uid
+                        && !request.resource.data.diff(resource.data).affectedKeys()
+                             .hasAny(['teacherFeedback', 'reviewedAt']))
+                      || (isTeacher()
+                          && request.resource.data.diff(resource.data).affectedKeys()
+                               .hasOnly(['teacherFeedback', 'reviewedAt']));
+      allow delete: if false;
     }
     match /friendlywritingAssignments/{assignmentId} {
       // C5 fix (same pattern as studentAssignments).

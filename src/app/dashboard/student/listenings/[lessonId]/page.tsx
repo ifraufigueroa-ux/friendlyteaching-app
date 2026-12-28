@@ -26,8 +26,12 @@ import {
 } from '@/lib/friendlistenings/grading';
 import { loadFriendlisteningsAudio } from '@/lib/friendlistenings/audioStore';
 import { useAssignmentGate } from '@/hooks/useAssignmentGate';
+import { useListeningProgress, type SaveState } from '@/hooks/useListeningProgress';
+import SpeakingRecorder from '@/components/friendlistenings/SpeakingRecorder';
+import type { FLSpeaking } from '@/lib/friendlistenings/progressStore';
 import FullscreenButton from '@/components/ui/FullscreenButton';
 import AudioWithDock from '@/components/friendlistenings/AudioWithDock';
+import type { FriendlyAssignmentStatus } from '@/types/firebase';
 import type {
   FLLesson, FLStep, FLStepLeadIn, FLStepVocab, FLStepPrediction,
   FLStepGist, FLStepDetail, FLStepLanguageAwareness,
@@ -71,10 +75,11 @@ interface RunnerState {
   openText:   Record<string, string>;
   flipped:    Record<string, boolean>;
   transcript: boolean;
+  speaking:   FLSpeaking | null;
 }
 
 const EMPTY_STATE: RunnerState = {
-  answers: {}, openText: {}, flipped: {}, transcript: false,
+  answers: {}, openText: {}, flipped: {}, transcript: false, speaking: null,
 };
 
 export default function FriendlisteningsRunner({
@@ -87,7 +92,7 @@ export default function FriendlisteningsRunner({
 
   // Students only see this lesson if their teacher assigned it. Teachers
   // (and anyone else previewing) pass through.
-  const { ready, allowed } = useAssignmentGate('listening', lessonId);
+  const { ready, allowed, assignments, studentId } = useAssignmentGate('listening', lessonId);
   if (!ready || !allowed) return null;
 
   if (!lesson) {
@@ -108,14 +113,28 @@ export default function FriendlisteningsRunner({
     );
   }
 
-  return <Runner lesson={lesson} />;
+  return <Runner key={lesson.id} lesson={lesson} studentId={studentId} assignments={assignments} />;
 }
 
 // ─── Runner ─────────────────────────────────────────────────
 
-function Runner({ lesson }: { lesson: FLLesson }) {
+function Runner({ lesson, studentId, assignments }: {
+  lesson:      FLLesson;
+  studentId:   string;   // '' for teacher previews — nothing is saved
+  assignments: { id: string; teacherId: string; status: FriendlyAssignmentStatus }[];
+}) {
   const [idx, setIdx] = useState(0);
   const [state, setState] = useState<RunnerState>(EMPTY_STATE);
+
+  const { loaded, canSave, saveState, teacherFeedback, startNewAttempt } = useListeningProgress({
+    lesson, studentId, assignments, idx, work: state,
+    onRestore: saved => {
+      setIdx(Math.min(saved.stepIdx, lesson.steps.length));
+      setState(s => ({
+        ...s, answers: saved.answers, openText: saved.openText, speaking: saved.speaking,
+      }));
+    },
+  });
 
   // Resolve the audio URL: Firestore wins over the static lesson default.
   const [audioUrl, setAudioUrl] = useState<string | null>(lesson.audio.audioUrl ?? null);
@@ -162,13 +181,24 @@ function Runner({ lesson }: { lesson: FLLesson }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [goNext, goPrev, done]);
 
+  if (!loaded) {
+    return <Shell><p className="pt-32 text-center text-sm text-[#7A7387]">Loading your lesson…</p></Shell>;
+  }
+
   if (done) {
     return (
       <Shell>
         <CompletionRecap
+          saveState={saveState}
+          teacherFeedback={teacherFeedback}
           lesson={lesson}
           state={state}
-          onRestart={() => { setIdx(0); setState(EMPTY_STATE); }}
+          onRestart={() => {
+            startNewAttempt();
+            setIdx(0);
+            // The recording stays until the student makes a new one.
+            setState(s => ({ ...EMPTY_STATE, speaking: s.speaking }));
+          }}
           onReview={(i) => setIdx(i)}
         />
       </Shell>
@@ -197,6 +227,7 @@ function Runner({ lesson }: { lesson: FLLesson }) {
               {lesson.title}
             </h1>
           </div>
+          <SaveBadge state={saveState} />
         </div>
 
         {/* Progress bar */}
@@ -263,7 +294,7 @@ function Runner({ lesson }: { lesson: FLLesson }) {
 
           {/* Step body */}
           <div className="p-6 md:p-7">
-            <StepBody lesson={lesson} step={step} state={state} setState={setState} />
+            <StepBody lesson={lesson} step={step} state={state} setState={setState} recorderUid={canSave ? studentId : ''} />
           </div>
         </div>
 
@@ -303,7 +334,7 @@ interface StepProps {
   setState: React.Dispatch<React.SetStateAction<RunnerState>>;
 }
 
-function StepBody({ step, ...p }: StepProps & { step: FLStep }) {
+function StepBody({ step, recorderUid, ...p }: StepProps & { step: FLStep; recorderUid: string }) {
   switch (step.kind) {
     case 'lead-in':             return <LeadInBody step={step} {...p} />;
     case 'vocab':               return <VocabBody step={step} {...p} />;
@@ -312,7 +343,7 @@ function StepBody({ step, ...p }: StepProps & { step: FLStep }) {
     case 'detail':              return <DetailBody step={step} {...p} />;
     case 'language-awareness':  return <LanguageAwarenessBody step={step} />;
     case 'controlled-practice': return <ControlledPracticeBody step={step} {...p} />;
-    case 'production':          return <ProductionBody step={step} {...p} />;
+    case 'production':          return <ProductionBody step={step} recorderUid={recorderUid} {...p} />;
   }
 }
 
@@ -554,7 +585,7 @@ function ControlledPracticeBody({ step, state, setState, lesson }: StepProps & {
   );
 }
 
-function ProductionBody({ step, state, setState, lesson }: StepProps & { step: FLStepProduction }) {
+function ProductionBody({ step, state, setState, lesson, recorderUid }: StepProps & { step: FLStepProduction; recorderUid: string }) {
   const key = `prod-${lesson.id}`;
   const text = state.openText[key] ?? '';
   const setText = (t: string) =>
@@ -612,15 +643,13 @@ function ProductionBody({ step, state, setState, lesson }: StepProps & { step: F
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border-2 border-dashed border-[#9B72B8] bg-white p-6 text-center space-y-2">
-          <p className="text-4xl">🎙️</p>
-          <p className="text-sm text-[#4A2060] font-semibold">
-            Audio recording — coming soon
-          </p>
-          <p className="text-[12px] text-[#7A7387]">
-            Target: {step.minSeconds ?? 60} seconds. For now, record on your favourite app and share it with your teacher.
-          </p>
-        </div>
+        <SpeakingRecorder
+          uid={recorderUid}
+          lessonId={lesson.id}
+          minSeconds={step.minSeconds ?? 60}
+          value={state.speaking}
+          onChange={speaking => setState(s => ({ ...s, speaking }))}
+        />
       )}
     </div>
   );
@@ -955,9 +984,21 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 // ─── Completion recap ───────────────────────────────────────
 
+function SaveBadge({ state }: { state: SaveState }) {
+  if (state === 'off') return null;
+  const failed = state === 'error';
+  return (
+    <span role="status" className={`text-[11px] font-bold flex-shrink-0 ${failed ? 'text-[#B23A5E]' : 'text-[#7A7387]'}`}>
+      {failed ? 'Not saved — check your connection' : state === 'saving' ? 'Saving…' : '✓ Saved'}
+    </span>
+  );
+}
+
 function CompletionRecap({
-  lesson, state, onRestart, onReview,
+  lesson, state, saveState, teacherFeedback, onRestart, onReview,
 }: {
+  saveState:       SaveState;
+  teacherFeedback: string;
   lesson:    FLLesson;
   state:     RunnerState;
   onRestart: () => void;
@@ -985,6 +1026,7 @@ function CompletionRecap({
             {lesson.title}
           </h1>
         </div>
+        <SaveBadge state={saveState} />
       </div>
 
       <div className="bg-white rounded-3xl shadow-[0_10px_30px_-16px_rgba(74,32,96,0.25)] overflow-hidden">
@@ -1008,6 +1050,19 @@ function CompletionRecap({
             <StatTile label="Accuracy" value={scores.total === 0 ? '—' : `${Math.round((scores.correct / scores.total) * 100)}%`} color={BRAND.purple} />
             <StatTile label="Chunks"   value={`${chunks.length}`} color={BRAND.pink} />
           </div>
+
+          {scores.total < scores.available && (
+            <p className="text-[12px] text-[#7A7387] text-center">
+              You checked {scores.total} of {scores.available} questions.
+            </p>
+          )}
+
+          {teacherFeedback && (
+            <div className="rounded-2xl border border-[#E8D8F5] bg-[#FFFDF5] p-4">
+              <p className="text-[11px] font-black uppercase tracking-widest text-[#9B72B8] mb-1">From your teacher</p>
+              <p className="text-sm text-[#2E2A33] whitespace-pre-wrap">{teacherFeedback}</p>
+            </div>
+          )}
 
           {chunks.length > 0 && (
             <div className="pt-4 border-t border-[#E8D8F5] space-y-2">
