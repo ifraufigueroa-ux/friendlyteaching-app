@@ -72,14 +72,14 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
             { id: 'b', text: 'the same' },
             { id: 'c', text: 'new' }
           ],
-          correct: 'b', explain: 'Different = not the same.' },
+          correct: 'b', explain: 'Different things are not the same.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If you are "not sure", you…',
           options: [
-            { id: 'a', text: 'have no doubt' },
+            { id: 'a', text: 'know the answer' },
             { id: 'b', text: 'are very tired' },
-            { id: 'c', text: 'have doubt — maybe yes, maybe no' }
+            { id: 'c', text: 'think "maybe"' }
           ],
-          correct: 'c', explain: 'Not sure = with doubt.' },
+          correct: 'c', explain: 'Her husband is not sure. He asks "What if something big happens?"' },
       ],
     },
     {
@@ -111,14 +111,14 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
             { id: 'b', text: 'one week' },
             { id: 'c', text: 'one month' }
           ],
-          correct: 'c', explain: '"After one month, we talked."' },
+          correct: 'c', explain: 'Carla says "After one month, we talked. The news is back now."' },
         { kind: 'mcq', id: 'g2', prompt: 'What was hard for Carla?',
           options: [
-            { id: 'a', text: 'her hand wanted the phone' },
+            { id: 'a', text: 'no phone' },
             { id: 'b', text: 'the rain' },
             { id: 'c', text: 'the food' }
           ],
-          correct: 'a', explain: '"My hand wanted the phone."' },
+          correct: 'a', explain: 'Carla says "The first week was hard. I was nervous. My hand wanted the phone."' },
         { kind: 'true-false', id: 'g3', prompt: 'Now, Carla\'s family watches the news many hours every day.',
           correct: 'F', explain: '"Only one hour. Only one time a day."' },
       ],
@@ -142,9 +142,9 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
           answers: ['silence'], hint: 'When there is no sound.' },
         { kind: 'mcq', id: 'd5', prompt: 'What was the first week like?',
           options: [
-            { id: 'a', text: 'hard — Carla\'s hand wanted the phone' },
-            { id: 'b', text: 'boring, so they quit' },
-            { id: 'c', text: 'happy and easy' }
+            { id: 'a', text: 'hard for Carla' },
+            { id: 'b', text: 'boring for Carla' },
+            { id: 'c', text: 'easy for Carla' }
           ],
           correct: 'a', explain: '"The first week was hard. I was nervous. My hand wanted the phone."' },
         { kind: 'true-false', id: 'd6', prompt: 'In the second week, they talked more and cooked more.',
@@ -177,7 +177,7 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
           answers: ['good'], hint: 'The word that goes with "for you".' },
         { kind: 'gap-fill', id: 'cp4', sentence: '___ if it rains tomorrow? We can go inside.',
           answers: ['What'], hint: 'Asking about a possible future.' },
-        { kind: 'mcq', id: 'cp5', prompt: 'Which is correct?',
+        { kind: 'mcq', id: 'cp5', prompt: 'Before, you ran one day a week. Now you run four days. Which is correct?',
           options: [
             { id: 'a', text: 'More I run now.' },
             { id: 'b', text: 'I more run now.' },

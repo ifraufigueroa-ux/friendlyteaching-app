@@ -134,8 +134,8 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
           id: 'vq2',
           prompt: '"It was worth it" means…',
           options: [
-            { id: 'a', text: 'it was too expensive' },
-            { id: 'b', text: 'it was a waste of time' },
+            { id: 'a', text: 'it cost too much for what it was' },
+            { id: 'b', text: 'it was a waste of time and money' },
             { id: 'c', text: 'it was good enough for the money' },
           ],
           correct: 'c',
@@ -219,7 +219,7 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
             { id: 'b', text: 'she loved it' },
             { id: 'c', text: 'she doesn\'t want to go back' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Clara says "It was amazing" and tells Mateo that he should go.',
         },
         {
           kind: 'mcq',
@@ -230,7 +230,7 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
             { id: 'b', text: 'it is very sunny' },
             { id: 'c', text: 'it snows' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Clara says "We wanted to go hiking, but it started raining."',
         },
         {
           kind:    'true-false',
@@ -272,7 +272,7 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
             { id: 'b', text: 'it is November, not summer' },
             { id: 'c', text: 'the hotels are closed' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Clara explains that it was quiet "because it\'s November". Summer is much busier.',
         },
         {
           kind: 'mcq',
@@ -283,7 +283,7 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
             { id: 'b', text: 'a shopping centre' },
             { id: 'c', text: 'another beach' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Clara says "You can see the volcano from the beach."',
         },
         {
           kind:     'gap-fill',
@@ -297,11 +297,11 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
           id: 'd5',
           prompt: 'How much was the Saturday-night dinner per person?',
           options: [
-            { id: 'a', text: 'ten thousand' },
+            { id: 'a', text: 'ten thousand pesos' },
             { id: 'b', text: 'twenty-five thousand' },
-            { id: 'c', text: 'sixty thousand' },
+            { id: 'c', text: 'sixty thousand pesos' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Clara says it was "twenty-five thousand each". Sixty thousand was the hotel.',
         },
         {
           kind:    'true-false',
@@ -326,7 +326,7 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
             { id: 'b', text: 'they stayed in the hotel' },
             { id: 'c', text: 'they took a boat on the lake' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Clara says "On Sunday morning, we took a boat on the lake."',
         },
       ],
     },

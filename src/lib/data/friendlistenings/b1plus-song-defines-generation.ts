@@ -70,25 +70,25 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"In hindsight" means…',
           options: [
-            { id: 'a', text: 'looking back, with the knowledge we have now' },
-            { id: 'b', text: 'behind someone' },
-            { id: 'c', text: 'at the back of a house' }
+            { id: 'a', text: 'looking back, with what we know now' },
+            { id: 'b', text: 'standing behind another person' },
+            { id: 'c', text: 'in the back part of a house' }
           ],
-          correct: 'a', explain: 'B1+ reflective phrase.' },
+          correct: 'a', explain: 'Paz says "We only realised in hindsight", which means years later.' },
         { kind: 'mcq', id: 'vq2', prompt: '"To play something to death" means to…',
           options: [
             { id: 'a', text: 'listen to it endlessly' },
             { id: 'b', text: 'break the speaker' },
             { id: 'c', text: 'ignore it' }
           ],
-          correct: 'a', explain: 'B1+ hyperbole.' },
+          correct: 'a', explain: '"To death" means "too much" here. Paz would play the song again and again.' },
         { kind: 'mcq', id: 'vq3', prompt: '"You might be right" signals…',
           options: [
-            { id: 'a', text: 'rejection' },
-            { id: 'b', text: 'total agreement' },
-            { id: 'c', text: 'hedged possible agreement — "I\'m open to it"' }
+            { id: 'a', text: 'that you reject the idea' },
+            { id: 'b', text: 'that you agree completely' },
+            { id: 'c', text: 'that you may agree' }
           ],
-          correct: 'c', explain: 'B1+ hedged concession.' },
+          correct: 'c', explain: '"Might" shows possibility. Paz is open to Teo\'s idea, but she wants to hear the song first.' },
       ],
     },
     {
@@ -100,7 +100,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
             { id: 'b', text: 'we didn\'t pick it, it picked us — and we only realised in hindsight' },
             { id: 'c', text: 'she will refuse to answer' }
           ],
-          correct: 'b', explain: 'The classic uncle-wisdom.' },
+          correct: 'b', explain: 'Paz is older and looks back: her generation only understood it years later.' },
         { kind: 'mcq', id: 'p2', prompt: 'How will the conversation end?',
           options: [
             { id: 'a', text: 'they will argue angrily' },
@@ -116,27 +116,27 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What is Paz\'s main point about generational songs?',
           options: [
-            { id: 'a', text: 'we didn\'t pick it — it picked us — and we only realised in hindsight' },
-            { id: 'b', text: 'every generation shares the same one' },
-            { id: 'c', text: 'it\'s always the biggest-selling song of the decade' }
+            { id: 'a', text: 'people understand them only years later' },
+            { id: 'b', text: 'every generation shares the same song' },
+            { id: 'c', text: 'they are always the best-selling songs' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'Paz says "We didn\'t pick it. It picked us. We only realised in hindsight."' },
         { kind: 'mcq', id: 'g2', prompt: 'What test does Teo propose?',
           options: [
             { id: 'a', text: 'the song played at the Super Bowl' },
             { id: 'b', text: 'the song people stream when they can\'t sleep' },
             { id: 'c', text: 'the song with the most TikTok videos' }
           ],
-          correct: 'b', explain: 'The pivot filter.' },
+          correct: 'b', explain: 'Teo says "the song people stream when they can\'t sleep. That one."' },
         { kind: 'true-false', id: 'g3', prompt: 'Teo\'s candidate song has twelve million plays but is by someone almost nobody has heard of.',
           correct: 'T', explain: '"A very 2020s way of being huge."' },
         { kind: 'mcq', id: 'g4', prompt: 'How does Paz close the conversation?',
           options: [
-            { id: 'a', text: '"Your generation doesn\'t understand music."' },
-            { id: 'b', text: '"If I\'d heard a song like that at twenty-three, I would have played it to death."' },
-            { id: 'c', text: 'she doesn\'t answer' }
+            { id: 'a', text: 'She says that his generation doesn\'t understand music.' },
+            { id: 'b', text: 'She says that she would have loved a song like that.' },
+            { id: 'c', text: 'She laughs, although she promised that she wouldn\'t.' }
           ],
-          correct: 'b', explain: 'The honest concession.' },
+          correct: 'b', explain: 'Paz says "if I\'d heard a song like that at twenty-three, I would have played it to death".' },
       ],
       allowTranscript: false,
     },
@@ -151,7 +151,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
             { id: 'b', text: 'whatever the radio played in the morning' },
             { id: 'c', text: 'whatever our parents liked' }
           ],
-          correct: 'a', explain: 'The contrast with Teo\'s filter.' },
+          correct: 'a', explain: 'Paz says "it used to be whatever played when we got drunk at a party".' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The chorus of Teo\'s song is the woman repeating "I\'m ___".',
           answers: ['okay'], alts: [['OK']], hint: 'A simple two-syllable word.' },
         { kind: 'true-false', id: 'd4', prompt: 'Paz says she will NOT look for the song later.',
@@ -162,7 +162,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
             { id: 'b', text: 'first conditional' },
             { id: 'c', text: 'third conditional' }
           ],
-          correct: 'c', explain: 'B1+ third conditional.' },
+          correct: 'c', explain: 'If + had heard, would have played. She never heard that song at twenty-three.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Teo describes the song by a woman nobody\'s heard of — a small artist with about ___ million plays.',
           answers: ['twelve'], alts: [['12']], hint: 'The exact number Teo gives.' },
       ],
@@ -188,7 +188,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
             { id: 'b', text: 'We didn\'t choose the city. The city chose us.' },
             { id: 'c', text: 'We chose the city. The city chose us.' }
           ],
-          correct: 'b', explain: 'B1+ agency-flip reversal.' },
+          correct: 'b', explain: 'The subject and the object change places: we / the city, then the city / us.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'My aunt and I ___ things differently, but she never pushes back loudly.',
           answers: ['weigh'], alts: [['see']], hint: 'B1+ decision-level verb.' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses the third conditional correctly?',
@@ -202,11 +202,11 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
           answers: ['be'], hint: 'B1+ hedged concession.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses "in itself" correctly?',
           options: [
-            { id: 'a', text: 'In itself mothers trust teens.' },
-            { id: 'b', text: 'Mothers trusting their teens to walk home alone is a cultural shift in itself.' },
-            { id: 'c', text: 'Mothers in itself trust their teens.' }
+            { id: 'a', text: 'In itself mothers trust their teens to walk home alone.' },
+            { id: 'b', text: 'Teens walking home alone is a cultural shift in itself.' },
+            { id: 'c', text: 'Mothers in itself trust their teens to walk home alone.' }
           ],
-          correct: 'b', explain: 'B1+ meta-observation closer.' },
+          correct: 'b', explain: '"In itself" goes after the noun and means that this fact alone is important.' },
         { kind: 'gap-fill', id: 'cp7', sentence: 'If I ___ heard this song at twenty, I would have played it to death.',
           answers: ['\'d'], alts: [['had']], hint: 'Contraction / past perfect of "hear".' },
       ],

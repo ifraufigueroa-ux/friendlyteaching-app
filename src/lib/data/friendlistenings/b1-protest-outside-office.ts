@@ -73,9 +73,9 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a friend says "I feel guilty", they…',
-          options: [{ id: 'a', text: 'feel tired and want to sleep' },
-{ id: 'b', text: 'feel bad because they think they did something wrong' },
-{ id: 'c', text: 'feel hungry' }
+          options: [{ id: 'a', text: 'feel tired and want to sleep early' },
+{ id: 'b', text: 'feel bad about something they did' },
+{ id: 'c', text: 'feel hungry after a long day at work' }
           ],
           correct: 'b', explain: 'Guilt = the feeling that you did something wrong.' },
         { kind: 'mcq', id: 'vq2', prompt: 'If you "show up" at an event, you…',
@@ -89,11 +89,11 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
 { id: 'b', text: 'know the answer very well' },
 { id: 'c', text: 'love the question' }
           ],
-          correct: 'a', explain: 'Stuck = cannot move on.' },
+          correct: 'a', explain: 'Pau is stuck because they don\'t know if a march "would change the decision".' },
         { kind: 'mcq', id: 'vq4', prompt: '"To back out" means…',
-          options: [{ id: 'a', text: 'to walk behind someone' },
-{ id: 'b', text: 'to decide not to do something you promised' },
-{ id: 'c', text: 'to return home' }
+          options: [{ id: 'a', text: 'to walk behind someone in a march' },
+{ id: 'b', text: 'to decide not to do what you promised' },
+{ id: 'c', text: 'to return home earlier than planned' }
           ],
           correct: 'b', explain: 'Back out = cancel a promise.' },
       ],
@@ -113,7 +113,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
             { id: 'b', text: 'never go to a protest' },
             { id: 'c', text: 'move to another country' }
           ],
-          correct: 'a', explain: 'The honest middle answer.' },
+          correct: 'a', explain: 'They feel guilty but they are busy, so a small promise is a realistic answer.' },
       ],
     },
     {
@@ -121,18 +121,18 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
       listenFor: ['Why the march was happening', 'Why Nico didn\'t go down', 'Their final deal'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What was the march about?',
-          options: [{ id: 'a', text: 'the price of bread' },
-{ id: 'b', text: 'night buses — service cut on three routes' },
-{ id: 'c', text: 'school fees' }
+          options: [{ id: 'a', text: 'the higher price of bread' },
+{ id: 'b', text: 'cuts to the night buses' },
+{ id: 'c', text: 'the cost of school fees' }
           ],
           correct: 'b', explain: '"The service was cut on three routes."' },
         { kind: 'mcq', id: 'g2', prompt: 'Nico didn\'t go down because…',
           options: [
-            { id: 'a', text: 'the police told him not to' },
-            { id: 'b', text: 'he doesn\'t agree with the march' },
-            { id: 'c', text: 'he had a 2pm deadline and used two Fridays already this year for marches that didn\'t go anywhere' }
+            { id: 'a', text: 'the police told people to stay inside the building' },
+            { id: 'b', text: 'he does not agree with the transport workers at all' },
+            { id: 'c', text: 'he had a deadline and doubted that it would help' }
           ],
-          correct: 'c', explain: 'Two concrete reasons together.' },
+          correct: 'c', explain: 'Nico mentions "that two-o\'clock deadline" and earlier marches "that didn\'t go anywhere".' },
         { kind: 'true-false', id: 'g3', prompt: 'Both Nico and Pau feel a little guilty for not going down.',
           correct: 'T', explain: 'Nico says "I feel guilty". Pau is also "stuck".' },
         { kind: 'mcq', id: 'g4', prompt: 'What is their final deal?',
@@ -153,17 +153,17 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
         { kind: 'gap-fill', id: 'd2', sentence: 'Nico\'s deadline was at ___ o\'clock.',
           answers: ['two'], alts: [['2']], hint: 'The exact time.' },
         { kind: 'mcq', id: 'd3', prompt: 'How did the police behave?',
-          options: [{ id: 'a', text: 'they stopped the march at the second block' },
-{ id: 'b', text: 'they were chill — they just walked next to the marchers' },
-{ id: 'c', text: 'they were nowhere to be seen' }
+          options: [{ id: 'a', text: 'They stopped the march at the second block.' },
+{ id: 'b', text: 'They were calm and walked next to it.' },
+{ id: 'c', text: 'They did not come to the march at all.' }
           ],
           correct: 'b', explain: '"I\'ve never seen the police so chill about it."' },
         { kind: 'true-false', id: 'd4', prompt: 'Pau says the people who went today are "just the version of me that showed up".',
           correct: 'T', explain: 'Memorable line.' },
         { kind: 'mcq', id: 'd5', prompt: 'If one of them backs out, the cost is…',
-          options: [{ id: 'a', text: 'buy the other person the ugly coffee from the machine for a week' },
-{ id: 'b', text: 'their job' },
-{ id: 'c', text: 'lunch for a month' }
+          options: [{ id: 'a', text: 'ugly coffee for the other, for a week' },
+{ id: 'b', text: 'an extra Friday of work in the office' },
+{ id: 'c', text: 'lunch for the whole team, for a month' }
           ],
           correct: 'a', explain: 'The small, funny penalty they set.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'They are eating lunch when the ___ starts outside the office.',
@@ -195,11 +195,11 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
         { kind: 'gap-fill', id: 'cp3', sentence: 'The whole band ___ up on time for the rehearsal yesterday.',
           answers: ['showed'], hint: 'Past of "show up".' },
         { kind: 'mcq', id: 'cp4', prompt: '"To back out of a promise" means to…',
-          options: [{ id: 'a', text: 'walk backwards' },
-{ id: 'b', text: 'do it twice' },
-{ id: 'c', text: 'decide not to do it after all' }
+          options: [{ id: 'a', text: 'walk backwards out of it' },
+{ id: 'b', text: 'make it a second time' },
+{ id: 'c', text: 'decide not to keep it' }
           ],
-          correct: 'c', explain: 'Cancel a commitment.' },
+          correct: 'c', explain: '"Back out" means that you agreed to something first and then you don\'t do it.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'That\'s where I ___ stuck every time I try to answer this question.',
           answers: ['get'], hint: 'B1 collocation with "stuck".' },
         { kind: 'mcq', id: 'cp6', prompt: 'A friend offers you a simple plan. Which one-word reply agrees?',

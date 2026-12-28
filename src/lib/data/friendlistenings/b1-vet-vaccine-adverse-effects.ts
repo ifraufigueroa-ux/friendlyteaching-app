@@ -131,10 +131,10 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'vq2',
           prompt: '"FeLV is a non-core vaccine" means it is given to…',
           options: [
-            { id: 'a', text: 'only kittens under six months' },
-            { id: 'b', text: 'only dogs, not cats' },
-            { id: 'c', text: 'only some cats, based on risk (for example, outdoor cats)' },
-            { id: 'd', text: 'every cat, no exceptions' }
+            { id: 'a', text: 'only kittens under six months old' },
+            { id: 'b', text: 'only dogs, and never to cats' },
+            { id: 'c', text: 'only cats at risk, like outdoor cats' },
+            { id: 'd', text: 'every cat, with no exceptions' }
           ],
           correct: 'c',
           explain: 'A "core" vaccine goes to every animal. A "non-core" is optional and based on lifestyle or risk.',
@@ -144,10 +144,10 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'vq3',
           prompt: '"A little swelling at the injection site" means…',
           options: [
-            { id: 'a', text: 'there is bleeding from the mouth' },
-            { id: 'b', text: 'the animal is thinner than before' },
-            { id: 'c', text: 'the animal\'s whole body is swollen' },
-            { id: 'd', text: 'the spot on the skin where the shot went in is a bit bigger than normal' }
+            { id: 'a', text: 'there is some bleeding from the animal\'s mouth' },
+            { id: 'b', text: 'the animal is much thinner than it was before' },
+            { id: 'c', text: 'the whole body of the animal is bigger than normal' },
+            { id: 'd', text: 'the place where the needle went in is a bit bigger' }
           ],
           correct: 'd',
           explain: '"Injection site" = the exact spot on the skin where the shot was given. "Swelling" there is a common mild reaction.',
@@ -222,7 +222,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
             { id: 'c', text: 'They were all the same' },
             { id: 'd', text: 'FeLV — 7 out of 100 cats' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Lena says "FVRCP is the safest. Only three cats out of a hundred had any reaction."',
         },
         {
           kind: 'mcq',
@@ -234,7 +234,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
             { id: 'c', text: 'The dog needed surgery' },
             { id: 'd', text: 'The dog was hospitalised for a week' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Lena says "We treated him and he was home that evening."',
         },
         {
           kind:    'true-false',
@@ -276,12 +276,12 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
           id: 'd4',
           prompt: 'Why does Lena say FeLV is a non-core vaccine?',
           options: [
-            { id: 'a', text: 'Because it is very old' },
-            { id: 'b', text: 'Because they only give it to cats that go outside' },
+            { id: 'a', text: 'Because it is a very old vaccine' },
+            { id: 'b', text: 'Because only outdoor cats need it' },
             { id: 'c', text: 'Because only kittens receive it' },
             { id: 'd', text: 'Because it is cheaper than the others' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Lena says "We only give it to cats that go outside."',
         },
         {
           kind: 'mcq',
@@ -293,7 +293,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
             { id: 'c', text: 'The next morning' },
             { id: 'd', text: 'A week after' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'The dog had the reaction "two hours after the shot".',
         },
         {
           kind:    'true-false',

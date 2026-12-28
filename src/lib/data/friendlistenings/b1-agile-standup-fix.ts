@@ -199,11 +199,11 @@ export const lessonB1AgileStandupFix: FLLesson = {
           id: 'g1',
           prompt: 'What was the main problem Mateo had with the standup?',
           options: [
-            { id: 'a', text: 'Nobody was coming anymore.' },
-            { id: 'b', text: 'It ran too long and nobody raised real blockers.' },
+            { id: 'a', text: 'Nobody was coming to the meeting any more.' },
+            { id: 'b', text: 'It was long and hid the real blockers.' },
             { id: 'c', text: 'The room was too cold to work in.' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Mateo says they ran forty minutes and "Nobody was raising a real blocker."',
         },
         {
           kind: 'mcq',
@@ -211,10 +211,10 @@ export const lessonB1AgileStandupFix: FLLesson = {
           prompt: 'What was the result after he changed the format?',
           options: [
             { id: 'a', text: 'The meeting got even longer than before.' },
-            { id: 'b', text: 'The meeting dropped to twelve minutes and people raised blockers.' },
-            { id: 'c', text: 'The team refused to meet at all.' },
+            { id: 'b', text: 'It got shorter and blockers came up.' },
+            { id: 'c', text: 'The team refused to meet again.' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Mateo says "We finished in twelve minutes. Two people raised real blockers."',
         },
         {
           kind:    'true-false',
@@ -242,18 +242,18 @@ export const lessonB1AgileStandupFix: FLLesson = {
             { id: 'b', text: 'Twenty minutes' },
             { id: 'c', text: 'Forty minutes' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Mateo says "Last Monday we ran forty minutes." Twelve is the time after the change.',
         },
         {
           kind: 'mcq',
           id: 'd2',
           prompt: 'What were people doing wrong in the standup?',
           options: [
-            { id: 'a', text: 'Telling too many jokes.' },
-            { id: 'b', text: 'Speaking in a different language.' },
-            { id: 'c', text: 'Giving status updates instead of raising blockers.' },
+            { id: 'a', text: 'Telling jokes instead of working.' },
+            { id: 'b', text: 'Speaking in different languages.' },
+            { id: 'c', text: 'Giving updates, not blockers.' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Mateo says "Everyone was giving status updates. Nobody was raising a real blocker."',
         },
         {
           kind:     'gap-fill',

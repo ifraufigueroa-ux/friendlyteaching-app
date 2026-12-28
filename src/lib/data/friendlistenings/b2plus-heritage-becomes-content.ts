@@ -94,29 +94,29 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
         { kind: 'mcq', id: 'vq1', prompt: '"Insofar as" is used to…',
           options: [
             { id: 'a', text: 'reject a question entirely' },
-            { id: 'b', text: 'set a precise scope on a claim — true within THIS range' },
+            { id: 'b', text: 'limit how far a claim goes' },
             { id: 'c', text: 'repeat the question back' }
           ],
           correct: 'b', explain: 'Scope subordinator — the claim is true "to this degree, not beyond".' },
         { kind: 'mcq', id: 'vq2', prompt: '"To push back on the framing" means…',
           options: [
-            { id: 'a', text: 'to reject the way the question is posed before answering it' },
-            { id: 'b', text: 'to physically shove someone' },
-            { id: 'c', text: 'to pause the conversation' }
+            { id: 'a', text: 'to question the way it was asked' },
+            { id: 'b', text: 'to push someone out of the way' },
+            { id: 'c', text: 'to pause the conversation a bit' }
           ],
           correct: 'a', explain: 'B2+ debate move — contest the question itself, not just give an answer.' },
         { kind: 'mcq', id: 'vq3', prompt: 'A "difference of kind" vs "of degree" argument says…',
           options: [
-            { id: 'a', text: 'two things are the same, just MORE of it' },
-            { id: 'b', text: 'two things are qualitatively different, not just quantitatively' },
-            { id: 'c', text: 'one is kind, the other is cruel' }
+            { id: 'a', text: 'one thing is just more of the other' },
+            { id: 'b', text: 'two things are different in nature' },
+            { id: 'c', text: 'one is kind and the other is cruel' }
           ],
-          correct: 'b', explain: 'Classic B2+ critical-thinking move.' },
+          correct: 'b', explain: '"Degree" means more or less of the same thing. "Kind" means a different type of thing.' },
         { kind: 'mcq', id: 'vq4', prompt: '"Footfall" in a tourism context refers to…',
           options: [
-            { id: 'a', text: 'the sound tourists make' },
-            { id: 'b', text: 'the volume of people physically visiting a place' },
-            { id: 'c', text: 'the money tourists spend' }
+            { id: 'a', text: 'the noise that tourists make' },
+            { id: 'b', text: 'the number of people visiting' },
+            { id: 'c', text: 'the money that tourists spend' }
           ],
           correct: 'b', explain: 'Literal "footsteps" → metaphor for visitor volume.' },
       ],
@@ -152,27 +152,27 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Ines\'s core distinction is between…',
           options: [
-            { id: 'a', text: 'summer vs. winter tourism' },
-            { id: 'b', text: 'local tourists vs. international tourists' },
-            { id: 'c', text: 'exchange — pay, stay, learn names — vs. extraction — film, post, leave' }
+            { id: 'a', text: 'summer tourism and winter tourism in small towns' },
+            { id: 'b', text: 'local tourists and international tourists online' },
+            { id: 'c', text: 'exchange with a community and extraction from it' }
           ],
           correct: 'c', explain: 'The exchange-vs-extraction frame is her whole argument.' },
         { kind: 'mcq', id: 'g2', prompt: 'When Marcus suggests visibility helps communities, Ines…',
           options: [
-            { id: 'a', text: 'rejects the suggestion entirely' },
-            { id: 'b', text: 'agrees without conditions' },
-            { id: 'c', text: 'concedes the point only to the extent that attention has translated into resources — which she says the evidence shows is thin' }
+            { id: 'a', text: 'rejects the idea entirely and gives no reason for it' },
+            { id: 'b', text: 'agrees with him and does not add any conditions' },
+            { id: 'c', text: 'accepts it only where attention brought real resources' }
           ],
           correct: 'c', explain: 'Classic bounded concession tied to the evidence.' },
         { kind: 'true-false', id: 'g3', prompt: 'Ines claims attention produces funding.',
           correct: 'F', explain: 'She says the opposite: "attention produces footfall — not funding".' },
         { kind: 'mcq', id: 'g4', prompt: 'What does Ines tell someone who\'s going anyway?',
           options: [
-            { id: 'a', text: '"Donate before you leave."' },
-            { id: 'b', text: '"Before you post, ask who in the frame hasn\'t been asked. If you can\'t answer, the post isn\'t ready."' },
-            { id: 'c', text: '"Just don\'t go."' }
+            { id: 'a', text: '"Donate something to the community before you leave."' },
+            { id: 'b', text: '"Before you post, ask who in the frame hasn\'t been asked."' },
+            { id: 'c', text: '"Just don\'t go, because every visit does some damage."' }
           ],
-          correct: 'b', explain: 'Her exact closing instruction.' },
+          correct: 'b', explain: 'Ines adds "If you can\'t answer, the post isn\'t ready."' },
       ],
       allowTranscript: false,
     },
@@ -187,25 +187,25 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
           answers: ['forty'], alts: [['40']], hint: 'The exact length she gives for a modern visit.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Marcus asks if a tourist taking a photo is extraction, Ines…',
           options: [
-            { id: 'a', text: 'refuses to answer' },
-            { id: 'b', text: 'says yes, every photo is extraction' },
-            { id: 'c', text: 'clarifies she means the INDUSTRIAL PRODUCTION of short-form content by non-payers, not a tourist with a camera' }
+            { id: 'a', text: 'refuses to answer because the question is unfair' },
+            { id: 'b', text: 'says yes, because every photo takes something away' },
+            { id: 'c', text: 'says no, she means content produced on a large scale' }
           ],
           correct: 'c', explain: 'Classic reframe — narrows the scope of her own claim to the industrialised, monetised form.' },
         { kind: 'mcq', id: 'd3', prompt: 'In the war-tourism example, Ines emphasises that the woman filmed is NOT…',
           options: [
-            { id: 'a', text: 'asked, paid, or even named' },
-            { id: 'b', text: 'thanked' },
-            { id: 'c', text: 'photographed well' }
+            { id: 'a', text: 'asked, paid or named' },
+            { id: 'b', text: 'thanked by the viewers' },
+            { id: 'c', text: 'photographed very well' }
           ],
           correct: 'a', explain: 'The exact three words she lists.' },
         { kind: 'true-false', id: 'd4', prompt: 'Ines says the UNESCO data shows that attention produces funding.',
           correct: 'F', explain: '"Attention produces footfall — not funding."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Ines uses "insofar as", she is…',
           options: [
-            { id: 'a', text: 'rejecting the whole question' },
-            { id: 'b', text: 'setting the precise scope where her previous model held — and implying the new one does not' },
-            { id: 'c', text: 'agreeing with Marcus completely' }
+            { id: 'a', text: 'rejecting the whole question that Marcus asked' },
+            { id: 'b', text: 'showing where the old kind of tourism held true' },
+            { id: 'c', text: 'agreeing with Marcus completely on this point' }
           ],
           correct: 'b', explain: 'Scope subordinator — the claim holds TO THIS DEGREE.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Ines says before you post, ask who in the frame hasn\'t been ___.',
@@ -263,9 +263,9 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "insofar as" correctly?',
           options: [
-            { id: 'a', text: 'Insofar as I want to go, I will go tomorrow.' },
-            { id: 'b', text: 'Insofar as the trial covered small businesses, the finding holds — beyond that, we can\'t say.' },
-            { id: 'c', text: 'Insofar as it is raining.' }
+            { id: 'a', text: 'Insofar as I want to go there, I will go tomorrow with my family.' },
+            { id: 'b', text: 'Insofar as the trial covered small businesses, the finding holds.' },
+            { id: 'c', text: 'Insofar as it is raining a lot today, so we are staying at home.' }
           ],
           correct: 'b', explain: 'Scope subordinator — holds within THIS range, not beyond.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'I\'d push back ___ the framing — we\'re not debating whether tourism exists, we\'re debating what counts as "visiting".',
@@ -282,17 +282,17 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
         { kind: 'mcq', id: 'cp5', prompt: 'Which linker combination signals concession + pivot?',
           options: [
             { id: 'a', text: 'Admittedly X. But Y.' },
-            { id: 'b', text: 'Because X, Y.' },
-            { id: 'c', text: 'Despite X Y.' }
+            { id: 'b', text: 'Because X is true, Y.' },
+            { id: 'c', text: 'Despite of X, but Y.' }
           ],
-          correct: 'a', explain: 'Concede + pivot.' },
+          correct: 'a', explain: '"Admittedly" accepts a point and "But" turns to your own argument.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'What the data shows is that visibility produces ___, not funding.',
           answers: ['footfall'], alts: [['traffic', 'visitors']], hint: 'The word Ines uses for "volume of people on the site".' },
         { kind: 'mcq', id: 'cp7', prompt: 'A speaker says "Insofar as the report covers the US market, the conclusion holds." What is she implicitly signalling?',
           options: [
-            { id: 'a', text: 'the conclusion applies globally' },
-            { id: 'b', text: 'the conclusion may NOT hold outside the US market' },
-            { id: 'c', text: 'the report is wrong' }
+            { id: 'a', text: 'the conclusion applies to every market' },
+            { id: 'b', text: 'it may not hold outside the US' },
+            { id: 'c', text: 'the report is wrong about the US' }
           ],
           correct: 'b', explain: 'Scope subordinators simultaneously assert and LIMIT the claim.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Before you make the call, ask who in the room hasn\'t ___ asked.',

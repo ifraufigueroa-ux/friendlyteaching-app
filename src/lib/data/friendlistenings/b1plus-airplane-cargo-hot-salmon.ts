@@ -123,11 +123,11 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'vq2',
           prompt: 'A "reefer" in air cargo is…',
           options: [
-            { id: 'a', text: 'a refrigerated truck or container' },
+            { id: 'a', text: 'a truck or container that keeps cargo cold' },
 
-            { id: 'b', text: 'a type of forklift' },
+            { id: 'b', text: 'a forklift that loads pallets on the ramp' },
 
-            { id: 'c', text: 'a pilot licence category' }
+            { id: 'c', text: 'a licence for pilots who fly cargo' }
           ],
           correct: 'a',
           explain: '"Reefer" = refrigerated unit. Core cold-chain chunk.',
@@ -137,7 +137,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'vq3',
           prompt: '"We can\'t break out of cold chain" means we must NOT…',
           options: [
-            { id: 'a', text: 'let the temperature go out of range' },
+            { id: 'a', text: 'let the temperature change' },
 
             { id: 'b', text: 'change the customs broker' },
 
@@ -214,26 +214,26 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'g1',
           prompt: 'What is Marcela\'s core proposal?',
           options: [
-            { id: 'a', text: 'Cancel the Miami freighter entirely' },
+            { id: 'a', text: 'Cancel the Miami freighter and move all six pallets' },
 
-            { id: 'b', text: 'Hold the flight 40 minutes to fit everything' },
+            { id: 'b', text: 'Hold the flight for forty minutes to fit everything' },
 
-            { id: 'c', text: 'Ship four pallets tonight and roll two to Thursday to protect the cold chain' }
+            { id: 'c', text: 'Ship four pallets tonight and two on Thursday' }
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Marcela says "If we commit to four and roll the other two to the Thursday service, we protect the cold chain."',
         },
         {
           kind: 'mcq',
           id: 'g2',
           prompt: 'What does Omar personally commit to?',
           options: [
-            { id: 'a', text: 'Calling AquaChile\'s forwarder himself to explain the roll' },
+            { id: 'a', text: 'Calling the forwarder to explain' },
 
-            { id: 'b', text: 'Changing the aircraft type' },
+            { id: 'b', text: 'Changing the type of aircraft' },
 
             { id: 'c', text: 'Driving to the airport that night' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Omar says "I\'ll call AquaChile\'s forwarder myself and explain."',
         },
         {
           kind:    'true-false',
@@ -270,7 +270,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
 
             { id: 'c', text: 'Traffic south of Chillán' }
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Marcela says "the trucks hit traffic south of Chillán". Customs cleared the plants on time.',
         },
         {
           kind:     'gap-fill',
@@ -290,7 +290,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
 
             { id: 'c', text: 'Four' }
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Marcela says "Four pallets, no problem. The last two are the issue."',
         },
         {
           kind: 'mcq',
@@ -303,20 +303,20 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
 
             { id: 'c', text: 'The airline itself' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Marcela says the two pallets are "Both for AquaChile", on their own AWB.',
         },
         {
           kind: 'mcq',
           id: 'd6',
           prompt: 'What does Marcela promise for the two rolled pallets while they wait?',
           options: [
-            { id: 'a', text: 'A refund to the customer' },
+            { id: 'a', text: 'A full refund for the customer' },
 
-            { id: 'b', text: 'Storage in reefer cells with temperature logger on' },
+            { id: 'b', text: 'Cold storage with a logger on' },
 
-            { id: 'c', text: 'A ground-freight contingency to Miami' }
+            { id: 'c', text: 'A truck to Miami as a backup' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'She has "two slots in cold storage" and the "temperature logger stays on the whole time".',
         },
         {
           kind:     'gap-fill',
@@ -402,11 +402,11 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id: 'cp2',
           prompt: 'Which sentence uses "roll (cargo)" correctly?',
           options: [
-            { id: 'a', text: 'We rolled the aircraft type.' },
+            { id: 'a', text: 'We rolled the type of aircraft.' },
 
-            { id: 'b', text: 'We rolled the customer invoice.' },
+            { id: 'b', text: 'We rolled the customer\'s invoice.' },
 
-            { id: 'c', text: 'We rolled two pallets to the next flight.' }
+            { id: 'c', text: 'We rolled two pallets to Thursday.' }
           ],
           correct: 'c',
           explain: '"Roll" applies to a shipment / pallet moving to the next scheduled flight. Not used for invoices or aircraft types.',
@@ -416,7 +416,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
           id:       'cp3',
           sentence: '"If we ___ to force all six on, we ___ miss the ramp cut-off by forty minutes."',
           answers:  ['try', 'would'],
-          hint:     'First-conditional scenario planning (if + present, would).',
+          hint: 'A real possibility and its result: present simple after "if", then a softer form of "will".',
         },
         {
           kind:     'gap-fill',
@@ -436,7 +436,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
 
             { id: 'c', text: '"Sorry to bother you, this is probably nothing…"' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'It is short, says what is wrong and names the flight, so the other person can act at once.',
         },
       ],
     },

@@ -76,23 +76,23 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a practice "beds down", it…',
-          options: [{ id: 'a', text: 'is studied in a book' },
+          options: [{ id: 'a', text: 'is studied by experts' },
 { id: 'b', text: 'is abandoned overnight' },
-{ id: 'c', text: 'becomes a stable, durable part of the system' }
+{ id: 'c', text: 'becomes a stable habit' }
           ],
-          correct: 'c', explain: 'B2+ institutional phrasal verb.' },
+          correct: 'c', explain: 'Elena says three practices "have genuinely bedded down". The opposite is "tailed off".' },
         { kind: 'mcq', id: 'vq2', prompt: '"The goodwill cushion" refers to…',
-          options: [{ id: 'a', text: 'the unpaid extra work people do that absorbs system shortfalls' },
-{ id: 'b', text: 'extra pay for weekend work' },
-{ id: 'c', text: 'office furniture' }
+          options: [{ id: 'a', text: 'the unpaid work that keeps a system going' },
+{ id: 'b', text: 'the extra pay for working at the weekend' },
+{ id: 'c', text: 'the new furniture in the teachers\' room' }
           ],
-          correct: 'a', explain: 'B2+ organisational concept.' },
+          correct: 'a', explain: 'Elena talks about "unpaid hours" and calls them "a hidden subsidy".' },
         { kind: 'mcq', id: 'vq3', prompt: '"Comfortable framing" means…',
-          options: [{ id: 'a', text: 'a photo frame' },
-{ id: 'b', text: 'a soft chair' },
-{ id: 'c', text: 'a version of events written to avoid the harder implications' }
+          options: [{ id: 'a', text: 'a nice frame around an old photo' },
+{ id: 'b', text: 'a classroom with softer chairs' },
+{ id: 'c', text: 'a story that avoids the hard part' }
           ],
-          correct: 'c', explain: 'B2+ analytical phrase.' },
+          correct: 'c', explain: 'Elena says it sits "on top of that uncomfortable number", so it hides the real problem.' },
       ],
     },
     {
@@ -111,7 +111,7 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
             { id: 'b', text: 'concede partially, then reframe it as a long-overdue price signal' },
             { id: 'c', text: 'refuse to answer' }
           ],
-          correct: 'b', explain: 'Concede-then-pivot.' },
+          correct: 'b', explain: 'Listen for "Granted": she accepts that it is a loss, and then explains why it had to happen.' },
       ],
     },
     {
@@ -120,27 +120,27 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Which THREE practices does Elena say actually survived?',
           options: [
-            { id: 'a', text: 'online tests, remote-only schooling, flipped classrooms' },
-            { id: 'b', text: 'asynchronous content, short frequent parent-teacher messages, teachers walking back unpaid hours' },
-            { id: 'c', text: 'more homework, longer school days, split shifts' }
+            { id: 'a', text: 'online tests, remote schooling and flipped classrooms' },
+            { id: 'b', text: 'recorded lessons, short messages and less unpaid work' },
+            { id: 'c', text: 'more homework, longer days and two groups per day' }
           ],
-          correct: 'b', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Elena counts them: asynchronous content, contact with parents and fewer unpaid hours.' },
         { kind: 'mcq', id: 'g2', prompt: 'The "quiet renegotiation of parent-teacher contact" means…',
           options: [
-            { id: 'a', text: 'parents attend every class' },
-            { id: 'b', text: 'contact was abolished' },
-            { id: 'c', text: 'the weekly short message replaced the termly long meeting' }
+            { id: 'a', text: 'parents now attend every class' },
+            { id: 'b', text: 'the contact has been abolished' },
+            { id: 'c', text: 'short messages replaced meetings' }
           ],
-          correct: 'c', explain: 'The structural shift.' },
+          correct: 'c', explain: 'Elena says "The weekly short message replaced the termly long meeting."' },
         { kind: 'true-false', id: 'g3', prompt: 'Elena says the third item (teachers walking back unpaid hours) is uncomfortable but is a long-overdue price signal, not a pandemic casualty.',
           correct: 'T', explain: 'Verbatim reframe.' },
         { kind: 'mcq', id: 'g4', prompt: 'Her overall conclusion is that the "transformation" talk is…',
           options: [
-            { id: 'a', text: 'fully correct' },
-            { id: 'b', text: 'mostly comfortable framing on top of an uncomfortable number' },
-            { id: 'c', text: 'overly pessimistic' }
+            { id: 'a', text: 'fully correct and well supported by data' },
+            { id: 'b', text: 'a pleasant story that hides a funding gap' },
+            { id: 'c', text: 'too pessimistic about what schools achieved' }
           ],
-          correct: 'b', explain: 'Closing line.' },
+          correct: 'b', explain: 'Elena calls it "mostly comfortable framing on top of that uncomfortable number".' },
       ],
       allowTranscript: false,
     },
@@ -151,22 +151,22 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
           answers: ['a third'], alts: [['one third', '1/3']], hint: 'A fraction.' },
         { kind: 'mcq', id: 'd2', prompt: 'Elena says class time is now used for…',
           options: [
-            { id: 'a', text: 'extra tests' },
-            { id: 'b', text: 'the question, the mistake, the stuck student — the work that\'s actually hard' },
-            { id: 'c', text: 'silent reading' }
+            { id: 'a', text: 'extra tests and exam practice' },
+            { id: 'b', text: 'the parts that are really hard' },
+            { id: 'c', text: 'silent reading and homework' }
           ],
-          correct: 'b', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Elena lists "the question, the mistake, the stuck student".' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Parents are no longer surprised by a child\'s results in ___.',
           answers: ['July'], hint: 'End-of-year month in the northern hemisphere.' },
         { kind: 'true-false', id: 'd4', prompt: 'Elena says the pandemic made the gap between the contractual job and the actual job visible.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Elena says "we were running a programme the budget never properly paid for", she is making…',
           options: [
-            { id: 'a', text: 'a reframe that puts the funding problem before the teacher-behaviour problem' },
-            { id: 'b', text: 'a claim about overpayment' },
-            { id: 'c', text: 'a joke' }
+            { id: 'a', text: 'presenting it as a funding problem, not a teacher problem' },
+            { id: 'b', text: 'claiming that teachers were paid too much for their work' },
+            { id: 'c', text: 'making a joke about how badly schools manage their money' }
           ],
-          correct: 'a', explain: 'B2+ reframing move.' },
+          correct: 'a', explain: 'She calls the change "a long-overdue price signal", so the budget is at fault, not the teachers.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'In the schools Elena tracks, pre-recorded lectures are now the default in about ___ of secondary schools.',
           answers: ['a third'], alts: [['one third']], hint: 'The exact fraction Elena cites.' },
       ],
@@ -188,9 +188,9 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
           options: [
             { id: 'a', text: 'The new workflow has bedded a bed.' },
             { id: 'b', text: 'The new workflow has bedded off.' },
-            { id: 'c', text: 'The new workflow has bedded down after six months.' }
+            { id: 'c', text: 'The new workflow has bedded down.' }
           ],
-          correct: 'c', explain: '"Bed down" = consolidate.' },
+          correct: 'c', explain: '"Bed down" takes no object here: the new way of working becomes normal.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'The initial excitement about the pilot programme ___ off within the first year.',
           answers: ['tailed'], hint: 'Gradual decline.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "walk back" correctly?',
@@ -204,19 +204,19 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
           answers: ['if'], hint: 'B2+ conditional reframe.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses "the number is telling us" correctly?',
           options: [
-            { id: 'a', text: 'What the number is telling us is that the pilot never properly tested the target population.' },
-            { id: 'b', text: 'The number is telling us about weather.' },
-            { id: 'c', text: 'The number is telling us a story on the phone.' }
+            { id: 'a', text: 'What the number is telling us is that the test was too small.' },
+            { id: 'b', text: 'The number is telling us about the weather for the weekend.' },
+            { id: 'c', text: 'The number is telling us a story on the phone every night.' }
           ],
-          correct: 'a', explain: 'Data-attribution move.' },
+          correct: 'a', explain: 'The phrase introduces your interpretation of the data, after "is that".' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The transformation narrative is mostly ___ framing on top of an uncomfortable number.',
           answers: ['comfortable'], hint: 'The word that contrasts with "uncomfortable".' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which linker signals a deep concession?',
-          options: [{ id: 'a', text: 'in particular' },
-{ id: 'b', text: 'furthermore' },
-{ id: 'c', text: 'granted, and it probably IS…' }
+          options: [{ id: 'a', text: 'in particular, it is…' },
+{ id: 'b', text: 'furthermore, it is…' },
+{ id: 'c', text: 'granted, it probably is…' }
           ],
-          correct: 'c', explain: 'B2+ deep concession before pivot.' },
+          correct: 'c', explain: 'Elena uses it to accept that the change probably IS a loss, before she gives her view.' },
       ],
     },
     {

@@ -81,32 +81,32 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Politically contingent" means…',
           options: [
-            { id: 'a', text: 'completely independent of politics' },
-            { id: 'b', text: 'dependent on legal rules only' },
-            { id: 'c', text: 'dependent on political conditions, not legal ones' }
+            { id: 'a', text: 'completely free from politics' },
+            { id: 'b', text: 'based only on legal rules' },
+            { id: 'c', text: 'dependent on political will' }
           ],
-          correct: 'c', explain: 'C1 analytical distinction.' },
+          correct: 'c', explain: 'Leila contrasts it with "legally contingent": the law was there, but "The political will had never been."' },
         { kind: 'mcq', id: 'vq2', prompt: 'When Leila says a harm is "legible to a political coalition", she means it…',
           options: [
-            { id: 'a', text: 'is written in large print' },
-            { id: 'b', text: 'is understandable and acceptable to that specific political audience' },
-            { id: 'c', text: 'is translated into multiple languages' }
+            { id: 'a', text: 'is printed in large and clear letters' },
+            { id: 'b', text: 'makes sense to that political audience' },
+            { id: 'c', text: 'is translated into several languages' }
           ],
           correct: 'b', explain: 'C1 metaphor — a C1 learner should recognise this use.' },
         { kind: 'mcq', id: 'vq3', prompt: 'A "selective reading" of a law is one that…',
           options: [
-            { id: 'a', text: 'applies the law unevenly across similar cases, often for political reasons' },
-            { id: 'b', text: 'applies the law carefully and evenly' },
-            { id: 'c', text: 'ignores the law completely' }
+            { id: 'a', text: 'applies it in some cases but not in others' },
+            { id: 'b', text: 'applies it carefully and always equally' },
+            { id: 'c', text: 'ignores what the text says completely' }
           ],
-          correct: 'a', explain: 'Core C1 distinction.' },
+          correct: 'a', explain: 'Leila says "what we\'ve seen is a selective reading, and the selection is political".' },
         { kind: 'mcq', id: 'vq4', prompt: '"Paradoxically" signals that…',
           options: [
-            { id: 'a', text: 'the next statement is an unexpected but true consequence' },
-            { id: 'b', text: 'the next statement is an expected result' },
-            { id: 'c', text: 'the speaker is uncertain' }
+            { id: 'a', text: 'what comes next is surprising but true' },
+            { id: 'b', text: 'what comes next is exactly as expected' },
+            { id: 'c', text: 'the speaker is not sure of what comes next' }
           ],
-          correct: 'a', explain: 'C1 analytical hedge.' },
+          correct: 'a', explain: 'You would expect the Convention to protect people who are displaced, but this case is outside it.' },
       ],
     },
     {
@@ -118,14 +118,14 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
             { id: 'b', text: 'selective political recognition of what the law already required' },
             { id: 'c', text: 'doctrinal change — the law was rewritten' }
           ],
-          correct: 'b', explain: 'Core reframe.' },
+          correct: 'b', explain: 'She separates the law, which moved very little, from the political will to apply it.' },
         { kind: 'mcq', id: 'p2', prompt: 'Her position on climate displacement will probably be…',
           options: [
             { id: 'a', text: 'the refusal is STRUCTURAL — the 1951 text was written around individualised persecution and there is still no parallel instrument' },
             { id: 'b', text: 'climate displacement is not real' },
             { id: 'c', text: 'the refusal is arbitrary and should be reversed under existing law' }
           ],
-          correct: 'a', explain: 'Honest structural answer.' },
+          correct: 'a', explain: 'She says the limit is "written into the original text", so the refusal is not arbitrary.' },
       ],
     },
     {
@@ -134,27 +134,27 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What has actually moved most since 2015, according to Leila?',
           options: [
-            { id: 'a', text: 'the number of refugees globally' },
-            { id: 'b', text: 'the law — the Convention was amended' },
-            { id: 'c', text: 'the politics of recognition — states\' willingness to acknowledge the test was met' }
+            { id: 'a', text: 'the number of refugees in the whole world' },
+            { id: 'b', text: 'the law, since the Convention was amended' },
+            { id: 'c', text: 'the willingness of states to recognise people' }
           ],
-          correct: 'c', explain: 'Central distinction.' },
+          correct: 'c', explain: 'Leila says "The law has moved the least" and "What has shifted is the politics of recognition".' },
         { kind: 'mcq', id: 'g2', prompt: 'The Ukraine case shows that the Temporary Protection Directive was…',
           options: [
-            { id: 'a', text: 'the same speed as the Syrian recognition' },
-            { id: 'b', text: 'always politically contingent — the legal basis existed for 21 unused years' },
-            { id: 'c', text: 'a brand-new mechanism invented in 2022' }
+            { id: 'a', text: 'as slow as the recognition of Syrians in 2015' },
+            { id: 'b', text: 'always a question of political will, not of law' },
+            { id: 'c', text: 'a completely new mechanism created in 2022' }
           ],
-          correct: 'b', explain: 'Core case.' },
+          correct: 'b', explain: 'The mechanism "had existed, unused, for twenty-one years", so only the will was missing.' },
         { kind: 'true-false', id: 'g3', prompt: 'Leila says the refusal of climate displacement claims under the 1951 Convention is a structural feature of the original text, not an arbitrary political decision.',
           correct: 'T', explain: 'Verbatim reframe.' },
         { kind: 'mcq', id: 'g4', prompt: 'Where does Leila say the biggest uncertainty on the East African LGBTQ cases now lies?',
           options: [
-            { id: 'a', text: 'in UNHCR\'s internal guidance' },
-            { id: 'b', text: 'in whether destination-country political coalitions will honour the courts\' settled reading next year' },
-            { id: 'c', text: 'in the courts — the legal argument is contested' }
+            { id: 'a', text: 'in the internal guidance of the UN agency' },
+            { id: 'b', text: 'in whether politicians will respect the courts' },
+            { id: 'c', text: 'in the courts, where the argument is still open' }
           ],
-          correct: 'b', explain: 'The political-honouring test.' },
+          correct: 'b', explain: 'Leila says the legal argument is settled, but not "whether the political coalition… will honour the courts\' reading".' },
       ],
       allowTranscript: false,
     },
@@ -168,7 +168,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
 { id: 'b', text: '21 years' },
 { id: 'c', text: '5 years' }
           ],
-          correct: 'b', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Leila says the mechanism "had existed, unused, for twenty-one years".' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The 1951 Convention lists ___ specific grounds: race, religion, nationality, political opinion, membership of a particular social group.',
           answers: ['five'], alts: [['5']], hint: 'A single-digit number.' },
         { kind: 'true-false', id: 'd4', prompt: 'Leila says a rising sea level persecutes.',
@@ -179,14 +179,14 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
             { id: 'b', text: 'only the EU court' },
             { id: 'c', text: 'all member states uniformly' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'Leila names "UK, Canadian and German tribunals".' },
         { kind: 'mcq', id: 'd6', prompt: 'When Leila says "Rarely have we seen a doctrinal expansion", she is using…',
           options: [
-            { id: 'a', text: 'reported speech' },
-            { id: 'b', text: 'C1 inversion with "rarely"' },
-            { id: 'c', text: 'the simple past' }
+            { id: 'a', text: 'reported speech, to quote a judge' },
+            { id: 'b', text: 'inversion after a negative adverb' },
+            { id: 'c', text: 'the simple past, for a finished event' }
           ],
-          correct: 'b', explain: 'Classic C1 inversion.' },
+          correct: 'b', explain: 'After "Rarely" the auxiliary comes first: "have we seen". It stresses how unusual this is.' },
       ],
     },
     {
@@ -214,20 +214,20 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
           answers: ['What'], hint: 'C1 cleft starter.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "insofar as X is a signal, Y" correctly?',
           options: [
-            { id: 'a', text: 'Insofar as speed is a signal, that case told us the mechanism had been politically ready for twenty-one years.' },
-            { id: 'b', text: 'Insofar as speed, signal told us case.' },
-            { id: 'c', text: 'Insofar as speed. Signal is the case.' }
+            { id: 'a', text: 'Insofar as speed is a signal, the will was there from the start.' },
+            { id: 'b', text: 'Insofar as speed, signal told us the case was political from the start.' },
+            { id: 'c', text: 'Insofar as speed. Signal is the case that told us it was political.' }
           ],
-          correct: 'a', explain: 'Classic C1 inference structure.' },
+          correct: 'a', explain: '"Insofar as" needs a full clause (subject + verb), then a comma and the main claim.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'That\'s not a scandal; that\'s the ___ written into the original text.',
           answers: ['limit'], hint: 'C1 analytical noun.' },
         { kind: 'mcq', id: 'cp5', prompt: '"Paradoxically" signals that the next statement will be…',
           options: [
-            { id: 'a', text: 'completely contradictory' },
-            { id: 'b', text: 'a logical, expected consequence' },
-            { id: 'c', text: 'an unexpected but documentable consequence' }
+            { id: 'a', text: 'false, and easy to contradict' },
+            { id: 'b', text: 'logical, and fully expected' },
+            { id: 'c', text: 'unexpected, but still true' }
           ],
-          correct: 'c', explain: 'C1 hedge.' },
+          correct: 'c', explain: 'A paradox looks impossible at first, but it can be explained.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'That\'s where I would ___ — the political coalition\'s willingness to honour the courts\' reading next year.',
           answers: ['watch'], hint: 'C1 forecasting phrasal.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which word fits the gap? "The harm meets the test. What determines the outcome isn\'t the harm; it\'s how ___ the harm is to the coalition in power."',
@@ -235,7 +235,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
 { id: 'b', text: 'wet' },
 { id: 'c', text: 'quick' }
           ],
-          correct: 'a', explain: 'C1 metaphorical use.' },
+          correct: 'a', explain: '"Legible" means that the audience can read and understand it. Leila uses it for harm.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'The flood displaces people ___ — it doesn\'t pick winners or losers, which is precisely why the Convention does not cover it.',
           answers: ['indiscriminately'], hint: 'Without distinction.' },
         { kind: 'mcq', id: 'cp9', prompt: 'Which sentence uses the full "Rarely have we seen X; what we\'ve seen is Y" structure correctly?',

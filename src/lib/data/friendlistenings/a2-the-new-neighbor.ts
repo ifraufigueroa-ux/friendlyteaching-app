@@ -101,7 +101,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
           id: 'vq1',
           prompt: 'If someone says "I just moved in," they are…',
           options: [
-            { id: 'a', text: 'starting to live in a new home' },
+            { id: 'a', text: 'starting to live there' },
             { id: 'b', text: 'leaving the apartment' },
             { id: 'c', text: 'visiting a friend' },
           ],
@@ -115,7 +115,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
           options: [
             { id: 'a', text: 'works at your job' },
             { id: 'b', text: 'is in your family' },
-            { id: 'c', text: 'lives next to or near you' },
+            { id: 'c', text: 'lives next to you' },
           ],
           correct: 'c',
           explain: 'Neighbor = someone who lives near you.',
@@ -198,7 +198,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
             { id: 'b', text: 'serious and tense' },
             { id: 'c', text: 'angry and short' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'They welcome each other, ask friendly questions and plan a coffee.',
         },
         {
           kind: 'mcq',
@@ -209,7 +209,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
             { id: 'b', text: 'No, they don\'t like each other' },
             { id: 'c', text: 'Yes, for a coffee' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Bruno invites Camila for a coffee next weekend and she says "Sure, I\'d love that."',
         },
         {
           kind:    'true-false',
@@ -244,7 +244,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
             { id: 'b', text: 'Madrid' },
             { id: 'c', text: 'Lisbon' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Camila says "I lived in Madrid for two years before here." She is from Córdoba.',
         },
         {
           kind: 'mcq',
@@ -255,7 +255,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
             { id: 'b', text: 'music teacher' },
             { id: 'c', text: 'photographer' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'She says "I\'m a graphic designer." Bruno is the music teacher.',
         },
         {
           kind:     'gap-fill',
@@ -295,11 +295,11 @@ export const lessonA2TheNewNeighbor: FLLesson = {
           id: 'd8',
           prompt: 'Who lives in flat 3B?',
           options: [
-            { id: 'a', text: 'a young family' },
-            { id: 'b', text: 'an older lady with a small dog' },
+            { id: 'a', text: 'a young family with a baby' },
+            { id: 'b', text: 'an older lady with a dog' },
             { id: 'c', text: 'nobody' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Bruno says "There\'s an older lady in 3B — she has a small dog."',
         },
       ],
     },
@@ -382,7 +382,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
             { id: 'b', text: 'And me?' },
             { id: 'c', text: 'Tell me now' },
           ],
-          correct: 'a',
+          correct: 'a', explain: '"What about you?" returns the same question to the other person.',
         },
         {
           kind: 'mcq',
@@ -405,7 +405,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
             { id: 'b', text: '"See you around!"' },
             { id: 'c', text: '"Have a safe flight."' },
           ],
-          correct: 'b',
+          correct: 'b', explain: '"See you around!" is a relaxed goodbye for people you meet often. The others are for a final goodbye or a trip.',
         },
       ],
     },

@@ -78,7 +78,7 @@ export const lessonA1RiverCameBack: FLLesson = {
 { id: 'b', text: 'the river is behind the house' },
 { id: 'c', text: 'the river returned' }
           ],
-          correct: 'c', explain: '"Back" = returned.' },
+          correct: 'c', explain: '"Back" means here again. First there is no water, then there is water.' },
       ],
     },
     {
@@ -90,7 +90,7 @@ export const lessonA1RiverCameBack: FLLesson = {
 { id: 'b', text: 'the water of the river' },
 { id: 'c', text: 'a car' }
           ],
-          correct: 'b', explain: 'The water comes back.' },
+          correct: 'b', explain: 'The title helps: the river came back, so there is water again.' },
         { kind: 'mcq', id: 'p2', prompt: 'How does Pedro probably feel?',
           options: [{ id: 'a', text: 'happy' },
 { id: 'b', text: 'sad' },
@@ -115,7 +115,7 @@ export const lessonA1RiverCameBack: FLLesson = {
 { id: 'b', text: 'runs to the window' },
 { id: 'c', text: 'closes his eyes' }
           ],
-          correct: 'b', explain: '"I run to the window."' },
+          correct: 'b', explain: 'Pedro says "I run to the window. There is water."' },
         { kind: 'true-false', id: 'g3', prompt: 'At the end, Pedro is happy.',
           correct: 'T', explain: '"I am happy."' },
       ],
@@ -138,7 +138,7 @@ export const lessonA1RiverCameBack: FLLesson = {
         { kind: 'true-false', id: 'd4', prompt: 'Pedro and his wife talk a lot at the window.',
           correct: 'F', explain: '"We do not talk. We just listen."' },
         { kind: 'mcq', id: 'd5', prompt: 'Where does Pedro live?',
-          options: [{ id: 'a', text: 'in a small town in the mountains' },
+          options: [{ id: 'a', text: 'in a small town, in the mountains' },
             { id: 'b', text: 'in a big city by the sea' },
             { id: 'c', text: 'on a farm in the desert' }
           ],
@@ -176,12 +176,12 @@ export const lessonA1RiverCameBack: FLLesson = {
           answers: ['For'], hint: 'Used with a number of years.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'My friend is ___! He went to Spain, but now he is here.',
           answers: ['back'], hint: 'He returned.' },
-        { kind: 'mcq', id: 'cp6', prompt: 'Which is correct?',
+        { kind: 'mcq', id: 'cp6', prompt: 'You need bread. You go quickly. Which is correct?',
           options: [{ id: 'a', text: 'I run at the shop.' },
 { id: 'b', text: 'I run with the shop.' },
 { id: 'c', text: 'I run to the shop.' }
           ],
-          correct: 'c', explain: '"Run to" + a place.' },
+          correct: 'c', explain: 'Use "to" for the place where you go: run to the window, run to the shop.' },
       ],
     },
     {

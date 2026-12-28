@@ -62,21 +62,21 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you are "awake", you are…',
-          options: [{ id: 'a', text: 'sleeping' },
-{ id: 'b', text: 'walking fast' },
-{ id: 'c', text: 'not sleeping, with your eyes open' }
+          options: [{ id: 'a', text: 'in bed, sleeping' },
+{ id: 'b', text: 'walking very fast' },
+{ id: 'c', text: 'not sleeping' }
           ],
-          correct: 'c', explain: 'Awake = not sleeping.' },
+          correct: 'c', explain: 'At four in the morning Daniel "was still awake". He couldn\'t sleep.' },
         { kind: 'mcq', id: 'vq2', prompt: 'If a photo "is in your head", it…',
-          options: [{ id: 'a', text: 'is a thought you cannot stop' },
-{ id: 'b', text: 'is on your phone' },
-{ id: 'c', text: 'is a drawing' }
+          options: [{ id: 'a', text: 'stays in your thoughts' },
+{ id: 'b', text: 'is saved on your phone' },
+{ id: 'c', text: 'is a drawing of you' }
           ],
           correct: 'a', explain: 'In your head = inside your mind.' },
         { kind: 'mcq', id: 'vq3', prompt: '"Since then" means…',
-          options: [{ id: 'a', text: 'from that moment to now' },
-{ id: 'b', text: 'before that' },
-{ id: 'c', text: 'never again' }
+          options: [{ id: 'a', text: 'from that day to now' },
+{ id: 'b', text: 'only before that day' },
+{ id: 'c', text: 'never again after now' }
           ],
           correct: 'a', explain: 'Since then = from that moment forward.' },
       ],
@@ -89,13 +89,13 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
 { id: 'b', text: 'an email from work' },
 { id: 'c', text: 'a video about cats' }
           ],
-          correct: 'a', explain: 'The title gives the clue.' },
+          correct: 'a', explain: 'The title talks about the news, so an email or a video of cats is not likely.' },
         { kind: 'mcq', id: 'p2', prompt: 'At the end, Daniel probably decides…',
           options: [{ id: 'a', text: 'to buy a new phone' },
 { id: 'b', text: 'no phone at night' },
 { id: 'c', text: 'only news for one hour at night' }
           ],
-          correct: 'b', explain: 'Common conclusion.' },
+          correct: 'b', explain: 'The phone was the problem that night, so he changes that habit.' },
       ],
     },
     {
@@ -109,9 +109,9 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
           ],
           correct: 'a', explain: '"I went to bed at ten."' },
         { kind: 'mcq', id: 'g2', prompt: 'In the photo, there was…',
-          options: [{ id: 'a', text: 'a dog in a car' },
-{ id: 'b', text: 'a boy on a street with dust' },
-{ id: 'c', text: 'a crowd at a protest' }
+          options: [{ id: 'a', text: 'a dog in an old car' },
+{ id: 'b', text: 'a boy on a street' },
+{ id: 'c', text: 'a crowd in a city' }
           ],
           correct: 'b', explain: '"A boy, maybe five years old. He was sitting on a street."' },
         { kind: 'mcq', id: 'g3', prompt: 'At four in the morning, Daniel was…',
@@ -175,15 +175,15 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
           answers: ['was'], hint: 'Past continuous with "I".' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'My cousin lives far ___ from here — three hours by plane.',
           answers: ['away'], hint: 'Completes "far ___".' },
-        { kind: 'mcq', id: 'cp5', prompt: 'Which is correct?',
+        { kind: 'mcq', id: 'cp5', prompt: 'Your mom was in your thoughts all night. Which is correct?',
           options: [{ id: 'a', text: 'I was think about my mom.' },
 { id: 'b', text: 'I was thought my mom.' },
 { id: 'c', text: 'I was thinking about my mom.' }
           ],
-          correct: 'c', explain: 'Past continuous: "was + verb-ing".' },
+          correct: 'c', explain: 'Use was + verb with -ing: "I was thinking about the boy."' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'I broke my phone last year. ___ then, I only use a very simple one.',
           answers: ['Since'], hint: 'From that moment to now.' },
-        { kind: 'mcq', id: 'cp7', prompt: 'Which is correct?',
+        { kind: 'mcq', id: 'cp7', prompt: 'You looked for your keys, but no luck. Which is correct?',
           options: [{ id: 'a', text: 'I couldn\'t finding my keys.' },
 { id: 'b', text: 'I couldn\'t to find my keys.' },
 { id: 'c', text: 'I couldn\'t find my keys.' }

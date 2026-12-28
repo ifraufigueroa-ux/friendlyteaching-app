@@ -73,21 +73,21 @@ export const lessonB2AppWeAllUsed: FLLesson = {
             { id: 'b', text: 'leave in loud anger' },
             { id: 'c', text: 'stay but complain' }
           ],
-          correct: 'b', explain: 'B2 tech-vocabulary verb.' },
+          correct: 'b', explain: 'Sofía says the early users "didn\'t rage-quit. They just stopped posting." It is the opposite of leaving quietly.' },
         { kind: 'mcq', id: 'vq2', prompt: 'To "optimise for" a metric means to…',
           options: [
-            { id: 'a', text: 'redesign a product so that specific number goes up' },
-            { id: 'b', text: 'measure a metric' },
-            { id: 'c', text: 'reduce a metric' }
+            { id: 'a', text: 'change a product to raise that number' },
+            { id: 'b', text: 'measure that number once every month' },
+            { id: 'c', text: 'reduce that number as much as possible' }
           ],
-          correct: 'a', explain: 'B2 product-design verb.' },
+          correct: 'a', explain: 'The team optimised for time-in-app, so they changed the feed to make people stay longer.' },
         { kind: 'mcq', id: 'vq3', prompt: '"The social contract of an app" is…',
           options: [
-            { id: 'a', text: 'the Privacy Policy' },
-            { id: 'b', text: 'the Terms of Service' },
-            { id: 'c', text: 'the implicit promise that makes users keep coming back' }
+            { id: 'a', text: 'the privacy policy that users accept' },
+            { id: 'b', text: 'the legal terms of using the service' },
+            { id: 'c', text: 'the unwritten reason users come back' }
           ],
-          correct: 'c', explain: 'B2 analytical phrase.' },
+          correct: 'c', explain: 'Sofía\'s example is the moment "when you text a friend and say \'look at this\'".' },
       ],
     },
     {
@@ -99,14 +99,14 @@ export const lessonB2AppWeAllUsed: FLLesson = {
             { id: 'b', text: 'a sudden scandal' },
             { id: 'c', text: 'a competitor overtook it' }
           ],
-          correct: 'a', explain: 'The teacher setup.' },
+          correct: 'a', explain: 'The host says that there was no scandal and no surprise competitor, so it was a slow process.' },
         { kind: 'mcq', id: 'p2', prompt: 'What metric will be Sofía\'s "warning signal"?',
           options: [
             { id: 'a', text: 'time-in-app' },
             { id: 'b', text: 'ad revenue' },
             { id: 'c', text: 'share-to-DM ratio — people stopped sending each other posts' }
           ],
-          correct: 'c', explain: 'The pivot metric.' },
+          correct: 'c', explain: 'Listen for what people did in private: sending a post to a friend.' },
       ],
     },
     {
@@ -115,27 +115,27 @@ export const lessonB2AppWeAllUsed: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Sofía\'s three phases?',
           options: [
-            { id: 'a', text: 'high-signal users stopped posting · product team optimised for time-in-app and lowered quality · share-to-DM silently fell for 18 months' },
-            { id: 'b', text: 'ads increased · passwords leaked · teenagers migrated' },
-            { id: 'c', text: 'server costs · lawsuits · boredom' }
+            { id: 'a', text: 'good users left, the feed got worse, and sharing fell' },
+            { id: 'b', text: 'ads increased, passwords leaked, and teenagers left' },
+            { id: 'c', text: 'servers cost more, lawsuits came, and people got bored' }
           ],
-          correct: 'a', explain: 'The exact three.' },
+          correct: 'a', explain: 'She describes them in order: early users stopped posting, the team chased time-in-app, and people stopped sharing.' },
         { kind: 'mcq', id: 'g2', prompt: 'When product teams optimise for time-in-app at the expense of quality, Sofía calls that…',
           options: [
-            { id: 'a', text: 'unavoidable' },
-            { id: 'b', text: 'genius' },
-            { id: 'c', text: '"the mistake nearly every late-stage team makes"' }
+            { id: 'a', text: 'something that no team can ever avoid' },
+            { id: 'b', text: 'a clever way to save an app from failure' },
+            { id: 'c', text: 'a mistake that nearly every late team makes' }
           ],
-          correct: 'c', explain: 'Verbatim framing.' },
+          correct: 'c', explain: 'Sofía says "You chase the metric your dashboard shows instead of the one that keeps the app worth opening."' },
         { kind: 'true-false', id: 'g3', prompt: 'Sofía says the real death signal is DRAMATIC, not silent.',
           correct: 'F', explain: 'She says the opposite — silent, not dramatic.' },
         { kind: 'mcq', id: 'g4', prompt: 'What does "the social contract of the app has broken" mean?',
           options: [
-            { id: 'a', text: 'people no longer send each other posts — the implicit promise of the app is gone' },
-            { id: 'b', text: 'the government blocked it' },
-            { id: 'c', text: 'users sued' }
+            { id: 'a', text: 'People no longer share its posts with friends' },
+            { id: 'b', text: 'The government has blocked it in the country' },
+            { id: 'c', text: 'The users have taken the company to court' }
           ],
-          correct: 'a', explain: 'The key analytical closer.' },
+          correct: 'a', explain: 'Sofía says that when the private message stops, "the social contract of the app has broken".' },
       ],
       allowTranscript: false,
     },
@@ -148,20 +148,20 @@ export const lessonB2AppWeAllUsed: FLLesson = {
           answers: ['twelve'], alts: [['12']], hint: 'A specific number.' },
         { kind: 'mcq', id: 'd3', prompt: 'Why did it take so long to surface?',
           options: [
-            { id: 'a', text: 'the team wasn\'t paying attention' },
-            { id: 'b', text: 'engagement was being carried by a long-tail audience still scrolling' },
-            { id: 'c', text: 'the data was hidden' }
+            { id: 'a', text: 'The team was not looking at any data at all' },
+            { id: 'b', text: 'Many people were still scrolling on the app' },
+            { id: 'c', text: 'The company had hidden the data from the team' }
           ],
-          correct: 'b', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Sofía says "engagement was being carried by a long-tail audience still scrolling".' },
         { kind: 'true-false', id: 'd4', prompt: 'Sofía says the share-to-DM number had been falling for 18 months before anyone pointed at it.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Sofía says "the eighteen-month warning was in the data the whole time", she is making…',
           options: [
-            { id: 'a', text: 'an excuse for the product team' },
-            { id: 'b', text: 'a critical point about dashboards and what gets looked at' },
-            { id: 'c', text: 'a joke' }
+            { id: 'a', text: 'an excuse for the mistakes of the product team' },
+            { id: 'b', text: 'a criticism of what teams choose to look at' },
+            { id: 'c', text: 'a joke about how slowly the company worked' }
           ],
-          correct: 'b', explain: 'B2 analytical point.' },
+          correct: 'b', explain: 'She adds "Nobody was reading it." The information was there, but nobody paid attention.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The app fell from 180 million weekly users to under ___ million in roughly 36 months.',
           answers: ['20'], alts: [['twenty']], hint: 'The exact second number Paul gives in his opening.' },
       ],
@@ -181,38 +181,38 @@ export const lessonB2AppWeAllUsed: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "rhyme with" as an analytical verb correctly?',
           options: [
-            { id: 'a', text: 'These three failures rhyme with every start-up collapse I\'ve seen.' },
-            { id: 'b', text: 'These three failures rhyme with poetry.' },
-            { id: 'c', text: 'These three failures rhyme sound.' }
+            { id: 'a', text: 'These failures rhyme with every collapse I\'ve seen.' },
+            { id: 'b', text: 'These failures rhyme with poetry that I have read.' },
+            { id: 'c', text: 'These failures rhyme sound like others I have seen.' }
           ],
-          correct: 'a', explain: 'B2 figurative verb.' },
+          correct: 'a', explain: 'In analysis, "rhyme with" means "follow a similar pattern to". It is not about sounds.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'They didn\'t resign loudly. They ___ stopped working late.',
           answers: ['just'], hint: 'B2 negation-plus-reframe structure.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "by our reading" correctly?',
           options: [
-            { id: 'a', text: 'By our reading we love books.' },
-            { id: 'b', text: 'Reading by our pilot.' },
-            { id: 'c', text: 'By our reading, the pilot doesn\'t generalise to the second city yet.' }
+            { id: 'a', text: 'By our reading, we love books about the second city.' },
+            { id: 'b', text: 'Reading by our pilot, the second city is different.' },
+            { id: 'c', text: 'By our reading, the pilot won\'t work in every city.' }
           ],
-          correct: 'c', explain: 'B2 hedged attribution.' },
+          correct: 'c', explain: 'The phrase introduces a conclusion that comes from your own analysis.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'Nobody was ___ at the audit trail on the quarterly review.',
           answers: ['pointing'], alts: [['looking']], hint: 'B2 institutional-blindness verb.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence is a B2 memorable "data signal" closer?',
           options: [
-            { id: 'a', text: 'The data is confusing.' },
-            { id: 'b', text: 'The warning was in the data the whole time. Nobody was reading it.' },
-            { id: 'c', text: 'Data is important.' }
+            { id: 'a', text: 'The data is confusing, and nobody could understand it well.' },
+            { id: 'b', text: 'The warning was in the data. Nobody was reading it.' },
+            { id: 'c', text: 'Data is important, and all the teams should look at it.' }
           ],
-          correct: 'b', explain: 'The signal/attention split.' },
+          correct: 'b', explain: 'Two short sentences create a contrast: the answer was there, and people ignored it.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The app\'s active user base had been ___ for over a year before anyone noticed.',
           answers: ['falling'], alts: [['declining', 'shrinking']], hint: 'Verb-ing for a long gradual change.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the "didn\'t X. Just Y" reframe correctly?',
           options: [
-            { id: 'a', text: 'He didn\'t just departure announce.' },
-            { id: 'b', text: 'He didn\'t announce his departure. He just stopped answering emails.' },
-            { id: 'c', text: 'Just he didn\'t announce.' }
+            { id: 'a', text: 'He didn\'t just departure announce. He stopped answering.' },
+            { id: 'b', text: 'He didn\'t announce it. He just stopped answering emails.' },
+            { id: 'c', text: 'Just he didn\'t announce it, he stopped answering emails.' }
           ],
-          correct: 'b', explain: 'B2 negate + reframe.' },
+          correct: 'b', explain: 'The first sentence says what did not happen, and "just" introduces the quieter truth.' },
       ],
     },
     {

@@ -214,7 +214,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
             { id: 'c', text: 'A used resin printer from a local maker community' },
             { id: 'd', text: 'Neither — she should wait another year' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Max calls the Bambu A1 "basically plug and play" and "the best bang for your buck right now".',
         },
         {
           kind: 'mcq',
@@ -226,7 +226,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
             { id: 'c', text: 'Resin, because it looks sharper for miniatures' },
             { id: 'd', text: 'PLA, because it\'s the easiest and barely smells' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Max says "Start with PLA. It\'s the easiest plastic to print, barely any smell."',
         },
         {
           kind:    'true-false',
@@ -262,7 +262,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
             { id: 'c', text: 'Resin only works for industrial parts' },
             { id: 'd', text: 'Resin printers always cost more than two thousand dollars to get started' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Max says resin printers are "messier and the resin is toxic".',
         },
         {
           kind:     'gap-fill',
@@ -281,7 +281,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
             { id: 'c', text: 'Hiring a technician every time something broke down overnight in your workshop' },
             { id: 'd', text: 'Buying a second printer within the first month because the first one broke down' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Max says "Hours of YouTube. You\'d end up levelling the bed" and tuning the slicer settings.',
         },
         {
           kind:     'gap-fill',
@@ -300,7 +300,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
             { id: 'c', text: 'A CAD course and a subscription to a premium model library service' },
             { id: 'd', text: 'A filament dryer and a ventilation fan' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Max lists "a calibration kit, a few spare nozzles, and a glue stick for bed adhesion".',
         },
         {
           kind: 'mcq',
@@ -312,7 +312,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
             { id: 'c', text: 'A resin printer plus the full safety kit and protective gear' },
             { id: 'd', text: 'Just the printer — nothing else' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Diana suggests "Bambu plus a few kilos of PLA plus accessories" and Max says "Exactly."',
         },
         {
           kind:    'true-false',
@@ -411,10 +411,10 @@ export const lessonB2Starting3dPrinting: FLLesson = {
           id: 'cp4',
           prompt: 'Which sentence uses a comparative CORRECTLY to evaluate two printers?',
           options: [
-            { id: 'a', text: 'The Ender is more cheaper than the Bambu.' },
-            { id: 'b', text: 'The Ender is cheaper than the Bambu, but the learning curve is steeper.' },
-            { id: 'c', text: 'The Ender is the most cheap of the two.' },
-            { id: 'd', text: 'The Ender is cheaper that the Bambu.' },
+            { id: 'a', text: 'The Ender is more cheaper than the Bambu to buy.' },
+            { id: 'b', text: 'The Ender is cheaper, but it is harder to learn.' },
+            { id: 'c', text: 'The Ender is the most cheap of the two printers.' },
+            { id: 'd', text: 'The Ender is cheaper that the Bambu, but harder.' },
           ],
           correct: 'b',
           explain: 'Short adjectives take -er + than. Double comparatives ("more cheaper") and "that" instead of "than" are the usual B2 errors.',

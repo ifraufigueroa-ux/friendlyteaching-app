@@ -139,9 +139,9 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'vq3',
           prompt: 'Which sentence uses "by any stretch" correctly?',
           options: [
-            { id: 'a', text: 'The flight was by any stretch three hours long.' },
-            { id: 'b', text: 'By any stretch, please pass me the salt.' },
-            { id: 'c', text: 'He is, by any stretch, one of the most reliable engineers on the team.' }
+            { id: 'a', text: 'The flight from Denver was by any stretch three hours long.' },
+            { id: 'b', text: 'By any stretch, could you please pass me the salt?' },
+            { id: 'c', text: 'He is, by any stretch, one of our most reliable engineers.' }
           ],
           correct: 'c',
           explain: '"By any stretch" intensifies an evaluation. It does not mean "approximately" and it does not fit polite requests or neutral measurements.',
@@ -151,9 +151,9 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'vq4',
           prompt: 'In a high-pressure moment, your training "kicks in". This means…',
           options: [
-            { id: 'a', text: 'it starts to take effect automatically, before you have time to think.' },
-            { id: 'b', text: 'it causes you to react emotionally.' },
-            { id: 'c', text: 'it stops working under pressure.' }
+            { id: 'a', text: 'it starts to work before you have time to think.' },
+            { id: 'b', text: 'it makes you react in a very emotional way.' },
+            { id: 'c', text: 'it stops working because of the pressure.' }
           ],
           correct: 'a',
           explain: '"Kick in" = start to take effect, often suddenly. Common with training, medication, adrenaline, instincts.',
@@ -225,7 +225,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
             { id: 'c', text: 'The passenger regained consciousness and was talking by the time paramedics reached the aircraft.' },
             { id: 'd', text: 'The captain chose not to divert and the passenger was treated on the ground at destination.' }
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Kai says "he was talking by then", when the paramedics came up the airstairs.',
         },
         {
           kind: 'mcq',
@@ -237,7 +237,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
             { id: 'c', text: 'Kai, because he was managing the patient at that moment.' },
             { id: 'd', text: 'Dr. Reeves, the passenger who volunteered as a doctor.' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Nadia says "The captain called it, on Medlink\'s advice."',
         },
         {
           kind:    'true-false',
@@ -268,12 +268,12 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'd2',
           prompt: 'Kai says he "froze for maybe two seconds" before he spoke. How does Nadia respond to that?',
           options: [
-            { id: 'a', text: 'She tells him two seconds is nothing, and she describes the correct sequence he then performed.' },
-            { id: 'b', text: 'She doesn\'t respond — she changes the subject.' },
-            { id: 'c', text: 'She tells him to mention it in his written report as a weakness.' },
-            { id: 'd', text: 'She tells him two seconds is a serious lapse and he should reflect on it.' }
+            { id: 'a', text: 'She says two seconds is nothing and praises what he did next.' },
+            { id: 'b', text: 'She doesn\'t respond and changes the subject to the AED.' },
+            { id: 'c', text: 'She asks him to mention it in his report as a weakness.' },
+            { id: 'd', text: 'She says it is a serious lapse and he should reflect on it.' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Nadia says "Two seconds is nothing" and lists the correct steps he followed.',
         },
         {
           kind: 'mcq',
@@ -285,7 +285,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
             { id: 'c', text: 'Dr. Reeves, before she identified herself.' },
             { id: 'd', text: 'The captain, from the flight deck.' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Kai tells Nadia "You did", and adds "You said it twice, calm, no drama."',
         },
         {
           kind:     'gap-fill',
@@ -303,7 +303,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
             { id: 'c', text: 'The device decided the passenger\'s heart rhythm was one it could not shock — a clinical call the machine makes.' },
             { id: 'd', text: 'The batteries in the aircraft AED had expired that morning.' }
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Nadia says "He was in a rhythm the AED couldn\'t shock". Kai placed the pads correctly.',
         },
         {
           kind: 'mcq',
@@ -315,7 +315,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
             { id: 'c', text: 'Roughly twenty seconds later.' },
             { id: 'd', text: 'Around four cycles of chest compressions later.' }
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Nadia says "he came round about four cycles later", after the compressions started.',
         },
         {
           kind:    'true-false',
@@ -402,9 +402,9 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'cp1',
           prompt: 'A senior nurse at the end of a difficult shift wants to debrief a junior on a difficult patient. The most natural B2+ opener is…',
           options: [
-            { id: 'a', text: '"Tell me everything you did wrong today."' },
-            { id: 'b', text: '"Before you head home — sit for a minute. I want to walk through it with you while it\'s still fresh."' },
-            { id: 'c', text: '"I will write the incident report; you can go."' }
+            { id: 'a', text: '"Tell me everything that you did wrong today, from the start."' },
+            { id: 'b', text: '"Before you go — sit for a minute. Let\'s walk through it."' },
+            { id: 'c', text: '"I will write the incident report myself, so you can go now."' }
           ],
           correct: 'b',
           explain: 'Compare directly with Nadia\'s opening. The invitation to walk through it together, while it\'s still fresh, is the hallmark of a constructive debrief.',
@@ -414,7 +414,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id:       'cp2',
           sentence: '"___ ___ me was how the entire team swapped roles without anyone saying a word — they just… did it."',
           answers:  ['What', 'struck'],
-          hint:     'Cleft structure — lead with "What + verb + me was…" to pull one feature into focus.',
+          hint: 'Cleft structure. Start with a question word, then the past form of a verb that means "impressed".',
         },
         {
           kind:     'gap-fill',
@@ -434,9 +434,9 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
           id: 'cp5',
           prompt: 'A manager in a post-mortem meeting wants to soften a very personal, strong opinion. The most natural B2+ opener is…',
           options: [
-            { id: 'a', text: '"If I\'m being candid, the vendor should never have been onboarded in the first place."' },
-            { id: 'b', text: '"To be brutally frank with everyone here, the vendor…"' },
-            { id: 'c', text: '"To tell you the truth all along, the vendor…"' }
+            { id: 'a', text: '"If I\'m being candid, we should never have hired that vendor."' },
+            { id: 'b', text: '"To be brutally frank with everyone here, that vendor is useless."' },
+            { id: 'c', text: '"To tell you the truth all along, that vendor was a mistake."' }
           ],
           correct: 'a',
           explain: '"If I\'m being candid" is the measured B2+ hedge for a personal, strongly held opinion. The other two either overstate ("brutally frank") or are ungrammatical as openers.',

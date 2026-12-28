@@ -73,21 +73,21 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
             { id: 'b', text: 'less important than Y' },
             { id: 'c', text: 'more important than Y' }
           ],
-          correct: 'c', explain: 'B1+ decision verb.' },
+          correct: 'c', explain: 'Clara says her promise to her cousin "trumped the factory argument", so it decided her vote.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A policy program is…',
           options: [
-            { id: 'a', text: 'a political party\'s plan of government' },
-            { id: 'b', text: 'a specific TV show' },
-            { id: 'c', text: 'a type of software' }
+            { id: 'a', text: 'the plan a party has for government' },
+            { id: 'b', text: 'a show about politics on television' },
+            { id: 'c', text: 'a type of software for elections' }
           ],
-          correct: 'a', explain: 'Program = policy plan.' },
+          correct: 'a', explain: 'Martín talks about "the numbers in her program", which means the candidate\'s plans.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To weigh something differently" means to…',
           options: [
-            { id: 'a', text: 'completely agree' },
-            { id: 'b', text: 'use a different scale' },
-            { id: 'c', text: 'give a factor more or less importance than another person does' }
+            { id: 'a', text: 'agree completely with another person' },
+            { id: 'b', text: 'use a different scale in the kitchen' },
+            { id: 'c', text: 'think it matters more or less than others do' }
           ],
-          correct: 'c', explain: 'B1+ decision-framing verb.' },
+          correct: 'c', explain: 'Clara says "You\'re saying something real that I just weighed differently."' },
       ],
     },
     {
@@ -106,7 +106,7 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
             { id: 'b', text: 'a promise to her trans cousin Lu' },
             { id: 'c', text: 'an economic study she read' }
           ],
-          correct: 'b', explain: 'The personal-political link.' },
+          correct: 'b', explain: 'Family is the centre of this conversation, and her reason is personal too.' },
       ],
     },
     {
@@ -115,27 +115,27 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Why does Martín say he voted the way he did?',
           options: [
-            { id: 'a', text: 'his boss told him to' },
-            { id: 'b', text: 'the factory in town has been shrinking, and the other candidate\'s program numbers would speed that up' },
-            { id: 'c', text: 'he always votes that way' }
+            { id: 'a', text: 'His boss told him to vote like that' },
+            { id: 'b', text: 'The factory in town keeps shrinking' },
+            { id: 'c', text: 'He has always voted for that party' }
           ],
-          correct: 'b', explain: 'Verbatim reasoning.' },
+          correct: 'b', explain: 'Martín says "I\'ve been watching the same factory in town shrink for ten years."' },
         { kind: 'mcq', id: 'g2', prompt: 'Why does Clara say she voted the way she did?',
           options: [
-            { id: 'a', text: 'she disliked the other candidate\'s face' },
-            { id: 'b', text: 'climate policy' },
-            { id: 'c', text: 'a promise to her trans cousin Lu, whose existence the other party has been hostile to' }
+            { id: 'a', text: 'She disliked how the other candidate spoke' },
+            { id: 'b', text: 'She was worried about the climate' },
+            { id: 'c', text: 'She made a promise to her cousin Lu' }
           ],
           correct: 'c', explain: 'The personal-political link she makes explicit.' },
         { kind: 'true-false', id: 'g3', prompt: 'Martín says he doesn\'t have a good answer for the Lu consideration, and he\'s being honest about it.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'How do they close the conversation?',
           options: [
-            { id: 'a', text: 'they tell mom they talked and they\'re okay; they will keep showing up for family events' },
-            { id: 'b', text: 'they stop speaking' },
-            { id: 'c', text: 'they call a lawyer' }
+            { id: 'a', text: 'They agree that they are still a family.' },
+            { id: 'b', text: 'They decide to stop speaking for a while.' },
+            { id: 'c', text: 'They ask their mother who is right.' }
           ],
-          correct: 'a', explain: 'The closing commitment.' },
+          correct: 'a', explain: 'Clara says "We tell mom we talked, and we\'re okay" and "We keep showing up."' },
       ],
       allowTranscript: false,
     },
@@ -146,22 +146,22 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
           answers: ['ten'], alts: [['10']], hint: 'A round number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Martín "used to vote the other way". When did that change?',
           options: [
-            { id: 'a', text: 'last month' },
+            { id: 'a', text: 'about one month ago' },
             { id: 'b', text: 'about three years ago' },
-            { id: 'c', text: 'ten years ago' }
+            { id: 'c', text: 'about ten years ago' }
           ],
-          correct: 'b', explain: 'Verbatim time marker.' },
+          correct: 'b', explain: 'Martín says "I didn\'t until about three years ago." Ten years is about the factory.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Clara\'s trans cousin\'s name is ___.',
           answers: ['Lu'], hint: 'Short name.' },
         { kind: 'true-false', id: 'd4', prompt: 'Clara says "if the factory were the only thing, I\'d probably have voted with you".',
           correct: 'T', explain: 'Second conditional — hypothetical concession.' },
         { kind: 'mcq', id: 'd5', prompt: 'Who will drive whom to Lu\'s birthday next year?',
           options: [
-            { id: 'a', text: 'they will take an Uber' },
-            { id: 'b', text: 'Clara will drive Martín' },
-            { id: 'c', text: 'Martín will drive Clara because the road is bad' }
+            { id: 'a', text: 'They will both take a taxi.' },
+            { id: 'b', text: 'Clara will drive Martín.' },
+            { id: 'c', text: 'Martín will drive Clara.' }
           ],
-          correct: 'c', explain: 'The symbolic closing act.' },
+          correct: 'c', explain: 'Clara tells him "you\'re going to drive me because the road is bad".' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Martín has watched the local factory in town ___ for ten years.',
           answers: ['shrink'], hint: 'The opposite of grow.' },
       ],
@@ -190,11 +190,11 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
           answers: ['weigh'], hint: 'B1+ decision-level verb.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which phrase is a B1+ honest-admission closer?',
           options: [
-            { id: 'a', text: 'Let\'s change the subject.' },
-            { id: 'b', text: 'It\'s not my fault anyway.' },
-            { id: 'c', text: 'I don\'t have a good answer for that.' }
+            { id: 'a', text: '"Let\'s change the subject, please."' },
+            { id: 'b', text: '"It\'s not my fault anyway, is it?"' },
+            { id: 'c', text: '"I don\'t have a good answer for that."' }
           ],
-          correct: 'c', explain: 'Preferable to a defensive excuse.' },
+          correct: 'c', explain: 'Martín says this about Lu. He admits a limit instead of defending himself.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'My dad ___ to work at the same bank for thirty years. Then he quit.',
           answers: ['used'], hint: 'Past habit.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence is a correct mixed conditional (past outcome from hypothetical present)?',
@@ -212,7 +212,7 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
             { id: 'b', text: 'For me, the climate issue trumped the economic one.' },
             { id: 'c', text: 'For me, the climate issue was next to the economic one.' }
           ],
-          correct: 'b', explain: 'B1+ "trump".' },
+          correct: 'b', explain: 'If X trumps Y, X wins. Here the climate issue decided the vote.' },
       ],
     },
     {

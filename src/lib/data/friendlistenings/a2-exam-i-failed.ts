@@ -65,21 +65,21 @@ export const lessonA2ExamIFailed: FLLesson = {
             { id: 'b', text: 'afraid to start' },
             { id: 'c', text: 'late for it' }
           ],
-          correct: 'a', explain: 'Ready = prepared.' },
+          correct: 'a', explain: 'Carola "studied for two months", so she felt ready.' },
         { kind: 'mcq', id: 'vq2', prompt: 'To "pass" an exam means to…',
           options: [
             { id: 'a', text: 'succeed in it, with a good score' },
             { id: 'b', text: 'walk around it' },
             { id: 'c', text: 'give it to another student' }
           ],
-          correct: 'a', explain: 'Pass = succeed.' },
+          correct: 'a', explain: '"Pass" is the opposite of "fail". Carola passed one year later.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To survive" something means to…',
           options: [
             { id: 'a', text: 'avoid it completely' },
-            { id: 'b', text: 'continue after a hard experience' },
-            { id: 'c', text: 'repeat it twice' }
+            { id: 'b', text: 'continue after it' },
+            { id: 'c', text: 'do it a second time' }
           ],
-          correct: 'b', explain: 'Survive = keep living through.' },
+          correct: 'b', explain: 'Carola failed three times, but she continued. She survived it.' },
       ],
     },
     {
@@ -98,7 +98,7 @@ export const lessonA2ExamIFailed: FLLesson = {
             { id: 'b', text: 'that failing is survivable and that\'s useful to know' },
             { id: 'c', text: 'that she should not drive' }
           ],
-          correct: 'b', explain: 'The reflective ending.' },
+          correct: 'b', explain: 'The title is about failing, and she tells the story calmly. She learned something from it.' },
       ],
     },
     {
@@ -111,23 +111,23 @@ export const lessonA2ExamIFailed: FLLesson = {
             { id: 'b', text: 'start the car' },
             { id: 'c', text: 'find the handbrake' }
           ],
-          correct: 'c', explain: 'Verbatim detail.' },
+          correct: 'c', explain: 'Carola says "I was so nervous. I couldn\'t find the handbrake."' },
         { kind: 'mcq', id: 'g2', prompt: 'On the third exam, what did she think when she got out of the car?',
           options: [
-            { id: 'a', text: '"The examiner is unfair."' },
-            { id: 'b', text: '"I will never drive again."' },
-            { id: 'c', text: '"Maybe I am not ready to drive. And that is okay."' }
+            { id: 'a', text: '"The examiner is not fair with me."' },
+            { id: 'b', text: '"I will never drive a car again."' },
+            { id: 'c', text: '"Maybe I am not ready to drive."' }
           ],
-          correct: 'c', explain: 'The pivotal line.' },
+          correct: 'c', explain: 'Then she adds "And that is okay."' },
         { kind: 'true-false', id: 'g3', prompt: 'Carola passed the test on her fourth try, one year later.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'What does Carola now say to friends who fail an exam?',
           options: [
             { id: 'a', text: '"Good. Now you know you can survive it."' },
-            { id: 'b', text: '"Don\'t worry, it\'s nothing."' },
-            { id: 'c', text: '"Try harder next time."' }
+            { id: 'b', text: '"Don\'t worry about it, it\'s not a problem."' },
+            { id: 'c', text: '"Study more and try harder the next time."' }
           ],
-          correct: 'a', explain: 'The closing line.' },
+          correct: 'a', explain: 'She says "I don\'t say \'don\'t worry\'." She wants them to feel strong.' },
       ],
       allowTranscript: false,
     },
@@ -188,7 +188,7 @@ export const lessonA2ExamIFailed: FLLesson = {
             { id: 'b', text: 'I am not fast. That\'s terrible.' },
             { id: 'c', text: 'I am not fast. And that is okay.' }
           ],
-          correct: 'c', explain: 'The reflective, calm closer.' },
+          correct: 'c', explain: 'First you say the difficult thing, then "And that is okay" shows that you accept it.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'It\'s a hard class, but you know you ___ pass it if you study.',
           answers: ['can'], hint: 'The modal that fits.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses "ready" correctly?',

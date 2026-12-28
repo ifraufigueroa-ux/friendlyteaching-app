@@ -81,32 +81,32 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "disaggregate a composite" is to…',
           options: [
-            { id: 'a', text: 'break a bundled whole into its distinct component parts' },
-            { id: 'b', text: 'combine many parts into one' },
-            { id: 'c', text: 'ignore the parts' }
+            { id: 'a', text: 'separate a whole into its parts' },
+            { id: 'b', text: 'combine many parts into a whole' },
+            { id: 'c', text: 'ignore the parts of the whole' }
           ],
-          correct: 'a', explain: 'C1 analytical verb.' },
+          correct: 'a', explain: 'Francine says three outcomes "are usually collapsed into one", so she separates them.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Political space" refers to…',
           options: [
-            { id: 'a', text: 'the distance between political parties on a map' },
-            { id: 'b', text: 'the practical range of opinions and parties that can function without being suppressed' },
-            { id: 'c', text: 'a government building' }
+            { id: 'a', text: 'the distance between two parties on a map' },
+            { id: 'b', text: 'the freedom to disagree and to organise' },
+            { id: 'c', text: 'the building where the government meets' }
           ],
-          correct: 'b', explain: 'C1 political-science term.' },
+          correct: 'b', explain: 'Francine describes it as the space "in which disagreement with the governing framework is possible".' },
         { kind: 'mcq', id: 'vq3', prompt: '"Under-examined" means…',
           options: [
             { id: 'a', text: 'sufficiently investigated' },
             { id: 'b', text: 'not sufficiently investigated' },
             { id: 'c', text: 'examined by juniors only' }
           ],
-          correct: 'b', explain: 'C1 academic hedge.' },
+          correct: 'b', explain: '"Under-" means "not enough", as in "underpaid" or "underfunded".' },
         { kind: 'mcq', id: 'vq4', prompt: 'If a decision has been "indefinitely postponed", it has been…',
           options: [
-            { id: 'a', text: 'carried out' },
-            { id: 'b', text: 'delayed without a specified end point' },
+            { id: 'a', text: 'carried out as planned' },
+            { id: 'b', text: 'delayed with no end date' },
             { id: 'c', text: 'delayed by two weeks' }
           ],
-          correct: 'b', explain: 'Open-ended delay.' },
+          correct: 'b', explain: '"Indefinitely" means without a limit. Francine says political closure cannot last like that.' },
       ],
     },
     {
@@ -118,14 +118,14 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
             { id: 'b', text: 'three distinct outcomes that are usually collapsed into one' },
             { id: 'c', text: 'only failures' }
           ],
-          correct: 'b', explain: 'Core disaggregation move.' },
+          correct: 'b', explain: 'She wants to separate results that visitors usually mix together.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will Francine be most careful NOT to dismiss?',
           options: [
             { id: 'a', text: 'the Gacaca scale achievement' },
             { id: 'b', text: 'the reality of the political closure trade-off' },
             { id: 'c', text: 'both of the above' }
           ],
-          correct: 'c', explain: 'She holds both in view.' },
+          correct: 'c', explain: 'She recognises the scale of the courts and also the political cost, without choosing one side.' },
       ],
     },
     {
@@ -134,27 +134,27 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Which THREE outcomes does Francine disaggregate?',
           options: [
-            { id: 'a', text: 'economic growth; tourism; trade' },
-            { id: 'b', text: 'UN support; press coverage; aid flows' },
-            { id: 'c', text: 'Gacaca scale; reshaping of ethnic discourse; narrowing of political space' }
+            { id: 'a', text: 'economic growth, more tourism and more foreign trade' },
+            { id: 'b', text: 'UN support, press coverage and larger flows of aid' },
+            { id: 'c', text: 'mass trials, a shared identity and less political space' }
           ],
-          correct: 'c', explain: 'Verbatim.' },
+          correct: 'c', explain: 'She counts them: the Gacaca courts, the "shared Rwandan identity" and a political space that "has narrowed severely".' },
         { kind: 'mcq', id: 'g2', prompt: 'Francine says delegations visit Kigali to learn from…',
           options: [
-            { id: 'a', text: 'the first two outcomes, quietly ignoring the third' },
-            { id: 'b', text: 'the third outcome mainly' },
-            { id: 'c', text: 'none of the three' }
+            { id: 'a', text: 'the first two outcomes, but not the third' },
+            { id: 'b', text: 'the third outcome, more than the others' },
+            { id: 'c', text: 'none of the three, because they disagree' }
           ],
           correct: 'a', explain: 'That\'s why the composite is "unreproducible".' },
         { kind: 'true-false', id: 'g3', prompt: 'Francine says the political closure that was defensible in 2004 is automatically defensible in 2024.',
           correct: 'F', explain: 'She says the opposite — "what\'s under-examined is whether…".' },
         { kind: 'mcq', id: 'g4', prompt: 'Her final advice to a new post-conflict country is to LIFT from Rwanda…',
           options: [
-            { id: 'a', text: 'courage to prioritise scale over doctrinal purity + commitment to deliberate unifying language' },
-            { id: 'b', text: 'the exact Gacaca mechanism' },
-            { id: 'c', text: 'the model as a whole, unchanged' }
+            { id: 'a', text: 'the courage to choose scale, and unifying language' },
+            { id: 'b', text: 'the exact mechanism of the local Gacaca courts' },
+            { id: 'c', text: 'the whole model, without changing any part of it' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'She would "lift the courage to prioritise scale" and "the commitment to deliberate unifying language".' },
       ],
       allowTranscript: false,
     },
@@ -165,27 +165,27 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
           answers: ['a million'], alts: [['one million', '1 million']], hint: 'A round large number.' },
         { kind: 'mcq', id: 'd2', prompt: 'Why does Francine say the Rwandan composite is "unreproducible"?',
           options: [
-            { id: 'a', text: 'because delegations come for the first two outcomes and quietly ignore the political-closure cost of the third' },
-            { id: 'b', text: 'because Rwanda refuses to share documentation' },
-            { id: 'c', text: 'because it only worked in Rwanda by coincidence' }
+            { id: 'a', text: 'Because visitors ignore the political cost of it' },
+            { id: 'b', text: 'Because Rwanda refuses to share its documents' },
+            { id: 'c', text: 'Because it only worked in Rwanda by coincidence' }
           ],
-          correct: 'a', explain: 'The policy-learning mechanism.' },
+          correct: 'a', explain: 'Delegations "come for the first two and quietly ignore the third", which is part of how it worked.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Francine says the ___ lexicon has not fully caught up with the public one.',
           answers: ['private'], hint: 'What happens in kitchens, not stadiums.' },
         { kind: 'true-false', id: 'd4', prompt: 'Francine would LEAVE the assumption that political closure, having been necessary, can be indefinitely postponed.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Francine says "Not until I did fieldwork in rural prefectures did I appreciate how far the framing had penetrated below the elite layer", she is using…',
           options: [
-            { id: 'a', text: 'C1 inversion with "not until"' },
-            { id: 'b', text: 'the simple past' },
-            { id: 'c', text: 'reported speech' }
+            { id: 'a', text: 'inversion after "not until"' },
+            { id: 'b', text: 'a question in the simple past' },
+            { id: 'c', text: 'reported speech without "that"' }
           ],
-          correct: 'a', explain: 'Classic C1 inversion.' },
+          correct: 'a', explain: 'The auxiliary comes before the subject in the main clause: "did I appreciate". It stresses the moment of discovery.' },
         { kind: 'mcq', id: 'd6', prompt: 'When Francine says "Rarely has a reconciliation model succeeded at scale without closing some political space", she is using…',
           options: [
-            { id: 'a', text: 'another C1 inversion with "rarely"' },
-            { id: 'b', text: 'the conditional' },
-            { id: 'c', text: 'a quote' }
+            { id: 'a', text: 'inversion after "rarely"' },
+            { id: 'b', text: 'a conditional without "if"' },
+            { id: 'c', text: 'a quote from a book' }
           ],
           correct: 'a', explain: 'Classic C1 inversion for analytical authority.' },
       ],
@@ -219,7 +219,7 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
             { id: 'b', text: 'We need to disaggregate the headline figure by shouting.' },
             { id: 'c', text: 'We need to disaggregate the headline figure by cohort before comparing.' }
           ],
-          correct: 'c', explain: 'C1 analytical verb.' },
+          correct: 'c', explain: 'You disaggregate data by a category, for example by cohort, by age or by region.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'What\'s ___-examined is whether the exception that was defensible in 1998 is still defensible in 2026.',
           answers: ['under'], hint: 'C1 academic hedge.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which phrase fits? "You can\'t transfer the model wholesale — you have to ___ it first."',
@@ -227,23 +227,23 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
 { id: 'b', text: 'duplicate' },
 { id: 'c', text: 'disregard' }
           ],
-          correct: 'a', explain: 'C1 analytical move.' },
+          correct: 'a', explain: '"First" is the clue: before you copy a model, you separate it into parts.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'I would ___ the courage to prioritise reach over doctrinal purity, and I would ___ the assumption that this is only a first-decade problem.',
           answers: ['lift', 'leave'], alts: [['take', 'borrow'], ['reject', 'drop']], hint: 'C1 parallel selective-learning structure.' },
         { kind: 'mcq', id: 'cp7', prompt: '"Political space has narrowed severely" means that…',
           options: [
-            { id: 'a', text: 'the range of opinions and parties that can function without suppression has shrunk' },
-            { id: 'b', text: 'the parliament building is physically smaller' },
-            { id: 'c', text: 'politics has become more polite' }
+            { id: 'a', text: 'there is much less room to disagree in public' },
+            { id: 'b', text: 'the parliament building is smaller than before' },
+            { id: 'c', text: 'politicians have become more polite in public' }
           ],
-          correct: 'a', explain: 'C1 political-science usage.' },
+          correct: 'a', explain: '"Narrowed" describes the range of opinions that people can express safely.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses "the piece the literature is finally ready to ask about" correctly?',
           options: [
-            { id: 'a', text: 'That is the piece the literature is about asking finally.' },
-            { id: 'b', text: 'That is the piece the literature is finally ready to ask about: what happens to a necessary closure when the first generation passes?' },
+            { id: 'a', text: 'That is the piece the literature is about asking finally, after many years of silence.' },
+            { id: 'b', text: 'That is the piece the literature is finally ready to ask about: what happens next?' },
             { id: 'c', text: 'That is the piece the literature forgot to ask about: when the first generation passes.' }
           ],
-          correct: 'b', explain: 'C1 academic register.' },
+          correct: 'b', explain: '"Ask about" stays at the end, and the colon introduces a real question.' },
       ],
     },
     {

@@ -147,9 +147,9 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'vq3',
           prompt: 'If your baseline year is 2023 and 2026 emissions are down 50%, your baseline is…',
           options: [
-            { id: 'a', text: 'the target year (2030)' },
-            { id: 'b', text: 'the current year (2026)' },
-            { id: 'c', text: 'the reference point you compare against (2023)' }
+            { id: 'a', text: 'the target you want to reach (2030)' },
+            { id: 'b', text: 'the year you are reporting on (2026)' },
+            { id: 'c', text: 'the year you compare against (2023)' }
           ],
           correct: 'c',
           explain: 'The baseline is the reference year, not the current year or the target year.',
@@ -216,11 +216,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'g1',
           prompt: 'What is Marion\'s decision rule?',
           options: [
-            { id: 'a', text: 'Above the volume threshold → recompress; below → flare' },
-            { id: 'b', text: 'Always recompress, never flare' },
-            { id: 'c', text: 'Always flare, never recompress' }
+            { id: 'a', text: 'Recover large volumes, flare small ones' },
+            { id: 'b', text: 'Always recompress and never use a flare' },
+            { id: 'c', text: 'Always flare and never recompress the gas' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Above the threshold "we recover it". Below it, "we flare the rest".',
         },
         {
           kind: 'mcq',
@@ -228,10 +228,10 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           prompt: 'What does Marion promise about the 98% DRE claim?',
           options: [
             { id: 'a', text: 'That the vendor will guarantee it in writing' },
-            { id: 'b', text: 'That it is already proven in the field' },
-            { id: 'c', text: 'That her team is running field measurements on the next two stops to confirm' }
+            { id: 'b', text: 'That it is already proven with field data' },
+            { id: 'c', text: 'That her team will measure it in the field' }
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Marion says "We are running our own measurements on the next two stops to confirm."',
         },
         {
           kind:    'true-false',
@@ -266,7 +266,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
             { id: 'b', text: '95%' },
             { id: 'c', text: '85%' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Marion says the flare "reaches a ninety-eight percent" efficiency, according to the vendor.',
         },
         {
           kind: 'mcq',
@@ -277,7 +277,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
             { id: 'b', text: 'above 90%' },
             { id: 'c', text: 'above 95%' }
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Marion is comfortable "if the field numbers come in above ninety-five percent".',
         },
         {
           kind:     'gap-fill',
@@ -295,7 +295,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
             { id: 'b', text: 'orifice-plate replacement cost' },
             { id: 'c', text: 'DRE below vendor claim' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'He says "mobile unit availability" and remembers two stations waiting for the same flare.',
         },
         {
           kind:    'true-false',
@@ -309,11 +309,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'd7',
           prompt: 'What three things does Thibault want called out for the ops director?',
           options: [
-            { id: 'a', text: 'headcount, maintenance schedule, 2030 target' },
-            { id: 'b', text: 'DRE field number, 50% reduction vs. 2023, availability risk' },
-            { id: 'c', text: 'capex, DRE, next vendor shortlist' }
+            { id: 'a', text: 'Headcount, the maintenance schedule and the 2030 target' },
+            { id: 'b', text: 'The field DRE, the 50% reduction and availability risk' },
+            { id: 'c', text: 'Capex, the vendor\'s DRE and the next vendor shortlist' }
           ],
-          correct: 'b',
+          correct: 'b', explain: 'He lists the DRE field number, the fifty-percent reduction and the availability risk: "That is the story."',
         },
       ],
     },
@@ -385,11 +385,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
           id: 'cp2',
           prompt: 'The most natural way to report an emissions reduction in a meeting is:',
           options: [
-            { id: 'a', text: '"Compared to our 2023 baseline, purging emissions are down about fifty percent."' },
-            { id: 'b', text: '"We did a good job on emissions." (too soft)' },
-            { id: 'c', text: '"Our methane went down." (too vague)' }
+            { id: 'a', text: '"Purging emissions are down about fifty percent on our 2023 baseline."' },
+            { id: 'b', text: '"We did a very good job on our emissions this year, all of us."' },
+            { id: 'c', text: '"Our methane went down a lot compared with some time ago."' }
           ],
-          correct: 'a',
+          correct: 'a', explain: 'It gives the source, the number and the reference year. The others give no figures.',
         },
         {
           kind:     'gap-fill',

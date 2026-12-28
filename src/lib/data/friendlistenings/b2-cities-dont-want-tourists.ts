@@ -72,25 +72,25 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Carrying capacity" means…',
           options: [
-            { id: 'a', text: 'the maximum sustainable level before damage starts' },
-            { id: 'b', text: 'the number of tourists in a hotel' },
-            { id: 'c', text: 'the amount an elevator can hold' }
+            { id: 'a', text: 'the most a place can take without damage' },
+            { id: 'b', text: 'the number of tourists in one hotel' },
+            { id: 'c', text: 'the weight that an elevator can hold' }
           ],
-          correct: 'a', explain: 'B2 environmental / policy term.' },
+          correct: 'a', explain: 'Lara says that past this point "the costs now outweigh the benefits".' },
         { kind: 'mcq', id: 'vq2', prompt: 'An "externality" in economics is…',
           options: [
-            { id: 'a', text: 'a tax on imports' },
-            { id: 'b', text: 'a cost (or benefit) borne by people who didn\'t choose it' },
-            { id: 'c', text: 'something outside the country' }
+            { id: 'a', text: 'a tax that is paid on imports' },
+            { id: 'b', text: 'a cost that falls on other people' },
+            { id: 'c', text: 'a product made in another country' }
           ],
-          correct: 'b', explain: 'B2 economics vocabulary.' },
+          correct: 'b', explain: 'Residents pay for tourism with higher rents, although they did not choose it.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To buy X time" means to…',
           options: [
-            { id: 'a', text: 'create space for a slow process to happen' },
-            { id: 'b', text: 'purchase a timer' },
-            { id: 'c', text: 'arrive early' }
+            { id: 'a', text: 'give X more time to do something slow' },
+            { id: 'b', text: 'buy a clock or a timer for X' },
+            { id: 'c', text: 'arrive earlier than X expected' }
           ],
-          correct: 'a', explain: 'B2 strategy phrase.' },
+          correct: 'a', explain: 'Lara says it "buys the central districts time to reset rents and re-permit housing".' },
       ],
     },
     {
@@ -102,14 +102,14 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
             { id: 'b', text: 'refuse to answer' },
             { id: 'c', text: 'agree' }
           ],
-          correct: 'a', explain: 'The B2 reframe.' },
+          correct: 'a', explain: 'Listen for "That framing says more about the press than about the cities."' },
         { kind: 'mcq', id: 'p2', prompt: 'What phrase will she use for "too much tourism"?',
           options: [
             { id: 'a', text: 'a tourism bubble' },
             { id: 'b', text: 'moral panic' },
             { id: 'c', text: 'carrying capacity + externality' }
           ],
-          correct: 'c', explain: 'B2 analytical register.' },
+          correct: 'c', explain: 'Lara speaks like an economist, so she uses exact terms instead of emotional ones.' },
       ],
     },
     {
@@ -118,40 +118,40 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What does Lara say the cities are signalling?',
           options: [
-            { id: 'a', text: 'the current model has reached a carrying capacity; costs outweigh benefits at the margin' },
-            { id: 'b', text: 'they want higher taxes' },
-            { id: 'c', text: 'they hate foreigners' }
+            { id: 'a', text: 'that the current model has reached its limit' },
+            { id: 'b', text: 'that they need much higher taxes on hotels' },
+            { id: 'c', text: 'that they do not like people from abroad' }
           ],
-          correct: 'a', explain: 'Core reframe.' },
+          correct: 'a', explain: 'Lara says the model "has reached what we\'d call a carrying capacity".' },
         { kind: 'mcq', id: 'g2', prompt: 'Who pays the current costs?',
           options: [
-            { id: 'a', text: 'the tourists themselves' },
-            { id: 'b', text: 'residents: unaffordable housing, converted shops, overloaded utilities' },
-            { id: 'c', text: 'the federal government' }
+            { id: 'a', text: 'the tourists, who pay higher prices' },
+            { id: 'b', text: 'the residents of the central areas' },
+            { id: 'c', text: 'the national government, with taxes' }
           ],
-          correct: 'b', explain: 'The distributional map.' },
+          correct: 'b', explain: 'Lara answers "To residents, mainly", and mentions housing, shops, water and transit.' },
         { kind: 'true-false', id: 'g3', prompt: 'Lara agrees the shift of visitors to the inner-ring neighbourhoods is a cure, not a managed redistribution.',
           correct: 'F', explain: 'She says the opposite — it\'s a managed redistribution, not a cure.' },
         { kind: 'mcq', id: 'g4', prompt: 'What is Lara\'s closing move?',
           options: [
-            { id: 'a', text: 'past a specific threshold, more visitors mean fewer functioning neighbourhoods; saying that threshold out loud makes a city serious, not ungrateful' },
-            { id: 'b', text: 'she refuses to close' },
-            { id: 'c', text: 'the cities should ban all tourism' }
+            { id: 'a', text: 'naming the limit openly makes a city serious' },
+            { id: 'b', text: 'the question is too difficult to be answered' },
+            { id: 'c', text: 'cities should ban every kind of tourism now' }
           ],
-          correct: 'a', explain: 'Verbatim closer.' },
+          correct: 'a', explain: 'Lara says "That doesn\'t make the city ungrateful. It makes the city serious."' },
       ],
       allowTranscript: false,
     },
     {
       kind: 'detail', title: 'Listen for the details', intro: 'Second listen.', allowTranscript: true,
       questions: [
-        { kind: 'mcq', id: 'd1', prompt: 'Lara mentions THREE things the central-district infrastructure was NOT designed for. Which three?',
+        { kind: 'mcq', id: 'd1', prompt: 'Lara says that three systems were designed for a much smaller population. Which three?',
           options: [
             { id: 'a', text: 'parks, beaches and museums' },
             { id: 'b', text: 'schools, hospitals and libraries' },
-            { id: 'c', text: 'water, waste and transit systems carrying 2-3x their design population on peak weekends' }
+            { id: 'c', text: 'water, waste and transit' }
           ],
-          correct: 'c', explain: 'Verbatim infrastructure list.' },
+          correct: 'c', explain: 'Lara says "The water, waste and transit systems were designed for a population that\'s now doubled or tripled".' },
         { kind: 'gap-fill', id: 'd2', sentence: 'Grocery shops have been converted into ___ outlets.',
           answers: ['souvenir'], hint: 'Tourist-oriented shop type.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The shift is towards the inner ring — ___ in Barcelona, Alfama in Lisbon.',
@@ -160,9 +160,9 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Lara says "the costs now outweigh the benefits at the margin", she is using…',
           options: [
-            { id: 'a', text: 'moral register' },
-            { id: 'b', text: 'economics register — talking about the NEXT additional visitor, not all visitors' },
-            { id: 'c', text: 'legal register' }
+            { id: 'a', text: 'moral language, about what is right and wrong' },
+            { id: 'b', text: 'economic language, about one more visitor' },
+            { id: 'c', text: 'legal language, about what the law permits' }
           ],
           correct: 'b', explain: '"At the margin" = at the edge where the next decision is made.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Lara says the shift is towards the inner ring — Gracia in Barcelona and ___ in Lisbon.',
@@ -184,20 +184,20 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "at the margin" correctly?',
           options: [
-            { id: 'a', text: 'The car has no margin.' },
-            { id: 'b', text: 'Adding a tenth seat to the car makes it worse at the margin.' },
-            { id: 'c', text: 'The margin on the car is ten.' }
+            { id: 'a', text: 'The car has no margin for a tenth seat in it.' },
+            { id: 'b', text: 'One more seat makes the car worse at the margin.' },
+            { id: 'c', text: 'The margin on the car is ten seats in total.' }
           ],
-          correct: 'b', explain: 'B2 economics phrase.' },
+          correct: 'b', explain: '"At the margin" describes the effect of adding one more unit.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'That framing says more ___ the newspaper than about the policy.',
-          answers: ['about'], hint: '"Says more about X than…".' },
+          answers: ['about'], hint: 'A short preposition that means "on the subject of".' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "granted X; what\'s new is Y" correctly?',
           options: [
-            { id: 'a', text: 'Granted the complaints what\'s new.' },
-            { id: 'b', text: 'The complaints new.' },
-            { id: 'c', text: 'Granted, the complaints are old; what\'s new is the data behind them.' }
+            { id: 'a', text: 'Granted the complaints what\'s new is the data behind them.' },
+            { id: 'b', text: 'The complaints new, and granted the data is old behind them.' },
+            { id: 'c', text: 'Granted, the complaints are old; what\'s new is the data.' }
           ],
-          correct: 'c', explain: 'B2 bounded concession.' },
+          correct: 'c', explain: '"Granted" accepts the old part, and "what\'s new is…" moves the attention to the new part.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'By ___ reading, the trial is still too small to generalise.',
           answers: ['our'], alts: [['my', 'their']], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses the "doesn\'t make X ungrateful, makes X serious" reframe correctly?',
@@ -211,11 +211,11 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
           answers: ['time'], hint: 'B2 phrase: "buys us ___".' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses "carrying capacity" correctly?',
           options: [
-            { id: 'a', text: 'The park has a carrying.' },
-            { id: 'b', text: 'The park carries five tourists.' },
-            { id: 'c', text: 'The national park has clearly reached its carrying capacity.' }
+            { id: 'a', text: 'The national park has reached its carrying.' },
+            { id: 'b', text: 'The national park carries five tourists now.' },
+            { id: 'c', text: 'The park has reached its carrying capacity.' }
           ],
-          correct: 'c', explain: 'B2 environmental / policy term.' },
+          correct: 'c', explain: 'A place "reaches" its carrying capacity, and after that point it starts to suffer damage.' },
       ],
     },
     {

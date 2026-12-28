@@ -310,7 +310,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
             { id: 'c', text: 'A whole century, across three generations' },
             { id: 'd', text: 'Forty years, and not a single change' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Laura says "In forty years, they never needed to change it before. Not once."',
         },
         {
           kind: 'mcq',
@@ -322,7 +322,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
             { id: 'c', text: 'Paid by the town hall after the new contract' },
             { id: 'd', text: 'Higher than ever, every month since January' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'The bill "is higher than ever. Every month since January."',
         },
         {
           kind: 'mcq',
@@ -334,7 +334,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
             { id: 'c', text: 'Three hundred, split evenly between local villages' },
             { id: 'd', text: 'Zero so far — the hiring has not opened yet' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'They started with forty-seven, "and twelve of those are security guards from out of town".',
         },
         {
           kind:     'gap-fill',
@@ -353,7 +353,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
             { id: 'c', text: 'How much profit the campus is making each quarter' },
             { id: 'd', text: 'Which engineer designed the cooling system upstairs' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Marco will ask "what have you changed in this valley, and what have you asked us about first?"',
         },
         {
           kind: 'mcq',
@@ -365,7 +365,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
             { id: 'c', text: 'Mostly empty, with just a few family farms' },
             { id: 'd', text: 'The quietest valley in the county, no night hum' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Laura says "this was the quietest valley in the county. Now it hums at night."',
         },
         {
           kind:    'true-false',
@@ -435,7 +435,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
           id:       'cp1',
           sentence: '(positive) "Marco ___ ___ to three families this week."',
           answers:  ['has', 'talked'],
-          hint:     '"He / Marco" takes "has". The verb "talk" is regular — add -ed.',
+          hint: 'Present perfect for "he". The main verb is regular.',
         },
         // ── Negative form ─────────────────────────────────────
         {
@@ -444,7 +444,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
           sentence: '(negative) "The company ___ ___ a single email from the council."',
           answers:  ['hasn\'t', 'answered'],
           alts:     [['has not'], ['answered']],
-          hint:     '"The company" (singular) + "has not" → "hasn\'t". "Answer" is regular — add -ed.',
+          hint: 'Present perfect, negative and contracted, for "it". The main verb is regular.',
         },
         // ── Question form ─────────────────────────────────────
         {
@@ -452,7 +452,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
           id:       'cp3',
           sentence: '(question) "___ you ___ for an answer from the company?"',
           answers:  ['Have', 'waited'],
-          hint:     '"You" takes "Have". "Wait" is regular — add -ed.',
+          hint: 'Present perfect question: the helping verb goes before "you". The main verb is regular.',
         },
         // ── Identify the form ─────────────────────────────────
         {
@@ -474,7 +474,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
           id:       'cp5',
           sentence: '(mini-dialogue) Laura: "I ___ ___ the García family." · Marco: "___ you ___ about the water yet?" · Laura: "Yes, but they ___ ___ an answer." (positive / question / negative — all regular)',
           answers:  ['have', 'called', 'Have', 'asked', 'haven\'t', 'received'],
-          hint:     'Order: positive (I + have + called) → question (Have + you + asked) → negative (they + haven\'t + received). All six verbs are regular.',
+          hint: 'Order: positive, question, negative. All in the present perfect. All the main verbs are regular: phone, make a question, get.',
         },
       ],
     },

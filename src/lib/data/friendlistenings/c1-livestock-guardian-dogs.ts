@@ -178,9 +178,9 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
           id: 'vq3',
           prompt: 'In the Coppinger framework, "imprinting" refers to…',
           options: [
-            { id: 'a', text: 'an early-life window during which a pup bonds with a species or individual' },
-            { id: 'b', text: 'a show-ring award given to the most obedient dog' },
-            { id: 'c', text: 'a scent mark left by a predator on a fence post' },
+            { id: 'a', text: 'an early window in which a pup bonds with a species' },
+            { id: 'b', text: 'an award given to the most obedient dog in a show' },
+            { id: 'c', text: 'a scent mark that a predator leaves on a fence post' },
           ],
           correct: 'a',
           explain: 'The behavioural-ecology sense: the pup\'s social attachment is laid down during a narrow developmental window. Miss it, and a flock-bonded guardian is no longer achievable.',
@@ -247,11 +247,11 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
           id: 'g1',
           prompt: 'How does Sofía characterise the guardian dog\'s core mechanism?',
           options: [
-            { id: 'a', text: 'physical combat with the predator when it enters the pasture' },
-            { id: 'b', text: 'nothing much — the dogs sleep through the day and wake up at night' },
-            { id: 'c', text: 'presence as deterrence — predictability shifts the predator\'s cost-benefit calculation' },
+            { id: 'a', text: 'physical combat with any predator that enters the pasture' },
+            { id: 'b', text: 'chasing predators away from the flock over long distances' },
+            { id: 'c', text: 'a steady presence that makes an attack a bad bet' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Sofía says "It\'s presence as deterrence — the mechanism is predictability, not combat."',
         },
         {
           kind: 'mcq',
@@ -262,7 +262,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
             { id: 'b', text: 'regional authorities issued a legal requirement' },
             { id: 'c', text: 'the dogs were offered to them at no cost through the programme' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Trail cameras let ranchers "see pumas turning tail at the first bark".',
         },
         {
           kind:    'true-false',
@@ -302,7 +302,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
             { id: 'b', text: 'around ninety-five percent' },
             { id: 'c', text: 'around seventy-eight percent' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Sofía says "somewhere in the region of seventy-eight percent across the first three seasons".',
         },
         {
           kind:     'gap-fill',
@@ -320,7 +320,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
             { id: 'b', text: 'the first year' },
             { id: 'c', text: 'the third year' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Sofía says "Not until the second year did the drop level off." In year one the dogs are still learning.',
         },
         {
           kind:     'gap-fill',
@@ -338,7 +338,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
             { id: 'b', text: 'the dogs physically attacking and injuring pumas' },
             { id: 'c', text: 'pumas turning tail at the dog\'s first bark and walking away' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'The footage showed "pumas turning tail at the first bark". There was no fight.',
         },
         {
           kind:    'true-false',

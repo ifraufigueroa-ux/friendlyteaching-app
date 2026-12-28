@@ -89,21 +89,21 @@ export const lessonB1ParentsYourAge: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you say "That\'s a fair point," you mean…',
-          options: [{ id: 'a', text: 'I disagree completely' },
+          options: [{ id: 'a', text: 'I disagree with you completely' },
 { id: 'b', text: 'you are right about that part' },
-{ id: 'c', text: 'I don\'t understand' }
+{ id: 'c', text: 'I don\'t understand your idea' }
           ],
           correct: 'b', explain: '"A fair point" = a good argument from the other person.' },
         { kind: 'mcq', id: 'vq2', prompt: 'To "own" something means to…',
-          options: [{ id: 'a', text: 'rent it' },
-{ id: 'b', text: 'borrow it' },
+          options: [{ id: 'a', text: 'pay to use it every month' },
+{ id: 'b', text: 'borrow it from a friend' },
 { id: 'c', text: 'have it as your property' }
           ],
           correct: 'c', explain: 'If you own a house, the house is yours.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If I say "I didn\'t have a choice", it means…',
-          options: [{ id: 'a', text: 'I chose carefully' },
-{ id: 'b', text: 'there was only one option, no option to pick' },
-{ id: 'c', text: 'I needed more time' }
+          options: [{ id: 'a', text: 'I chose very carefully' },
+{ id: 'b', text: 'there was only one option' },
+{ id: 'c', text: 'I needed some more time' }
           ],
           correct: 'b', explain: 'No choice = no real option to decide.' },
       ],
@@ -142,19 +142,19 @@ export const lessonB1ParentsYourAge: FLLesson = {
           ],
           correct: 'a', explain: '"My mom gave me a box… letters… from my dad."' },
         { kind: 'mcq', id: 'g2', prompt: 'At thirty-two, Diego\'s dad was already…',
-          options: [{ id: 'a', text: 'traveling around the world' },
-{ id: 'b', text: 'rich and famous' },
-{ id: 'c', text: 'married, with two kids and a factory job' }
+          options: [{ id: 'a', text: 'a traveler with no fixed home' },
+{ id: 'b', text: 'rich, and famous in his town' },
+{ id: 'c', text: 'a father with a factory job' }
           ],
-          correct: 'c', explain: 'Diego says: "He already had two kids. He worked at the factory."' },
+          correct: 'c', explain: 'Diego says "He already had two kids" and "He worked at the factory."' },
         { kind: 'true-false', id: 'g3', prompt: 'Sofía says Diego and his dad had the same rules.',
           correct: 'F', explain: 'She says the opposite: "The rules are not the same."' },
         { kind: 'mcq', id: 'g4', prompt: 'How does Sofía end the conversation?',
           options: [{ id: 'a', text: 'Compare the problem, not the score.' },
-{ id: 'b', text: 'Call your dad tonight.' },
-{ id: 'c', text: 'Life was easier before.' }
+{ id: 'b', text: 'Call your dad tonight and ask him.' },
+{ id: 'c', text: 'Life was easier before, for everyone.' }
           ],
-          correct: 'a', explain: 'That\'s the closing line.' },
+          correct: 'a', explain: 'Sofía says "I\'m saying compare the problem, not the score." Both were trying to build something.' },
       ],
       allowTranscript: false,
     },
@@ -168,9 +168,9 @@ export const lessonB1ParentsYourAge: FLLesson = {
         { kind: 'gap-fill', id: 'd1', sentence: 'Diego has changed jobs ___ times in six years.',
           answers: ['four'], alts: [['4']], hint: 'He says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Sofía asks about the rent in the letters, Diego says…',
-          options: [{ id: 'a', text: 'he doesn\'t remember the number, but it was cheap' },
-{ id: 'b', text: 'it was 2,000 dollars' },
-{ id: 'c', text: 'his dad didn\'t pay rent' }
+          options: [{ id: 'a', text: 'it was cheap, but he forgot the number' },
+{ id: 'b', text: 'it was about two thousand dollars a month' },
+{ id: 'c', text: 'his dad did not pay any rent there' }
           ],
           correct: 'a', explain: '"I don\'t remember the number, but… cheap. Really cheap."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Sofía says: "If my mom had options at ___, she wouldn\'t have stayed in the same town for forty years."',
@@ -179,9 +179,9 @@ export const lessonB1ParentsYourAge: FLLesson = {
           correct: 'T', explain: '"He was sure of everything. The job, the family, the city."' },
         { kind: 'mcq', id: 'd5', prompt: 'What does Sofía mean by "compare the problem, not the score"?',
           options: [
-            { id: 'a', text: 'The problem is more important than the person.' },
-            { id: 'b', text: 'Don\'t compare numbers (money, kids, house). Compare what you were both trying to solve.' },
-            { id: 'c', text: 'Always try to beat your parents\' score.' }
+            { id: 'a', text: 'Think about the problem more than about the person.' },
+            { id: 'b', text: 'Look at what you both tried to do, not at the numbers.' },
+            { id: 'c', text: 'Always try to get a better score than your parents did.' }
           ],
           correct: 'b', explain: 'She wants him to see they were both "trying to build something".' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Diego\'s dad worked at the ___.',
@@ -249,8 +249,8 @@ export const lessonB1ParentsYourAge: FLLesson = {
         { kind: 'gap-fill', id: 'cp3', sentence: 'That\'s a fair ___ — I hadn\'t thought about it that way.',
           answers: ['point'], hint: 'The word that completes the expression Sofía uses.' },
         { kind: 'mcq', id: 'cp4', prompt: 'If a friend says "I don\'t know, what\'s wrong with me?", what are they expressing?',
-          options: [{ id: 'a', text: 'they want advice because they feel bad about themselves' },
-{ id: 'b', text: 'they are physically sick' },
+          options: [{ id: 'a', text: 'they feel bad about themselves' },
+{ id: 'b', text: 'they are sick and need a doctor' },
 { id: 'c', text: 'they want you to leave them alone' }
           ],
           correct: 'a', explain: 'It\'s a B1 way of expressing self-doubt — they probably want you to listen.' },

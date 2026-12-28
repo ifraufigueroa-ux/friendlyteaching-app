@@ -70,25 +70,25 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Mind you" is used to…',
           options: [
-            { id: 'a', text: 'ask a question' },
-            { id: 'b', text: 'add an important qualification mid-paragraph' },
-            { id: 'c', text: 'close the conversation' }
+            { id: 'a', text: 'ask the other person a question' },
+            { id: 'b', text: 'add a point that limits the last one' },
+            { id: 'c', text: 'close the conversation politely' }
           ],
-          correct: 'b', explain: 'B1+ mid-paragraph qualifier.' },
+          correct: 'b', explain: 'Pablo first says the last months were quiet, and then adds "that\'s probably the real thing".' },
         { kind: 'mcq', id: 'vq2', prompt: 'If someone "half-speaks" a language, they…',
           options: [
-            { id: 'a', text: 'understand and speak partially, not fluently' },
-            { id: 'b', text: 'only write it, never speak it' },
-            { id: 'c', text: 'speak it fluently' }
+            { id: 'a', text: 'can speak it only in part' },
+            { id: 'b', text: 'can write it but not speak it' },
+            { id: 'c', text: 'can speak it like a local' }
           ],
-          correct: 'a', explain: 'Half-speak = partial fluency.' },
+          correct: 'a', explain: 'Pablo took "Classes in a language I half-spoke", so he understood only some of it.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Pablo says he was "outside every conversation", he means…',
           options: [
-            { id: 'a', text: 'he refused to talk' },
-            { id: 'b', text: 'he was physically outdoors' },
-            { id: 'c', text: 'he was socially excluded even when he was there' }
+            { id: 'a', text: 'he refused to talk to the other students' },
+            { id: 'b', text: 'he was standing outdoors most of the time' },
+            { id: 'c', text: 'he was present but did not feel included' }
           ],
-          correct: 'c', explain: 'Classic B1+ social metaphor.' },
+          correct: 'c', explain: 'His Portuguese was slow to improve, so he could not really take part.' },
       ],
     },
     {
@@ -100,14 +100,14 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
             { id: 'b', text: 'he will refuse to answer' },
             { id: 'c', text: 'honest — both the postcard chapter AND the hard middle one' }
           ],
-          correct: 'c', explain: 'He explicitly promises both parts.' },
+          correct: 'c', explain: 'Agus asks for "the honest question", so Pablo tells the good part and the bad part.' },
         { kind: 'mcq', id: 'p2', prompt: 'How will Pablo answer "was it worth it?"',
           options: [
             { id: 'a', text: '"I don\'t know"' },
             { id: 'b', text: '"Yes, but not for the reasons you\'ll see on the website"' },
             { id: 'c', text: '"No, don\'t go"' }
           ],
-          correct: 'b', explain: 'The nuanced yes.' },
+          correct: 'b', explain: 'He says yes, but with conditions, because the experience was not simple.' },
       ],
     },
     {
@@ -116,27 +116,27 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What happened in October (his hard middle)?',
           options: [
-            { id: 'a', text: 'he lost his scholarship' },
-            { id: 'b', text: 'weather changed, Portuguese didn\'t improve fast enough, he missed his sister, he was always a little outside conversations' },
-            { id: 'c', text: 'his bike was stolen' }
+            { id: 'a', text: 'he lost his scholarship and had no money' },
+            { id: 'b', text: 'he felt lonely and his language was slow' },
+            { id: 'c', text: 'his bike was stolen outside his flat' }
           ],
-          correct: 'b', explain: 'The accumulation of small things.' },
+          correct: 'b', explain: 'Pablo mentions the weather, his Portuguese and his sister: "I\'ve never missed anyone that much."' },
         { kind: 'mcq', id: 'g2', prompt: 'What finally shifted things for him?',
           options: [
-            { id: 'a', text: 'a classmate\'s grandmother invited him to a Christmas dinner, and he stopped feeling "outside"' },
-            { id: 'b', text: 'he found a Chilean community' },
-            { id: 'c', text: 'he started a new job' }
+            { id: 'a', text: 'a Christmas invitation to a family home' },
+            { id: 'b', text: 'a group of Chileans who lived near him' },
+            { id: 'c', text: 'a new job in a restaurant in the centre' }
           ],
-          correct: 'a', explain: 'The pivotal small moment.' },
+          correct: 'a', explain: 'Inês invited him to her grandmother\'s house, and he says "I stopped being outside something."' },
         { kind: 'true-false', id: 'g3', prompt: 'Pablo says the real thing from the whole semester was probably the last two quiet months, not the first six postcard weeks.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Would Pablo do it again?',
           options: [
-            { id: 'a', text: 'only if someone paid him' },
-            { id: 'b', text: 'yes, to have "that quiet version of myself for two months"' },
-            { id: 'c', text: 'no, never' }
+            { id: 'a', text: 'only if somebody else paid for it' },
+            { id: 'b', text: 'yes, for the quiet last two months' },
+            { id: 'c', text: 'no, he would never do it again' }
           ],
-          correct: 'b', explain: 'The honest closing line.' },
+          correct: 'b', explain: 'Pablo says he would do it again "to have that quiet version of myself for two months".' },
       ],
       allowTranscript: false,
     },
@@ -147,22 +147,22 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
           answers: ['December'], hint: 'A month.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Pablo says "If I had taken it, I probably wouldn\'t have finished the semester", he is using…',
           options: [
-            { id: 'a', text: 'third conditional — imagined past' },
-            { id: 'b', text: 'past simple' },
-            { id: 'c', text: 'first conditional' }
+            { id: 'a', text: 'the third conditional, for an imagined past' },
+            { id: 'b', text: 'the past simple, for a finished action' },
+            { id: 'c', text: 'the first conditional, for a possible future' }
           ],
-          correct: 'a', explain: 'B1+ 3rd conditional.' },
+          correct: 'a', explain: 'If + had taken, wouldn\'t have finished. He did not take the flight, so it is not real.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'His classmate\'s name was ___.',
           answers: ['Inês'], alts: [['Ines']], hint: 'A Portuguese name.' },
         { kind: 'true-false', id: 'd4', prompt: 'Pablo could speak enough Portuguese to have a full conversation with Inês\'s grandmother.',
           correct: 'F', explain: '"We mostly nodded at each other."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Pablo says "mind you, that\'s probably the real thing", he is…',
           options: [
-            { id: 'a', text: 'closing the conversation' },
-            { id: 'b', text: 'saying he changed his mind' },
-            { id: 'c', text: 'adding an important qualification before his conclusion' }
+            { id: 'a', text: 'closing the conversation because he is tired' },
+            { id: 'b', text: 'saying that he has changed his mind about it' },
+            { id: 'c', text: 'adding a thought that changes the picture' }
           ],
-          correct: 'c', explain: 'B1+ qualifier.' },
+          correct: 'c', explain: '"Quiet" could sound negative, so he adds that this part was the most real.' },
         { kind: 'true-false', id: 'd6', prompt: 'Pablo spent Christmas at the home of a Portuguese classmate\'s grandmother.',
           correct: 'T', explain: '"A Portuguese classmate, Inês, invited me to her grandmother\'s house for Christmas."' },
       ],
@@ -192,12 +192,12 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
             { id: 'a', text: 'I loved the film. Mind you, the ending was a mess.' },
-            { id: 'b', text: 'The film mind you ending was mess.' },
-            { id: 'c', text: 'Mind you I loved the film.' }
+            { id: 'b', text: 'The film mind you ending was a mess, but I loved it.' },
+            { id: 'c', text: 'Mind you I loved the film and also the ending of it.' }
           ],
-          correct: 'a', explain: 'Mid-paragraph qualifier.' },
+          correct: 'a', explain: 'It starts a new sentence, with a comma, and limits what you said before.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'Honestly, Rome was beautiful, but it wasn\'t ___ it. The crowds were impossible.',
-          answers: ['worth'], hint: 'B1+ phrase: "worth it".' },
+          answers: ['worth'], hint: 'An adjective about value: was the result good enough for the effort?' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which third-conditional sentence is grammatically correct?',
           options: [
             { id: 'a', text: 'If she hadn\'t called, I wouldn\'t known.' },
@@ -209,9 +209,9 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
           answers: ['as'], hint: '"As + adj + as" with a comparison.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which phrase is a classic B1+ nuanced closer?',
           options: [
-            { id: 'a', text: 'I don\'t know if I would.' },
-            { id: 'b', text: 'I would do it only once.' },
-            { id: 'c', text: 'I wouldn\'t do it again as a tourist, but I\'d do it again to learn.' }
+            { id: 'a', text: 'I don\'t know if I would do it again or not, to be honest with you.' },
+            { id: 'b', text: 'I would do it only once in my life, and then never do it again.' },
+            { id: 'c', text: 'I wouldn\'t do it again as a tourist, but I would do it to learn.' }
           ],
           correct: 'c', explain: 'The "reject one frame, accept another" structure.' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Although the trip was hard, ___ probably one of the most important things I\'ve done.',

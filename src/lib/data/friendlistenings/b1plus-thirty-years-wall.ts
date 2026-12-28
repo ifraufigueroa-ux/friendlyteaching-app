@@ -71,21 +71,21 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "rumour" is…',
-          options: [{ id: 'a', text: 'a type of soup' },
+          options: [{ id: 'a', text: 'an old song about a city' },
 { id: 'b', text: 'an official announcement' },
-{ id: 'c', text: 'information shared informally, that may or may not be true' }
+{ id: 'c', text: 'news that may not be true' }
           ],
-          correct: 'c', explain: 'Rumour = unverified shared information.' },
+          correct: 'c', explain: 'Helga heard it before anyone knew the truth: "nobody really knew if the guards would let us through".' },
         { kind: 'mcq', id: 'vq2', prompt: '"In fact" at the start of a sentence signals…',
-          options: [{ id: 'a', text: 'a change of topic' },
-{ id: 'b', text: 'a stronger, often surprising piece of evidence that confirms the point' },
-{ id: 'c', text: 'a joke' }
+          options: [{ id: 'a', text: 'a complete change of topic' },
+{ id: 'b', text: 'stronger evidence for the point' },
+{ id: 'c', text: 'a joke about what was said' }
           ],
-          correct: 'b', explain: 'B1+ emphasis marker.' },
+          correct: 'b', explain: 'Helga says "In fact, half of them lost their jobs" to support her idea that life was hard afterwards.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If you "figure out" a problem, you…',
           options: [{ id: 'a', text: 'draw a picture of it' },
-{ id: 'b', text: 'find the answer by thinking' },
-{ id: 'c', text: 'ignore it' }
+{ id: 'b', text: 'find the answer to it' },
+{ id: 'c', text: 'decide to ignore it' }
           ],
           correct: 'b', explain: 'Figure out = work out / solve mentally.' },
       ],
@@ -115,27 +115,27 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Helga says the night the Wall actually opened was…',
           options: [
-            { id: 'a', text: 'quieter than you think, with a rumour on the radio' },
+            { id: 'a', text: 'quieter than people think today' },
             { id: 'b', text: 'full of champagne and loud music' },
-            { id: 'c', text: 'a date Helga doesn\'t remember well' }
+            { id: 'c', text: 'a night she can\'t remember well' }
           ],
           correct: 'a', explain: 'She explicitly reframes the famous image.' },
         { kind: 'mcq', id: 'g2', prompt: 'The very first thing Helga did after crossing was…',
           options: [
-            { id: 'a', text: 'hug a stranger' },
-            { id: 'b', text: 'break a piece of the Wall' },
-            { id: 'c', text: 'walk three blocks, turn around, and go home — to know she could' }
+            { id: 'a', text: 'hug a stranger and then sing with the crowd' },
+            { id: 'b', text: 'break off a small piece of the Wall to keep' },
+            { id: 'c', text: 'walk three blocks, turn around and walk back' }
           ],
-          correct: 'c', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Helga says "I walked three blocks. I turned around. I walked back. I wanted to know I could."' },
         { kind: 'true-false', id: 'g3', prompt: 'Helga says half of her friends lost their jobs within two years of the Wall opening.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Helga ends by…',
           options: [
-            { id: 'a', text: 'honouring that it WAS a good moment — "the air changed", even if the rest of life took much longer to match it' },
-            { id: 'b', text: 'refusing to answer Valeria' },
-            { id: 'c', text: 'saying the moment was not important' }
+            { id: 'a', text: 'saying that it was a good moment, but only a beginning' },
+            { id: 'b', text: 'refusing to answer the last question that Valeria asks' },
+            { id: 'c', text: 'saying that the moment was not important in her life' }
           ],
-          correct: 'a', explain: 'She holds both truths together.' },
+          correct: 'a', explain: 'Helga says "the air changed, and then the rest of life slowly moved to match it".' },
       ],
       allowTranscript: false,
     },
@@ -146,23 +146,23 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
           answers: ['twenty-two'], alts: [['22']], hint: 'She says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'How did the news about the border reach Helga?',
           options: [
-            { id: 'a', text: 'an official government announcement' },
-            { id: 'b', text: 'a rumour on the radio — a journalist had misread a note at a press conference' },
-            { id: 'c', text: 'a neighbour knocked on her door' }
+            { id: 'a', text: 'an official announcement by the government' },
+            { id: 'b', text: 'a rumour that she heard on the radio' },
+            { id: 'c', text: 'a neighbour who knocked on her door' }
           ],
-          correct: 'b', explain: 'The famous "misread note" detail.' },
+          correct: 'b', explain: 'Helga says "We had heard a rumour on the radio". A journalist had misread a note.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Helga didn\'t drink champagne until the ___ Saturday.',
           answers: ['following'], hint: 'The next one.' },
         { kind: 'true-false', id: 'd4', prompt: 'Helga says the concrete came down quickly, whereas the lives people had built around it took much longer.',
           correct: 'T', explain: 'Verbatim contrast.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Helga says "it must have been one of the three or four times in my life I felt the air change", she is using…',
           options: [
-            { id: 'a', text: 'the present perfect' },
-            { id: 'b', text: 'a modal of speculation about the past' },
-            { id: 'c', text: 'the simple past' }
+            { id: 'a', text: 'the present perfect, for her whole life' },
+            { id: 'b', text: 'a modal verb, to guess about the past' },
+            { id: 'c', text: 'the simple past, for a finished action' }
           ],
           correct: 'b', explain: '"Must have been" = speculation about the past.' },
-        { kind: 'gap-fill', id: 'd6', sentence: 'Helga had been living in that neighbourhood for ___ years.',
+        { kind: 'gap-fill', id: 'd6', sentence: 'When the Wall opened, Helga had lived near it for ___ years.',
           answers: ['twenty-two'], alts: [['22']], hint: 'The exact number of years.' },
       ],
     },
@@ -195,7 +195,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
 { id: 'b', text: 'because' },
 { id: 'c', text: 'whereas' }
           ],
-          correct: 'c', explain: '"Whereas" = direct contrast.' },
+          correct: 'c', explain: '"Whereas" compares two different facts. "Although" needs a surprising contrast, and "because" gives a reason.' },
         { kind: 'gap-fill', id: 'cp5', sentence: '___ fact, the project cost twice as much as they originally said.',
           answers: ['In'], hint: 'B1+ emphasis marker.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses the past perfect continuous correctly?',
@@ -204,7 +204,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
             { id: 'b', text: 'I had been studied for three hours when my phone died.' },
             { id: 'c', text: 'I had been studying for three hours when my phone died.' }
           ],
-          correct: 'c', explain: '"Had been + verb-ing".' },
+          correct: 'c', explain: 'The form is had + been + verb with -ing, for an activity in progress before another past event.' },
         { kind: 'gap-fill', id: 'cp7', sentence: '"The train must ___ left — the platform is empty."',
           answers: ['have'], hint: 'Modal of past speculation.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence uses "in your view" correctly?',

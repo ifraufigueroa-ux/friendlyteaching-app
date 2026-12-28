@@ -90,9 +90,9 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If two friends "drift apart", they…',
-          options: [{ id: 'a', text: 'had a big fight' },
-{ id: 'b', text: 'moved to different cities' },
-{ id: 'c', text: 'slowly stopped being close, without a specific reason' }
+          options: [{ id: 'a', text: 'have a big fight and stop talking' },
+{ id: 'b', text: 'move to different cities for work' },
+{ id: 'c', text: 'slowly stop being close friends' }
           ],
           correct: 'c', explain: '"Drift apart" is specifically about SLOW, quiet distance — no fight needed.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "quiet exit" from a friendship is one where…',
@@ -103,14 +103,14 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           correct: 'c', explain: 'Quiet = without a public announcement.' },
         { kind: 'mcq', id: 'vq3', prompt: '"Doesn\'t it bother you?" is asking if something…',
           options: [{ id: 'a', text: 'makes you uncomfortable' },
-{ id: 'b', text: 'is confusing' },
-{ id: 'c', text: 'makes you happy' }
+{ id: 'b', text: 'is difficult to understand' },
+{ id: 'c', text: 'makes you feel happy' }
           ],
           correct: 'a', explain: '"Bother" = cause discomfort or worry.' },
         { kind: 'mcq', id: 'vq4', prompt: 'If a topic "comes up" in a conversation, it…',
           options: [{ id: 'a', text: 'is hidden on purpose' },
-{ id: 'b', text: 'is mentioned, often not planned' },
-{ id: 'c', text: 'is written down' }
+{ id: 'b', text: 'is mentioned naturally' },
+{ id: 'c', text: 'is written down first' }
           ],
           correct: 'b', explain: '"Come up" = be mentioned naturally.' },
       ],
@@ -145,25 +145,25 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Luna unfollowed Pilar because…',
           options: [
-            { id: 'a', text: 'she wanted to hurt her' },
-            { id: 'b', text: 'the online connection felt fake since they hadn\'t really spoken in years' },
-            { id: 'c', text: 'Pilar insulted her' }
+            { id: 'a', text: 'she wanted to hurt her after a fight' },
+            { id: 'b', text: 'the online connection felt fake' },
+            { id: 'c', text: 'Pilar had insulted her in a message' }
           ],
           correct: 'b', explain: '"It was starting to feel fake."' },
         { kind: 'mcq', id: 'g2', prompt: 'Rafa thinks quiet unfollows are…',
           options: [
-            { id: 'a', text: 'cowardly and should always be explained' },
-            { id: 'b', text: 'the modern, honest way of ending a drifted-apart friendship' },
-            { id: 'c', text: 'only okay for strangers' }
+            { id: 'a', text: 'cowardly, so people should always explain them' },
+            { id: 'b', text: 'a normal, modern way to end a friendship' },
+            { id: 'c', text: 'fine only for strangers you have never met' }
           ],
           correct: 'b', explain: '"The modern way of ending things."' },
         { kind: 'true-false', id: 'g3', prompt: 'Luna thinks she would be honest about the unfollow if Pilar asked face to face.',
           correct: 'T', explain: '"I wouldn\'t lie about it."' },
         { kind: 'mcq', id: 'g4', prompt: 'What is the "saddest part" Luna refers to at the end?',
           options: [
-            { id: 'a', text: 'that she unfollowed her' },
-            { id: 'b', text: 'that she and Pilar would never even talk about the unfollow — they\'re already that distant' },
-            { id: 'c', text: 'that Pilar deserved better' }
+            { id: 'a', text: 'that she removed Pilar from her feed at night' },
+            { id: 'b', text: 'that the two of them would never discuss it' },
+            { id: 'c', text: 'that Pilar deserved a much better friend' }
           ],
           correct: 'b', explain: 'Rafa says "the question wouldn\'t even come up". That distance IS the sadness.' },
       ],
@@ -180,20 +180,20 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
           answers: ['three'], alts: [['3']], hint: 'Luna says the exact number.' },
         { kind: 'mcq', id: 'd2', prompt: 'What was Luna and Pilar\'s online interaction like before the unfollow?',
           options: [
-            { id: 'a', text: 'long weekly video calls' },
-            { id: 'b', text: 'they never interacted online' },
-            { id: 'c', text: 'birthday likes, baby photos, occasional reply to stories' }
+            { id: 'a', text: 'long video calls every week' },
+            { id: 'b', text: 'no contact online at all' },
+            { id: 'c', text: 'likes and a few short replies' }
           ],
-          correct: 'c', explain: 'Luna lists these exact things.' },
+          correct: 'c', explain: 'Luna mentions "Birthday likes, baby photos, the occasional reply to her stories."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Rafa says he unfollows about ___ people a month.',
           answers: ['two'], alts: [['2']], hint: 'A small number he admits casually.' },
         { kind: 'true-false', id: 'd4', prompt: 'Rafa says he would want someone to tell him if they unfollowed him.',
           correct: 'F', explain: 'He says the opposite — "I\'d probably prefer not to hear about it".' },
         { kind: 'mcq', id: 'd5', prompt: 'Luna says the feed made the friendship "look real" to…',
           options: [
-            { id: 'a', text: 'herself, her brain, and Pilar\'s mom' },
-            { id: 'b', text: 'only Pilar' },
-            { id: 'c', text: 'only strangers' }
+            { id: 'a', text: 'everyone else, and her own brain' },
+            { id: 'b', text: 'Pilar, but nobody else at all' },
+            { id: 'c', text: 'strangers who saw her photos' }
           ],
           correct: 'a', explain: 'She names all three — her brain, Pilar\'s mom, and "everyone else".' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Luna and Pilar had not actually spoken in ___ years.',

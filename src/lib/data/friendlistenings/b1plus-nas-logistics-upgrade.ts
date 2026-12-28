@@ -217,7 +217,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
             { id: 'c', text: 'Hire a dedicated dispatcher for each retailer portal' },
             { id: 'd', text: 'Replace the TMS with the retailer portals themselves' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Dev offers "one dashboard that talks to all six portals through their APIs".',
         },
         {
           kind: 'mcq',
@@ -229,7 +229,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
             { id: 'c', text: 'Firing the dispatch team' },
             { id: 'd', text: 'Walking a one-page summary to his CFO' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Ryan asks for "a one-pager I can walk back to my CFO". He has not signed anything.',
         },
         {
           kind:    'true-false',
@@ -285,7 +285,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
             { id: 'c', text: 'Retailers reimburse 3PLs for every single detention fee incurred that quarter automatically' },
             { id: 'd', text: 'He charges only for Target and Walmart appointments' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Dev says to weigh the fee "against your thirty K per quarter in detention".',
         },
         {
           kind: 'mcq',
@@ -297,7 +297,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
             { id: 'c', text: 'Appointments default to the next morning at 8 AM' },
             { id: 'd', text: 'Dev\'s team phones each retailer manually' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Dev says dispatchers keep working from the cached schedule and "Writes queue until the portal\'s back".',
         },
         {
           kind:     'gap-fill',
@@ -316,7 +316,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
             { id: 'c', text: 'The week after Thanksgiving' },
             { id: 'd', text: 'There is no downtime allowed' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Ryan says "Dispatch is quiet from Saturday noon. Back live by five AM Monday."',
         },
         {
           kind:    'true-false',

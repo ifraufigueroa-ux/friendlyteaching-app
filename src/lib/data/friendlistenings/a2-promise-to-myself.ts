@@ -87,8 +87,8 @@ export const lessonA2PromiseToMyself: FLLesson = {
           prompt: 'If you "keep a promise", you…',
           options: [
             { id: 'a', text: 'forget what you said' },
-            { id: 'b', text: 'change the plan' },
-            { id: 'c', text: 'do the thing you said you would do' }
+            { id: 'b', text: 'change your plan' },
+            { id: 'c', text: 'do what you said' }
           ],
           correct: 'c',
           explain: 'To keep a promise = to actually do what you promised.',
@@ -97,8 +97,8 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind: 'mcq', id: 'vq2',
           prompt: '"A note" is…',
           options: [
-            { id: 'a', text: 'a long book' },
-            { id: 'b', text: 'a song' },
+            { id: 'a', text: 'a long book with many pages' },
+            { id: 'b', text: 'a song for a special day' },
             { id: 'c', text: 'a short message on paper' }
           ],
           correct: 'c',
@@ -113,7 +113,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
             { id: 'c', text: 'very big' }
           ],
           correct: 'b',
-          explain: 'Strange = unusual, not normal.',
+          explain: '"Strange" is the opposite of "normal". Marta uses it for the third promise.',
         },
       ],
     },
@@ -175,9 +175,9 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind: 'mcq', id: 'g2',
           prompt: 'The three promises were about…',
           options: [
-            { id: 'a', text: 'her job, her family, and her health' },
-            { id: 'b', text: 'school, friends, and travel' },
-            { id: 'c', text: 'driving, writing a book, and calling her grandmother' }
+            { id: 'a', text: 'her job, her family and her health' },
+            { id: 'b', text: 'her school, her friends and travel' },
+            { id: 'c', text: 'driving, a book and her grandmother' }
           ],
           correct: 'c',
           explain: 'Drive, write a book, call grandmother every Sunday.',
@@ -243,9 +243,9 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind: 'mcq', id: 'd6',
           prompt: 'Why did Marta not finish the book?',
           options: [
-            { id: 'a', text: 'she lost the pages' },
-            { id: 'b', text: 'she thinks she was not ready' },
-            { id: 'c', text: 'her teacher said no' }
+            { id: 'a', text: 'She lost all the pages.' },
+            { id: 'b', text: 'She was not ready.' },
+            { id: 'c', text: 'Her teacher said no.' }
           ],
           correct: 'b',
           explain: '"I started one, but I never finished it. I think I was not ready."',
@@ -335,7 +335,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
           kind:     'gap-fill', id: 'cp4',
           sentence: '"I don\'t know what happened — I ___ forgot."',
           answers:  ['just'],
-          hint:     '"Just" means "simply, with no big reason".',
+          hint: 'One short word that means "simply, with no big reason".',
         },
         {
           kind: 'mcq', id: 'cp5',

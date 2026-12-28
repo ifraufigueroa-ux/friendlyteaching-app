@@ -75,19 +75,19 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'b', text: 'big and emotional' },
             { id: 'c', text: 'always boring' }
           ],
-          correct: 'b', explain: 'Dramatic = big and emotional.' },
+          correct: 'b', explain: 'Diego says the rules were "Nothing dramatic": small, with no big emotions.' },
         { kind: 'mcq', id: 'vq2', prompt: 'If you "avoid" something, you…',
           options: [
             { id: 'a', text: 'stay away from it' },
             { id: 'b', text: 'buy it quickly' },
             { id: 'c', text: 'walk toward it' }
           ],
-          correct: 'a', explain: 'Avoid = keep away.' },
+          correct: 'a', explain: 'Diego used the phone "to avoid my own boredom", so he did not have to feel it.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Diego says "my head used to be loud", he means…',
           options: [
-            { id: 'a', text: 'he listened to music' },
-            { id: 'b', text: 'he screamed a lot' },
-            { id: 'c', text: 'his mind was busy with thoughts all the time' }
+            { id: 'a', text: 'he played loud music all day' },
+            { id: 'b', text: 'he screamed at people a lot' },
+            { id: 'c', text: 'he had too many thoughts' }
           ],
           correct: 'c', explain: 'B1 metaphor for a busy mind.' },
         { kind: 'mcq', id: 'vq4', prompt: 'To "go back to" a habit means to…',
@@ -96,7 +96,7 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'b', text: 'remember when you started it' },
             { id: 'c', text: 'walk backwards' }
           ],
-          correct: 'a', explain: 'Return to the old behaviour.' },
+          correct: 'a', explain: 'Diego is afraid of this: "If I go back to the old habit, I\'ll lose that again."' },
       ],
     },
     {
@@ -115,7 +115,7 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'b', text: 'his phone was broken' },
             { id: 'c', text: 'he hates his girlfriend' }
           ],
-          correct: 'a', explain: 'The honest reveal.' },
+          correct: 'a', explain: 'Without the phone he feels bored in the kitchen, and then he understands why he used it so much.' },
       ],
     },
     {
@@ -128,23 +128,23 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'b', text: 'no messaging / no social media / no games' },
             { id: 'c', text: 'no phone in the bedroom / at dinner / the first hour after waking' }
           ],
-          correct: 'c', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Diego lists them: "No phone in the bedroom. No phone during dinner. No phone for the first hour after I wake up."' },
         { kind: 'mcq', id: 'g2', prompt: 'What made Diego take the rules seriously?',
           options: [
-            { id: 'a', text: 'Sofía said she would stop checking her phone too, "and we\'ll see what happens"' },
-            { id: 'b', text: 'his boss told him to' },
-            { id: 'c', text: 'his phone broke' }
+            { id: 'a', text: 'Sofía decided to change with him' },
+            { id: 'b', text: 'his boss asked him to do it' },
+            { id: 'c', text: 'his old phone finally broke' }
           ],
-          correct: 'a', explain: 'The pivotal moment.' },
+          correct: 'a', explain: 'Sofía said "I\'m going to stop checking mine too", and "Suddenly it felt serious."' },
         { kind: 'true-false', id: 'g3', prompt: 'Diego says his head "used to be loud" and is now "quieter".',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'When Mariana asks "will you go back to the old habit?", Diego says…',
           options: [
-            { id: 'a', text: '"Never. I\'ve beaten it."' },
-            { id: 'b', text: '"I don\'t know. But for the first time, I want to find out."' },
-            { id: 'c', text: '"Definitely yes, sorry."' }
+            { id: 'a', text: '"Never. I\'ve beaten it, and I feel great."' },
+            { id: 'b', text: '"I don\'t know. But I want to find out."' },
+            { id: 'c', text: '"Definitely yes. I\'m sorry about that."' }
           ],
-          correct: 'b', explain: 'The honest closing line.' },
+          correct: 'b', explain: 'He is honest: he can\'t promise, but he is curious about the answer.' },
       ],
       allowTranscript: false,
     },
@@ -161,16 +161,16 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'b', text: '"This is boring."' },
             { id: 'c', text: '"Sofía is wrong."' }
           ],
-          correct: 'b', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Diego says "I stood in the kitchen. I thought: \'This is boring.\'"' },
         { kind: 'true-false', id: 'd4', prompt: 'Diego says he realised he had been using the phone to avoid his own boredom for years.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Diego uses "I\'d been using", that\'s…',
           options: [
-            { id: 'a', text: 'present perfect' },
-            { id: 'b', text: 'past perfect continuous — an action going on for a long time up to a past moment' },
-            { id: 'c', text: 'simple past' }
+            { id: 'a', text: 'the present perfect, for something that is still true today' },
+            { id: 'b', text: 'the past perfect continuous, for a long activity in the past' },
+            { id: 'c', text: 'the simple past, for one short action that finished quickly' }
           ],
-          correct: 'b', explain: 'B1+ time layer.' },
+          correct: 'b', explain: 'The form is had + been + -ing. He used the phone like that for years before he realised it.' },
         { kind: 'true-false', id: 'd6', prompt: 'In the first week, Diego broke the three phone rules twice.',
           correct: 'T', explain: '"I broke the rules twice in the first week."' },
       ],
@@ -202,8 +202,8 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses the narrative turn correctly?',
           options: [
             { id: 'a', text: 'Then it got weird because her phone was.' },
-            { id: 'b', text: 'Then it got weird her phone.' },
-            { id: 'c', text: 'Then it got weird — her phone started ringing on its own.' }
+            { id: 'b', text: 'Then it got weird her phone was ringing.' },
+            { id: 'c', text: 'Then it got weird. Her phone rang alone.' }
           ],
           correct: 'c', explain: '"Then it got + adjective" + what happened next.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'I didn\'t ___ to eat vegetables when I was a kid.',
@@ -211,10 +211,10 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
         { kind: 'mcq', id: 'cp6', prompt: 'A friend tells you about a new hobby. Which sentence is a good closer?',
           options: [
             { id: 'a', text: 'The first time I enjoy exercise is now.' },
-            { id: 'b', text: 'For the first time, I feel I actually enjoy exercise.' },
-            { id: 'c', text: 'First time I enjoy exercise.' }
+            { id: 'b', text: 'For the first time, I enjoy exercise.' },
+            { id: 'c', text: 'First time I enjoy exercise in my life.' }
           ],
-          correct: 'b', explain: 'Classic B1 closer.' },
+          correct: 'b', explain: '"For the first time" goes at the beginning, with a comma, and shows that something has changed.' },
         { kind: 'gap-fill', id: 'cp7', sentence: 'If I ___ my promise, I will tell her directly.',
           answers: ['break'], hint: 'First conditional with "if" + present.' },
       ],

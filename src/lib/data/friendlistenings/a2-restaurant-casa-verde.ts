@@ -124,16 +124,16 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
             { id: 'c', text: 'I am very full' },
           ],
           correct: 'a',
-          explain: '"Starving" = extremely hungry. Informal.',
+          explain: '"Starving" is an informal way to say you need food very much.',
         },
         {
           kind: 'mcq',
           id: 'vq2',
           prompt: 'Which sentence orders politely in a restaurant?',
           options: [
-            { id: 'a', text: 'Give me a glass of wine.' },
+            { id: 'a', text: 'You give me a glass of wine now.' },
             { id: 'b', text: 'I\'ll have a glass of wine, please.' },
-            { id: 'c', text: 'Wine me now.' },
+            { id: 'c', text: 'I want wine, bring me a glass.' },
           ],
           correct: 'b',
           explain: '"I\'ll have…" is the natural polite way to order.',
@@ -228,7 +228,7 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
             { id: 'b', text: 'they share one big dish' },
             { id: 'c', text: 'only Theo eats a main' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'The paella is for two people, so they order one and share it.',
         },
         {
           kind:    'true-false',
@@ -270,7 +270,7 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
             { id: 'b', text: 'the garlic bread' },
             { id: 'c', text: 'the goat cheese salad' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'One of them says "The paella looks great" and they agree to share it.',
         },
         {
           kind: 'mcq',
@@ -281,7 +281,7 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
             { id: 'b', text: 'the garlic bread is bad' },
             { id: 'c', text: 'the salad is cheaper' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'They choose the salad because "It\'s cheaper, and we can share that too."',
         },
         {
           kind:     'gap-fill',
@@ -296,10 +296,10 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
           prompt: 'What does Theo order to drink?',
           options: [
             { id: 'a', text: 'a bottle of beer' },
-            { id: 'b', text: 'a small glass of red wine' },
-            { id: 'c', text: 'just water' },
+            { id: 'b', text: 'a glass of red wine' },
+            { id: 'c', text: 'a glass of water' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Theo says "I\'ll have a small glass of red wine. Just one." The water is for the driver.',
         },
         {
           kind:    'true-false',
@@ -397,9 +397,9 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
           id: 'cp2',
           prompt: 'Which request sounds the most polite?',
           options: [
-            { id: 'a', text: 'Water. Fast.' },
+            { id: 'a', text: 'Water for us, and be fast.' },
             { id: 'b', text: 'Could we have some water, please?' },
-            { id: 'c', text: 'Bring water now.' },
+            { id: 'c', text: 'Bring us some water now.' },
           ],
           correct: 'b',
           explain: '"Could we have… please" is the polite restaurant move.',
@@ -420,7 +420,7 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
             { id: 'b', text: 'Let\'s cut it in half-twenty.' },
             { id: 'c', text: 'Let\'s share the bill in two.' },
           ],
-          correct: 'a',
+          correct: 'a', explain: '"Split the bill" is the usual phrase when each person pays a part.',
         },
         {
           kind:     'gap-fill',

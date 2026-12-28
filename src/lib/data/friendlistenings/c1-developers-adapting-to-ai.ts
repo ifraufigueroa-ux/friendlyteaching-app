@@ -98,30 +98,30 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a skill has been "commodified", it is now…',
           options: [
-            { id: 'a', text: 'cheap and interchangeable — anyone (or anything) can produce it' },
-            { id: 'b', text: 'rare and expensive' },
-            { id: 'c', text: 'illegal to sell' }
+            { id: 'a', text: 'cheap and easy to find anywhere' },
+            { id: 'b', text: 'rare, and therefore expensive' },
+            { id: 'c', text: 'illegal to sell to other people' }
           ],
           correct: 'a', explain: 'Commodified = the scarcity has gone; it\'s a generic input now.' },
         { kind: 'mcq', id: 'vq2', prompt: '"By and large" at the start of a claim signals that the speaker is…',
           options: [
-            { id: 'a', text: 'contradicting the previous speaker' },
-            { id: 'b', text: 'making an exact, precise statement' },
-            { id: 'c', text: 'giving an overall judgement with some exceptions implicitly acknowledged' }
+            { id: 'a', text: 'contradicting what the previous speaker said' },
+            { id: 'b', text: 'making an exact and precise statement' },
+            { id: 'c', text: 'giving a general view with some exceptions' }
           ],
           correct: 'c', explain: 'C1 hedge — the generalisation holds, with room for edge cases.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Isabel says "to pivot" an argument, she means…',
           options: [
-            { id: 'a', text: 'to abandon it entirely' },
-            { id: 'b', text: 'to redirect it so the conversation moves forward without conceding' },
-            { id: 'c', text: 'to shout it louder' }
+            { id: 'a', text: 'to abandon it entirely and start again' },
+            { id: 'b', text: 'to turn it in a new direction' },
+            { id: 'c', text: 'to repeat it in a much louder voice' }
           ],
           correct: 'b', explain: 'A pivot moves the direction of the argument without giving ground.' },
         { kind: 'mcq', id: 'vq4', prompt: 'The idiom "the writing on the wall" signals that…',
           options: [
-            { id: 'a', text: 'graffiti is in fashion' },
-            { id: 'b', text: 'a difficult change is clearly coming — you can already read the signs' },
-            { id: 'c', text: 'something good is about to arrive' }
+            { id: 'a', text: 'somebody has painted on a wall in the city' },
+            { id: 'b', text: 'a difficult change is clearly on its way' },
+            { id: 'c', text: 'something good is about to arrive very soon' }
           ],
           correct: 'b', explain: 'Classic C1 idiom — the signs of coming trouble are already visible.' },
       ],
@@ -163,16 +163,16 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What is Isabel\'s core distinction between the senior engineer of 2022 and the senior engineer of 2026?',
           options: [
-            { id: 'a', text: 'the 2026 senior spends 80% of their time on CRITIQUE of plausible-looking code, not on production' },
-            { id: 'b', text: 'the 2026 senior writes faster' },
-            { id: 'c', text: 'the 2026 senior is cheaper' }
+            { id: 'a', text: 'The 2026 senior mostly judges code instead of writing it' },
+            { id: 'b', text: 'The 2026 senior writes much more code in the same time' },
+            { id: 'c', text: 'The 2026 senior is a lot cheaper for companies to hire' }
           ],
           correct: 'a', explain: 'The reallocation from WRITING to CRITIQUING is the whole frame.' },
         { kind: 'mcq', id: 'g2', prompt: 'Isabel claims the junior tier is…',
           options: [
-            { id: 'a', text: 'disappearing entirely from the market' },
-            { id: 'b', text: 'being shaped by the new tooling from day one, arguably building a defensible new fluency' },
-            { id: 'c', text: 'the biggest loser of the transition' }
+            { id: 'a', text: 'disappearing entirely from the market this year' },
+            { id: 'b', text: 'growing up with the tools and learning a new skill' },
+            { id: 'c', text: 'the biggest loser of the whole transition to AI' }
           ],
           correct: 'b', explain: 'Juniors are adapting WITH the tool, not against it.' },
         { kind: 'true-false', id: 'g3', prompt: 'Isabel argues the mid-level engineer is the tier the public conversation keeps missing.',
@@ -180,10 +180,10 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
         { kind: 'mcq', id: 'g4', prompt: 'Isabel\'s closing one-line advice is…',
           options: [
             { id: 'a', text: '"The craft you need now is noticing. Not producing."' },
-            { id: 'b', text: '"Quit tech and go sell cheese."' },
-            { id: 'c', text: '"Learn to type faster."' }
+            { id: 'b', text: '"Leave tech now and find a job that AI can\'t do."' },
+            { id: 'c', text: '"Learn to type faster than the tool that you use."' }
           ],
-          correct: 'a', explain: 'Verbatim closing line.' },
+          correct: 'a', explain: 'She says that people who built their identity around "typing fast" are the most at risk.' },
       ],
       allowTranscript: false,
     },
@@ -199,36 +199,36 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
           answers: ['80'], alts: [['eighty']], hint: 'Isabel gives the exact proportion.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Isabel describes the kind of critique that still pays a premium, she specifies that it is NOT…',
           options: [
-            { id: 'a', text: 'measurable or testable' },
-            { id: 'b', text: 'useful to companies' },
-            { id: 'c', text: 'style or readability — it\'s architectural intuition against plausible-but-wrong patterns' }
+            { id: 'a', text: 'measurable or easy to test' },
+            { id: 'b', text: 'useful to the companies' },
+            { id: 'c', text: 'about style or readability' }
           ],
           correct: 'c', explain: 'The exact words — "not style, not readability".' },
         { kind: 'mcq', id: 'd3', prompt: 'Why does Isabel say juniors are "arguably" building a defensible fluency?',
           options: [
-            { id: 'a', text: 'because they\'re being shaped by the new tooling from day one — their fluency grows WITH the tool' },
-            { id: 'b', text: 'because they type faster than seniors' },
-            { id: 'c', text: 'because they\'re cheaper to hire' }
+            { id: 'a', text: 'because their skills grow together with the tools' },
+            { id: 'b', text: 'because they type much faster than senior engineers' },
+            { id: 'c', text: 'because they cost companies less than other levels' }
           ],
           correct: 'a', explain: 'Juniors are learning in a world where AI is the default.' },
         { kind: 'true-false', id: 'd4', prompt: 'Isabel says the mid-level engineer is "too experienced to be retrained cheaply, not experienced enough to critique what the AI is producing without being gradually overruled by it".',
           correct: 'T', explain: 'Verbatim from the script.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Isabel uses "insofar as", she is…',
           options: [
-            { id: 'a', text: 'setting a precise scope on her claim — true "to this degree"' },
-            { id: 'b', text: 'quoting a source' },
+            { id: 'a', text: 'setting a limit on her claim' },
+            { id: 'b', text: 'quoting another researcher' },
             { id: 'c', text: 'rejecting the whole question' }
           ],
-          correct: 'a', explain: 'C1 scope subordinator.' },
+          correct: 'a', explain: '"Insofar as" means "to the degree that". Her claim is true only within that range.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Isabel says to treat AI as a very confident, slightly careless ___ that reports to you.',
           answers: ['junior'], hint: 'The analogy she offers the mid-level engineer.' },
         { kind: 'mcq', id: 'd7', prompt: 'When she says "Not until you internalise that framing will your taste start transferring", she is using…',
           options: [
-            { id: 'a', text: 'a passive-voice construction' },
-            { id: 'b', text: 'INVERSION — "not until X did/will Y" — a C1 emphasis move' },
-            { id: 'c', text: 'a conditional' }
+            { id: 'a', text: 'a passive structure, to hide who does the action' },
+            { id: 'b', text: 'inversion, to give extra force to the condition' },
+            { id: 'c', text: 'a question, to make the listener think about it' }
           ],
-          correct: 'b', explain: 'Classic C1 inversion for emphasis.' },
+          correct: 'b', explain: 'After "Not until…" the auxiliary goes before the subject: "will your taste start". The effect is emphasis.' },
       ],
     },
 

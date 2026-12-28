@@ -73,24 +73,24 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
         { kind: 'mcq', id: 'vq1', prompt: '"Empirically supported" means…',
           options: [
             { id: 'a', text: 'written in a textbook' },
-            { id: 'b', text: 'confirmed by data, not just theory' },
-            { id: 'c', text: 'approved by an emperor' }
+            { id: 'b', text: 'confirmed by real data' },
+            { id: 'c', text: 'approved by an expert' }
           ],
-          correct: 'b', explain: 'B2 academic register.' },
+          correct: 'b', explain: 'Mateo answers with "Margin data in 2024", which means evidence and not only theory.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "concentrated market" is one in which…',
           options: [
             { id: 'a', text: 'many small firms compete' },
             { id: 'b', text: 'very few firms dominate' },
             { id: 'c', text: 'the government runs everything' }
           ],
-          correct: 'b', explain: 'B2 economics vocabulary.' },
+          correct: 'b', explain: 'Mateo gives an example: "Grocery retail is three or four companies in most of the country."' },
         { kind: 'mcq', id: 'vq3', prompt: '"To work off" a monetary overhang means to…',
           options: [
-            { id: 'a', text: 'exercise physically' },
-            { id: 'b', text: 'ignore completely' },
-            { id: 'c', text: 'slowly reduce a stock or burden over time' }
+            { id: 'a', text: 'exercise until it goes away' },
+            { id: 'b', text: 'ignore it completely' },
+            { id: 'c', text: 'reduce it little by little' }
           ],
-          correct: 'c', explain: 'B2 figurative phrasal verb.' },
+          correct: 'c', explain: 'Mateo says "That one we\'re still working off", so it is not finished yet.' },
       ],
     },
     {
@@ -102,14 +102,14 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
             { id: 'b', text: 'yes, he will take sides' },
             { id: 'c', text: 'he will refuse to answer' }
           ],
-          correct: 'a', explain: 'The B2 move.' },
+          correct: 'a', explain: 'Listen for "I\'d push back on that binary". Then he counts three causes.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will his "third mechanism" be?',
           options: [
             { id: 'a', text: 'concentrated-market firms raising prices more than costs warranted (sellers\' inflation)' },
             { id: 'b', text: 'labour unions' },
             { id: 'c', text: 'immigration' }
           ],
-          correct: 'a', explain: 'The honest reframe.' },
+          correct: 'a', explain: 'The first two are a supply shock and extra money. The third one is about companies with few rivals.' },
       ],
     },
     {
@@ -118,27 +118,27 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Mateo\'s three mechanisms?',
           options: [
-            { id: 'a', text: 'supply shock (mostly passed) · monetary overhang (still working off) · concentrated-market firms raising prices above cost pressure' },
-            { id: 'b', text: 'war · labour unions · taxes' },
-            { id: 'c', text: 'commodities · housing · interest rates' }
+            { id: 'a', text: 'a supply shock, extra money and companies with market power' },
+            { id: 'b', text: 'a war in another country, labour unions and higher taxes' },
+            { id: 'c', text: 'the price of raw materials, housing costs and interest rates' }
           ],
-          correct: 'a', explain: 'The exact three.' },
+          correct: 'a', explain: 'He counts them: a supply shock, a monetary overhang and "concentrated-market firms" that raised prices.' },
         { kind: 'mcq', id: 'g2', prompt: 'In which sector does Mateo say "sellers\' inflation" is clearest?',
           options: [
             { id: 'a', text: 'air travel' },
             { id: 'b', text: 'grocery retail' },
             { id: 'c', text: 'construction' }
           ],
-          correct: 'b', explain: 'Verbatim.' },
+          correct: 'b', explain: 'Mateo says "In specific sectors, yes" and then gives grocery retail as his example.' },
         { kind: 'true-false', id: 'g3', prompt: 'Mateo says concentrated-market pricing doesn\'t have a face — it\'s a structure.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Why does the public conversation stop at "supermarket vs. central bank"?',
           options: [
-            { id: 'a', text: 'binaries are easier than mechanisms; the two actors are visible; structures without a face are politically harder to touch' },
-            { id: 'b', text: 'economists have refused to explain' },
-            { id: 'c', text: 'people don\'t care' }
+            { id: 'a', text: 'because two visible actors are easier to blame' },
+            { id: 'b', text: 'because economists have refused to explain it' },
+            { id: 'c', text: 'because people do not care about the reasons' }
           ],
-          correct: 'a', explain: 'Verbatim framing.' },
+          correct: 'a', explain: 'Mateo says "binaries are easier to argue about than mechanisms".' },
       ],
       allowTranscript: false,
     },
@@ -153,23 +153,23 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
             { id: 'b', text: 'fifty' },
             { id: 'c', text: 'three or four' }
           ],
-          correct: 'c', explain: 'Verbatim concentration figure.' },
+          correct: 'c', explain: 'Mateo says "Grocery retail is three or four companies in most of the country."' },
         { kind: 'true-false', id: 'd3', prompt: 'Mateo says margin data in 2024 was unusually high for a period supposedly dominated by cost pressure.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd4', prompt: 'Does Mateo claim it\'s PROOF OF MALICE?',
           options: [
-            { id: 'a', text: 'yes' },
-            { id: 'b', text: 'he says it\'s unknowable' },
-            { id: 'c', text: 'no — "it\'s evidence of market power meeting opportunity"' }
+            { id: 'a', text: 'Yes, he says that it is clearly proven' },
+            { id: 'b', text: 'He says that nobody can ever know it' },
+            { id: 'c', text: 'No, he says that it shows market power' }
           ],
-          correct: 'c', explain: 'A careful distinction.' },
+          correct: 'c', explain: 'Mateo says "That\'s not proof of malice; it\'s evidence of market power meeting opportunity."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Mateo says "people march against faces, not structures", he is using…',
           options: [
-            { id: 'a', text: 'a joke' },
-            { id: 'b', text: 'a literal fact about protests' },
-            { id: 'c', text: 'B2 metaphor to explain a political mechanism' }
+            { id: 'a', text: 'a joke about people who go to marches' },
+            { id: 'b', text: 'a literal fact about recent protests' },
+            { id: 'c', text: 'an image to explain how politics works' }
           ],
-          correct: 'c', explain: 'B2 figurative framing.' },
+          correct: 'c', explain: '"Faces" are visible actors, like the central bank. "Structures" are how the market is organised.' },
         { kind: 'true-false', id: 'd6', prompt: 'Mateo says grocery retail in most of the country is concentrated in three or four companies.',
           correct: 'T', explain: '"Grocery retail is three or four companies in most of the country."' },
       ],
@@ -189,38 +189,38 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "push back on the framing" correctly?',
           options: [
-            { id: 'a', text: 'I\'d push back the binary office.' },
-            { id: 'b', text: 'The binary is pushed.' },
-            { id: 'c', text: 'I\'d push back on that binary — the question hides a third option.' }
+            { id: 'a', text: 'I\'d push back the binary office, because there is a third option.' },
+            { id: 'b', text: 'The binary is pushed back, and there is a third option in there.' },
+            { id: 'c', text: 'I\'d push back on that binary, because there is a third option.' }
           ],
-          correct: 'c', explain: 'B2 debate move.' },
+          correct: 'c', explain: 'You push back "on" an idea, and then you explain what is missing.' },
         { kind: 'gap-fill', id: 'cp2', sentence: '___ and large, the policy has worked, with some exceptions.',
           answers: ['By'], hint: 'B2 hedged generalisation.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "not proof of X; evidence of Y" correctly?',
           options: [
-            { id: 'a', text: 'Evidence not proof of fraud weak.' },
-            { id: 'b', text: 'That\'s proof of fraud not evidence weak.' },
+            { id: 'a', text: 'That\'s evidence not proof of fraud weak controls.' },
+            { id: 'b', text: 'That\'s proof of fraud not evidence of weak controls.' },
             { id: 'c', text: 'That\'s not proof of fraud; it\'s evidence of weak controls.' }
           ],
-          correct: 'c', explain: 'B2 analytical distinction.' },
+          correct: 'c', explain: 'It rejects the strong claim and keeps a smaller one that the data can support.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'The central bank is still ___ off the excess liquidity from 2020.',
           answers: ['working'], hint: 'B2 phrasal verb.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses the "doesn\'t make less X, makes harder to Y" calibration correctly?',
           options: [
-            { id: 'a', text: 'That doesn\'t make the problem less serious. It makes the solution harder to design.' },
-            { id: 'b', text: 'That makes less serious harder design.' },
-            { id: 'c', text: 'Problem less harder design solution.' }
+            { id: 'a', text: 'That doesn\'t make it less serious. It makes it harder to solve.' },
+            { id: 'b', text: 'That makes it less serious harder to solve for all of the people.' },
+            { id: 'c', text: 'The problem is less harder to solve and it makes it serious.' }
           ],
-          correct: 'a', explain: 'B2 calibration structure.' },
+          correct: 'a', explain: 'The first sentence blocks a wrong conclusion, and the second one gives the right one.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'People march against ___, not against structures.',
           answers: ['faces'], hint: 'Mateo\'s metaphor.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses "empirically supported" correctly?',
           options: [
-            { id: 'a', text: 'The hypothesis is empirically supported by three independent studies.' },
-            { id: 'b', text: 'The empirical is not supported.' },
-            { id: 'c', text: 'The hypothesis supports an empire.' }
+            { id: 'a', text: 'The idea is empirically supported by three studies.' },
+            { id: 'b', text: 'The empirical is not supported by any of the studies.' },
+            { id: 'c', text: 'The idea supports an empire, according to the studies.' }
           ],
-          correct: 'a', explain: 'B2 academic register.' },
+          correct: 'a', explain: '"Empirically" is an adverb, so it goes before "supported". The evidence comes after "by".' },
       ],
     },
     {

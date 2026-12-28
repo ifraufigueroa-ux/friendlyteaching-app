@@ -111,10 +111,10 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
           id: 'vq1',
           prompt: '"Those three modules are tying in cleanly to the TMS" means the modules are…',
           options: [
-            { id: 'a', text: 'crashing the TMS' },
-            { id: 'b', text: 'integrating with the TMS without problems' },
+            { id: 'a', text: 'crashing the TMS every day' },
+            { id: 'b', text: 'connecting to the TMS well' },
             { id: 'c', text: 'being removed from the TMS' },
-            { id: 'd', text: 'blocking each other\'s deploys' },
+            { id: 'd', text: 'blocking each other\'s work' },
           ],
           correct: 'b',
           explain: '"Tie in (to) X" = connect / integrate with X. "Cleanly" says the integration is going well.',
@@ -215,7 +215,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
             { id: 'c', text: 'Go live on the three savings modules in Q1, defer visibility to Q2' },
             { id: 'd', text: 'Launch visibility only and defer the savings modules' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Rohan proposes "Cutover on the three savings modules in Q1 as planned", then visibility in Q2.',
         },
         {
           kind: 'mcq',
@@ -227,7 +227,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
             { id: 'c', text: 'Replacing the two slow carriers immediately' },
             { id: 'd', text: 'Writing the one-page summary herself over the weekend' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Clara wants the one-page view because "I want to walk it to the exec team on Friday."',
         },
         {
           kind:    'true-false',
@@ -263,7 +263,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
             { id: 'c', text: 'An EDI 214 status update' },
             { id: 'd', text: 'A nightly CSV dump' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Rohan says the carriers send the legacy file, "not the EDI two-fourteen we specced".',
         },
         {
           kind:     'gap-fill',
@@ -282,7 +282,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
             { id: 'c', text: 'Billing, HR and CRM' },
             { id: 'd', text: 'Carrier onboarding, driver tracking and yard management' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Rohan names "freight procurement, rate shopping and load tendering".',
         },
         {
           kind: 'mcq',
@@ -294,7 +294,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
             { id: 'c', text: 'Pay them more to speed things up' },
             { id: 'd', text: 'Route them through a third-party aggregator' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Rohan says "We keep your current tracking portal as a fallback."',
         },
         {
           kind: 'mcq',
@@ -306,7 +306,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
             { id: 'c', text: 'They haven\'t been trained yet' },
             { id: 'd', text: 'They weren\'t consulted on the carrier mix' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Clara expects them to say "we\'re launching half a TMS". Their dock module does not change on day one.',
         },
         {
           kind:     'gap-fill',

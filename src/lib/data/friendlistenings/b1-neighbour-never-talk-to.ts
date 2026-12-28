@@ -91,20 +91,20 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you "bump into" someone, you…',
-          options: [{ id: 'a', text: 'ignore them' },
+          options: [{ id: 'a', text: 'ignore them in the street' },
 { id: 'b', text: 'hit them with your bag' },
-{ id: 'c', text: 'meet them by chance, not planned' }
+{ id: 'c', text: 'meet them by chance' }
           ],
           correct: 'c', explain: '"Bump into" = meet someone without planning it.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Weird" means…',
-          options: [{ id: 'a', text: 'strange, unusual' },
+          options: [{ id: 'a', text: 'strange' },
 { id: 'b', text: 'happy' },
-{ id: 'c', text: 'tall' }
+{ id: 'c', text: 'lonely' }
           ],
-          correct: 'a', explain: 'Weird = strange, not normal.' },
+          correct: 'a', explain: 'Pato is afraid the neighbour will think "Why now, after seven years?"' },
         { kind: 'mcq', id: 'vq3', prompt: 'If I say "that\'s a good move", I mean…',
-          options: [{ id: 'a', text: 'please leave' },
-{ id: 'b', text: 'that\'s a smart thing to do' },
+          options: [{ id: 'a', text: 'please leave now' },
+{ id: 'b', text: 'that\'s a smart idea' },
 { id: 'c', text: 'you should dance' }
           ],
           correct: 'b', explain: '"Good move" = smart decision or action.' },
@@ -144,17 +144,17 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
           ],
           correct: 'a', explain: '"I\'ve lived in that building for seven years."' },
         { kind: 'mcq', id: 'g2', prompt: 'Why is Pato bothered about his neighbour?',
-          options: [{ id: 'a', text: 'her dog barks all night' },
-{ id: 'b', text: 'he knows a lot about her daily life without knowing her' },
-{ id: 'c', text: 'she plays loud music' }
+          options: [{ id: 'a', text: 'Her dog barks all night and he can\'t sleep.' },
+{ id: 'b', text: 'He knows her habits, but not her.' },
+{ id: 'c', text: 'She plays loud music in the mornings.' }
           ],
           correct: 'b', explain: 'He says he knows when she leaves, when she\'s sick — but not her name.' },
         { kind: 'true-false', id: 'g3', prompt: 'Clara thinks Pato should move to another building.',
           correct: 'F', explain: 'She tells him to just start a small conversation.' },
         { kind: 'mcq', id: 'g4', prompt: 'What does Pato decide to do at the end?',
-          options: [{ id: 'a', text: 'write her a letter' },
-{ id: 'b', text: 'say something about her dog on Monday' },
-{ id: 'c', text: 'move to a quieter building' }
+          options: [{ id: 'a', text: 'write a letter to her' },
+{ id: 'b', text: 'talk about her dog' },
+{ id: 'c', text: 'move to a quiet flat' }
           ],
           correct: 'b', explain: '"Monday morning. Dog comment. I\'ll do it."' },
       ],
@@ -172,25 +172,25 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
         { kind: 'gap-fill', id: 'd2', sentence: 'She leaves her flat at ___ every morning.',
           answers: ['7:40'], alts: [['7.40', 'seven-forty', 'seven forty']], hint: 'An exact time.' },
         { kind: 'mcq', id: 'd3', prompt: 'How does Pato know when the neighbour is sick?',
-          options: [{ id: 'a', text: 'she asks him for medicine' },
-{ id: 'b', text: 'the dog doesn\'t go out for two days' },
-{ id: 'c', text: 'he hears her coughing' }
+          options: [{ id: 'a', text: 'She asks him for medicine.' },
+{ id: 'b', text: 'Her dog stays inside.' },
+{ id: 'c', text: 'He hears her coughing.' }
           ],
           correct: 'b', explain: '"I know when she\'s sick because the dog doesn\'t go out for two days."' },
         { kind: 'true-false', id: 'd4', prompt: 'Clara says the risk is small — if it goes badly, the elevator "hi" still works.',
           correct: 'T', explain: '"If it doesn\'t, you\'ve lost nothing. The elevator \'hi\' still works."' },
         { kind: 'mcq', id: 'd5', prompt: 'What is Clara\'s exact suggestion?',
           options: [
-            { id: 'a', text: 'next time they meet, say something about the dog' },
-            { id: 'b', text: 'leave a note under her door' },
-            { id: 'c', text: 'knock on her door this evening' }
+            { id: 'a', text: 'say something about the dog next time' },
+            { id: 'b', text: 'leave a friendly note under her door' },
+            { id: 'c', text: 'knock on her door this same evening' }
           ],
           correct: 'a', explain: '"Say something about the dog next time."' },
         { kind: 'mcq', id: 'd6', prompt: 'According to Clara, what happens if the dog comment doesn\'t land well?',
           options: [
-            { id: 'a', text: 'they will stop sharing the elevator' },
-            { id: 'b', text: 'he will have to move flats' },
-            { id: 'c', text: 'nothing — the quick "hi" in the elevator still works' }
+            { id: 'a', text: 'They will stop sharing the elevator.' },
+            { id: 'b', text: 'He will have to move to another flat.' },
+            { id: 'c', text: 'Nothing, because they can still say "hi".' }
           ],
           correct: 'c', explain: '"If it doesn\'t, you\'ve lost nothing. The elevator \'hi\' still works."' },
       ],

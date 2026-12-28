@@ -73,25 +73,25 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a city is "evacuated", its residents are…',
           options: [
-            { id: 'a', text: 'ordered to leave because of an emergency' },
-            { id: 'b', text: 'arrested' },
-            { id: 'c', text: 'given awards' }
+            { id: 'a', text: 'told to leave because of danger' },
+            { id: 'b', text: 'arrested and taken to another city' },
+            { id: 'c', text: 'given a prize for their work there' }
           ],
-          correct: 'a', explain: 'B2 crisis vocabulary.' },
+          correct: 'a', explain: 'In Pripyat "buses arrived" and the city was empty in three hours.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Scaffolding" as Irina uses it is…',
           options: [
-            { id: 'a', text: 'metal tubes used for building' },
-            { id: 'b', text: 'a support structure that isn\'t the real thing' },
-            { id: 'c', text: 'a type of staircase' }
+            { id: 'a', text: 'a metal structure around a building' },
+            { id: 'b', text: 'a support that isn\'t the real thing' },
+            { id: 'c', text: 'a type of staircase in old flats' }
           ],
-          correct: 'b', explain: 'B2 metaphor.' },
+          correct: 'b', explain: 'Irina uses it as an image: buildings support a city, but the people are the city.' },
         { kind: 'mcq', id: 'vq3', prompt: 'When Irina says "by any architectural measure", she means…',
           options: [
-            { id: 'a', text: 'if you use a specific ruler' },
-            { id: 'b', text: 'according to any way of measuring architecture' },
-            { id: 'c', text: 'if an architect agrees' }
+            { id: 'a', text: 'if you use one specific ruler' },
+            { id: 'b', text: 'if you look only at the buildings' },
+            { id: 'c', text: 'if an architect agrees with you' }
           ],
-          correct: 'b', explain: 'B2 analytical phrase.' },
+          correct: 'b', explain: 'She contrasts it with "By any lived measure". The buildings exist, but the life does not.' },
       ],
     },
     {
@@ -103,14 +103,14 @@ export const lessonB2CityWipedOffMap: FLLesson = {
             { id: 'b', text: 'Dresden' },
             { id: 'c', text: 'Palmyra' }
           ],
-          correct: 'a', explain: 'The B2 contrarian choice.' },
+          correct: 'a', explain: 'Listen for "It\'s the stranger of the three". The other two are the obvious choices.' },
         { kind: 'mcq', id: 'p2', prompt: 'What will her main claim be about what a city really is?',
           options: [
             { id: 'a', text: 'a city is the ongoing decisions by its people — infrastructure is just scaffolding' },
             { id: 'b', text: 'a city is its roads' },
             { id: 'c', text: 'a city is its monuments' }
           ],
-          correct: 'a', explain: 'The reframe.' },
+          correct: 'a', explain: 'The buildings are still there, but she says that the city stopped existing. So a city is its people.' },
       ],
     },
     {
@@ -119,27 +119,27 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Why does Irina pick Pripyat?',
           options: [
-            { id: 'a', text: 'because she has family from there' },
-            { id: 'b', text: 'because it was simply LEFT (not bombed, not dismantled) — a fully functioning city with no people' },
-            { id: 'c', text: 'because it was the most famous' }
+            { id: 'a', text: 'Because some of her family used to live there' },
+            { id: 'b', text: 'Because it was left empty but not destroyed' },
+            { id: 'c', text: 'Because it is the most famous of the three' }
           ],
-          correct: 'b', explain: 'Verbatim reasoning.' },
+          correct: 'b', explain: 'Irina says "Pripyat was simply LEFT, and the leaving tells us what a city was."' },
         { kind: 'mcq', id: 'g2', prompt: 'What does the "day after" the evacuation show historians?',
           options: [
-            { id: 'a', text: 'piles of money left behind' },
-            { id: 'b', text: 'collapsed buildings' },
-            { id: 'c', text: 'a fully functioning city with no one in it — food in the fridge, laundry on the line, bicycles against the stairs' }
+            { id: 'a', text: 'the money that people had left behind' },
+            { id: 'b', text: 'the buildings that had fallen down' },
+            { id: 'c', text: 'a complete city with nobody in it' }
           ],
-          correct: 'c', explain: 'Verbatim detail.' },
+          correct: 'c', explain: 'Irina mentions "food in the fridge, laundry on the line, bicycles against the stairs".' },
         { kind: 'true-false', id: 'g3', prompt: 'Irina argues that a city is its architecture.',
           correct: 'F', explain: 'She says the opposite — a city is "millions of small ongoing decisions by half a million people".' },
         { kind: 'mcq', id: 'g4', prompt: 'What is Irina\'s closing distinction?',
           options: [
-            { id: 'a', text: 'Pripyat kept the buildings and lost "the choosing"; that\'s the real disappearance' },
-            { id: 'b', text: 'Pripyat kept the people and lost the buildings' },
-            { id: 'c', text: 'Pripyat lost both' }
+            { id: 'a', text: 'Pripyat kept its buildings but lost its people\'s choice' },
+            { id: 'b', text: 'Pripyat kept its people but lost all of its buildings' },
+            { id: 'c', text: 'Pripyat lost its buildings and all of its people too' }
           ],
-          correct: 'a', explain: 'The key analytical distinction.' },
+          correct: 'a', explain: 'Irina says "The disappearance was not of buildings. It was of the choosing."' },
       ],
       allowTranscript: false,
     },
@@ -148,24 +148,24 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Pripyat had ___ thousand residents in 1986.',
           answers: ['fifty'], alts: [['50']], hint: 'A round number.' },
-        { kind: 'mcq', id: 'd2', prompt: 'When were residents told the evacuation would last?',
+        { kind: 'mcq', id: 'd2', prompt: 'How long were residents told the evacuation would last?',
           options: [
             { id: 'a', text: 'three days' },
             { id: 'b', text: 'three weeks' },
             { id: 'c', text: 'forever' }
           ],
-          correct: 'a', explain: 'Verbatim detail.' },
+          correct: 'a', explain: 'Residents "were told they would be back in three days", but "Nobody ever came back."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'The city was evacuated in ___ hours.',
           answers: ['three'], alts: [['3']], hint: 'Exact span.' },
         { kind: 'true-false', id: 'd4', prompt: 'Pripyat\'s buildings are physically INTACT today.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Irina says "the disappearance was not of buildings. It was of the choosing", she is making…',
           options: [
-            { id: 'a', text: 'a legal argument' },
-            { id: 'b', text: 'a joke' },
-            { id: 'c', text: 'a B2 analytical distinction between physical and social existence' }
+            { id: 'a', text: 'a legal argument about who owns the city' },
+            { id: 'b', text: 'a joke about the people who left the city' },
+            { id: 'c', text: 'a distinction between buildings and life' }
           ],
-          correct: 'c', explain: 'The central reframe.' },
+          correct: 'c', explain: 'The streets are still there. What ended was the daily decision to live there together.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The Ferris wheel in Pripyat had been scheduled to open on ___ Day.',
           answers: ['May'], hint: 'A spring holiday mentioned by Irina.' },
       ],
@@ -185,29 +185,29 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses the passive-voice triplet correctly?',
           options: [
-            { id: 'a', text: 'Hiroshima was bombed Angkor and Carthage.' },
-            { id: 'b', text: 'Bombed abandoned dismantled were Hiroshima.' },
-            { id: 'c', text: 'Hiroshima was bombed; Angkor was abandoned; Carthage was dismantled.' }
+            { id: 'a', text: 'Hiroshima was bombed Angkor and Carthage was dismantled.' },
+            { id: 'b', text: 'Bombed abandoned dismantled were Hiroshima and Angkor.' },
+            { id: 'c', text: 'Hiroshima was bombed; Angkor was abandoned.' }
           ],
-          correct: 'c', explain: 'B2 passive-voice triplet.' },
+          correct: 'c', explain: 'Each city needs its own passive verb: was + past participle. The semicolon separates them.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'The abandoned village tells us what it ___ to be a village.',
-          answers: ['used'], hint: '"Used to + base verb".' },
+          answers: ['used'], hint: 'A verb form for something that was true in the past and is not true now. "To" follows it.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the "by any X measure" framing correctly?',
           options: [
-            { id: 'a', text: 'By any measure.' },
-            { id: 'b', text: 'Measure by any economic.' },
-            { id: 'c', text: 'By any economic measure, the policy worked. By any human measure, it did not.' }
+            { id: 'a', text: 'By any measure economic, the policy worked. By any human measure not.' },
+            { id: 'b', text: 'Measure by any economic, the policy worked, but by human it did not.' },
+            { id: 'c', text: 'By any economic measure, it worked. By any human measure, it did not.' }
           ],
-          correct: 'c', explain: 'B2 scope-and-contrast.' },
+          correct: 'c', explain: 'The adjective goes between "any" and "measure". Repeating the structure makes the contrast clear.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'The disappearance was not ___ language. It was of the speakers.',
           answers: ['of'], hint: 'Negation-plus-reframe pattern.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses "X teaches us the distinction because Y" correctly?',
           options: [
-            { id: 'a', text: 'Teaches distinction because Finland.' },
-            { id: 'b', text: 'Finland distinction teaches rebuilt because.' },
-            { id: 'c', text: 'Finland teaches us the distinction because it rebuilt infrastructure without rebuilding trust.' }
+            { id: 'a', text: 'Teaches distinction because Finland rebuilt its roads without trust.' },
+            { id: 'b', text: 'Finland distinction teaches rebuilt because its roads without trust.' },
+            { id: 'c', text: 'Finland teaches us the distinction because it rebuilt roads, not trust.' }
           ],
-          correct: 'c', explain: 'B2 analytical closer.' },
+          correct: 'c', explain: 'It needs a subject, "teaches us", an object and then a full clause after "because".' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The city was ___ in three hours and never repopulated.',
           answers: ['evacuated'], hint: 'B2 passive crisis verb.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which word fits the gap? "Infrastructure, she says, is just ___ — the real city is the ongoing choices of its people."',
@@ -216,7 +216,7 @@ export const lessonB2CityWipedOffMap: FLLesson = {
             { id: 'b', text: 'scaffolding' },
             { id: 'c', text: 'traffic' }
           ],
-          correct: 'b', explain: 'B2 metaphor.' },
+          correct: 'b', explain: 'Irina says "infrastructure is just scaffolding": it supports the city, but it isn\'t the city.' },
       ],
     },
     {

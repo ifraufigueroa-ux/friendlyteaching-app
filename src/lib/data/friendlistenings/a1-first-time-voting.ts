@@ -61,9 +61,9 @@ export const lessonA1FirstTimeVoting: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you are "nervous", you feel…',
-          options: [{ id: 'a', text: 'very hungry' },
-{ id: 'b', text: 'strange, with a fast heart' },
-{ id: 'c', text: 'very cold' }
+          options: [{ id: 'a', text: 'very hungry and tired' },
+{ id: 'b', text: 'afraid, with a fast heart' },
+{ id: 'c', text: 'very cold in the morning' }
           ],
           correct: 'b', explain: 'Nervous = strange feeling before something important.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Alone" means…',
@@ -71,11 +71,11 @@ export const lessonA1FirstTimeVoting: FLLesson = {
 { id: 'b', text: 'with one friend' },
 { id: 'c', text: 'without other people' }
           ],
-          correct: 'c', explain: 'Alone = no other people.' },
+          correct: 'c', explain: 'In the box, Lucía says "Only me and the paper."' },
         { kind: 'mcq', id: 'vq3', prompt: 'When you "vote", you…',
-          options: [{ id: 'a', text: 'buy something' },
-{ id: 'b', text: 'say who you want to lead, with a paper' },
-{ id: 'c', text: 'dance' }
+          options: [{ id: 'a', text: 'buy food and drinks' },
+{ id: 'b', text: 'choose a leader' },
+{ id: 'c', text: 'dance with people' }
           ],
           correct: 'b', explain: 'Vote = choose with a paper.' },
       ],
@@ -88,7 +88,7 @@ export const lessonA1FirstTimeVoting: FLLesson = {
 { id: 'b', text: 'bored' },
 { id: 'c', text: 'nervous and emotional' }
           ],
-          correct: 'c', explain: 'First-time voting feels big.' },
+          correct: 'c', explain: 'It is her first time, and she is alone. First times often feel big.' },
         { kind: 'mcq', id: 'p2', prompt: 'Who goes with Lucía?',
           options: [{ id: 'a', text: 'her mom' },
 { id: 'b', text: 'she goes alone' },
@@ -106,13 +106,13 @@ export const lessonA1FirstTimeVoting: FLLesson = {
 { id: 'b', text: '18' },
 { id: 'c', text: '16' }
           ],
-          correct: 'b', explain: '"I am eighteen years old."' },
+          correct: 'b', explain: 'She says "I am eighteen years old."' },
         { kind: 'mcq', id: 'g2', prompt: 'In the voting box, Lucía thinks about…',
           options: [{ id: 'a', text: 'what to eat' },
 { id: 'b', text: 'her phone' },
 { id: 'c', text: 'her grandmother' }
           ],
-          correct: 'c', explain: '"I thought about my grandmother."' },
+          correct: 'c', explain: 'She says "I thought about my grandmother. She could not vote for many years."' },
         { kind: 'true-false', id: 'g3', prompt: 'At the end, Lucía and her mom are crying.',
           correct: 'T', explain: '"She was crying. I was crying too."' },
       ],
@@ -129,13 +129,13 @@ export const lessonA1FirstTimeVoting: FLLesson = {
 { id: 'b', text: 'long' },
 { id: 'c', text: 'short' }
           ],
-          correct: 'b', explain: '"There was a long line."' },
+          correct: 'b', explain: 'She says "There was a long line. Many people."' },
         { kind: 'mcq', id: 'd3', prompt: 'How were Lucía\'s hands?',
           options: [{ id: 'a', text: 'cold' },
 { id: 'b', text: 'hot' },
 { id: 'c', text: 'dirty' }
           ],
-          correct: 'a', explain: '"My hands were cold."' },
+          correct: 'a', explain: 'She says "My hands were cold", because she was very nervous.' },
         { kind: 'true-false', id: 'd4', prompt: 'Lucía\'s grandmother voted many times.',
           correct: 'F', explain: '"She could not vote for many years."' },
         { kind: 'mcq', id: 'd5', prompt: 'Who did Lucía go to the school with?',
@@ -174,12 +174,12 @@ export const lessonA1FirstTimeVoting: FLLesson = {
           answers: ['was'], hint: 'Past of "to be" with "I".' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'My friends ___ at the party last night.',
           answers: ['were'], hint: 'Past of "to be" with "they".' },
-        { kind: 'mcq', id: 'cp5', prompt: 'Which is correct?',
+        { kind: 'mcq', id: 'cp5', prompt: 'Your mom is in your mind every day. Which is correct?',
           options: [{ id: 'a', text: 'I think in my mom every day.' },
 { id: 'b', text: 'I think about my mom every day.' },
 { id: 'c', text: 'I think my mom every day.' }
           ],
-          correct: 'b', explain: '"Think ABOUT" + person.' },
+          correct: 'b', explain: 'We say "think about" a person: I thought about my grandmother.' },
         { kind: 'gap-fill', id: 'cp6', sentence: '___ week, I went to the dentist.',
           answers: ['Last'], hint: 'The week before now.' },
       ],

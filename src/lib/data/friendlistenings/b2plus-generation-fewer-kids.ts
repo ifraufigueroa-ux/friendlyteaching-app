@@ -82,21 +82,21 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
             { id: 'b', text: 'the speaker is making an exception' },
             { id: 'c', text: 'the speaker is rejecting the question entirely' }
           ],
-          correct: 'a', explain: 'Scope subordinator.' },
+          correct: 'a', explain: 'It means "to the degree that". A cash transfer works only for "the direct cost of a child".' },
         { kind: 'mcq', id: 'vq2', prompt: '"Policy theatre" describes…',
           options: [
-            { id: 'a', text: 'actions taken for visibility, not for effect' },
-            { id: 'b', text: 'a type of political cartoon' },
-            { id: 'c', text: 'a play about government' }
+            { id: 'a', text: 'actions taken only to be seen' },
+            { id: 'b', text: 'cartoons about politicians' },
+            { id: 'c', text: 'a play about a government' }
           ],
-          correct: 'a', explain: 'B2+ political vocab.' },
+          correct: 'a', explain: 'Soo-jin says the signal is whether a government pays for real services. "Everything else is theatre."' },
         { kind: 'mcq', id: 'vq3', prompt: 'The distinction "in principle vs in practice" is often used to…',
           options: [
-            { id: 'a', text: 'compare two countries' },
-            { id: 'b', text: 'compare theory and real behaviour' },
-            { id: 'c', text: 'compare two time periods' }
+            { id: 'a', text: 'compare two countries that have similar laws' },
+            { id: 'b', text: 'compare what is said with what really happens' },
+            { id: 'c', text: 'compare two different periods of time' }
           ],
-          correct: 'b', explain: 'Classic B2+ reframe.' },
+          correct: 'b', explain: 'Soo-jin asks how much housework "will actually be shared, in practice, not in principle".' },
       ],
     },
     {
@@ -108,14 +108,14 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
             { id: 'b', text: 'climate anxiety' },
             { id: 'c', text: 'contraception becoming available' }
           ],
-          correct: 'a', explain: 'That\'s her core reframe.' },
+          correct: 'a', explain: 'The topic is care and work. She says that a cheque can\'t change this kind of decision.' },
         { kind: 'mcq', id: 'p2', prompt: 'Her closing recommendation to a government that is "serious" will be…',
           options: [
             { id: 'a', text: 'advertising campaigns' },
             { id: 'b', text: 'bigger cash subsidies' },
             { id: 'c', text: 'infrastructure: universal childcare, fathers\' leave, legal protection against career penalty' }
           ],
-          correct: 'c', explain: 'The "infrastructure" reframe.' },
+          correct: 'c', explain: 'If the problem is care and careers, the solution has to be childcare, leave and legal protection.' },
       ],
     },
     {
@@ -130,11 +130,11 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
           correct: 'c', explain: '"The decline is not primarily a cost decision. It\'s a care-economy decision."' },
         { kind: 'mcq', id: 'g2', prompt: 'Why does Soo-jin reject the contraception explanation?',
           options: [
-            { id: 'a', text: 'she personally dislikes contraception' },
-            { id: 'b', text: 'contraception doesn\'t exist in East Asia' },
-            { id: 'c', text: 'the sharp drop in East Asia happened forty years AFTER contraception became widely available' }
+            { id: 'a', text: 'She personally dislikes contraception' },
+            { id: 'b', text: 'Contraception isn\'t available in Asia' },
+            { id: 'c', text: 'The drop came forty years too late' }
           ],
-          correct: 'c', explain: 'Timing argument.' },
+          correct: 'c', explain: 'Soo-jin says "we\'d have seen the collapse in 1985, not 2020" if contraception explained it.' },
         { kind: 'true-false', id: 'g3', prompt: 'Soo-jin says universal childcare, enforced fathers\' leave, and legal protection against career penalty are what has moved the number in a handful of places.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Her closing line is:',
@@ -143,7 +143,7 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
             { id: 'b', text: '"The subsidies are enough."' },
             { id: 'c', text: '"Everything else is theatre."' }
           ],
-          correct: 'c', explain: 'Verbatim closer.' },
+          correct: 'c', explain: 'She says the real signal is paying for childcare and leave, "not to post a cheque".' },
       ],
       allowTranscript: false,
     },
@@ -152,11 +152,11 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
       questions: [
         { kind: 'gap-fill', id: 'd1', sentence: 'Korea\'s fertility rate hit ___ last year.',
           answers: ['0.6'], alts: [['zero-point-six', 'zero point six']], hint: 'Exact figure.' },
-        { kind: 'mcq', id: 'd2', prompt: 'Which THREE examples does Soo-jin give of places where measurable infrastructure actually moved the fertility number?',
+        { kind: 'mcq', id: 'd2', prompt: 'Which places does Soo-jin give as examples where infrastructure moved the number?',
           options: [
-            { id: 'a', text: 'France pre-2015 and Sweden in the early nineties' },
-            { id: 'b', text: 'Germany and Russia' },
-            { id: 'c', text: 'Nordic countries only' }
+            { id: 'a', text: 'France and Sweden, in the past' },
+            { id: 'b', text: 'Germany and Russia, today' },
+            { id: 'c', text: 'all of the Nordic countries' }
           ],
           correct: 'a', explain: 'France pre-2015 and Sweden early 90s — two examples.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'When a woman defers childbirth repeatedly, by the time "deferral" becomes "not at all", she is around ___.',
@@ -165,11 +165,11 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
           correct: 'F', explain: 'She says the exact opposite.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Soo-jin uses "to the extent that", she is…',
           options: [
-            { id: 'a', text: 'agreeing with everything the host says' },
-            { id: 'b', text: 'setting a conditional scope — the signal is credible IF the government pays for those things' },
-            { id: 'c', text: 'rejecting the question' }
+            { id: 'a', text: 'agreeing with everything that the host has said' },
+            { id: 'b', text: 'saying the claim is true only on one condition' },
+            { id: 'c', text: 'rejecting the question that the host has asked' }
           ],
-          correct: 'b', explain: 'Scope subordinator.' },
+          correct: 'b', explain: 'The condition is "whether it\'s willing to pay for THOSE things".' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Korea\'s fertility rate hit zero-point-___ last year.',
           answers: ['six'], alts: [['6']], hint: 'The exact number Diego cites for Korea.' },
       ],
@@ -189,20 +189,20 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
       activities: [
         { kind: 'mcq', id: 'cp1', prompt: 'Which sentence uses "insofar as" correctly?',
           options: [
-            { id: 'a', text: 'Insofar as it is raining.' },
-            { id: 'b', text: 'Insofar as I want to go, I will go.' },
-            { id: 'c', text: 'Insofar as the study covered primary-school teachers, the findings hold — beyond that, we don\'t know.' }
+            { id: 'a', text: 'Insofar as it is raining a lot in the south of the country this week.' },
+            { id: 'b', text: 'Insofar as I want to go to the conference, I will go there tomorrow.' },
+            { id: 'c', text: 'Insofar as the study covered primary teachers, the findings hold.' }
           ],
           correct: 'c', explain: 'Scope subordinator — true "to this degree, not beyond".' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'To the ___ that the government matches the pilot funding, we can continue.',
           answers: ['extent'], hint: 'Classic scope phrase.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the "in practice, not in principle" distinction correctly?',
           options: [
-            { id: 'a', text: 'The policy is fair, in principle, but in practice, applications from women in science departments are rejected twice as often.' },
-            { id: 'b', text: 'The policy is fair in practice principle.' },
-            { id: 'c', text: 'The policy is fair in principle not in principle.' }
+            { id: 'a', text: 'The policy is fair in principle, but in practice women are rejected more.' },
+            { id: 'b', text: 'The policy is fair in practice principle, and women are rejected more often.' },
+            { id: 'c', text: 'The policy is fair in principle, but not in principle for all of the women.' }
           ],
-          correct: 'a', explain: 'Classic gap-between-text-and-reality move.' },
+          correct: 'a', explain: '"In principle" is the rule on paper, and "in practice" is what really happens.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'The ___ is the uncomfortable evidence: housing prices rose BEFORE the migration peak, not after.',
           answers: ['timing'], hint: 'Sequence of events.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which phrase signals a bounded concession at B2+ level?',
@@ -215,11 +215,11 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
           answers: ['theatre'], alts: [['theater']], hint: 'Performative, not substantive.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which B2+ sentence reframes "the subsidies aren\'t working" without blaming anyone?',
           options: [
-            { id: 'a', text: 'The problem the subsidies are solving is not the problem producing the number.' },
-            { id: 'b', text: 'The subsidies don\'t work because the government is bad.' },
-            { id: 'c', text: 'The subsidies are stupid.' }
+            { id: 'a', text: 'The subsidies solve a problem, but not the one behind the number.' },
+            { id: 'b', text: 'The subsidies don\'t work because the people in government are bad.' },
+            { id: 'c', text: 'The subsidies are stupid, and everybody has known it for many years.' }
           ],
-          correct: 'a', explain: 'Mechanism-level reframe without moralising.' },
+          correct: 'a', explain: 'It moves the attention to the definition of the problem, not to the people responsible.' },
       ],
     },
     {

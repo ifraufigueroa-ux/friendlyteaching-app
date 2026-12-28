@@ -60,24 +60,24 @@ export const lessonA2MissAboutHometown: FLLesson = {
         { kind: 'mcq', id: 'vq1', prompt: '"The quiet" is…',
           options: [
             { id: 'a', text: 'a dark place' },
-            { id: 'b', text: 'the absence of sound' },
+            { id: 'b', text: 'no noise' },
             { id: 'c', text: 'lots of noise' }
           ],
-          correct: 'b', explain: 'Quiet = no sound.' },
+          correct: 'b', explain: 'At midnight in her town "you could hear the ocean", because there was no other sound.' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "bakery" sells…',
           options: [
             { id: 'a', text: 'phones' },
             { id: 'b', text: 'flowers' },
             { id: 'c', text: 'bread' }
           ],
-          correct: 'c', explain: 'Bakery = bread shop.' },
+          correct: 'c', explain: 'She remembers "the bakery smell on Sunday" and says she can buy bread every day in Madrid.' },
         { kind: 'mcq', id: 'vq3', prompt: '"To miss" something means…',
           options: [
-            { id: 'a', text: 'to remember to buy it' },
-            { id: 'b', text: 'to not see it anymore and feel sad about that' },
-            { id: 'c', text: 'to throw it away' }
+            { id: 'a', text: 'remember to buy it again' },
+            { id: 'b', text: 'feel sad without it' },
+            { id: 'c', text: 'throw it in the bin' }
           ],
-          correct: 'b', explain: 'Miss = feel its absence.' },
+          correct: 'b', explain: 'She lives in Madrid now and feels sad because these things are far away.' },
       ],
     },
     {
@@ -96,7 +96,7 @@ export const lessonA2MissAboutHometown: FLLesson = {
             { id: 'b', text: 'seven' },
             { id: 'c', text: 'one' }
           ],
-          correct: 'a', explain: '"First… Second… Third…"' },
+          correct: 'a', explain: 'Listen for "First", "Second" and "Third". They help you to follow her list.' },
       ],
     },
     {
@@ -105,18 +105,18 @@ export const lessonA2MissAboutHometown: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are her three things?',
           options: [
-            { id: 'a', text: 'her neighbours\' sounds, the Sunday bakery smell, the quiet with the ocean' },
-            { id: 'b', text: 'her family, her friends, her school' },
-            { id: 'c', text: 'the beach, the food, the weather' }
+            { id: 'a', text: 'her neighbours, the bakery smell and the quiet' },
+            { id: 'b', text: 'her family, her best friends and her school' },
+            { id: 'c', text: 'the beach, the food and the warm weather' }
           ],
-          correct: 'a', explain: 'The three concrete items.' },
+          correct: 'a', explain: 'She counts them: "the sound of my neighbours", "the bakery smell on Sunday" and "the quiet".' },
         { kind: 'mcq', id: 'g2', prompt: 'What do people expect her to say she misses?',
           options: [
-            { id: 'a', text: 'her old job' },
-            { id: 'b', text: 'the weather' },
+            { id: 'a', text: 'her old job and her boss' },
+            { id: 'b', text: 'the warm, sunny weather' },
             { id: 'c', text: 'the beach or the food' }
           ],
-          correct: 'c', explain: 'Verbatim.' },
+          correct: 'c', explain: 'She says "they expect me to say \'the beach\' or \'the food\'. No."' },
         { kind: 'true-false', id: 'g3', prompt: 'At night in Madrid, Fer can hear the ocean.',
           correct: 'F', explain: 'Madrid "talks all the time". Only when she closes her eyes does she still hear the ocean.' },
       ],

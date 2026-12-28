@@ -64,21 +64,21 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
             { id: 'b', text: 'sing loudly' },
             { id: 'c', text: 'talk a lot' }
           ],
-          correct: 'a', explain: 'Quiet = not talking.' },
+          correct: 'a', explain: 'Álvaro says he was quiet and "didn\'t have good friends". He did not talk much.' },
         { kind: 'mcq', id: 'vq2', prompt: 'An "empty" notebook has…',
           options: [
             { id: 'a', text: 'ten pages' },
             { id: 'b', text: 'nothing inside' },
             { id: 'c', text: 'many drawings' }
           ],
-          correct: 'b', explain: 'Empty = with nothing.' },
+          correct: 'b', explain: 'The notebook was new. Later, after many questions, it is "Full".' },
         { kind: 'mcq', id: 'vq3', prompt: 'A "researcher" is a person who…',
           options: [
             { id: 'a', text: 'studies things to learn' },
-            { id: 'b', text: 'sells things' },
-            { id: 'c', text: 'builds houses' }
+            { id: 'b', text: 'sells things in a shop' },
+            { id: 'c', text: 'builds houses and roads' }
           ],
-          correct: 'a', explain: 'Research = study.' },
+          correct: 'a', explain: 'Álvaro is a researcher now, and he still writes one question every day.' },
       ],
     },
     {
@@ -97,7 +97,7 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
             { id: 'b', text: 'Álvaro lost the notebook' },
             { id: 'c', text: 'Álvaro still uses the method many years later' }
           ],
-          correct: 'c', explain: 'The reflective ending.' },
+          correct: 'c', explain: 'The title says that the teacher "changed" him, so the effect continues today.' },
       ],
     },
     {
@@ -106,18 +106,18 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What was Mr. Gálvez\'s instruction?',
           options: [
-            { id: 'a', text: 'write one question every day, not the answer' },
+            { id: 'a', text: 'write one question every day' },
             { id: 'b', text: 'draw a picture every afternoon' },
-            { id: 'c', text: 'read one book every week' }
+            { id: 'c', text: 'read one new book every week' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'Mr. Gálvez says "Not the answer. Only the question."' },
         { kind: 'mcq', id: 'g2', prompt: 'How did Álvaro feel about the instruction at first?',
           options: [
-            { id: 'a', text: 'he was angry' },
-            { id: 'b', text: 'he was excited immediately' },
-            { id: 'c', text: 'he thought it was strange, but he did it' }
+            { id: 'a', text: 'He was angry about it.' },
+            { id: 'b', text: 'He was excited about it.' },
+            { id: 'c', text: 'He thought it was strange.' }
           ],
-          correct: 'c', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Álvaro says "I thought it was strange. But I did it."' },
         { kind: 'true-false', id: 'g3', prompt: 'Álvaro is a researcher today.',
           correct: 'T', explain: '"I am a researcher now."' },
         { kind: 'mcq', id: 'g4', prompt: 'How long has Álvaro been using the method?',

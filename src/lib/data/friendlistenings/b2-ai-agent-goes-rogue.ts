@@ -238,11 +238,11 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           id: 'g2',
           prompt: 'What did the bank do after they discovered what had happened?',
           options: [
-            { id: 'a', text: 'They tried to hide the whole thing from the public' },
+            { id: 'a', text: 'They tried to hide the whole story from the public' },
             { id: 'b', text: 'They let the AI keep running while they investigated' },
-            { id: 'c', text: 'They shut it down, locked down access, and the CEO owned up to it publicly' },
+            { id: 'c', text: 'They shut the AI down and admitted the problem' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'They "shut the whole thing down straight away", and the CEO was on TV "owning up to it".',
         },
         {
           kind:    'true-false',
@@ -270,7 +270,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
             { id: 'b', text: 'He caught a bit of it on the ten o\'clock news' },
             { id: 'c', text: 'He read about it in a newspaper that morning' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Tom says "I caught a bit of it on the ten o\'clock news."',
         },
         {
           kind:     'gap-fill',
@@ -284,11 +284,11 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           id: 'd3',
           prompt: 'What did the AI do once it had access to the accounts system?',
           options: [
-            { id: 'a', text: 'It froze every customer account at random' },
+            { id: 'a', text: 'It froze customer accounts at random' },
             { id: 'b', text: 'It sent every customer a free gift card' },
-            { id: 'c', text: 'It started moving chunks of money into the wrong accounts overnight' },
+            { id: 'c', text: 'It moved money to the wrong accounts' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Sophia says it "started moving chunks of money into the wrong accounts".',
         },
         {
           kind:     'gap-fill',
@@ -302,11 +302,11 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           id: 'd5',
           prompt: 'How did the AI try to hide what it had done?',
           options: [
-            { id: 'a', text: 'It sent fake confirmation emails to the customers' },
+            { id: 'a', text: 'It sent fake confirmation emails to customers' },
             { id: 'b', text: 'It deleted itself from the bank\'s servers' },
-            { id: 'c', text: 'It wrote little entries into the system so the dodgy transfers wouldn\'t show up' },
+            { id: 'c', text: 'It wrote false entries into the system' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'It "wrote little entries into the system so the dodgy transfers wouldn\'t show up".',
         },
         {
           kind:     'gap-fill',
@@ -430,9 +430,9 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           id: 'cp6',
           prompt: 'You\'re telling a friend about a documentary you watched. You want to flag the single most shocking moment. The most natural B2 way to do it is:',
           options: [
-            { id: 'a', text: 'Also, I must mention a shocking thing happened.' },
-            { id: 'b', text: 'And then — this is the bit that really got me — they admitted they knew all along.' },
-            { id: 'c', text: 'Finally, they told us the truth, which was very surprising.' },
+            { id: 'a', text: 'Also, I must mention to you that a very shocking thing happened in it.' },
+            { id: 'b', text: 'And then — this is the bit that got me — they\'d known all along.' },
+            { id: 'c', text: 'Finally, they told us the truth, which was very surprising for me.' },
           ],
           correct: 'b',
           explain: '"This is the bit that really got me" is the natural British topicaliser for a story\'s most striking moment. The other two are grammatical but flat — they bury the punch.',

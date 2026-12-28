@@ -70,25 +70,25 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"In real terms" means…',
           options: [
-            { id: 'a', text: 'in exact dollar numbers' },
-            { id: 'b', text: 'using facts, not stories' },
-            { id: 'c', text: 'adjusted for inflation / purchasing power' }
+            { id: 'a', text: 'in the exact number of dollars' },
+            { id: 'b', text: 'with facts instead of stories' },
+            { id: 'c', text: 'considering what money can buy' }
           ],
-          correct: 'c', explain: 'B1+ economics phrase.' },
+          correct: 'c', explain: 'Lina compares hours of work: "nearly four hours" now and "ninety minutes" twenty years ago.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Categorically different" means…',
           options: [
             { id: 'a', text: 'different in kind, not just degree' },
             { id: 'b', text: 'rare and expensive' },
             { id: 'c', text: 'belonging to the same category' }
           ],
-          correct: 'a', explain: 'B1+ analytical phrase.' },
+          correct: 'a', explain: 'Television and apps are not the same kind of rival: apps compete with "ALL of attention".' },
         { kind: 'mcq', id: 'vq3', prompt: 'To "hold the line" on something means to…',
           options: [
             { id: 'a', text: 'draw a line on the floor' },
-            { id: 'b', text: 'wait patiently' },
-            { id: 'c', text: 'refuse to compromise on a specific standard' }
+            { id: 'b', text: 'wait for a long time' },
+            { id: 'c', text: 'refuse to lower a standard' }
           ],
-          correct: 'c', explain: 'B1+ decision phrase.' },
+          correct: 'c', explain: 'Lina wishes they had "held the line on length", which means refusing books that were too long.' },
       ],
     },
     {
@@ -100,14 +100,14 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
             { id: 'b', text: 'yes, with details' },
             { id: 'c', text: 'she will refuse to answer' }
           ],
-          correct: 'a', explain: 'The whole setup.' },
+          correct: 'a', explain: 'She works in the industry and calls that answer "the comfortable version".' },
         { kind: 'mcq', id: 'p2', prompt: 'Lina\'s three uncomfortable items will probably all blame…',
           options: [
             { id: 'a', text: 'the government' },
             { id: 'b', text: 'the publishing industry itself (prices, formats, length)' },
             { id: 'c', text: 'teenagers' }
           ],
-          correct: 'b', explain: 'The honest reframe.' },
+          correct: 'b', explain: 'She includes herself in the problem: listen for how often she says "we".' },
       ],
     },
     {
@@ -116,27 +116,27 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Lina\'s three uncomfortable items?',
           options: [
-            { id: 'a', text: 'prices have risen in real terms; books now compete with apps for ALL of attention; books have become too long' },
-            { id: 'b', text: 'shipping costs, Amazon, piracy' },
-            { id: 'c', text: 'young people, TikTok, the weather' }
+            { id: 'a', text: 'high prices, apps that take attention, and long books' },
+            { id: 'b', text: 'shipping costs, large online shops and illegal copies' },
+            { id: 'c', text: 'lazy young readers, social media and bad weather' }
           ],
-          correct: 'a', explain: 'The exact three.' },
+          correct: 'a', explain: 'She counts them: books are more expensive, eight apps want all our attention, and books are not shortened.' },
         { kind: 'mcq', id: 'g2', prompt: 'When Lina says "that\'s not a value problem — it\'s a format problem", she means…',
           options: [
-            { id: 'a', text: 'reading isn\'t dying; the LONG-FORM PAPER form is losing a fight that other formats would win' },
-            { id: 'b', text: 'books aren\'t worth the money' },
-            { id: 'c', text: 'ebooks are better' }
+            { id: 'a', text: 'people still value reading, but not in long paper form' },
+            { id: 'b', text: 'people think that books are not worth the money now' },
+            { id: 'c', text: 'people believe that ebooks are better than paper ones' }
           ],
-          correct: 'a', explain: 'The key analytical distinction.' },
+          correct: 'a', explain: 'Lina adds "that doesn\'t mean reading is dying". It is "paper reading in long form" that is losing.' },
         { kind: 'true-false', id: 'g3', prompt: 'Lina says publishers held the line on book length, so the length is fine.',
           correct: 'F', explain: 'She says the opposite — books got too long.' },
         { kind: 'mcq', id: 'g4', prompt: 'How does Lina end?',
           options: [
-            { id: 'a', text: 'she defends the industry' },
-            { id: 'b', text: 'publishing talks about readers as if they changed — but the reader is largely the same; "we changed"' },
-            { id: 'c', text: 'she blames Amazon' }
+            { id: 'a', text: 'She defends the work of the industry' },
+            { id: 'b', text: 'She says that the industry changed' },
+            { id: 'c', text: 'She blames the large online shops' }
           ],
-          correct: 'b', explain: 'The honest closer.' },
+          correct: 'b', explain: 'Lina says "I think the reader is largely the same. We changed."' },
       ],
       allowTranscript: false,
     },
@@ -151,18 +151,18 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
             { id: 'b', text: 'a whole day of work' },
             { id: 'c', text: 'ninety minutes of work' }
           ],
-          correct: 'c', explain: 'Verbatim contrast.' },
+          correct: 'c', explain: 'Lina says "Twenty years ago, it was ninety minutes." Four hours is the cost today.' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Lina says books are asking the reader for ___ hours.',
           answers: ['thirty'], alts: [['30']], hint: 'Length of reading a typical book.' },
         { kind: 'true-false', id: 'd4', prompt: 'Lina says if the industry had held the line on length in 2018, the numbers would be different.',
           correct: 'T', explain: 'Verbatim third conditional.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Lina says "I don\'t say that with pride", she means…',
           options: [
-            { id: 'a', text: 'she is not sure' },
-            { id: 'b', text: 'she is afraid of her boss' },
-            { id: 'c', text: 'she is not proud of what the industry (her industry) did' }
+            { id: 'a', text: 'she is not sure that it is true' },
+            { id: 'b', text: 'she is afraid of what her boss will say' },
+            { id: 'c', text: 'she feels bad about her industry\'s part' }
           ],
-          correct: 'c', explain: 'The honest self-implication.' },
+          correct: 'c', explain: 'She says "We changed", and she includes herself in that "we".' },
         { kind: 'gap-fill', id: 'd6', sentence: 'For a minimum-wage worker, a paperback now costs nearly ___ hours of work.',
           answers: ['four'], alts: [['4']], hint: 'The number Lina gives for today\'s cost.' },
       ],
@@ -184,20 +184,20 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
           answers: ['down'], hint: 'Opposite of "up".' },
         { kind: 'mcq', id: 'cp2', prompt: 'Which sentence uses the "not X problem, Y problem" reframe correctly?',
           options: [
-            { id: 'a', text: 'That\'s staffing problem not process.' },
-            { id: 'b', text: 'That\'s not a staffing problem — it\'s a process problem.' },
-            { id: 'c', text: 'It\'s both not either problem.' }
+            { id: 'a', text: 'That\'s a staffing problem not process one.' },
+            { id: 'b', text: 'It\'s not a staffing problem, but a process one.' },
+            { id: 'c', text: 'It\'s both not either problem, I think.' }
           ],
-          correct: 'b', explain: 'B1+ analytical reframe.' },
+          correct: 'b', explain: 'First you reject one explanation, then you give the right one after "it\'s".' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'If we ___ the quality of our customer service, we would still be here.',
           answers: ['\'d held'], alts: [['had held']], hint: '"If + had + past participle".' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
-            { id: 'a', text: 'The report mind you was weak.' },
+            { id: 'a', text: 'The report mind you was weak, and it was written in four days.' },
             { id: 'b', text: 'The report was weak. Mind you, it was written in four days.' },
-            { id: 'c', text: 'Mind you I wrote the report.' }
+            { id: 'c', text: 'Mind you I wrote the report in four days and it was weak.' }
           ],
-          correct: 'b', explain: 'B1+ mid-paragraph qualifier.' },
+          correct: 'b', explain: 'The second sentence adds a fact that makes the criticism softer.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'In ___ terms, wages haven\'t risen since 2018.',
           answers: ['real'], hint: 'B1+ economics phrase: inflation-adjusted.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which sentence uses "hold the line" correctly?',
@@ -206,7 +206,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
             { id: 'b', text: 'We held the line on the floor for two years.' },
             { id: 'c', text: 'We held the line on no overtime for two years.' }
           ],
-          correct: 'c', explain: 'B1+ decision phrase.' },
+          correct: 'c', explain: 'You hold the line "on" a rule or a standard. Here the rule is no overtime.' },
         { kind: 'gap-fill', id: 'cp7', sentence: '"We blame the audience for not reading what we ___ not to shorten."',
           answers: ['chose'], hint: 'Past of "choose".' },
       ],

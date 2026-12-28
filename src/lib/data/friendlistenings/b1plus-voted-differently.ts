@@ -78,20 +78,20 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you "put off" a conversation, you…',
           options: [{ id: 'a', text: 'start it right away' },
-{ id: 'b', text: 'delay it because it\'s hard' },
-{ id: 'c', text: 'write it down' }
+{ id: 'b', text: 'delay it for later' },
+{ id: 'c', text: 'write it down first' }
           ],
-          correct: 'b', explain: '"Put off" = delay.' },
+          correct: 'b', explain: 'Emma says "I\'ve been putting it off" because the topic was uncomfortable.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Mind you" signals that the speaker is…',
-          options: [{ id: 'a', text: 'about to add an important qualification to what they just said' },
-{ id: 'b', text: 'warning of danger' },
-{ id: 'c', text: 'closing the conversation' }
+          options: [{ id: 'a', text: 'adding a "but" to their last idea' },
+{ id: 'b', text: 'warning somebody about a danger' },
+{ id: 'c', text: 'closing the conversation politely' }
           ],
-          correct: 'a', explain: 'B1+ qualifier.' },
+          correct: 'a', explain: 'It introduces a point that limits what you have just said, a little like "however".' },
         { kind: 'mcq', id: 'vq3', prompt: 'If you "found out" something, you…',
-          options: [{ id: 'a', text: 'invented it' },
-{ id: 'b', text: 'forgot it' },
-{ id: 'c', text: 'learned it for the first time, often by surprise' }
+          options: [{ id: 'a', text: 'made it up all by yourself' },
+{ id: 'b', text: 'forgot it very quickly' },
+{ id: 'c', text: 'learned it without expecting to' }
           ],
           correct: 'c', explain: 'Find out = discover / learn.' },
       ],
@@ -121,9 +121,9 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What bothered Emma most when she found out?',
           options: [
-            { id: 'a', text: 'that it was in the news' },
-            { id: 'b', text: 'the thought that if she didn\'t know THIS, what else doesn\'t she know?' },
-            { id: 'c', text: 'the political choice itself' }
+            { id: 'a', text: 'that everybody could read about it in the news' },
+            { id: 'b', text: 'that there might be more she didn\'t know' },
+            { id: 'c', text: 'that he had chosen that political party' }
           ],
           correct: 'b', explain: '"That\'s the part that bothered me. Not the vote."' },
         { kind: 'mcq', id: 'g2', prompt: 'Tomás "used to think" that politics was…',
@@ -137,11 +137,11 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
           correct: 'T', explain: 'The pivotal line.' },
         { kind: 'mcq', id: 'g4', prompt: 'How do they end the conversation?',
           options: [
-            { id: 'a', text: 'they both say they\'d rather know than not know' },
-            { id: 'b', text: 'they decide not to vote next time' },
-            { id: 'c', text: 'they agree to stop talking about it' }
+            { id: 'a', text: 'They would both rather know the truth.' },
+            { id: 'b', text: 'They decide not to vote the next time.' },
+            { id: 'c', text: 'They agree to stop talking about politics.' }
           ],
-          correct: 'a', explain: 'Closing line.' },
+          correct: 'a', explain: 'Emma says "I\'d rather know than not know", and Tomás answers "Same here."' },
       ],
       allowTranscript: false,
     },
@@ -154,20 +154,20 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
           answers: ['two'], alts: [['2']], hint: 'A small number.' },
         { kind: 'mcq', id: 'd3', prompt: 'Since the discovery, Tomás has been…',
           options: [
-            { id: 'a', text: 'shouting about politics at dinner' },
-            { id: 'b', text: 'reading more news' },
-            { id: 'c', text: 'quieter about politics, watching how he talks because he knows Emma is listening differently' }
+            { id: 'a', text: 'louder about politics at dinner' },
+            { id: 'b', text: 'more interested in the news' },
+            { id: 'c', text: 'quieter and more careful' }
           ],
-          correct: 'c', explain: 'His own confession.' },
+          correct: 'c', explain: 'Tomás says "I\'ve been quieter about politics at dinner" and "I\'ve been watching how I talk about it".' },
         { kind: 'true-false', id: 'd4', prompt: 'If they had had this same conversation six months ago, Tomás says he would have been defensive.',
           correct: 'T', explain: 'Third conditional — "If we\'d had this conversation six months ago, I would have been defensive."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Emma says "mind you, I don\'t want us to turn into two people who agree about nothing except the kids", she is…',
           options: [
-            { id: 'a', text: 'changing the topic completely' },
-            { id: 'b', text: 'adding an important qualification to what she just agreed with' },
-            { id: 'c', text: 'ending the conversation' }
+            { id: 'a', text: 'changing the topic of the conversation completely' },
+            { id: 'b', text: 'adding a limit to what she has just agreed with' },
+            { id: 'c', text: 'ending the conversation because she feels tired' }
           ],
-          correct: 'b', explain: 'B1+ qualifier.' },
+          correct: 'b', explain: 'She has just said "That\'s fair". Then "mind you" adds what she does not want to happen.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Emma and Tomás have been living together for ___ years.',
           answers: ['eleven'], alts: [['11']], hint: 'The number Emma gives.' },
       ],
@@ -198,20 +198,20 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
           answers: ['found'], hint: 'Past of "find out".' },
         { kind: 'mcq', id: 'cp4', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
-            { id: 'a', text: 'Mind you — but — I did enjoy the first half.' },
-            { id: 'b', text: 'The film was slow. Mind you, the second half was genuinely moving.' },
-            { id: 'c', text: 'Mind you to not forget the keys.' }
+            { id: 'a', text: 'Mind you — but — I did enjoy the first half of the film.' },
+            { id: 'b', text: 'The film was slow. Mind you, the second half was great.' },
+            { id: 'c', text: 'Mind you to not forget the keys when you leave the house.' }
           ],
-          correct: 'b', explain: 'Mid-paragraph qualifier.' },
+          correct: 'b', explain: 'It starts a new comment that softens the one before: slow, but with a great second half.' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'I\'d ___ walk than take a taxi in this traffic.',
           answers: ['rather'], hint: 'Preference structure.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which is a correct use of "put off"?',
           options: [
-            { id: 'a', text: 'She put off the difficult conversation for three months.' },
+            { id: 'a', text: 'She put off the conversation for months.' },
             { id: 'b', text: 'She put off the light before sleeping.' },
             { id: 'c', text: 'She put off a nice dress for the party.' }
           ],
-          correct: 'a', explain: '"Put off" = delay.' },
+          correct: 'a', explain: 'You put off a plan or a task. For a light we say "turn off", and for clothes "put on".' },
         { kind: 'gap-fill', id: 'cp7', sentence: 'My parents have ___ putting off their holiday for two years now.',
           answers: ['been'], hint: 'Present perfect continuous.' },
         { kind: 'mcq', id: 'cp8', prompt: 'Which sentence matches: "I prefer honesty, even when it\'s hard"?',

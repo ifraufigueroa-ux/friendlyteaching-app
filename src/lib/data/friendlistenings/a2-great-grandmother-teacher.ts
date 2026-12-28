@@ -71,13 +71,13 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
 { id: 'b', text: 'have one book each' },
 { id: 'c', text: 'use one book together' }
           ],
-          correct: 'c', explain: 'Share = use together.' },
+          correct: 'c', explain: 'There were not many books, so "The kids shared the books."' },
         { kind: 'mcq', id: 'vq3', prompt: 'If someone "got angry", they…',
-          options: [{ id: 'a', text: 'started to feel calm' },
-{ id: 'b', text: 'started to feel not calm, in a bad way' },
-{ id: 'c', text: 'started to laugh' }
+          options: [{ id: 'a', text: 'felt calm and happy' },
+{ id: 'b', text: 'felt bad and not calm' },
+{ id: 'c', text: 'started to laugh a lot' }
           ],
-          correct: 'b', explain: 'Get angry = become upset.' },
+          correct: 'b', explain: '"Got" shows a change: first calm, then angry. Rosa "never got angry".' },
       ],
     },
     {
@@ -88,13 +88,13 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
 { id: 'b', text: '28' },
 { id: 'c', text: '100' }
           ],
-          correct: 'b', explain: 'A country school in 1952.' },
+          correct: 'b', explain: 'It was a small country school with one teacher, but the class was big.' },
         { kind: 'mcq', id: 'p2', prompt: 'What did Rosa probably NOT have in her classroom?',
           options: [{ id: 'a', text: 'a board' },
 { id: 'b', text: 'books' },
 { id: 'c', text: 'a computer' }
           ],
-          correct: 'c', explain: '1952 — no computers.' },
+          correct: 'c', explain: 'The photo is from 1952. Schools did not have computers then.' },
       ],
     },
     {
@@ -118,7 +118,7 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
 { id: 'b', text: 'Who is your best friend?' },
 { id: 'c', text: 'What did you eat today?' }
           ],
-          correct: 'a', explain: 'The closing line.' },
+          correct: 'a', explain: 'Her grandmother says that Rosa "always asked them one question: what did you learn today?"' },
         { kind: 'true-false', id: 'g4', prompt: 'Mariana, Rosa\'s great-granddaughter, is also a teacher.',
           correct: 'T', explain: '"I am a teacher too."' },
       ],
@@ -131,7 +131,7 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
           answers: ['1952'], hint: 'A year in the 1950s.' },
         { kind: 'mcq', id: 'd2', prompt: 'Rosa walked to the school…',
           options: [{ id: 'a', text: 'only in the summer' },
-{ id: 'b', text: 'in summer and winter, with snow' },
+{ id: 'b', text: 'in summer and winter' },
 { id: 'c', text: 'only on sunny days' }
           ],
           correct: 'b', explain: '"In the summer. In the winter too, with snow on the road."' },
@@ -139,7 +139,7 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
           answers: ['six'], alts: [['6']], hint: 'The youngest age.' },
         { kind: 'true-false', id: 'd4', prompt: 'Mariana teaches in a city, with a projector and 30 laptops.',
           correct: 'T', explain: 'Verbatim.' },
-        { kind: 'mcq', id: 'd5', prompt: 'How old was Rosa when she started teaching?',
+        { kind: 'mcq', id: 'd5', prompt: 'Rosa\'s first job as a teacher was at what age?',
           options: [{ id: 'a', text: 'twenty-nine' },
             { id: 'b', text: 'twelve' },
             { id: 'c', text: 'nineteen' }
@@ -172,7 +172,7 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
           correct: 'a', explain: '"Used to + base verb" for past habits.' },
         { kind: 'gap-fill', id: 'cp3', sentence: 'What ___ you eat yesterday?',
           answers: ['did'], hint: 'Past question starter.' },
-        { kind: 'mcq', id: 'cp4', prompt: 'Which is correct?',
+        { kind: 'mcq', id: 'cp4', prompt: 'You are late to work every day. Which sentence is correct?',
           options: [{ id: 'a', text: 'I always am late to work.' },
 { id: 'b', text: 'Always I am late to work.' },
 { id: 'c', text: 'I am always late to work.' }

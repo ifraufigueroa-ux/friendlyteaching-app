@@ -240,7 +240,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
             { id: 'c', text: 'The IBAN country code was LU instead of DE' },
             { id: 'd', text: 'The payment reference used the wrong format' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Priya says "The IBAN country code was LU, not DE. That\'s what Elena flagged up."',
         },
         {
           kind: 'mcq',
@@ -252,7 +252,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
             { id: 'c', text: 'Testing different IBAN variants to see which one the bank accepted' },
             { id: 'd', text: 'Negotiating a ransom payment with the vendor\'s internal IT team' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Rafael says "they\'re not racing, they\'re reading", so they knew when an invoice was expected.',
         },
         {
           kind:    'true-false',
@@ -288,7 +288,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
             { id: 'c', text: 'Belgium (BE)' },
             { id: 'd', text: 'Germany (DE)' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Rafael says "Novatek is registered in Germany", which is why an LU code looked wrong.',
         },
         {
           kind: 'mcq',
@@ -300,7 +300,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
             { id: 'c', text: 'As a Cyrillic character replacing a Latin letter silently' },
             { id: 'd', text: 'As "rn" instead of "m", on the subdomain, not the root' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Priya describes "the \'rn\' instead of \'m\' trick, but on the subdomain rather than the root".',
         },
         {
           kind:     'gap-fill',
@@ -319,7 +319,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
             { id: 'c', text: 'Disable DMARC temporarily while the investigation is still open' },
             { id: 'd', text: 'Enable DMARC reporting only, with no enforcement on any traffic' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Rafael says "We tighten DMARC to reject, not quarantine."',
         },
         {
           kind:     'gap-fill',
@@ -338,7 +338,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
             { id: 'c', text: 'Lock down Elena\'s mailbox and the shared AP inbox right away' },
             { id: 'd', text: 'Freeze the entire company\'s payment platform for the full day' },
           ],
-          correct: 'c',
+          correct: 'c', explain: 'Rafael starts with "lock down Elena\'s mailbox and the AP shared inbox".',
         },
         {
           kind:    'true-false',

@@ -70,22 +70,22 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
         { kind: 'mcq', id: 'vq1', prompt: 'To "assume" something is to…',
           options: [
             { id: 'a', text: 'believe it without checking' },
-            { id: 'b', text: 'reject it' },
-            { id: 'c', text: 'check it carefully' }
+            { id: 'b', text: 'say that it is not true' },
+            { id: 'c', text: 'check it very carefully' }
           ],
-          correct: 'a', explain: 'B1 cognition verb.' },
+          correct: 'a', explain: 'Jorge says "We just — assumed the future would be okay." Nobody asked questions about it.' },
         { kind: 'mcq', id: 'vq2', prompt: 'If you "trust" someone, you believe they are…',
           options: [
-            { id: 'a', text: 'tall' },
+            { id: 'a', text: 'taller' },
             { id: 'b', text: 'funny' },
-            { id: 'c', text: 'safe or reliable' }
+            { id: 'c', text: 'reliable' }
           ],
           correct: 'c', explain: 'Trust = believe in their reliability.' },
         { kind: 'mcq', id: 'vq3', prompt: '"Your generation" refers to…',
           options: [
-            { id: 'a', text: 'your immediate family' },
-            { id: 'b', text: 'only your school classmates' },
-            { id: 'c', text: 'all the people born around the same time as you' }
+            { id: 'a', text: 'the people in your close family' },
+            { id: 'b', text: 'the classmates you had at school' },
+            { id: 'c', text: 'people born around the same time' }
           ],
           correct: 'c', explain: 'Generation = people of the same era.' },
       ],
@@ -106,7 +106,7 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
             { id: 'b', text: 'the weather' },
             { id: 'c', text: 'how the future felt — a friend then, a question now' }
           ],
-          correct: 'c', explain: 'The reflective closer.' },
+          correct: 'c', explain: 'Jorge compares the feeling of the two times, not only prices or facts.' },
       ],
     },
     {
@@ -115,27 +115,27 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'When Jorge says "I was the Google", he means…',
           options: [
-            { id: 'a', text: 'he worked at Google' },
-            { id: 'b', text: 'people asked him for information because there was no home internet' },
-            { id: 'c', text: 'he had a very good memory' }
+            { id: 'a', text: 'he worked for the company' },
+            { id: 'b', text: 'people asked him things' },
+            { id: 'c', text: 'he had a perfect memory' }
           ],
           correct: 'b', explain: 'Context clue about 1998 before home internet.' },
         { kind: 'mcq', id: 'g2', prompt: 'Why does Jorge say Camila\'s mother cried after driving lessons?',
           options: [
-            { id: 'a', text: 'she was 26 and learning something stressful' },
-            { id: 'b', text: 'she wanted a different car' },
-            { id: 'c', text: 'she hated her brother' }
+            { id: 'a', text: 'she was learning something stressful' },
+            { id: 'b', text: 'she wanted to have a different car' },
+            { id: 'c', text: 'she was angry with her brother' }
           ],
           correct: 'a', explain: '"Mothers don\'t tell their kids they used to cry at twenty-six."' },
         { kind: 'true-false', id: 'g3', prompt: 'Jorge says people in 1998 were afraid of the climate and the internet.',
           correct: 'F', explain: 'He says the opposite — people weren\'t afraid.' },
         { kind: 'mcq', id: 'g4', prompt: 'What is Jorge\'s closing message?',
           options: [
-            { id: 'a', text: 'the future is already decided' },
-            { id: 'b', text: 'everyone should move back to 1998' },
-            { id: 'c', text: 'Camila\'s generation gets to decide if the future can be a friend again — that\'s a harder job than his was' }
+            { id: 'a', text: 'The future is already decided for everybody.' },
+            { id: 'b', text: 'People should live as they did in 1998.' },
+            { id: 'c', text: 'Camila\'s generation can decide the future.' }
           ],
-          correct: 'c', explain: 'The pivotal closing exchange.' },
+          correct: 'c', explain: 'Jorge says "I think your generation gets to decide that" and calls it "a harder job than mine was".' },
       ],
       allowTranscript: false,
     },
@@ -146,20 +146,20 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
           answers: ['28'], alts: [['twenty-eight']], hint: 'Exact age.' },
         { kind: 'mcq', id: 'd2', prompt: 'Where did Jorge teach Camila\'s mother to drive?',
           options: [
-            { id: 'a', text: 'an empty parking lot near the stadium' },
-            { id: 'b', text: 'a driving school' },
-            { id: 'c', text: 'the highway' }
+            { id: 'a', text: 'in an empty parking lot' },
+            { id: 'b', text: 'at a driving school' },
+            { id: 'c', text: 'on a road by the sea' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'Jorge says "Every Sunday we went to that empty parking lot near the stadium."' },
         { kind: 'gap-fill', id: 'd3', sentence: 'Jorge says: "The future used to be a ___. Now it\'s a question."',
           answers: ['friend'], hint: 'Opposite of a stranger or an enemy.' },
         { kind: 'true-false', id: 'd4', prompt: 'Camila\'s mother told her about the crying when she was growing up.',
           correct: 'F', explain: '"Mothers don\'t tell their kids they used to cry at twenty-six."' },
         { kind: 'mcq', id: 'd5', prompt: 'When Jorge says "we were learning", he\'s using…',
           options: [
-            { id: 'a', text: 'past perfect' },
-            { id: 'b', text: 'past continuous — an action in progress at a past moment' },
-            { id: 'c', text: 'present perfect' }
+            { id: 'a', text: 'the past perfect, for an earlier action' },
+            { id: 'b', text: 'the past continuous, for an action in progress' },
+            { id: 'c', text: 'the present perfect, for a life experience' }
           ],
           correct: 'b', explain: 'B1 past continuous with "to be + verb-ing".' },
         { kind: 'gap-fill', id: 'd6', sentence: 'Jorge was teaching Patricia how to ___.',
@@ -196,18 +196,18 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
             { id: 'b', text: 'The weather keeps colder every week.' },
             { id: 'c', text: 'The weather keeps getting colder every week.' }
           ],
-          correct: 'c', explain: '"Keep + GETTING + comparative".' },
+          correct: 'c', explain: 'The pattern is keep + getting + comparative: "things would keep getting better".' },
         { kind: 'gap-fill', id: 'cp5', sentence: 'That\'s the biggest ___ between my old job and my new one.',
           answers: ['difference'], hint: 'B1 comparison noun.' },
         { kind: 'mcq', id: 'cp6', prompt: 'Which is a correct use of "get to + base verb"?',
           options: [
-            { id: 'a', text: 'We get choose where to go.' },
-            { id: 'b', text: 'We get to choose where to go for lunch today.' },
-            { id: 'c', text: 'We get choosing where to go.' }
+            { id: 'a', text: 'We get choose where to go for lunch.' },
+            { id: 'b', text: 'We get to choose where to go today.' },
+            { id: 'c', text: 'We get choosing where to go today.' }
           ],
           correct: 'b', explain: '"Get to + base verb" = have the chance to.' },
         { kind: 'gap-fill', id: 'cp7', sentence: '"I wasn\'t listening." / "You never ___ listening."',
-          answers: ['are'], hint: 'Present continuous of "to be" — "you are listening".' },
+          answers: ['are'], hint: 'The verb "to be" in the present, for "you".' },
       ],
     },
     {

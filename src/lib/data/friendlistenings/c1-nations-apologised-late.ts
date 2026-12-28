@@ -84,25 +84,25 @@ export const lessonC1NationsApologisedLate: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "draw blood" in a political sense means to…',
           options: [
-            { id: 'a', text: 'physically injure someone' },
-            { id: 'b', text: 'impose a real political or personal cost' },
-            { id: 'c', text: 'extract data from a survey' }
+            { id: 'a', text: 'injure somebody during a protest' },
+            { id: 'b', text: 'have a real cost for someone' },
+            { id: 'c', text: 'take information from a survey' }
           ],
-          correct: 'b', explain: 'C1 figurative use.' },
+          correct: 'b', explain: 'Ingrid uses it for the apology "that gets argued about, repeatedly, within the country that made it".' },
         { kind: 'mcq', id: 'vq2', prompt: 'A "reckoning with X" is…',
           options: [
             { id: 'a', text: 'a hard honest accounting for X' },
             { id: 'b', text: 'a mathematical calculation' },
             { id: 'c', text: 'a diplomatic meeting' }
           ],
-          correct: 'a', explain: 'C1 moral/historical noun.' },
+          correct: 'a', explain: 'Ingrid contrasts it with "a gesture": a reckoning means facing what you did.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If a critique comes "with some justification", it is…',
           options: [
             { id: 'a', text: 'completely right' },
-            { id: 'b', text: 'partially valid, but not the whole story' },
+            { id: 'b', text: 'partly valid' },
             { id: 'c', text: 'completely wrong' }
           ],
-          correct: 'b', explain: 'C1 hedged concession.' },
+          correct: 'b', explain: '"Some" limits it. There are good reasons for the criticism, but it is not the whole story.' },
         { kind: 'mcq', id: 'vq4', prompt: 'If something is "quietly absorbed" by a system, it…',
           options: [
             { id: 'a', text: 'is incorporated with celebration' },
@@ -121,14 +121,14 @@ export const lessonC1NationsApologisedLate: FLLesson = {
             { id: 'b', text: 'sincerity of the speaker' },
             { id: 'c', text: 'three specific components: specific admission, binding reparative instrument, archival release' }
           ],
-          correct: 'c', explain: 'Verbatim framing.' },
+          correct: 'c', explain: 'She says that sincerity "is impossible to assess from outside", so she needs things you can check.' },
         { kind: 'mcq', id: 'p2', prompt: 'Her closing recommendation to a government considering an apology will be…',
           options: [
             { id: 'a', text: '"ask which minister is prepared to resign if it fails to produce reparative action"' },
             { id: 'b', text: '"delay it indefinitely"' },
             { id: 'c', text: '"outsource it to an NGO"' }
           ],
-          correct: 'a', explain: 'The staking-a-career-on-it test.' },
+          correct: 'a', explain: 'Her test is about real cost: somebody has to risk something if the apology leads to nothing.' },
       ],
     },
     {
@@ -137,27 +137,27 @@ export const lessonC1NationsApologisedLate: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Ingrid\'s three components of an effective apology are:',
           options: [
-            { id: 'a', text: 'legal case, UN vote, media coverage' },
-            { id: 'b', text: 'specific admission of harm, binding reparative instrument, archival release' },
-            { id: 'c', text: 'formal speech, royal visit, statue removal' }
+            { id: 'a', text: 'a legal case, a vote in the UN and wide media coverage' },
+            { id: 'b', text: 'a specific admission, real reparation and open archives' },
+            { id: 'c', text: 'a formal speech, a royal visit and the removal of statues' }
           ],
-          correct: 'b', explain: 'Verbatim framing.' },
+          correct: 'b', explain: 'She asks for "an admission that names the harm specifically", a reparative instrument and "an archival release".' },
         { kind: 'mcq', id: 'g2', prompt: 'How does Ingrid read the German-Namibian apology?',
           options: [
-            { id: 'a', text: 'fails all three' },
-            { id: 'b', text: 'completely effective in all ways' },
-            { id: 'c', text: 'passes the admission test, substantial financial instrument with reservations, archival piece still open' }
+            { id: 'a', text: 'it fails all three parts of her test' },
+            { id: 'b', text: 'it is completely effective in every way' },
+            { id: 'c', text: 'it passes in part, with doubts remaining' }
           ],
-          correct: 'c', explain: 'Nuanced partial pass.' },
+          correct: 'c', explain: 'She answers "Partially": the admission is explicit, but "The archival piece is where I\'d press."' },
         { kind: 'true-false', id: 'g3', prompt: 'Ingrid says the UK-Chagos case being contested in domestic British politics is a bad sign.',
           correct: 'F', explain: 'She says the opposite — it\'s a GOOD sign.' },
         { kind: 'mcq', id: 'g4', prompt: 'Ingrid\'s closing test for a country considering an apology is:',
           options: [
-            { id: 'a', text: 'ask which cabinet minister is prepared to resign if the apology fails to produce reparative action' },
-            { id: 'b', text: 'ask for a vote in the UN' },
-            { id: 'c', text: 'ask for forgiveness from the victims' }
+            { id: 'a', text: 'Would a minister resign if it failed?' },
+            { id: 'b', text: 'Would the UN vote in favour of it?' },
+            { id: 'c', text: 'Would the victims forgive the country?' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'She says "If no one is prepared, don\'t make the apology. Not yet."' },
       ],
       allowTranscript: false,
     },
@@ -171,30 +171,30 @@ export const lessonC1NationsApologisedLate: FLLesson = {
 { id: 'b', text: '"apology"' },
 { id: 'c', text: '"colony"' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'She says "the term \'genocide\' appears in the text, which it took the Federal Republic over a century to say officially".' },
         { kind: 'mcq', id: 'd3', prompt: 'Ingrid says the German financial instrument has been criticised for…',
           options: [
-            { id: 'a', text: 'routing through AID frameworks rather than reparations law' },
-            { id: 'b', text: 'being too large' },
-            { id: 'c', text: 'not existing' }
+            { id: 'a', text: 'using aid instead of reparations law' },
+            { id: 'b', text: 'being far too large for the budget' },
+            { id: 'c', text: 'not existing outside of the text' }
           ],
-          correct: 'a', explain: 'Verbatim technical critique.' },
+          correct: 'a', explain: 'She says it was criticised "for routing through aid frameworks rather than reparations law".' },
         { kind: 'true-false', id: 'd4', prompt: 'Ingrid says an apology that provokes NO domestic cost is almost certainly re-sealing the archive.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Ingrid says "Rarely have I seen an effective apology that didn\'t carry three components", she is using…',
           options: [
-            { id: 'a', text: 'C1 inversion with negative adverbial' },
-            { id: 'b', text: 'the present perfect only' },
-            { id: 'c', text: 'a conditional' }
+            { id: 'a', text: 'inversion after a negative adverb' },
+            { id: 'b', text: 'a passive in the present perfect' },
+            { id: 'c', text: 'a conditional with "if" left out' }
           ],
-          correct: 'a', explain: 'Classic C1 inversion.' },
+          correct: 'a', explain: 'After "Rarely" the auxiliary goes before the subject: "have I seen". The effect is emphasis.' },
         { kind: 'mcq', id: 'd6', prompt: 'When she says "No sooner has the ceremony ended than the file goes quiet again", she is using…',
           options: [
-            { id: 'a', text: 'another C1 inversion — "no sooner X than Y"' },
-            { id: 'b', text: 'the simple present' },
-            { id: 'c', text: 'reported speech' }
+            { id: 'a', text: 'inversion, to show one thing follows fast' },
+            { id: 'b', text: 'the simple present, to describe a routine' },
+            { id: 'c', text: 'reported speech, to repeat another\'s words' }
           ],
-          correct: 'a', explain: 'C1 inversion with "no sooner".' },
+          correct: 'a', explain: '"No sooner has X than Y" means that Y happens immediately after X.' },
       ],
     },
     {
@@ -222,29 +222,29 @@ export const lessonC1NationsApologisedLate: FLLesson = {
           answers: ['had'], hint: 'Past perfect auxiliary in inversion.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which it-cleft is correctly formed to overturn an assumption?',
           options: [
-            { id: 'a', text: 'It isn\'t the salary that matters — it\'s the long-term equity structure.' },
-            { id: 'b', text: 'It isn\'t salary matter — equity structure.' },
-            { id: 'c', text: 'The salary doesn\'t matter the equity does.' }
+            { id: 'a', text: 'It isn\'t the salary that matters — it\'s the equity.' },
+            { id: 'b', text: 'It isn\'t salary matter — it\'s the equity structure.' },
+            { id: 'c', text: 'The salary doesn\'t matter the equity does, in fact.' }
           ],
-          correct: 'a', explain: 'Classic it-cleft.' },
+          correct: 'a', explain: 'The structure is "It isn\'t X that…", followed by "it\'s Y". X is the assumption you correct.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'Not until the archives were opened ___ historians fully understand the scale of the policy.',
           answers: ['did'], hint: 'Inverted past auxiliary.' },
         { kind: 'mcq', id: 'cp5', prompt: '"With some justification" signals that…',
           options: [
             { id: 'a', text: 'the criticism is fully correct' },
-            { id: 'b', text: 'the criticism has merit, but is not the whole story' },
+            { id: 'b', text: 'the criticism is right in part' },
             { id: 'c', text: 'the criticism is irrelevant' }
           ],
-          correct: 'b', explain: 'C1 hedged concession.' },
+          correct: 'b', explain: 'It recognises that the critics have a point without accepting everything they say.' },
         { kind: 'gap-fill', id: 'cp6', sentence: 'The programme was a gesture ___ to voters in swing districts, not a reckoning with the underlying failure.',
-          answers: ['addressed'], hint: '"Addressed to" + audience.' },
+          answers: ['addressed'], hint: 'The past participle of a verb that means "direct words to an audience". "To" follows it.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the "it isn\'t X that Y — it\'s Z" structure correctly?',
           options: [
-            { id: 'a', text: 'The title isn\'t the decisions respect.' },
-            { id: 'b', text: 'It isn\'t the title that earns respect — it\'s the decisions you make with it.' },
-            { id: 'c', text: 'It isn\'t title earn respect decisions.' }
+            { id: 'a', text: 'The title isn\'t the decisions that earn the respect of a team.' },
+            { id: 'b', text: 'It isn\'t the title that earns respect — it\'s your decisions.' },
+            { id: 'c', text: 'It isn\'t title earn respect, it\'s decisions that you make with.' }
           ],
-          correct: 'b', explain: 'Classic C1 reframe.' },
+          correct: 'b', explain: 'Both halves need a full form: "It isn\'t X that earns…" and then "it\'s Y".' },
         { kind: 'gap-fill', id: 'cp8', sentence: 'Rarely ___ we seen a review process complete within the original deadline.',
           answers: ['have'], hint: 'Present-perfect inversion.' },
         { kind: 'mcq', id: 'cp9', prompt: 'Which sentence pair uses "not until X did Y" correctly?',

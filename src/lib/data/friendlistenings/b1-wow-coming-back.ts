@@ -222,7 +222,7 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'c', text: 'It\'s fine, but only for people who already played' },
             { id: 'd', text: 'It was better ten years ago and he\'s thinking about quitting' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Samir says "right now it\'s a really good time to come in" and likes the new expansion.',
         },
         {
           kind: 'mcq',
@@ -234,7 +234,7 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'c', text: 'To buy a new computer first' },
             { id: 'd', text: 'To install the game that same night' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Nico says "Send me the link tonight — I\'ll install it."',
         },
         {
           kind:    'true-false',
@@ -269,7 +269,7 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'c', text: 'It\'s free for the first year, then $50' },
             { id: 'd', text: 'Fifty dollars a month plus extra for expansions' },
           ],
-          correct: 'b',
+          correct: 'b', explain: 'Samir says "it\'s a subscription. About fifteen dollars a month."',
         },
         {
           kind:     'gap-fill',
@@ -288,7 +288,7 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'c', text: 'A mage' },
             { id: 'd', text: 'A warrior' },
           ],
-          correct: 'd',
+          correct: 'd', explain: 'Samir says "I play a warrior". Healing and magic are options for Nico.',
         },
         {
           kind: 'mcq',
@@ -300,7 +300,7 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'c', text: 'Every night of the week without exception' },
             { id: 'd', text: 'Only on weekends in the morning' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Samir says "We\'re small, but we raid every Thursday."',
         },
         {
           kind:     'gap-fill',
@@ -319,7 +319,7 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'c', text: 'He gets removed from the guild automatically' },
             { id: 'd', text: 'He has to find a replacement player on his own' },
           ],
-          correct: 'a',
+          correct: 'a', explain: 'Samir says "You can join when you can. Nobody kicks you out."',
         },
         {
           kind:    'true-false',
@@ -418,10 +418,10 @@ export const lessonB1WowComingBack: FLLesson = {
           id: 'cp4',
           prompt: 'How would Samir politely offer to help Nico the FIRST time he logs in?',
           options: [
-            { id: 'a', text: 'You must play with me.' },
-            { id: 'b', text: 'If you want, I can team up with you on your first raid.' },
-            { id: 'c', text: 'I order you to join my guild immediately.' },
-            { id: 'd', text: 'Do you need me?' },
+            { id: 'a', text: 'You must play with me on your first day.' },
+            { id: 'b', text: 'If you want, I can play with you.' },
+            { id: 'c', text: 'I order you to join my guild right now.' },
+            { id: 'd', text: 'Do you need me there or not?' },
           ],
           correct: 'b',
           explain: '"If you want, I can…" es la invitación informal natural. "You must" suena a orden; "I order" es muy fuerte; "Do you need me?" es muy vago.',

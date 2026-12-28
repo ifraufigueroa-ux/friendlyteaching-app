@@ -77,31 +77,31 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "scapegoat" is…',
-          options: [{ id: 'a', text: 'a group blamed to avoid blaming a more complicated cause' },
-{ id: 'b', text: 'a type of goat' },
-{ id: 'c', text: 'a government official' }
+          options: [{ id: 'a', text: 'someone blamed for a complex problem' },
+{ id: 'b', text: 'someone who sells flats to tourists' },
+{ id: 'c', text: 'someone who works for the government' }
           ],
-          correct: 'a', explain: 'Classic B2 political vocab.' },
+          correct: 'a', explain: 'Alma says tourists are "an easy scapegoat": it is simpler to blame them than the housing market.' },
         { kind: 'mcq', id: 'vq2', prompt: '"Granted" at the start of a sentence signals…',
-          options: [{ id: 'a', text: 'complete agreement' },
-{ id: 'b', text: 'concession before a pivot' },
-{ id: 'c', text: 'a change of topic' }
+          options: [{ id: 'a', text: 'complete agreement with it' },
+{ id: 'b', text: 'accepting a point before a "but"' },
+{ id: 'c', text: 'a complete change of topic' }
           ],
-          correct: 'b', explain: '"Granted, X. But Y."' },
+          correct: 'b', explain: 'Alma says "Granted, the measure is popular…" and then "But the data…".' },
         { kind: 'mcq', id: 'vq3', prompt: '"By our reading" is a phrase used to…',
           options: [
-            { id: 'a', text: 'quote a book' },
-            { id: 'b', text: 'change the topic' },
-            { id: 'c', text: 'attribute a claim to the speaker\'s own analysis, with slight hedging' }
+            { id: 'a', text: 'quote a book that everyone should read' },
+            { id: 'b', text: 'change the topic without being rude' },
+            { id: 'c', text: 'present a claim as your own analysis' }
           ],
-          correct: 'c', explain: 'B2 hedged attribution.' },
+          correct: 'c', explain: 'It tells the listener that others could read the same data in a different way.' },
         { kind: 'mcq', id: 'vq4', prompt: 'If a policy "redistributes a cost", it…',
           options: [
-            { id: 'a', text: 'adds another cost on top' },
-            { id: 'b', text: 'makes the cost disappear' },
-            { id: 'c', text: 'moves the cost from one group to another more able to carry it' }
+            { id: 'a', text: 'adds another cost on top of it' },
+            { id: 'b', text: 'makes the cost disappear at once' },
+            { id: 'c', text: 'moves the cost to someone else' }
           ],
-          correct: 'c', explain: 'Redistribute = move, not eliminate.' },
+          correct: 'c', explain: 'Alma says the cost moves "to a tier of neighbourhoods that can absorb some of it".' },
       ],
     },
     {
@@ -113,14 +113,14 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
             { id: 'b', text: 'partly political, but acting on a well-evidenced mechanism' },
             { id: 'c', text: 'pure populism with no evidence' }
           ],
-          correct: 'b', explain: 'B2 "both/and" move.' },
+          correct: 'b', explain: 'She is a researcher, so expect her to accept part of each side and then show data.' },
         { kind: 'mcq', id: 'p2', prompt: 'On the "small landlord" question, Alma will probably…',
           options: [
             { id: 'a', text: 'admit the story is real, but show the data: 70% of listings were commercial operators' },
             { id: 'b', text: 'deny the small landlord exists' },
             { id: 'c', text: 'say the policy should be reversed to help them' }
           ],
-          correct: 'a', explain: 'Bounded concession + data pivot.' },
+          correct: 'a', explain: 'Listen for "Admittedly": she accepts the story first and then gives the numbers.' },
       ],
     },
     {
@@ -129,27 +129,27 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Alma\'s "mechanism" argument is:',
           options: [
-            { id: 'a', text: 'tourists are evil' },
-            { id: 'b', text: 'removing 15,000 homes from the long-term market pushes remaining rents up — this is well evidenced' },
-            { id: 'c', text: 'Airbnb should pay taxes' }
+            { id: 'a', text: 'tourists behave badly, so residents want them to leave' },
+            { id: 'b', text: 'with fewer homes to rent, the rent of the others goes up' },
+            { id: 'c', text: 'if platforms paid more taxes, rents would go down again' }
           ],
-          correct: 'b', explain: 'Verbatim framing.' },
+          correct: 'b', explain: 'Alma says "If you remove fifteen thousand homes from a tight market, the rent that\'s left adjusts upward."' },
         { kind: 'mcq', id: 'g2', prompt: 'On the displacement to inner-ring neighbourhoods, Alma says…',
           options: [
-            { id: 'a', text: 'it\'s costless — nothing moves' },
-            { id: 'b', text: 'she refuses to discuss it' },
-            { id: 'c', text: 'it\'s real but the inner ring has slack and the centre had become uninhabitable at ordinary salaries' }
+            { id: 'a', text: 'it doesn\'t exist, because nobody has moved there' },
+            { id: 'b', text: 'it is not something that she wants to discuss' },
+            { id: 'c', text: 'it is real, but those areas can absorb some of it' }
           ],
-          correct: 'c', explain: 'Nuanced bounded concession.' },
+          correct: 'c', explain: 'Alma says "In the short term, yes", and adds "The inner ring still has slack."' },
         { kind: 'true-false', id: 'g3', prompt: 'Alma says nearly 70% of Barcelona\'s central listings were run by operators with ten or more units.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'Alma\'s prediction about other cities is that…',
           options: [
-            { id: 'a', text: 'no other city will follow' },
-            { id: 'b', text: 'every city will adopt it next month' },
-            { id: 'c', text: 'Lisbon, Porto and Amsterdam will adopt something similar within three years' }
+            { id: 'a', text: 'no other city in Europe will do the same' },
+            { id: 'b', text: 'every large city will do it next month' },
+            { id: 'c', text: 'three cities will do it in a few years' }
           ],
-          correct: 'c', explain: 'Specific, hedged prediction.' },
+          correct: 'c', explain: 'Alma expects "Lisbon, Porto and Amsterdam" to follow "within three years".' },
       ],
       allowTranscript: false,
     },
@@ -160,18 +160,18 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
           answers: ['fifteen'], alts: [['15']], hint: 'She gives the exact figure.' },
         { kind: 'mcq', id: 'd2', prompt: 'When Mateo asks about the small landlord, Alma\'s response is…',
           options: [
-            { id: 'a', text: 'to agree the policy should be scrapped' },
-            { id: 'b', text: 'to refuse to answer' },
-            { id: 'c', text: 'to admit the story is real, then show the 70%-commercial-operator data as evidence that it was not the typical case' }
+            { id: 'a', text: 'to agree that the policy should be cancelled as soon as possible' },
+            { id: 'b', text: 'to refuse to answer, because the question is about politics' },
+            { id: 'c', text: 'to accept that they exist, but show that most were companies' }
           ],
           correct: 'c', explain: 'Classic bounded concession + data pivot.' },
         { kind: 'mcq', id: 'd3', prompt: 'When Alma says "the shift in belief is the news", she means…',
           options: [
-            { id: 'a', text: 'the newspaper got the headline wrong' },
-            { id: 'b', text: 'the policy is not interesting; what matters is that residents have stopped believing that growth helps them' },
-            { id: 'c', text: 'she doesn\'t believe in the policy' }
+            { id: 'a', text: 'the newspaper chose the wrong headline for the story' },
+            { id: 'b', text: 'what residents now think matters more than the policy' },
+            { id: 'c', text: 'she does not believe that the policy is a good one' }
           ],
-          correct: 'b', explain: 'The big-picture closer.' },
+          correct: 'b', explain: 'Alma says residents "have stopped believing that growth will help them". The policy is "a symptom".' },
         { kind: 'true-false', id: 'd4', prompt: 'Alma says the policy is "a symptom".',
           correct: 'T', explain: 'Verbatim framing.' },
         { kind: 'mcq', id: 'd5', prompt: 'According to Alma, what share of the listings in Barcelona\'s centre were run by operators with ten or more units?',
@@ -204,16 +204,16 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
             { id: 'b', text: 'Granted the initial results are mixed, so we cancelled the project.' },
             { id: 'c', text: 'Granted the initial results are mixed, we\'re still going to run the next phase.' }
           ],
-          correct: 'c', explain: 'Concede-then-pivot.' },
+          correct: 'c', explain: '"Granted" accepts one fact, and the second part goes in the opposite direction. "So" breaks that contrast.' },
         { kind: 'gap-fill', id: 'cp2', sentence: 'I\'d push ___ on the framing of that question — we\'re not debating whether cars are good, we\'re debating where they should park.',
           answers: ['back'], hint: 'The particle that follows "push".' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses the "X doesn\'t make Y Z, but it does mean W" structure correctly?',
           options: [
-            { id: 'a', text: 'That doesn\'t make the solution perfect, but it does mean we have time to improve it.' },
-            { id: 'b', text: 'That makes the solution perfect, it doesn\'t means improve it.' },
-            { id: 'c', text: 'That makes the solution perfect, it doesn\'t mean improve.' }
+            { id: 'a', text: 'That doesn\'t make it perfect, but it does mean we have more time.' },
+            { id: 'b', text: 'That makes the solution perfect, it doesn\'t means to improve it.' },
+            { id: 'c', text: 'That makes the solution perfect, it doesn\'t mean improve it more.' }
           ],
-          correct: 'a', explain: 'Classic B2 calibration.' },
+          correct: 'a', explain: 'First you deny the strong claim, then you keep a smaller one with "but it does mean".' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'By ___ reading, the trial has not reached statistical significance yet.',
           answers: ['our'], alts: [['my', 'their']], hint: 'B2 hedged attribution.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which word fits? "The ‘small business owner\' narrative polls ___ ; the data on who actually benefits is different."',
@@ -230,7 +230,7 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
             { id: 'b', text: 'Admittedly the first draft was rushed, because the final report was thorough.' },
             { id: 'c', text: 'Admittedly the first draft was rushed, and the final report was rushed too.' }
           ],
-          correct: 'a', explain: 'Concede + "but" + pivot.' },
+          correct: 'a', explain: '"Admittedly" accepts a weakness, and "but" introduces the point that matters more.' },
       ],
     },
     {

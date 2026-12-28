@@ -69,18 +69,18 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "burn out" means to…',
           options: [
-            { id: 'a', text: 'resign dramatically' },
-            { id: 'b', text: 'become exhausted from sustained pressure' },
-            { id: 'c', text: 'physically catch fire' }
+            { id: 'a', text: 'leave a job in a dramatic way' },
+            { id: 'b', text: 'become exhausted by pressure' },
+            { id: 'c', text: 'lose interest in your friends' }
           ],
-          correct: 'b', explain: 'B1+ work-life phrasal.' },
+          correct: 'b', explain: 'Elena asks what happens "if one of us burns out" and can\'t work any more.' },
         { kind: 'mcq', id: 'vq2', prompt: '"By and large" at the start of a sentence signals…',
           options: [
-            { id: 'a', text: 'a strict exact claim' },
-            { id: 'b', text: 'a change of topic' },
-            { id: 'c', text: 'a general tendency, with exceptions implicitly acknowledged' }
+            { id: 'a', text: 'an exact claim with no exceptions' },
+            { id: 'b', text: 'a complete change of topic' },
+            { id: 'c', text: 'a general idea with exceptions' }
           ],
-          correct: 'c', explain: 'B1+ hedge.' },
+          correct: 'c', explain: 'It means "in most cases". Elena says "By and large, it isn\'t money", so sometimes it is.' },
         { kind: 'mcq', id: 'vq3', prompt: 'If something is "in writing", it is…',
           options: [
             { id: 'a', text: 'imagined' },
@@ -99,14 +99,14 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'b', text: 'not writing down the boring decisions in advance' },
             { id: 'c', text: 'a big fight about money' }
           ],
-          correct: 'b', explain: 'The core reframe.' },
+          correct: 'b', explain: 'People expect money or ego, but she talks about the decisions that nobody wrote down.' },
         { kind: 'mcq', id: 'p2', prompt: 'How many "I would do differently" items will Elena list?',
           options: [
             { id: 'a', text: 'three' },
             { id: 'b', text: 'ten' },
             { id: 'c', text: 'one' }
           ],
-          correct: 'a', explain: 'Classic pedagogical triplet.' },
+          correct: 'a', explain: 'Listen for "One", "Two" and "Three" near the end of the conversation.' },
       ],
     },
     {
@@ -115,27 +115,27 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Elena\'s main reframe is that the problem wasn\'t…',
           options: [
-            { id: 'a', text: 'money or ego — it was the small daily disagreements that had no procedure' },
-            { id: 'b', text: 'the quality of the coffee' },
-            { id: 'c', text: 'the location of the cafe' }
+            { id: 'a', text: 'money or ego, but small disagreements' },
+            { id: 'b', text: 'the coffee, but the price of the food' },
+            { id: 'c', text: 'the location, but the size of the cafe' }
           ],
-          correct: 'a', explain: 'Verbatim.' },
+          correct: 'a', explain: 'Elena says "It\'s the small daily disagreements that don\'t have a procedure."' },
         { kind: 'mcq', id: 'g2', prompt: 'What did Nati say about writing things down?',
           options: [
-            { id: 'a', text: 'she wanted a lawyer' },
-            { id: 'b', text: 'she agreed immediately' },
-            { id: 'c', text: 'they were "making this more complicated than it needs to be"' }
+            { id: 'a', text: 'that they needed a lawyer to do it well' },
+            { id: 'b', text: 'that it was a good idea, so she agreed' },
+            { id: 'c', text: 'that it was too complicated for them' }
           ],
-          correct: 'c', explain: 'Verbatim.' },
+          correct: 'c', explain: 'Nati said they were "making this more complicated than it needs to be".' },
         { kind: 'true-false', id: 'g3', prompt: 'Elena\'s third recommendation is to plan how you want to END the partnership BEFORE you begin it.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'g4', prompt: 'When Elena says "your friendship is the thing that makes you believe her", she means…',
           options: [
-            { id: 'a', text: 'she wishes they had never been friends' },
-            { id: 'b', text: 'friendships always lie' },
-            { id: 'c', text: 'the friendship itself made her trust a dismissal that turned out to be the mistake' }
+            { id: 'a', text: 'she wishes that they had never been friends' },
+            { id: 'b', text: 'friends always lie to each other about money' },
+            { id: 'c', text: 'she trusted Nati because she was her friend' }
           ],
-          correct: 'c', explain: 'The painful insight.' },
+          correct: 'c', explain: 'Elena agreed with Nati at the time and says "that was the mistake".' },
       ],
       allowTranscript: false,
     },
@@ -152,7 +152,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'b', text: 'ten minutes' },
             { id: 'c', text: 'ten days' }
           ],
-          correct: 'b', explain: 'Verbatim 3rd conditional outcome.' },
+          correct: 'b', explain: 'Elena says "we would have solved it in ten minutes". In reality, they argued for two days.' },
         { kind: 'true-false', id: 'd4', prompt: 'The cafe is still open.',
           correct: 'T', explain: 'Verbatim.' },
         { kind: 'mcq', id: 'd5', prompt: 'When Elena says "if we had agreed in writing… we would have solved it in ten minutes", she is using…',
@@ -161,7 +161,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'b', text: 'the first conditional' },
             { id: 'c', text: 'the present perfect' }
           ],
-          correct: 'a', explain: 'B1+ 3rd conditional.' },
+          correct: 'a', explain: 'If + had agreed, would have solved. They did not agree in writing, so it is an imagined past.' },
         { kind: 'gap-fill', id: 'd6', sentence: 'The first real fight at the cafe was about whether to hire Nati\'s sister ___.',
           answers: ['part-time'], hint: 'Fewer hours than a full schedule.' },
       ],
@@ -190,20 +190,20 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
           answers: ['said'], hint: 'Past of "say" for reported speech.' },
         { kind: 'mcq', id: 'cp3', prompt: 'Which sentence uses "by and large" correctly?',
           options: [
-            { id: 'a', text: 'The meetings are by and large.' },
-            { id: 'b', text: 'By and large, our team meetings are productive.' },
-            { id: 'c', text: 'By and large by.' }
+            { id: 'a', text: 'The team meetings are by and large.' },
+            { id: 'b', text: 'By and large, our meetings are useful.' },
+            { id: 'c', text: 'By and large by, the meetings are good.' }
           ],
-          correct: 'b', explain: 'B1+ hedged generalisation.' },
+          correct: 'b', explain: 'It goes with a complete sentence and says that the idea is true in general.' },
         { kind: 'gap-fill', id: 'cp4', sentence: 'We don\'t keep things in writing ___ we don\'t trust each other. We do it because we don\'t want to argue later.',
-          answers: ['because'], hint: '"Not because X, (but) because Y".' },
+          answers: ['because'], hint: 'The word that introduces a reason. Here, the reason is the wrong one.' },
         { kind: 'mcq', id: 'cp5', prompt: 'Which sentence uses "mind you" correctly?',
           options: [
             { id: 'a', text: 'The job was hard. Mind you, the salary was excellent.' },
-            { id: 'b', text: 'The job mind you was hard.' },
-            { id: 'c', text: 'Mind you I enjoyed the job.' }
+            { id: 'b', text: 'The job mind you was hard, but the salary was good.' },
+            { id: 'c', text: 'Mind you I enjoyed the job and the salary was good.' }
           ],
-          correct: 'a', explain: 'Mid-paragraph qualifier.' },
+          correct: 'a', explain: 'The second sentence adds a positive point that balances the first one.' },
         { kind: 'gap-fill', id: 'cp6', sentence: '"We wasted time arguing about hiring my sister." → If we had agreed on staffing rules, we ___ wasted time.',
           answers: ['wouldn\'t have'], alts: [['would not have']], hint: 'Third conditional main clause.' },
         { kind: 'mcq', id: 'cp7', prompt: 'Which sentence uses the "not because X, because Y" reframe correctly?',
@@ -212,7 +212,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'b', text: 'We needed to able to.' },
             { id: 'c', text: 'We wrote a prenup not because we expected to divorce. Because we needed to be able to.' }
           ],
-          correct: 'c', explain: 'B1+ reframe.' },
+          correct: 'c', explain: 'First you reject the reason people expect, then you give the real one, as Elena does at the end.' },
       ],
     },
     {
