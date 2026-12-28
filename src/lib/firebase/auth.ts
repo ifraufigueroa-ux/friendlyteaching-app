@@ -58,6 +58,20 @@ export interface SignUpData {
   teacherCode?: string;
 }
 
+/** Ask the server to promote `user` to teacher. Returns false when the code
+ *  is wrong; throws on any other failure (network, server misconfigured). */
+export async function claimTeacherRole(user: User, teacherCode: string): Promise<boolean> {
+  const idToken = await user.getIdToken();
+  const res = await fetch('/api/auth/claim-teacher-role', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify({ idToken, teacherCode: teacherCode.trim() }),
+  });
+  if (res.ok) return true;
+  if (res.status === 403) return false;
+  throw new Error(`claim-teacher-role failed (${res.status})`);
+}
+
 export async function signUp({ email, password, fullName, phone, teacherCode }: SignUpData) {
   // Always create as 'student'; the teacher promotion happens via the
   // server endpoint below so the code never ships in the browser bundle
@@ -87,13 +101,7 @@ export async function signUp({ email, password, fullName, phone, teacherCode }: 
   let finalRole: UserRole = 'student';
   if (teacherCode && teacherCode.trim()) {
     try {
-      const idToken = await userCredential.user.getIdToken();
-      const res = await fetch('/api/auth/claim-teacher-role', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ idToken, teacherCode: teacherCode.trim() }),
-      });
-      if (res.ok) {
+      if (await claimTeacherRole(userCredential.user, teacherCode)) {
         finalRole = 'teacher';
         // Force-refresh the token so downstream calls see any custom
         // claims the server may have set later.

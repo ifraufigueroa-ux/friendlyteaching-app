@@ -43,7 +43,7 @@ vercel --prod
 | `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | Storage bucket |
 | `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Messaging sender ID |
 | `NEXT_PUBLIC_FIREBASE_APP_ID` | App ID |
-| `NEXT_PUBLIC_TEACHER_CODE` | Código del profesor (ej: `FT-PROFESOR-2026`) |
+| `TEACHER_SIGNUP_CODE` | Código del profesor. Solo servidor: nunca usar el prefijo `NEXT_PUBLIC_` |
 | `NEXT_PUBLIC_APP_URL` | URL de producción (ej: `https://friendlyteaching.cl`) |
 
 ---
@@ -106,7 +106,7 @@ src/
 
 | Rol | Registro | Acceso |
 |-----|----------|--------|
-| **Teacher** | Código `FT-PROFESOR-2026` | Dashboard inmediato |
+| **Teacher** | Código en `TEACHER_SIGNUP_CODE` | Dashboard inmediato |
 | **Student** | Email/password | Espera aprobación |
 
 ---

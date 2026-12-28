@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { db, auth } from '@/lib/firebase/config';
 import { useAuthStore } from '@/store/authStore';
-import { getUserProfile } from '@/lib/firebase/auth';
+import { claimTeacherRole, getUserProfile } from '@/lib/firebase/auth';
 import { useGamification } from '@/hooks/useGamification';
 import { useStudentProgress } from '@/hooks/useProgress';
 import { useSkillAssessments } from '@/hooks/useSkillAssessments';
@@ -37,8 +37,6 @@ function getWeekStartForProfile() {
 }
 
 type Msg = { text: string; kind: 'ok' | 'err' } | null;
-
-const TEACHER_CODE = process.env.NEXT_PUBLIC_TEACHER_CODE ?? 'FT-PROFESOR-2026';
 
 function formatMemberSince(ts: { toDate?: () => Date } | undefined) {
   if (!ts?.toDate) return null;
@@ -138,18 +136,15 @@ export default function ProfilePage() {
   async function handleRepairRole(e: React.FormEvent) {
     e.preventDefault();
     if (!profile) return;
-    if (teacherCode !== TEACHER_CODE) {
-      setRepairMsg({ text: 'Invalid teacher code.', kind: 'err' });
-      return;
-    }
+    const fbUser = auth.currentUser;
+    if (!fbUser) return;
     setRepairing(true);
     setRepairMsg(null);
     try {
-      await updateDoc(doc(db, 'users', profile.uid), {
-        role: 'teacher',
-        status: 'active',
-        updatedAt: serverTimestamp(),
-      });
+      if (!(await claimTeacherRole(fbUser, teacherCode))) {
+        setRepairMsg({ text: 'Invalid teacher code.', kind: 'err' });
+        return;
+      }
       const refreshed = await getUserProfile(profile.uid);
       useAuthStore.getState().setProfile(refreshed);
       setRepairMsg({ text: 'Role updated to Teacher. Please reload the page.', kind: 'ok' });
@@ -227,13 +222,15 @@ export default function ProfilePage() {
                 e.preventDefault();
                 if (!fbUser) return;
                 const input = (e.currentTarget.elements.namedItem('code') as HTMLInputElement).value;
-                if (input !== TEACHER_CODE) {
-                  setRepairMsg({ text: 'Invalid code.', kind: 'err' });
-                  return;
-                }
                 setRepairing(true);
                 setRepairMsg(null);
                 try {
+                  // The server sets role + status; the write below only
+                  // fills in the remaining profile fields.
+                  if (!(await claimTeacherRole(fbUser, input))) {
+                    setRepairMsg({ text: 'Invalid code.', kind: 'err' });
+                    return;
+                  }
                   const newProfile = {
                     uid: fbUser.uid,
                     email: fbUser.email ?? '',

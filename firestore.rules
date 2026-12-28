@@ -75,7 +75,16 @@ service cloud.firestore {
       // trigger when get() is evaluated per-document inside a list operation.
       allow list: if isKnownTeacherEmail() || getUserRole() == 'teacher' || isMaster();
 
-      allow create: if isOwner(userId);
+      // Self-registration can only produce a pending student. Teacher
+      // promotion goes through /api/auth/claim-teacher-role (Admin SDK).
+      // Known teacher emails keep the auto-repair path in AuthProvider.
+      allow create: if isOwner(userId)
+                      && (isKnownTeacherEmail()
+                          || (request.resource.data.role == 'student'
+                              && request.resource.data.status == 'pending'
+                              && request.resource.data.keys().hasOnly([
+                                   'uid', 'email', 'fullName', 'phone', 'role', 'status',
+                                   'timezone', 'language', 'preferences', 'createdAt'])));
       // C2 fix (audit 2026-11-23): owner update was `isOwner(userId) || isTeacher()`
       // with NO field allowlist, so a student could direct-write
       // role:'teacher'/status:'approved' from the console. Owner is now

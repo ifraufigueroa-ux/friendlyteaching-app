@@ -30,10 +30,9 @@ export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
   // Resolve the expected code from env; this NEVER ships to the browser.
-  // Fallback to the legacy constant so the existing deployment doesn't
-  // break the instant this ships — delete the fallback once Vercel has
-  // TEACHER_SIGNUP_CODE set.
-  const expectedCode = (process.env.TEACHER_SIGNUP_CODE || 'FT-PROFESOR-2026').trim();
+  // No fallback on purpose: the legacy code shipped in the browser bundle,
+  // so an unset env var must disable the endpoint, not re-open it.
+  const expectedCode = (process.env.TEACHER_SIGNUP_CODE ?? '').trim();
   if (!expectedCode) {
     return NextResponse.json({ error: 'server misconfigured' }, { status: 500 });
   }
