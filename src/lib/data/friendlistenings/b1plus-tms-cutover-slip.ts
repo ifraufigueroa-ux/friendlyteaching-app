@@ -46,7 +46,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
   },
 
   audio: {
-    durationSec: 215,
+    durationSec: 126,
     speakers: [
       {
         id: 'clara', displayName: 'Clara', accent: 'UK', gender: 'f',

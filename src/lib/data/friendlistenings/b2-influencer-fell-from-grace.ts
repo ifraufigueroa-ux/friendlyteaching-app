@@ -25,7 +25,7 @@ export const lessonB2InfluencerFell: FLLesson = {
   ],
 
   audio: {
-    durationSec: 150,
+    durationSec: 128,
     speakers: [
       { id: 'host', displayName: 'Host', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'cjVigY5qzO86Huf0OWal', name: 'Eric', note: 'ElevenLabs · mature US male — radio interviewer.' } },

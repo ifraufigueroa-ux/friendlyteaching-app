@@ -22,7 +22,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
   cover: { accent: '#9B6E5A', emoji: '📚' },
 
   audio: {
-    durationSec: 135,
+    durationSec: 99,
     speakers: [
       { id: 'felipe', displayName: 'Felipe', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — radio host who has read the data.' } },

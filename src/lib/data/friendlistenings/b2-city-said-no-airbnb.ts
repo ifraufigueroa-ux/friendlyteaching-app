@@ -32,7 +32,7 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
   ],
 
   audio: {
-    durationSec: 150,
+    durationSec: 136,
     speakers: [
       { id: 'mateo', displayName: 'Mateo', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — reads as a business reporter who has read the pilot reports and wants to pressure-test the claim.' } },

@@ -20,7 +20,8 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
   cover: { accent: '#5A6274', emoji: '🌙' },
 
   audio: {
-    durationSec: 90,
+    speed: 0.7,
+    durationSec: 63,
     speakers: [
       { id: 'daniel', displayName: 'Daniel', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — reads as a thirty-something talking about a bad night. Honest, a little tired.' } },

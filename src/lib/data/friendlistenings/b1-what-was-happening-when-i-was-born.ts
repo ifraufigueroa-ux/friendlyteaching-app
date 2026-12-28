@@ -21,7 +21,7 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
   cover: { accent: '#9B7B5F', emoji: '📻' },
 
   audio: {
-    durationSec: 120,
+    durationSec: 89,
     speakers: [
       { id: 'camila', displayName: 'Camila', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: '9BWtsMINqrJLrRacOk9x', name: 'Aria', note: 'ElevenLabs · conversational US female — reads as a curious 28-year-old asking an honest question.' } },

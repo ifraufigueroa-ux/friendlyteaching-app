@@ -50,7 +50,8 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
   },
 
   audio: {
-    durationSec: 135,
+    speed: 0.87,
+    durationSec: 111,
     speakers: [
       {
         id: 'clara', displayName: 'Clara', accent: 'US', gender: 'f',

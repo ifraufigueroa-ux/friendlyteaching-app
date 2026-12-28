@@ -22,7 +22,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
   cover: { accent: '#C94E4E', emoji: '🪧' },
 
   audio: {
-    durationSec: 120,
+    durationSec: 84,
     speakers: [
       { id: 'nico', displayName: 'Nico', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'nPczCjzI2devNBz1zQrb', name: 'Brian', note: 'ElevenLabs · deep US male — reads as a thirty-something office worker, honest about mixed feelings.' } },

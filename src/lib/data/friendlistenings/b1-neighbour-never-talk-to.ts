@@ -30,7 +30,7 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
   },
 
   audio: {
-    durationSec: 120,
+    durationSec: 88,
     speakers: [
       {
         id: 'pato',  displayName: 'Pato',  accent: 'US', gender: 'm',

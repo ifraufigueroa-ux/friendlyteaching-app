@@ -20,7 +20,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
   cover: { accent: '#9B7C8D', emoji: '🎵' },
 
   audio: {
-    durationSec: 135,
+    durationSec: 102,
     speakers: [
       { id: 'teo', displayName: 'Teo', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — 23-year-old thinking out loud.' } },

@@ -21,7 +21,8 @@ export const lessonA1RiverCameBack: FLLesson = {
   cover: { accent: '#4A8DA6', emoji: '🌊' },
 
   audio: {
-    durationSec: 60,
+    speed: 0.7,
+    durationSec: 43,
     speakers: [
       { id: 'pedro', displayName: 'Don Pedro', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'nPczCjzI2devNBz1zQrb', name: 'Brian', note: 'ElevenLabs · deep US male — reads as an older rural neighbour telling a short, simple story. Clear and slow for A1.' } },

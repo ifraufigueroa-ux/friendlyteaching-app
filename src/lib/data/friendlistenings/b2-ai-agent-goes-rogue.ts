@@ -62,7 +62,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
   },
 
   audio: {
-    durationSec: 175,
+    durationSec: 138,
     speed: 0.90,
     speakers: [
       {

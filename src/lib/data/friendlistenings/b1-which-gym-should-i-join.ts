@@ -30,7 +30,7 @@ export const lessonB1WhichGymShouldIJoin: FLLesson = {
   },
 
   audio: {
-    durationSec: 115,
+    durationSec: 74,
     speakers: [
       {
         id: 'sam', displayName: 'Sam', accent: 'US', gender: 'm',

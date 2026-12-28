@@ -36,7 +36,7 @@ export const lessonB2OffTheBeatenPath: FLLesson = {
   },
 
   audio: {
-    durationSec: 210,
+    durationSec: 135,
     speakers: [
       {
         id: 'host', displayName: 'Marco', accent: 'AU', gender: 'm',

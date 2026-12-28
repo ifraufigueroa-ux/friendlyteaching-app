@@ -43,7 +43,7 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
   },
 
   audio: {
-    durationSec: 170,
+    durationSec: 132,
     speakers: [
       {
         id: 'clara', displayName: 'Clara', accent: 'UK', gender: 'f',

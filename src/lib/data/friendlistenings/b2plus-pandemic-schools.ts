@@ -31,7 +31,7 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
   ],
 
   audio: {
-    durationSec: 165,
+    durationSec: 142,
     speakers: [
       { id: 'omar',  displayName: 'Omar',  accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — Sunday host, warm but testing.' } },

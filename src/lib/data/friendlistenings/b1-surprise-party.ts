@@ -39,7 +39,7 @@ export const lessonB1SurpriseParty: FLLesson = {
   },
 
   audio: {
-    durationSec: 155,
+    durationSec: 79,
     speakers: [
       {
         id: 'mila', displayName: 'Mila', accent: 'US', gender: 'f',

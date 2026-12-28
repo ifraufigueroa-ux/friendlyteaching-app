@@ -48,7 +48,7 @@ export const lessonB2PlusDevSupplyChainAttack: FLLesson = {
   },
 
   audio: {
-    durationSec: 220,
+    durationSec: 177,
     speakers: [
       {
         id: 'noor', displayName: 'Noor', accent: 'UK', gender: 'f',

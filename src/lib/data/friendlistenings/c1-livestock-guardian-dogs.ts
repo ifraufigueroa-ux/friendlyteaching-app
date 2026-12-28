@@ -86,7 +86,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
   ],
 
   audio: {
-    durationSec: 175,
+    durationSec: 212,
     speakers: [
       {
         id: 'sofia', displayName: 'Sofía', accent: 'UK', gender: 'f',

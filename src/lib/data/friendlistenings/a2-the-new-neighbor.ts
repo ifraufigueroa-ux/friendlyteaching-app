@@ -33,6 +33,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
   },
 
   audio: {
+    speed: 0.8,
     durationSec: 100,
     speakers: [
       {

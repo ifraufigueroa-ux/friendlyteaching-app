@@ -26,7 +26,7 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
   cover: { accent: '#7D6BB0', emoji: '🗳' },
 
   audio: {
-    durationSec: 135,
+    durationSec: 92,
     speakers: [
       { id: 'emma',  displayName: 'Emma',  accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', note: 'ElevenLabs · expressive US female — reads as a thirty-something wife probing a long-term question without escalating.' } },

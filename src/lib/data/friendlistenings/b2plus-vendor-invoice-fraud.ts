@@ -58,7 +58,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
   },
 
   audio: {
-    durationSec: 230,
+    durationSec: 186,
     speakers: [
       {
         id: 'priya', displayName: 'Priya', accent: 'UK', gender: 'f',

@@ -19,7 +19,8 @@ export const lessonA2FirstMistakeAtWork: FLLesson = {
   cover: { accent: '#D29B5C', emoji: '💼' },
 
   audio: {
-    durationSec: 90,
+    speed: 0.7,
+    durationSec: 66,
     speakers: [
       { id: 'camilo', displayName: 'Camilo', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — reads as a 25-year-old remembering an embarrassing moment. Honest, a bit self-deprecating.' } },

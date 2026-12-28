@@ -20,7 +20,8 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
   cover: { accent: '#5D7DA8', emoji: '👨‍🏫' },
 
   audio: {
-    durationSec: 90,
+    speed: 0.78,
+    durationSec: 60,
     speakers: [
       { id: 'alvaro', displayName: 'Álvaro', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'nPczCjzI2devNBz1zQrb', name: 'Brian', note: 'ElevenLabs · deep US male — reads as a 40-year-old looking back warmly on a teacher.' } },

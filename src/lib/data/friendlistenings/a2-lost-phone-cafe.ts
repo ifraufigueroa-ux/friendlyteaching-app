@@ -38,7 +38,8 @@ export const lessonA2LostPhoneCafe: FLLesson = {
   },
 
   audio: {
-    durationSec: 115,
+    speed: 0.81,
+    durationSec: 73,
     speakers: [
       {
         id: 'nora', displayName: 'Nora', accent: 'US', gender: 'f',

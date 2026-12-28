@@ -21,7 +21,8 @@ export const lessonA1FirstTimeVoting: FLLesson = {
   cover: { accent: '#9C7ECC', emoji: '🗳' },
 
   audio: {
-    durationSec: 60,
+    speed: 0.74,
+    durationSec: 49,
     speakers: [
       { id: 'lucia', displayName: 'Lucía', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'XrExE9yKIg1WjnnlVkGX', name: 'Matilda', note: 'ElevenLabs · warm friendly US female — reads as an 18-year-old telling a small story. Clear A1 pace.' } },

@@ -20,7 +20,7 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
   cover: { accent: '#A67B5B', emoji: '👵' },
 
   audio: {
-    durationSec: 90,
+    durationSec: 66,
     speakers: [
       { id: 'mariana', displayName: 'Mariana', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', note: 'ElevenLabs · calm reflective US female — reads as a woman talking warmly about family memory.' } },

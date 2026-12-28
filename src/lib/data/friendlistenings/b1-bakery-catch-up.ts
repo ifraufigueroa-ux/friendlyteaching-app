@@ -51,7 +51,7 @@ export const lessonB1BakeryCatchUp: FLLesson = {
   },
 
   audio: {
-    durationSec: 130,
+    durationSec: 105,
     speakers: [
       {
         id: 'leo', displayName: 'Leo', accent: 'US', gender: 'm',

@@ -44,7 +44,7 @@ export const lessonB1AgileStandupFix: FLLesson = {
   },
 
   audio: {
-    durationSec: 85,
+    durationSec: 51,
     speakers: [
       {
         id: 'emma', displayName: 'Emma', accent: 'US', gender: 'f',

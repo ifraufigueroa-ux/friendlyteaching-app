@@ -21,7 +21,8 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
   cover: { accent: '#C77D5A', emoji: '📺' },
 
   audio: {
-    durationSec: 60,
+    speed: 0.71,
+    durationSec: 49,
     speakers: [
       { id: 'carla', displayName: 'Carla', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'EXAVITQu4vr4xnSDxMaL', name: 'Sarah', note: 'ElevenLabs · warm soft US female — thinks out loud, A1 clear pace.' } },

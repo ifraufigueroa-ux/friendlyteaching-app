@@ -42,7 +42,7 @@ export const lessonB2AtcGoAround: FLLesson = {
   },
 
   audio: {
-    durationSec: 195,
+    durationSec: 153,
     speakers: [
       {
         id: 'alice', displayName: 'Alice', accent: 'UK', gender: 'f',

@@ -40,7 +40,7 @@ export const lessonB2JobOfferDilemma: FLLesson = {
   },
 
   audio: {
-    durationSec: 165,
+    durationSec: 98,
     speakers: [
       {
         id: 'nico', displayName: 'Nico', accent: 'US', gender: 'm',

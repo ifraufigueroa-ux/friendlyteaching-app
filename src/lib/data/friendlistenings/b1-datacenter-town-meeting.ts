@@ -73,7 +73,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
   },
 
   audio: {
-    durationSec: 215,
+    durationSec: 119,
     speakers: [
       {
         id: 'laura', displayName: 'Laura', accent: 'US', gender: 'f',

@@ -32,7 +32,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
   ],
 
   audio: {
-    durationSec: 150,
+    durationSec: 128,
     speakers: [
       { id: 'ivan', displayName: 'Ivan',  accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'cjVigY5qzO86Huf0OWal', name: 'Eric', note: 'ElevenLabs · mature US male — host who\'s read the research and wants her to be specific.' } },

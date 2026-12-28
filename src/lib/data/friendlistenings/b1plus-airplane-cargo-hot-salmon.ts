@@ -43,7 +43,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
   },
 
   audio: {
-    durationSec: 185,
+    durationSec: 133,
     speakers: [
       {
         id: 'marcela', displayName: 'Marcela', accent: 'US', gender: 'f',

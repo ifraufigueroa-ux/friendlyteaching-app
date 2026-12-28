@@ -26,7 +26,7 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
   ],
 
   audio: {
-    durationSec: 150,
+    durationSec: 113,
     speakers: [
       { id: 'matteo', displayName: 'Matteo', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — curious journalist.' } },

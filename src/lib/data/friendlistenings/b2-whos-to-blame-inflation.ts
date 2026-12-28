@@ -26,7 +26,7 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
   ],
 
   audio: {
-    durationSec: 150,
+    durationSec: 120,
     speakers: [
       { id: 'anna',   displayName: 'Anna',   accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', note: 'ElevenLabs · expressive US female — persistent host.' } },

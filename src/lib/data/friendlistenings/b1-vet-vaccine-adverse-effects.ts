@@ -49,7 +49,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
   },
 
   audio: {
-    durationSec: 119,
+    durationSec: 100,
     speed: 0.78,
     speakers: [
       {

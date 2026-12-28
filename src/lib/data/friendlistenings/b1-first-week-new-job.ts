@@ -39,7 +39,7 @@ export const lessonB1FirstWeekNewJob: FLLesson = {
   },
 
   audio: {
-    durationSec: 150,
+    durationSec: 97,
     speakers: [
       {
         id: 'oscar', displayName: 'Oscar', accent: 'US', gender: 'm',

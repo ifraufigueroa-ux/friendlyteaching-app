@@ -22,7 +22,7 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
   cover: { accent: '#8B6CA8', emoji: '🗳' },
 
   audio: {
-    durationSec: 135,
+    durationSec: 102,
     speakers: [
       { id: 'clara',  displayName: 'Clara',  accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'XrExE9yKIg1WjnnlVkGX', name: 'Matilda', note: 'ElevenLabs · warm friendly US female — calm but honest, carrying something heavy.' } },

@@ -41,7 +41,7 @@ export const lessonC1LastPromotion: FLLesson = {
   },
 
   audio: {
-    durationSec: 185,
+    durationSec: 130,
     speakers: [
       {
         id: 'dante', displayName: 'Dante', accent: 'US', gender: 'm',

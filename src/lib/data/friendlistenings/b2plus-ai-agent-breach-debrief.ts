@@ -48,7 +48,7 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
   },
 
   audio: {
-    durationSec: 160,
+    durationSec: 132,
     speakers: [
       {
         id: 'grant', displayName: 'Grant', accent: 'US', gender: 'm',

@@ -21,7 +21,8 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
   cover: { accent: '#5A7B9E', emoji: '📱' },
 
   audio: {
-    durationSec: 120,
+    speed: 0.92,
+    durationSec: 95,
     speakers: [
       { id: 'mariana', displayName: 'Mariana', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'FGY2WhTYpPnrIDTdsKH5', name: 'Laura', note: 'ElevenLabs · sunny US female — reads as a curious friend who notices small changes.' } },

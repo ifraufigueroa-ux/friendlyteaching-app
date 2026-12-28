@@ -21,7 +21,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
   cover: { accent: '#B06A6A', emoji: '🤝' },
 
   audio: {
-    durationSec: 135,
+    durationSec: 102,
     speakers: [
       { id: 'rocio', displayName: 'Rocío', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', note: 'ElevenLabs · calm reflective US female — asks slowly, listens more than she talks.' } },

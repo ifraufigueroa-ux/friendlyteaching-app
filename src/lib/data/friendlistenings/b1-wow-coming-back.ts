@@ -48,7 +48,7 @@ export const lessonB1WowComingBack: FLLesson = {
   },
 
   audio: {
-    durationSec: 170,
+    durationSec: 89,
     speakers: [
       {
         id: 'nico', displayName: 'Nico', accent: 'US', gender: 'm',

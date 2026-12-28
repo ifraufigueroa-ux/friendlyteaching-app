@@ -20,7 +20,7 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
   cover: { accent: '#5A8D9B', emoji: '🌍' },
 
   audio: {
-    durationSec: 135,
+    durationSec: 100,
     speakers: [
       { id: 'agus',  displayName: 'Agus',  accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'cgSgspJ2msm6clMCkdW9', name: 'Jessica', note: 'ElevenLabs · expressive US female — asks the question she actually wants answered.' } },

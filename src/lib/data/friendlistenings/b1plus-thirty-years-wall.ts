@@ -25,7 +25,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
   cover: { accent: '#4F4A6B', emoji: '🧱' },
 
   audio: {
-    durationSec: 135,
+    durationSec: 112,
     speakers: [
       { id: 'valeria', displayName: 'Valeria', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: '9BWtsMINqrJLrRacOk9x', name: 'Aria', note: 'ElevenLabs · conversational US female, late-twenties, respectful and curious.' } },

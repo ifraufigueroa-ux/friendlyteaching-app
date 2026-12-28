@@ -44,7 +44,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
   },
 
   audio: {
-    durationSec: 170,
+    durationSec: 146,
     speakers: [
       {
         id: 'diana', displayName: 'Diana', accent: 'US', gender: 'f',

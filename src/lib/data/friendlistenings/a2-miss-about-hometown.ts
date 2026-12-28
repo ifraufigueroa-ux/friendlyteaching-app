@@ -20,7 +20,8 @@ export const lessonA2MissAboutHometown: FLLesson = {
   cover: { accent: '#C78577', emoji: '🌆' },
 
   audio: {
-    durationSec: 90,
+    speed: 0.85,
+    durationSec: 68,
     speakers: [
       { id: 'fer', displayName: 'Fer', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'XrExE9yKIg1WjnnlVkGX', name: 'Matilda', note: 'ElevenLabs · warm friendly US female — reads as a 30-year-old with a gentle reflective tone.' } },

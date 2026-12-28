@@ -29,7 +29,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
   },
 
   audio: {
-    durationSec: 135,
+    durationSec: 96,
     speakers: [
       {
         id: 'luna', displayName: 'Luna', accent: 'US', gender: 'f',

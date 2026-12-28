@@ -44,7 +44,7 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
   },
 
   audio: {
-    durationSec: 150,
+    durationSec: 112,
     speakers: [
       {
         id: 'marcus', displayName: 'Marcus', accent: 'US', gender: 'm',

@@ -31,7 +31,7 @@ export const lessonB1ParentsYourAge: FLLesson = {
   },
 
   audio: {
-    durationSec: 120,
+    durationSec: 96,
     speakers: [
       {
         id: 'diego',  displayName: 'Diego',  accent: 'US', gender: 'm',

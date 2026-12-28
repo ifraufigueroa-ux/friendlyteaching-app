@@ -21,7 +21,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
   cover: { accent: '#7A5FA8', emoji: '📱' },
 
   audio: {
-    durationSec: 150,
+    durationSec: 123,
     speakers: [
       { id: 'paul',  displayName: 'Paul',  accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — tech-journal host.' } },

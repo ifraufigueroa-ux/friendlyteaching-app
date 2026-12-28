@@ -21,7 +21,7 @@ export const lessonB2RobotBehindBar: FLLesson = {
   cover: { accent: '#4A6B7A', emoji: '🤖' },
 
   audio: {
-    durationSec: 150,
+    durationSec: 108,
     speakers: [
       { id: 'clara',  displayName: 'Clara',  accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: 'FGY2WhTYpPnrIDTdsKH5', name: 'Laura', note: 'ElevenLabs · sunny US female — journalist asking honestly.' } },

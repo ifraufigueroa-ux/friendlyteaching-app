@@ -46,7 +46,8 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
   },
 
   audio: {
-    durationSec: 125,
+    speed: 0.89,
+    durationSec: 108,
     speakers: [
       {
         id: 'olivia', displayName: 'Olivia', accent: 'US', gender: 'f',

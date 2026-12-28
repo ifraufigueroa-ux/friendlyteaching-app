@@ -50,7 +50,7 @@ export const lessonC1SalmonVaccineTrial: FLLesson = {
   },
 
   audio: {
-    durationSec: 200,
+    durationSec: 157,
     speakers: [
       {
         id: 'henrik', displayName: 'Henrik', accent: 'UK', gender: 'm',

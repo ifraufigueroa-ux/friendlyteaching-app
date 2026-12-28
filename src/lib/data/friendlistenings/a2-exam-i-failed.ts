@@ -20,7 +20,8 @@ export const lessonA2ExamIFailed: FLLesson = {
   cover: { accent: '#7C9B6B', emoji: '📝' },
 
   audio: {
-    durationSec: 90,
+    speed: 0.78,
+    durationSec: 70,
     speakers: [
       { id: 'carola', displayName: 'Carola', accent: 'US', gender: 'f',
         suggestedVoice: { voiceId: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', note: 'ElevenLabs · calm reflective US female — late-twenties looking back, honest about embarrassment.' } },

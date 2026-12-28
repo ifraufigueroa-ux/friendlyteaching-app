@@ -30,7 +30,8 @@ export const lessonA2PromiseToMyself: FLLesson = {
   },
 
   audio: {
-    durationSec: 90,
+    speed: 0.83,
+    durationSec: 78,
     speakers: [
       {
         id: 'marta', displayName: 'Marta', accent: 'US', gender: 'f',

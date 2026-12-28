@@ -57,7 +57,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
     // ~3:00 continuous dialogue stitching the three mini-scenes from
     // the source lesson (2A vent recovery + 2B thresholds / DRE +
     // 2C equipment Q&A) into one meeting.
-    durationSec: 195,
+    durationSec: 150,
     speakers: [
       {
         id: 'thibault', displayName: 'Thibault', accent: 'EU', gender: 'm',

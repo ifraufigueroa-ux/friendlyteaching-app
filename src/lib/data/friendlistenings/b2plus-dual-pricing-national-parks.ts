@@ -84,7 +84,7 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
   ],
 
   audio: {
-    durationSec: 165,
+    durationSec: 197,
     speakers: [
       {
         id: 'camila', displayName: 'Camila', accent: 'UK', gender: 'f',
