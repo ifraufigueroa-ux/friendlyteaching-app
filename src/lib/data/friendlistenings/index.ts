@@ -84,6 +84,9 @@ import { lessonB2RobotBehindBar } from './b2-robot-behind-the-bar';
 import { lessonB2AppWeAllUsed } from './b2-app-we-all-used';
 import { lessonB2InfluencerFell } from './b2-influencer-fell-from-grace';
 import { lessonB2CityWipedOffMap } from './b2-city-wiped-off-map';
+// ── 2026-12-28 ──
+import { lessonB2PlusRiverTurnedGreen } from './b2plus-river-turned-green';
+import { lessonB2PlusThreeBreaches } from './b2plus-three-breaches';
 
 export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonA2TheNewNeighbor,
@@ -164,6 +167,9 @@ export const FRIENDLISTENINGS_LESSONS: FLLesson[] = [
   lessonB2AppWeAllUsed,                      // B2: product historian on the app that disappeared · "what's striking is" + past perfect
   lessonB2InfluencerFell,                    // B2: media-ethics scholar on cancellation vs commercial cut-off · "calibrated to proportionality" + "none of those labels does the work"
   lessonB2CityWipedOffMap,                   // B2: historian picks Pripyat over Dresden/Palmyra · passive-voice triplet + "by any X measure" + "the disappearance was not of X"
+  // ── 2026-12-28 ──
+  lessonB2PlusRiverTurnedGreen,              // B2+: water scientist on the Los Bronces / Mapocho spills, earlier cases mentioned · reporting claims (alleged to have, put down to) + "not so much X as Y" · case still open, see file header
+  lessonB2PlusThreeBreaches,                 // B2+: Equifax, Maersk and M&S compared · inverted 3rd/mixed conditional + "it wasn't until" + "all it took was" + "however + adjective"
 ];
 
 export function getFriendlisteningsLesson(id: string): FLLesson | undefined {
