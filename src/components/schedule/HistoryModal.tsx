@@ -17,11 +17,13 @@ import {
   Sparkles,
   Smile,
   Frown,
+  Search,
   type LucideIcon,
 } from 'lucide-react';
 import { db } from '@/lib/firebase/config';
 import { useClassHistory } from '@/hooks/useClassHistory';
 import type { ClassHistoryEntry } from '@/hooks/useClassHistory';
+import { highlightPieces, matchesKeywords, toKeywords } from '@/lib/text/keywordSearch';
 
 const DAY_ES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MOOD_ICON: Record<string, LucideIcon> = { great: Sparkles, good: Smile, regular: Frown };
@@ -43,12 +45,14 @@ interface Props {
 }
 
 export default function HistoryModal({ teacherId, onClose }: Props) {
-  const { history, loading } = useClassHistory(teacherId, 365);
+  const { history, loading } = useClassHistory(teacherId, 3650);
 
   const [range, setRange]               = useState<Range>('30');
   const [attendFilter, setAttendFilter] = useState<AttendFilter>('all');
   const [studentFilter, setStudentFilter] = useState('');
   const [studentDropdownOpen, setStudentDropdownOpen] = useState(false);
+  const [searchDraft, setSearchDraft]   = useState('');
+  const [search, setSearch]             = useState('');
   const [expandedId, setExpandedId]     = useState<string | null>(null);
   const [deletingId, setDeletingId]     = useState<string | null>(null);
   const [visible, setVisible]           = useState(false);
@@ -72,6 +76,22 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
     setTimeout(onClose, 300);
   }
 
+  const keywords = useMemo(() => toKeywords(search), [search]);
+
+  function handleSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const next = searchDraft.trim();
+    setSearch(next);
+    setExpandedId(null);
+    // A keyword is usually about an older class, so look beyond the last 30 days.
+    if (next) setRange('all');
+  }
+
+  function clearSearch() {
+    setSearchDraft('');
+    setSearch('');
+  }
+
   const studentNames = useMemo(() => {
     const names = new Set(history.map((e) => e.studentName));
     return [...names].sort();
@@ -86,9 +106,13 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
       if (attendFilter === 'attended' && !e.attended) return false;
       if (attendFilter === 'absent' && e.attended) return false;
       if (studentFilter && e.studentName !== studentFilter) return false;
+      if (keywords.length > 0 && !matchesKeywords(
+        [e.studentName, e.notes?.covered, e.notes?.performance, e.notes?.nextClass, e.notes?.homework],
+        keywords,
+      )) return false;
       return true;
     });
-  }, [history, range, attendFilter, studentFilter]);
+  }, [history, range, attendFilter, studentFilter, keywords]);
 
   const stats = useMemo(() => {
     const total = filtered.length;
@@ -241,6 +265,45 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
           </div>
         </div>
 
+        {/* Keyword search — combines with the filters above */}
+        <form onSubmit={handleSearch} role="search" className="px-6 py-3 border-b border-gray-100 flex-shrink-0">
+          <div className="flex gap-2">
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={2.25} />
+              <input
+                type="text"
+                value={searchDraft}
+                onChange={(e) => setSearchDraft(e.target.value)}
+                aria-label="Search class notes"
+                placeholder={studentFilter ? `Search ${studentFilter}'s classes…` : 'Search topics, notes, homework…'}
+                className="w-full pl-9 pr-9 py-2 rounded-xl border border-gray-200 bg-white text-base sm:text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#9B7CB8]"
+              />
+              {(searchDraft || search) && (
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  aria-label="Clear search"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-100"
+                >
+                  <X className="w-3.5 h-3.5" strokeWidth={2.5} />
+                </button>
+              )}
+            </div>
+            <button
+              type="submit"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[#5A3D7A] text-white hover:bg-[#4A3265] transition-colors flex-shrink-0"
+            >
+              Search
+            </button>
+          </div>
+          {search && !loading && (
+            <p role="status" className="text-xs text-gray-500 mt-2">
+              {filtered.length} {filtered.length === 1 ? 'class matches' : 'classes match'} “{search}”
+              {studentFilter && ` for ${studentFilter}`}
+            </p>
+          )}
+        </form>
+
         {/* List */}
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {loading ? (
@@ -248,7 +311,7 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
           ) : grouped.length === 0 ? (
             <div className="text-center py-12">
               <Inbox className="w-8 h-8 mx-auto mb-2 text-gray-300" strokeWidth={2} />
-              <p className="text-gray-500 text-sm">No records for this filter.</p>
+              <p className="text-gray-500 text-sm">{search ? `No classes match “${search}” with these filters.` : 'No records for this filter.'}</p>
             </div>
           ) : (
             <div className="space-y-5">
@@ -261,6 +324,7 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
                     {entries.map((entry) => {
                       const d = resolveDate(entry);
                       const isExpanded = expandedId === entry.id;
+                      const showDetails = isExpanded || keywords.length > 0;
                       const hasNotes = entry.notes && (
                         entry.notes.covered || entry.notes.performance ||
                         entry.notes.nextClass || entry.notes.homework || entry.notes.mood
@@ -282,7 +346,7 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
                             </div>
 
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-semibold text-gray-800 truncate">{entry.studentName}</p>
+                              <p className="text-sm font-semibold text-gray-800 truncate"><Highlight text={entry.studentName} keywords={keywords} /></p>
                               <p className="text-[10px] text-gray-400 inline-flex items-center gap-1">
                                 {entry.isRecurring ? <><RotateCw className="w-2.5 h-2.5" strokeWidth={2.5} /> Recurring</> : '• One-off'}
                                 {entry.notes?.mood && (() => {
@@ -292,7 +356,7 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
                               </p>
                             </div>
 
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
+                            <span className={`hidden sm:inline text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
                               entry.attended ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'
                             }`}>
                               {entry.attended ? 'Attended' : 'No show'}
@@ -304,7 +368,7 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
                                   <FileText className="w-2.5 h-2.5" strokeWidth={2.5} />
                                 </span>
                               )}
-                              <span className={`text-gray-400 text-sm transition-transform inline-block ${isExpanded ? 'rotate-180' : ''}`}>
+                              <span className={`text-gray-400 text-sm transition-transform inline-block ${showDetails ? 'rotate-180' : ''}`}>
                                 ▾
                               </span>
                             </div>
@@ -320,21 +384,21 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
                             {deletingId === entry.id ? '…' : <Trash2 className="w-3 h-3" strokeWidth={2.5} />}
                           </button>
 
-                          {isExpanded && (
+                          {showDetails && (
                             <div className="px-12 pb-3 pt-1">
                               {hasNotes ? (
                                 <div className="grid grid-cols-1 gap-2">
                                   {entry.notes?.covered && (
-                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><BookOpen className="w-3 h-3" strokeWidth={2.5} /> Topics:</span> {entry.notes.covered}</p>
+                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><BookOpen className="w-3 h-3" strokeWidth={2.5} /> Topics:</span> <Highlight text={entry.notes.covered} keywords={keywords} /></p>
                                   )}
                                   {entry.notes?.performance && (
-                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><MessageSquare className="w-3 h-3" strokeWidth={2.5} /> Performance:</span> {entry.notes.performance}</p>
+                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><MessageSquare className="w-3 h-3" strokeWidth={2.5} /> Performance:</span> <Highlight text={entry.notes.performance} keywords={keywords} /></p>
                                   )}
                                   {entry.notes?.nextClass && (
-                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><Target className="w-3 h-3" strokeWidth={2.5} /> Next class:</span> {entry.notes.nextClass}</p>
+                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><Target className="w-3 h-3" strokeWidth={2.5} /> Next class:</span> <Highlight text={entry.notes.nextClass} keywords={keywords} /></p>
                                   )}
                                   {entry.notes?.homework && (
-                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><ClipboardList className="w-3 h-3" strokeWidth={2.5} /> Homework:</span> {entry.notes.homework}</p>
+                                    <p className="text-xs text-gray-600"><span className="font-semibold text-gray-700 inline-flex items-center gap-1"><ClipboardList className="w-3 h-3" strokeWidth={2.5} /> Homework:</span> <Highlight text={entry.notes.homework} keywords={keywords} /></p>
                                   )}
                                   {entry.notes?.mood && (() => {
                                     const Mood = MOOD_ICON[entry.notes.mood];
@@ -364,6 +428,17 @@ export default function HistoryModal({ teacherId, onClose }: Props) {
   );
 }
 
+function Highlight({ text, keywords }: { text: string; keywords: string[] }) {
+  if (keywords.length === 0) return <>{text}</>;
+  return (
+    <>
+      {highlightPieces(text, keywords).map((p, i) =>
+        p.hit ? <mark key={i} className="bg-amber-200 text-inherit rounded-sm">{p.text}</mark> : p.text,
+      )}
+    </>
+  );
+}
+
 function formatWeekLabel(isoMonday: string): string {
   const d = new Date(isoMonday + 'T12:00:00');
   const now = new Date();
@@ -374,5 +449,6 @@ function formatWeekLabel(isoMonday: string): string {
   const diffWeeks = Math.round((mon.getTime() - d.getTime()) / (7 * 24 * 3600 * 1000));
   if (diffWeeks === 0) return 'This week';
   if (diffWeeks === 1) return 'Last week';
-  return `Week of ${d.toLocaleDateString('en-US', { month: 'long' })} ${d.getDate()}`;
+  const year = d.getFullYear() === now.getFullYear() ? '' : `, ${d.getFullYear()}`;
+  return `Week of ${d.toLocaleDateString('en-US', { month: 'long' })} ${d.getDate()}${year}`;
 }
