@@ -184,7 +184,7 @@ export default function StudentDashboardPage() {
 
   if (isPending) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-grid">
+      <div className="min-h-full flex items-center justify-center p-6 bg-grid">
         <div className="game-card rounded-3xl p-8 text-center max-w-md w-full">
           <div className="mb-4 flex justify-center text-[#845ec2]"><Clock className="w-12 h-12" strokeWidth={2} /></div>
           <h2 className="font-fun text-xl font-bold text-[#4b3869] mb-2">Account awaiting approval</h2>
@@ -202,7 +202,7 @@ export default function StudentDashboardPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-grid">
+    <div className="min-h-full bg-grid">
       <div className="max-w-7xl mx-auto p-3 sm:p-5 md:p-8">
 
         {/* ── Web Push opt-in (only when supported + not yet granted) ── */}

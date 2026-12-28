@@ -66,11 +66,11 @@ export function SpeakingBreakdown({
   return (
     <div>
       <p className="text-[10px] font-black uppercase tracking-[0.25em] mb-3" style={{ color: B.purple }}>
-        🎤 Detalle por task
+        🎤 Task breakdown
       </p>
       {anyError && (
         <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11px] text-red-700">
-          Al menos una task falló al calificarse. Se ven los detalles debajo.
+          At least one task couldn’t be graded. See the details below.
         </div>
       )}
       <div className="space-y-3">
@@ -135,7 +135,7 @@ export function SpeakingBreakdown({
                 )}
                 {r.transcript && (
                   <div>
-                    <p className="text-[9px] font-black uppercase tracking-widest text-[#5A3D7A]/60 mb-0.5">Transcripción</p>
+                    <p className="text-[9px] font-black uppercase tracking-widest text-[#5A3D7A]/60 mb-0.5">Transcript</p>
                     <p className="text-[11px] text-gray-700 italic leading-snug">&ldquo;{r.transcript}&rdquo;</p>
                   </div>
                 )}
@@ -147,7 +147,7 @@ export function SpeakingBreakdown({
                 )}
                 {r.aiStrengths && r.aiStrengths.length > 0 && (
                   <div>
-                    <p className="text-[9px] font-black uppercase tracking-widest text-emerald-700 mb-0.5">✓ Fortalezas</p>
+                    <p className="text-[9px] font-black uppercase tracking-widest text-emerald-700 mb-0.5">✓ Strengths</p>
                     <ul className="text-[11px] text-emerald-800 list-disc pl-4 space-y-0.5">
                       {r.aiStrengths.map((s, si) => <li key={si}>{s}</li>)}
                     </ul>

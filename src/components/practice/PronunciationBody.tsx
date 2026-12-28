@@ -392,7 +392,7 @@ export default function PronunciationBody({
                   className={`text-rose-500 underline decoration-wavy decoration-2 underline-offset-4 hover:bg-rose-50 rounded-md transition-colors cursor-help ${
                     isFocused ? 'bg-rose-50' : ''
                   }`}
-                  title="Tap para ver cómo pronunciarla"
+                  title="Tap to see how to pronounce it"
                 >
                   {w}
                 </button>
@@ -434,7 +434,7 @@ export default function PronunciationBody({
                 type="button"
                 onClick={() => setFocusedWord(null)}
                 className="flex-shrink-0 w-7 h-7 rounded-full text-slate-400 hover:text-slate-700 hover:bg-white transition-colors flex items-center justify-center"
-                aria-label="Cerrar tip"
+                aria-label="Close tip"
               >
                 <XIcon className="w-4 h-4" strokeWidth={2.5} />
               </button>
@@ -502,7 +502,7 @@ export default function PronunciationBody({
 
       {!audioUrl && (
         <p className="text-[10px] text-slate-400">
-          Audio de referencia pendiente de generación.
+          Reference audio isn't available yet.
         </p>
       )}
 
@@ -532,7 +532,7 @@ export default function PronunciationBody({
             {passed
               ? <><Check className="w-5 h-5 text-emerald-600" strokeWidth={2.5} /> <span className="font-bold">{accuracyPct}% match — nicely done</span></>
               : nearPass
-                ? <><span className="text-xl">🎯</span><span className="font-bold">{accuracyPct}% match — casi lo logras, un intento más</span></>
+                ? <><span className="text-xl">🎯</span><span className="font-bold">{accuracyPct}% match — almost there, one more try</span></>
                 : <><XIcon className="w-5 h-5 text-rose-500" strokeWidth={2.5} /> <span className="font-bold">{accuracyPct}% match — try again, slowly</span></>}
           </div>
           <p className="text-[12px] italic text-slate-600">
@@ -540,7 +540,7 @@ export default function PronunciationBody({
           </p>
           {!passed && perWordHits.some(h => h === false) && (
             <p className="text-[11px] text-slate-500 mt-1">
-              Tip: toca una palabra <span className="text-rose-500 underline decoration-wavy">así</span> para ver cómo pronunciarla.
+              Tip: tap a word <span className="text-rose-500 underline decoration-wavy">like this</span> to see how to pronounce it.
             </p>
           )}
           {attempts > 1 && (

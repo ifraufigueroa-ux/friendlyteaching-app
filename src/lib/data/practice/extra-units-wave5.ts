@@ -278,7 +278,7 @@ export const EXTRA_UNITS_WAVE_5: PracticeUnit[] = [
       ],
     },
     exercises: [
-      { id: 'b1-vrf-01', type: 'fill-blank', prompt: 'Complete (collocation: have a good relationship with).', sentence: 'I ___ ___ well with all my colleagues.', answers: ['get', 'along'] },
+      { id: 'b1-vrf-01', type: 'fill-blank', prompt: 'Complete (collocation: have a good relationship with).', sentence: 'I ___ ___ well with all my colleagues.', answers: ['get', 'along'], alts: [[], ['on']] },
       { id: 'b1-vrf-02', type: 'multiple-choice', prompt: '"To forgive someone" means…', options: ['to never see them again', 'to stop being angry with them', 'to pay them back', 'to lie about them'], correctIndex: 1 },
       { id: 'b1-vrf-03', type: 'fill-blank', prompt: 'Complete.', sentence: 'After the fight, they ___ out and never spoke again. (phrasal verb — end a friendship)', answers: ['fell'] },
       { id: 'b1-vrf-04', type: 'multiple-choice', prompt: 'A "close friend" is someone…', options: ['you share private things with', 'who lives on your street', 'you see once a year', 'you work with professionally'], correctIndex: 0 },

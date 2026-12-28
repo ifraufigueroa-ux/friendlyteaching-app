@@ -51,7 +51,7 @@ export default function MusicLessonPlayerPage() {
 
   if (loading) {
     return (
-      <div className="theme-friendlyrics flex flex-col min-h-screen">
+      <div className="theme-friendlyrics flex flex-col min-h-full">
         <TopBar title="Friendlyrics®" />
         <div className="flex-1 flex items-center justify-center">
           <div className="w-10 h-10 border-4 border-[var(--fr-plum)] border-t-[var(--fr-saffron)] rounded-full animate-spin" />
@@ -62,7 +62,7 @@ export default function MusicLessonPlayerPage() {
 
   if (!lesson) {
     return (
-      <div className="theme-friendlyrics flex flex-col min-h-screen">
+      <div className="theme-friendlyrics flex flex-col min-h-full">
         <TopBar title="Friendlyrics®" />
         <div className="flex-1 flex items-center justify-center text-[var(--fr-text-muted)]">
           <div className="text-center">
@@ -81,7 +81,7 @@ export default function MusicLessonPlayerPage() {
 
   if (completed) {
     return (
-      <div className="theme-friendlyrics flex flex-col min-h-screen">
+      <div className="theme-friendlyrics flex flex-col min-h-full">
         <TopBar title="Friendlyrics®" />
         <div className="flex-1 flex items-center justify-center p-6">
           <div className="fr-glass-card p-8 max-w-sm w-full text-center">
@@ -107,7 +107,7 @@ export default function MusicLessonPlayerPage() {
   return (
     <div
       ref={playerRef}
-      className="theme-friendlyrics flex flex-col h-screen overflow-hidden"
+      className="theme-friendlyrics flex flex-col h-full overflow-hidden"
     >
       {!isFullscreen && <TopBar title={`${lesson.song.title} – ${lesson.song.artist}`} />}
 

@@ -49,7 +49,7 @@ export default function StudentProgressPage() {
   const uniqueLessons = new Set(completed.map(p => p.lessonId)).size;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-full">
       <TopBar
         title="My Progress"
         subtitle="Your learning history"

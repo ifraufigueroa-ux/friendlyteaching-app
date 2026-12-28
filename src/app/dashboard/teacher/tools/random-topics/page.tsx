@@ -62,11 +62,10 @@ function TopicCard({
     <button
       onClick={onClick}
       disabled={!onClick}
-      // Container sized to match the flashcard PNG aspect ratio (~0.65).
-      // Keeps object-cover from clipping the title / mascot even on the
-      // narrow fallback deck in the sidebar.
-      className={`relative ${small ? 'w-36 h-56' : 'w-[22rem] h-[34rem]'} cursor-pointer disabled:cursor-default group focus:outline-none`}
-      style={{ perspective: '1500px' }}
+      // Every card PNG is 430×608. Height comes from that ratio, so the
+      // art always fills the frame exactly and nothing gets cropped.
+      className={`relative block ${small ? 'w-36 sm:w-40' : 'w-[24rem] max-w-full'} cursor-pointer disabled:cursor-default group focus:outline-none`}
+      style={{ perspective: '1500px', aspectRatio: '430 / 608' }}
     >
       <div
         className="absolute inset-0 transition-transform duration-700"
@@ -129,7 +128,7 @@ function TopicCard({
 
         {/* ── Face-up ───────────────────────────────────────────────── */}
         <div
-          className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FEFEFD] to-[#F3EEFC] shadow-2xl border-2 border-[#845ec2]/30 overflow-hidden p-7 flex flex-col"
+          className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FEFEFD] to-[#F3EEFC] shadow-2xl border-2 border-[#845ec2]/30 overflow-hidden p-5 sm:p-7 flex flex-col text-left"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
           <div className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${meta.gradient}`} />
@@ -361,7 +360,7 @@ export default function RandomTopicsPage() {
       const topicLabel = picked.topic;
       void markPracticed(picked.id).then(ok => {
         if (ok) setSaveError(null);
-        else    setSaveError(`No se pudo guardar "${topicLabel}". Revisa la conexión e inténtalo de nuevo.`);
+        else    setSaveError(`Couldn't save "${topicLabel}". Check your connection and try again.`);
       });
     }
     const remaining = picked ? pool.filter(t => t.id !== picked.id) : pool;
@@ -575,7 +574,7 @@ export default function RandomTopicsPage() {
                   <p className="text-sm text-[#4b3869] mb-4 text-center">
                     <strong>{activeStudent?.fullName ?? 'Student'}</strong>
                     {progressExists && practicedIds.size > 0 && (
-                      <> · ya ha practicado <strong>{practicedIds.size}</strong> {practicedIds.size === 1 ? 'tema' : 'temas'}</>
+                      <> · has practiced <strong>{practicedIds.size}</strong> {practicedIds.size === 1 ? 'topic' : 'topics'}</>
                     )}
                   </p>
                   <div className="flex flex-wrap gap-2 justify-center">
@@ -601,13 +600,13 @@ export default function RandomTopicsPage() {
                     ) : (
                       <div className="flex gap-2 items-center bg-rose-50 border border-rose-200 rounded-full pl-4 pr-1 py-1">
                         <span className="text-xs text-rose-700 font-semibold">
-                          ¿Resetear los {practicedIds.size} practicados?
+                          Reset all {practicedIds.size} practiced topics?
                         </span>
                         <button
                           onClick={startNewSession}
                           className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-full text-xs font-bold"
                         >
-                          Sí, resetear
+                          Yes, reset
                         </button>
                         <button
                           onClick={() => setConfirmReset(false)}
@@ -624,7 +623,7 @@ export default function RandomTopicsPage() {
           ) : (
             <div className="max-w-xl mx-auto mb-6 flex items-center justify-between gap-3 bg-[#f3eefc] border border-[#e5d9f2] rounded-full px-4 py-2">
               <span className="text-xs text-[#4b3869]">
-                Sesión con <strong>{activeStudent?.fullName ?? 'Student'}</strong>
+                Session with <strong>{activeStudent?.fullName ?? 'Student'}</strong>
                 {' · '}
                 <strong>{pool.length}</strong> left
                 {' · '}
@@ -661,10 +660,10 @@ export default function RandomTopicsPage() {
           {sessionActive && pool.length === 0 && basePool.length > 0 && (
             <div className="max-w-xl mx-auto mb-6 bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-6 py-5 text-center">
               <p className="text-sm font-bold text-emerald-900 mb-1">
-                🎉 ¡Mazo completo!
+                🎉 Deck complete!
               </p>
               <p className="text-xs text-emerald-700 mb-3">
-                {activeStudent?.fullName ?? 'La alumna o alumno'} ya practicó los {practicedIds.size} temas del mazo. Resetea el ciclo para empezar otra ronda.
+                {activeStudent?.fullName ?? 'This student'} has practiced all {practicedIds.size} topics in the deck. Reset the cycle to start another round.
               </p>
               <button
                 onClick={startNewSession}
@@ -740,7 +739,7 @@ export default function RandomTopicsPage() {
                           Tap any of the {drawnFive.length} face-down cards.
                         </p>
                       </div>
-                      <div className="flex flex-wrap justify-center gap-3 pt-2" key={`deal-${drawKey}`}>
+                      <div className="flex flex-wrap justify-center gap-3 pt-2 max-w-[33rem] 2xl:max-w-none" key={`deal-${drawKey}`}>
                         {drawnFive.map((topicId, pos) => {
                           const t = RANDOM_TOPICS.find(x => x.id === topicId);
                           if (!t) return null;
@@ -782,17 +781,17 @@ export default function RandomTopicsPage() {
                   ) : availableTopics.length > 0 ? (
                     <div className="text-center space-y-3 py-10 max-w-sm">
                       <div className="text-6xl mb-2">🎴</div>
-                      <p className="text-[#4b3869] font-serif font-bold text-xl">El mazo está listo</p>
+                      <p className="text-[#4b3869] font-serif font-bold text-xl">The deck is ready</p>
                       <p className="text-[#9474c4] text-sm">
-                        Toca <strong className="text-[#845ec2]">Draw {Math.min(DRAW_SIZE, availableTopics.length)} Cards</strong> en el mazo de la derecha para empezar.
+                        Tap <strong className="text-[#845ec2]">Draw {Math.min(DRAW_SIZE, availableTopics.length)} Cards</strong> on the deck to start.
                       </p>
                     </div>
                   ) : (
                     <div className="w-full max-w-lg mx-auto bg-white rounded-2xl shadow-md shadow-[#e5d9f2]/40 border border-[#e5d9f2] p-6 text-center space-y-4">
                       <div className="text-5xl">🎉</div>
-                      <p className="text-[#4b3869] font-serif font-bold text-lg">Mazo vacío</p>
+                      <p className="text-[#4b3869] font-serif font-bold text-lg">Empty deck</p>
                       <p className="text-sm text-[#9474c4]">
-                        No hay topics en las categorías seleccionadas. Elige más categorías o resetea los exclusos.
+                        No topics in the selected categories. Pick more categories or reset the excluded ones.
                       </p>
                     </div>
                   )}
@@ -809,13 +808,13 @@ export default function RandomTopicsPage() {
                     </div>
 
                     <div
-                      className="relative w-40 h-56 mx-auto"
+                      className="relative w-36 sm:w-40 mx-auto"
                       key={`deck-${drawKey}`}
-                      style={drawKey > 0 ? { animation: 'rtDeckBump 420ms ease-out both' } : undefined}
+                      style={{ aspectRatio: '430 / 608', animation: drawKey > 0 ? 'rtDeckBump 420ms ease-out both' : undefined }}
                     >
                       {availableTopics.length === 0 ? (
                         <div className="absolute inset-0 rounded-2xl border-2 border-dashed border-[#e5d9f2] flex items-center justify-center text-[#9474c4] text-xs text-center p-3">
-                          Deck empty.<br/>Ajusta categorías.
+                          Deck empty.<br/>Adjust the categories.
                         </div>
                       ) : (
                         availableTopics

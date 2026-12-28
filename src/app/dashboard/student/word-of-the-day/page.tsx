@@ -42,7 +42,7 @@ export default function WordOfTheDayPage() {
   const withFeedback = recentSubmissions.filter((s) => !!s.feedback).length;
 
   return (
-    <div className="min-h-dvh bg-grid">
+    <div className="min-h-full bg-grid">
       <div className="max-w-4xl mx-auto p-3 sm:p-5 md:p-8">
 
         <TopBar

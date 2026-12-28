@@ -204,7 +204,7 @@ function CardShell({ href, externalUrl, title, code, level, badgeIcon, badgeLabe
           <p className="text-[10px] text-gray-500 italic line-clamp-2 mb-2">{notes}</p>
         )}
         {pct != null && !isCompleted && (
-          <p className="text-[10px] text-amber-500 font-semibold mb-2">{pct}% visto</p>
+          <p className="text-[10px] text-amber-500 font-semibold mb-2">{pct}% viewed</p>
         )}
         <div className="mt-auto">
           <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full block text-center mb-2 ${statusPill}`}>
@@ -215,7 +215,7 @@ function CardShell({ href, externalUrl, title, code, level, badgeIcon, badgeLabe
                 : <><BookOpen className="w-2.5 h-2.5" strokeWidth={2.25} /> New</>}
             </span>
           </span>
-          <span className="block w-full text-center px-2 py-1.5 bg-[#C8A8DC] group-hover:bg-[#9B7CB8] text-white rounded-xl text-[10px] font-bold transition-colors">
+          <span className="block w-full text-center px-2 py-1.5 bg-[#845ec2] group-hover:bg-[#6b4c9a] text-white rounded-xl text-[10px] font-bold transition-colors">
             {externalUrl ? 'Open ↗' : isCompleted ? 'Review' : isStarted ? 'Continue' : 'Open'}
           </span>
         </div>
@@ -460,7 +460,7 @@ export default function StudentLessonsPage() {
   const loading = aLoading || mLoading || mmLoading || tLoading || lLoading || wLoading;
 
   return (
-    <div className="min-h-screen p-3 sm:p-4 md:p-6" style={{ background: 'var(--gradient-hero)' }}>
+    <div className="min-h-full p-3 sm:p-4 md:p-6" style={{ background: 'var(--gradient-hero)' }}>
       <div className="flex items-center justify-between mb-4">
         <div>
           <h1 className="text-lg font-extrabold text-[#5A3D7A] inline-flex items-center gap-2"><BookOpen className="w-5 h-5" strokeWidth={2.25} /> My lessons</h1>
@@ -524,7 +524,7 @@ export default function StudentLessonsPage() {
               <button
                 onClick={() => setLevelFilter('')}
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
-                  !levelFilter ? 'bg-[#C8A8DC] text-white' : 'bg-white border border-gray-200 text-gray-500 hover:border-[#C8A8DC]'
+                  !levelFilter ? 'bg-[#845ec2] text-white' : 'bg-white border border-gray-200 text-gray-500 hover:border-[#C8A8DC]'
                 }`}
               >
                 All levels
@@ -534,7 +534,7 @@ export default function StudentLessonsPage() {
                   key={l}
                   onClick={() => setLevelFilter(levelFilter === l ? '' : l)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
-                    levelFilter === l ? 'bg-[#C8A8DC] text-white'
+                    levelFilter === l ? 'bg-[#845ec2] text-white'
                       : `${LEVEL_COLORS[l] ?? 'bg-gray-100 text-gray-500'} opacity-80 hover:opacity-100`
                   }`}
                 >

@@ -467,7 +467,7 @@ function LockedState() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-grid">
+    <div className="min-h-full bg-grid">
       <div className="p-6">
         <TopBar
           title="TOEFL Practice"

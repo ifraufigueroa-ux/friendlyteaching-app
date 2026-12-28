@@ -66,7 +66,7 @@ export default function StudentSchedulePage() {
   const completedBookings = myBookings.filter(b => b.status === 'completed');
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-full">
       <TopBar
         title="My Schedule"
         subtitle="Your classes with your teacher"
@@ -77,7 +77,7 @@ export default function StudentSchedulePage() {
         actions={teacherUid && (
           <Link
             href="/dashboard/student/book"
-            className="flex-shrink-0 px-4 py-2.5 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-sm font-bold transition-colors shadow-sm"
+            className="flex-shrink-0 px-4 py-2.5 bg-[#845ec2] hover:bg-[#6b4c9a] text-white rounded-xl text-sm font-bold transition-colors shadow-sm"
           >
             + Request class
           </Link>
@@ -161,7 +161,7 @@ export default function StudentSchedulePage() {
                       {b.lessonId && b.status === 'confirmed' && (
                         <Link
                           href={`/classroom/${b.lessonId}`}
-                          className="px-3 py-1.5 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-xs font-bold transition-colors"
+                          className="px-3 py-1.5 bg-[#845ec2] hover:bg-[#6b4c9a] text-white rounded-xl text-xs font-bold transition-colors"
                         >
                           Enter →
                         </Link>

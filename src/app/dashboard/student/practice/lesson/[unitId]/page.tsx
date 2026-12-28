@@ -23,7 +23,7 @@ export default function PracticeLessonPage({ params }: Props) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FFFCF7]">
+      <div className="min-h-full flex items-center justify-center bg-[#FFFCF7]">
         <p className="text-sm text-[#5A3D7A]/60">Loading…</p>
       </div>
     );
@@ -60,7 +60,8 @@ export default function PracticeLessonPage({ params }: Props) {
           correctCount: summary.correctCount,
         });
         // Clear the "next unit" pointer so the landing picks a new one.
-        await setNextUnit(null);
+        // Not awaited into the result: the session is already saved.
+        setNextUnit(null).catch(() => {});
       }}
     />
   );
@@ -74,7 +75,7 @@ function EmptyState({
   cta:   { label: string; href: string };
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[#FFFCF7]">
+    <div className="min-h-full flex items-center justify-center p-6 bg-[#FFFCF7]">
       <div className="w-full max-w-sm bg-white rounded-3xl shadow-md border border-[#E8D5F0] p-8 text-center">
         <h1 className="font-serif text-2xl font-bold text-[#2D1B4E] mb-2">{title}</h1>
         <p className="text-sm text-gray-500 mb-6">{body}</p>

@@ -36,7 +36,7 @@ export default function BadgeUnlockToast({ badgeIds, onDismiss }: Props) {
         <div className="flex items-center gap-2 mb-2">
           <PartyPopper className="w-5 h-5 animate-bounce text-[#C8A8DC]" strokeWidth={2.25} />
           <p className="text-sm font-bold text-[#5A3D7A]">
-            {badgeIds.length === 1 ? '¡Nueva insignia!' : `¡${badgeIds.length} nuevas insignias!`}
+            {badgeIds.length === 1 ? 'New badge!' : `${badgeIds.length} new badges!`}
           </p>
         </div>
         <div className="space-y-2">

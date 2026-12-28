@@ -17,7 +17,7 @@ export default function StudentLivePage({ params }: { params: Promise<Params> })
   // ── Loading ──────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-gray-950">
+      <div className="flex h-full items-center justify-center bg-gray-950">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-[#C8547A] border-t-transparent rounded-full animate-spin" />
           <p className="text-gray-400 text-sm">Conectando a la clase…</p>
@@ -29,7 +29,7 @@ export default function StudentLivePage({ params }: { params: Promise<Params> })
   // ── Session not found or not active ─────────────────────────
   if (!session || !session.active) {
     return (
-      <div className="flex h-screen items-center justify-center bg-gray-50">
+      <div className="flex h-full items-center justify-center bg-gray-50">
         <div className="text-center max-w-sm px-6">
           <div className="mb-4 flex justify-center"><Tv className="w-12 h-12 text-gray-400" strokeWidth={2} /></div>
           <h2 className="text-xl font-bold text-gray-800 mb-2">
@@ -54,7 +54,7 @@ export default function StudentLivePage({ params }: { params: Promise<Params> })
   // ── Student not invited ──────────────────────────────────────
   if (!isAssigned) {
     return (
-      <div className="flex h-screen items-center justify-center bg-gray-50">
+      <div className="flex h-full items-center justify-center bg-gray-50">
         <div className="text-center max-w-sm px-6">
           <div className="mb-4 flex justify-center"><Lock className="w-12 h-12 text-gray-400" strokeWidth={2} /></div>
           <h2 className="text-xl font-bold text-gray-800 mb-2">Restricted access</h2>
@@ -74,7 +74,7 @@ export default function StudentLivePage({ params }: { params: Promise<Params> })
 
   // ── Active session view ──────────────────────────────────────
   return (
-    <div className="h-screen flex flex-col bg-gray-950 overflow-hidden">
+    <div className="h-full flex flex-col bg-gray-950 overflow-hidden">
 
       {/* Live indicator bar */}
       <div className="flex items-center justify-between px-4 py-2 bg-red-900/80 text-white flex-shrink-0">
@@ -119,7 +119,7 @@ export default function StudentLivePage({ params }: { params: Promise<Params> })
         ) : (
           <span className="text-xs text-gray-500 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-gray-600" />
-            Solo lectura · espera a que el profesor habilite tus herramientas
+            View only · wait for your teacher to enable your tools
           </span>
         )}
       </div>

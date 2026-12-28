@@ -64,7 +64,7 @@ export function WritingSection({
   function submit(auto = false) {
     if (!auto && confirmSubmit && wordCount < prompt.minWords) {
       const ok = confirm(
-        `Solo llevas ${wordCount} palabras (mínimo ${prompt.minWords}). ¿Enviar igual?`,
+        `You only have ${wordCount} words (minimum ${prompt.minWords}). Submit anyway?`,
       );
       if (!ok) return;
     }
@@ -78,8 +78,8 @@ export function WritingSection({
           taskNumber={3}
           taskName="Academic Discussion"
           emoji="💬"
-          title="Únete al debate — argumenta con claridad."
-          subtitle={`Mínimo ${prompt.minWords} palabras · ${prompt.timerMin} min recomendados`}
+          title="Join the discussion — argue clearly."
+          subtitle={`Minimum ${prompt.minWords} words · ${prompt.timerMin} min recommended`}
           right={<TimerPill leftSec={left} practiceMode={practiceMode} />}
         />
 
@@ -155,7 +155,7 @@ export function WritingSection({
                 className="text-[10px] font-black uppercase tracking-[0.3em]"
                 style={{ color: B.purpleMed }}
               >
-                ✍️ Tu contribución
+                ✍️ Your contribution
               </span>
               <div className="flex items-center gap-2">
                 {canShowSample && (
@@ -168,9 +168,9 @@ export function WritingSection({
                       color:      B.goldDeep,
                       border:     `1px solid ${B.gold}66`,
                     }}
-                    title="Ver una respuesta modelo score 5/5"
+                    title="See a 5/5 model answer"
                   >
-                    ⭐ Ver ejemplo
+                    ⭐ See example
                   </button>
                 )}
                 <WordCountMeter count={wordCount} min={prompt.minWords} />
@@ -181,7 +181,7 @@ export function WritingSection({
               value={text}
               onChange={e => setText(e.target.value)}
               autoFocus
-              placeholder="Responde al profe y a tus compañeros — toma postura, da una razón y un ejemplo…"
+              placeholder="Reply to the professor and your classmates — take a position, give a reason and an example…"
               spellCheck
               className="w-full min-h-[420px] px-4 py-3.5 rounded-2xl text-[15px] text-[#2D1B4E] leading-relaxed focus:outline-none focus:ring-4 resize-y transition-shadow"
               style={{
@@ -200,7 +200,7 @@ export function WritingSection({
                 {onSnapshot && <AutosaveChip />}
               </div>
               <SubmitButton onClick={() => submit(false)}>
-                ✓ Enviar Writing
+                ✓ Submit Writing
               </SubmitButton>
             </div>
           </BrandCard>
@@ -209,7 +209,7 @@ export function WritingSection({
 
       {sampleOpen && prompt.sampleAnswer && (
         <SampleAnswerModal
-          title="Respuesta modelo · score 5/5"
+          title="Model answer · score 5/5"
           text={prompt.sampleAnswer.text}
           whyItWorks={prompt.sampleAnswer.whyItWorks}
           onClose={() => setSampleOpen(false)}

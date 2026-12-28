@@ -975,7 +975,7 @@ function Tip({ children, tone }: { children: React.ReactNode; tone?: 'cyan' }) {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-[#E8D8F5] to-[#FFFDF5] text-[#2E2A33]">
+    <div className="relative min-h-full bg-gradient-to-br from-[#E8D8F5] to-[#FFFDF5] text-[#2E2A33]">
       <FullscreenButton />
       {children}
     </div>

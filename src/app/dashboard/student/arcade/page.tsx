@@ -100,7 +100,7 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
   // Gameplay goes to max-w-screen-2xl so the maze can use the whole
   // display — the renderer scales via viewBox + container bounds.
   return (
-    <div className="min-h-screen bg-grid">
+    <div className="min-h-full bg-grid">
       <div className={`${wide ? 'max-w-screen-2xl' : 'max-w-5xl'} mx-auto px-3 md:px-6 py-4 md:py-6`}>
         <div className="mb-3">
           <Link href="/dashboard/student" className="inline-flex items-center gap-1.5 text-sm text-[#5A3D7A]/80 hover:text-[#4A2060] font-semibold">
@@ -727,7 +727,7 @@ function QuestionBar({ q, feedback }: { q: ArcadeQuestion; feedback: 'right' | '
           {q.prompt}
         </p>
         {feedback === 'right' && (
-          <p className="font-fun text-sm mt-2 text-emerald-100">¡Correct! Onto the next…</p>
+          <p className="font-fun text-sm mt-2 text-emerald-100">Correct! Onto the next…</p>
         )}
         {feedback === 'wrong' && (
           <p className="font-fun text-sm mt-2 text-rose-100">

@@ -71,7 +71,7 @@ function TopicCard({
       onKeyDown={interactive
         ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }
         : undefined}
-      className={`relative ${small ? 'w-40 h-56' : 'w-[26rem] h-[34rem]'} ${interactive ? 'cursor-pointer' : 'cursor-default'} group focus:outline-none`}
+      className={`relative ${small ? 'w-40 h-56' : 'w-[26rem] max-w-full h-[34rem]'} ${interactive ? 'cursor-pointer' : 'cursor-default'} group focus:outline-none`}
       style={{ perspective: '1500px' }}
     >
       <div

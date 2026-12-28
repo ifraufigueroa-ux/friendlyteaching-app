@@ -49,7 +49,7 @@ export default function TextLessonPlayerPage() {
 
   if (loading) {
     return (
-      <div className="theme-friendly-tales flex flex-col min-h-screen">
+      <div className="theme-friendly-tales flex flex-col min-h-full">
         <TopBar title="FriendlyTales®" />
         <div className="flex-1 flex items-center justify-center">
           <div className="w-10 h-10 border-4 border-[#9B72B8]/30 border-t-[#F9F0A8] rounded-full animate-spin" />
@@ -60,7 +60,7 @@ export default function TextLessonPlayerPage() {
 
   if (!lesson) {
     return (
-      <div className="theme-friendly-tales flex flex-col min-h-screen">
+      <div className="theme-friendly-tales flex flex-col min-h-full">
         <TopBar title="FriendlyTales®" />
         <div className="flex-1 flex items-center justify-center text-[#A69BB8]">
           <div className="text-center">
@@ -79,7 +79,7 @@ export default function TextLessonPlayerPage() {
 
   if (completed) {
     return (
-      <div className="theme-friendly-tales flex flex-col min-h-screen">
+      <div className="theme-friendly-tales flex flex-col min-h-full">
         <TopBar title="FriendlyTales®" />
         <div className="flex-1 flex items-center justify-center p-6">
           <div className="ft-glass-card p-8 max-w-sm w-full text-center">
@@ -102,7 +102,7 @@ export default function TextLessonPlayerPage() {
   return (
     <div
       ref={playerRef}
-      className="theme-friendly-tales flex flex-col h-screen overflow-hidden"
+      className="theme-friendly-tales flex flex-col h-full overflow-hidden"
     >
       {!isFullscreen && <TopBar title={lesson.text?.title ?? lesson.title} />}
 

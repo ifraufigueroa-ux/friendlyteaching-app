@@ -99,7 +99,7 @@ function BuildSentenceItem({
             </span>
             <span className="text-[9px] font-black uppercase tracking-[0.25em]"
               style={{ color: B.purpleMed }}>
-              Oración {index + 1} / {total}
+              Sentence {index + 1} / {total}
             </span>
           </div>
           {answered && (
@@ -133,14 +133,14 @@ function BuildSentenceItem({
                   background: `linear-gradient(135deg,${B.purple},${B.purpleMed})`,
                   boxShadow:  '0 4px 10px -4px rgba(90,61,122,0.5), inset 0 1px 0 rgba(255,255,255,0.2)',
                 }}
-                title="Quitar de la oración"
+                title="Remove from the sentence"
               >
                 {bank[slot]}
               </button>
             ))
           ) : (
             <span className="text-[11px] italic pl-2" style={{ color: `${B.purple}70` }}>
-              Toca las palabras abajo para armar la oración…
+              Tap the words below to build the sentence…
             </span>
           )}
         </div>
@@ -205,7 +205,7 @@ export function BuildSentenceSection({
     if (!auto) {
       const filled = items.every(it => (answersById[it.id] ?? '').trim().length > 0);
       if (!filled) {
-        const ok = confirm('Hay oraciones sin armar. ¿Enviar de todas formas?');
+        const ok = confirm('Some sentences are unfinished. Submit anyway?');
         if (!ok) return;
       }
     }
@@ -222,10 +222,10 @@ export function BuildSentenceSection({
         taskNumber={1}
         taskName="Build a Sentence"
         emoji="🧱"
-        title="Reordena las palabras — hazlas sonar naturales."
+        title="Reorder the words — make them sound natural."
         subtitle={practiceMode
-          ? `Modo práctica · sin timer · ${items.length} oraciones`
-          : `${timerMin} min para las ${items.length} oraciones`}
+          ? `Practice mode · no timer · ${items.length} sentences`
+          : `${timerMin} min for all ${items.length} sentences`}
         right={
           <>
             <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full"
@@ -239,9 +239,9 @@ export function BuildSentenceSection({
 
       <BrandCard>
         <p className="text-[12px] text-gray-600 leading-relaxed">
-          Toca las palabras <b style={{ color: B.purple }}>de abajo</b> en orden para armar cada oración.
-          Toca una palabra ya usada para devolverla al banco.
-          {!practiceMode && ' El timer es compartido para las ' + items.length + ' oraciones.'}
+          Tap the words <b style={{ color: B.purple }}>below</b> in order to build each sentence.
+          Tap a used word to send it back to the bank.
+          {!practiceMode && ' The timer is shared across all ' + items.length + ' sentences.'}
         </p>
       </BrandCard>
 
@@ -268,7 +268,7 @@ export function BuildSentenceSection({
             {answeredCount}/{items.length} armadas
           </span>
           <SubmitButton onClick={() => submit(false)}>
-            ✓ Continuar al Email →
+            ✓ Continue to Email →
           </SubmitButton>
         </div>
       </div>

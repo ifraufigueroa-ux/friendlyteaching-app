@@ -18,7 +18,7 @@ export default function StreakDisplay({ currentStreak, longestStreak, weeklyXp, 
     return (
       <div className="flex items-center gap-2">
         <Flame className="w-5 h-5 text-orange-500" strokeWidth={2.25} />
-        <span className="text-sm font-bold text-[#5A3D7A]">{currentStreak} días</span>
+        <span className="text-sm font-bold text-[#5A3D7A]">{currentStreak} days</span>
       </div>
     );
   }
@@ -29,8 +29,8 @@ export default function StreakDisplay({ currentStreak, longestStreak, weeklyXp, 
         <div className="flex items-center gap-2">
           <Flame className="w-6 h-6 text-orange-500" strokeWidth={2.25} />
           <div>
-            <p className="text-sm font-bold text-[#5A3D7A]">Racha: {currentStreak} días</p>
-            <p className="text-xs text-gray-400">Máxima: {longestStreak} días</p>
+            <p className="text-sm font-bold text-[#5A3D7A]">Streak: {currentStreak} days</p>
+            <p className="text-xs text-gray-400">Longest: {longestStreak} days</p>
           </div>
         </div>
         {currentStreak >= 3 && (
@@ -39,7 +39,7 @@ export default function StreakDisplay({ currentStreak, longestStreak, weeklyXp, 
               ? <><Crown className="w-3 h-3" strokeWidth={2.5} /> Imparable</>
               : currentStreak >= 7
                 ? <><Trophy className="w-3 h-3" strokeWidth={2.5} /> Semana</>
-                : <><Calendar className="w-3 h-3" strokeWidth={2.5} /> Racha</>}
+                : <><Calendar className="w-3 h-3" strokeWidth={2.5} /> Streak</>}
           </span>
         )}
       </div>
@@ -64,8 +64,8 @@ export default function StreakDisplay({ currentStreak, longestStreak, weeklyXp, 
         })}
       </div>
       <div className="flex justify-between mt-1">
-        <span className="text-[9px] text-gray-400">7 semanas atrás</span>
-        <span className="text-[9px] text-gray-400">Esta semana</span>
+        <span className="text-[9px] text-gray-400">7 weeks ago</span>
+        <span className="text-[9px] text-gray-400">This week</span>
       </div>
     </div>
   );

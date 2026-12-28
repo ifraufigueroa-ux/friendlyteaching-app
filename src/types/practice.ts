@@ -59,6 +59,10 @@ export interface FillBlankExercise extends BaseExercise {
   answers:  string[];
   /** Alternative accepted spellings per blank. Lowercased when graded. */
   alts?:    string[][];
+  /** Contractions and full forms are treated as equal by default (see
+   *  lib/practice/fillBlankGrading). Set true when the contraction isn't
+   *  valid English there, e.g. main-verb "They have two children". */
+  exactForm?: boolean;
 }
 
 /** Match left-column items to right-column items. */

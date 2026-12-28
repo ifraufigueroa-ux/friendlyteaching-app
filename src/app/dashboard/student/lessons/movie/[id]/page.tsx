@@ -54,7 +54,7 @@ export default function MovieLessonPlayerPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col min-h-screen bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]">
+      <div className="flex flex-col min-h-full bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]">
         <TopBar title="Friendlyflix®" />
         <div className="flex-1 flex items-center justify-center">
           <div className="w-10 h-10 border-4 border-[#C8A8DC] border-t-[#5A3D7A] rounded-full animate-spin" />
@@ -65,7 +65,7 @@ export default function MovieLessonPlayerPage() {
 
   if (!lesson) {
     return (
-      <div className="flex flex-col min-h-screen bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]">
+      <div className="flex flex-col min-h-full bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]">
         <TopBar title="Friendlyflix®" />
         <div className="flex-1 flex items-center justify-center text-gray-400">
           <div className="text-center">
@@ -86,7 +86,7 @@ export default function MovieLessonPlayerPage() {
 
   if (completed) {
     return (
-      <div className="flex flex-col min-h-screen bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]">
+      <div className="flex flex-col min-h-full bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]">
         <TopBar title="Friendlyflix®" />
         <div className="flex-1 flex items-center justify-center p-6">
           <div className="bg-white rounded-3xl shadow-lg p-8 max-w-sm w-full text-center border border-[#F0E5FF]">
@@ -112,7 +112,7 @@ export default function MovieLessonPlayerPage() {
   return (
     <div
       ref={playerRef}
-      className="flex flex-col h-screen overflow-hidden bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]"
+      className="flex flex-col h-full overflow-hidden bg-gradient-to-br from-[#F9F5FF] to-[#F0E8FF]"
     >
       {!isFullscreen && <TopBar title={subtitleLine ? `${titleLine} – ${subtitleLine}` : titleLine} />}
 

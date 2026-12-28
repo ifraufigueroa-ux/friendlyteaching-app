@@ -173,7 +173,7 @@ export default function StudentHomeworkPage() {
   const lessonTitle = (id?: string) => lessons.find(l => l.id === id)?.title ?? '';
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-full">
       <TopBar
         title="My Homework"
         subtitle={`${pending.length} pending task${pending.length !== 1 ? 's' : ''}`}
@@ -182,16 +182,16 @@ export default function StudentHomeworkPage() {
           { label: 'Homework' }
         ]}
       />
-      <div className="p-6">
+      <div className="p-3 sm:p-6">
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
         {[
           { label: 'Pending', value: pending.length, Icon: ClipboardList, color: pending.length > 0 ? 'text-amber-600' : 'text-gray-400' },
           { label: 'Submitted', value: submitted.length, Icon: Send, color: 'text-blue-600' },
           { label: 'Reviewed', value: reviewed.length, Icon: CheckCircle2, color: 'text-green-600' },
         ].map(s => (
-          <div key={s.label} className="bg-white rounded-2xl p-4 shadow-sm text-center">
+          <div key={s.label} className="bg-white rounded-2xl p-3 sm:p-4 shadow-sm text-center">
             <div className={`mb-0.5 flex justify-center ${s.color}`}><s.Icon className="w-5 h-5" strokeWidth={2.25} /></div>
             <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
             <p className="text-[10px] text-gray-400 mt-0.5">{s.label}</p>
@@ -206,7 +206,7 @@ export default function StudentHomeworkPage() {
             key={v}
             onClick={() => setFilterStatus(v)}
             className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-              filterStatus === v ? 'bg-[#C8A8DC] text-white' : 'bg-white text-gray-500 border border-gray-200 hover:border-[#C8A8DC]'
+              filterStatus === v ? 'bg-[#845ec2] text-white' : 'bg-white text-gray-500 border border-gray-200 hover:border-[#C8A8DC]'
             }`}
           >
             {l}
@@ -304,7 +304,7 @@ export default function StudentHomeworkPage() {
                         <button
                           onClick={() => handleMarkExternalDone(hw)}
                           disabled={markingId === hw.id}
-                          className="px-4 py-2 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-sm font-bold disabled:opacity-40 transition-colors"
+                          className="px-4 py-2 bg-[#845ec2] hover:bg-[#6b4c9a] text-white rounded-xl text-sm font-bold disabled:opacity-40 transition-colors"
                         >
                           {markingId === hw.id ? 'Saving…' : <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5" strokeWidth={2.5} /> Mark as done</span>}
                         </button>
@@ -319,7 +319,7 @@ export default function StudentHomeworkPage() {
                             setAnswer(typeof draft === 'string' ? draft : '');
                             setJustSavedAt(null);
                           }}
-                          className="px-4 py-2 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-sm font-bold transition-colors"
+                          className="px-4 py-2 bg-[#845ec2] hover:bg-[#6b4c9a] text-white rounded-xl text-sm font-bold transition-colors"
                         >
                           Submit
                         </button>
@@ -396,7 +396,7 @@ export default function StudentHomeworkPage() {
               <button
                 onClick={handleSubmit}
                 disabled={!answer.trim() || submitting}
-                className="sm:flex-1 py-2.5 bg-[#C8A8DC] hover:bg-[#9B7CB8] text-white rounded-xl text-sm font-bold disabled:opacity-40 transition-colors"
+                className="sm:flex-1 py-2.5 bg-[#845ec2] hover:bg-[#6b4c9a] text-white rounded-xl text-sm font-bold disabled:opacity-40 transition-colors"
               >
                 {submitting ? 'Sending…' : <span className="inline-flex items-center gap-1.5"><Send className="w-3.5 h-3.5" strokeWidth={2.25} /> Submit</span>}
               </button>

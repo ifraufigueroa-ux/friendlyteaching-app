@@ -161,10 +161,13 @@ export function useDailyPractice() {
       xpEarned,
       completedAt:  serverTimestamp(),
     };
-    await addDoc(
-      collection(db, 'practiceSessions', uid, 'items'),
-      session,
-    );
+    // Best-effort: streak/XP/stars are already committed above. Throwing
+    // here would invite a retry that awards the same XP twice.
+    try {
+      await addDoc(collection(db, 'practiceSessions', uid, 'items'), session);
+    } catch (err) {
+      console.warn('[useDailyPractice] session log failed:', err);
+    }
 
     return { xpEarned, newStreak: txResult.newStreak, isNewDay: txResult.isNewDay, starsEarned: earnedStars };
   }, [uid]);

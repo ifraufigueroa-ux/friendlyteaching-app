@@ -12,6 +12,7 @@
 // Audio tone generator in lib/soundEffects.ts (no asset files).
 
 'use client';
+import { gradeFillBlank, formatFillBlankAnswer } from '@/lib/practice/fillBlankGrading';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -42,6 +43,7 @@ interface Props {
 }
 
 type Verdict = 'pending' | 'correct' | 'wrong';
+type SaveState = 'saving' | 'saved' | 'error';
 
 /** One wrong attempt captured for the end-of-lesson review. `pickedLabel`
  *  is the text of what the student chose (or filled in) — null when the
@@ -61,7 +63,7 @@ const CORRECT_CHEERS = ['Nicely done!', 'Great!', 'You got it!', 'Spot on!', 'Ye
 function getCorrectAnswer(ex: Exercise): string | null {
   switch (ex.type) {
     case 'multiple-choice': return ex.options[ex.correctIndex] ?? null;
-    case 'fill-blank':      return ex.answers.join(' / ');
+    case 'fill-blank':      return formatFillBlankAnswer(ex);
     case 'match-pairs':     return null;
     case 'listen-choose':   return ex.options[ex.correctIndex] ?? null;
     case 'pronunciation':   return ex.targetPhrase;
@@ -95,7 +97,9 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
   const [bestCombo, setBestCombo] = useState(0);
   const [milestone, setMilestone] = useState<number | null>(null);
   const [done, setDone] = useState(false);
-  const [saving, setSaving] = useState(false);
+  // The summary never waits for the network: on a dead connection the
+  // write can hang for minutes and "Saving…" looked frozen.
+  const [saveState, setSaveState] = useState<SaveState>('saved');
   const [showXp, setShowXp] = useState(false);
   const [wrongAttempts, setWrongAttempts] = useState<WrongAttempt[]>([]);
   const [muted, setMutedState] = useState<boolean>(() => (typeof window === 'undefined' ? false : isMuted()));
@@ -116,7 +120,6 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
     setBestCombo(0);
     setMilestone(null);
     setDone(false);
-    setSaving(false);
     setShowXp(false);
     setWrongAttempts([]);
     setElapsed(0);
@@ -217,19 +220,29 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
     return `${m}:${s.toString().padStart(2, '0')}`;
   }
 
-  async function handleNext() {
+  // A restarted run must not have its badge overwritten by the previous
+  // run's save finishing late.
+  const saveRun = useRef(0);
+  async function save() {
+    const run = ++saveRun.current;
+    setSaveState('saving');
+    try {
+      await onComplete({ correctCount, totalCount: total });
+      if (saveRun.current === run) setSaveState('saved');
+    } catch (err) {
+      console.warn('[ExerciseRunner] save failed:', err);
+      if (saveRun.current === run) setSaveState('error');
+    }
+  }
+
+  function handleNext() {
     if (idx + 1 < total) {
       setIdx(i => i + 1);
       setVerdict('pending');
     } else {
       playComplete();
-      setSaving(true);
-      try {
-        await onComplete({ correctCount, totalCount: total });
-      } finally {
-        setSaving(false);
-        setDone(true);
-      }
+      void save();
+      setDone(true);
     }
   }
 
@@ -242,12 +255,12 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Enter') {
         e.preventDefault();
-        if (!saving) nextRef.current();
+        nextRef.current();
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [verdict, saving]);
+  }, [verdict]);
 
   // Shake wrapper around the body on wrong, bounce on correct. On a
   // fresh pending prompt the body fades in from below. The key swaps
@@ -288,6 +301,8 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
         elapsedSec={elapsed}
         wrongAttempts={wrongAttempts}
         onRestart={restart}
+        saveState={saveState}
+        onRetrySave={() => void save()}
       />
     );
   }
@@ -298,7 +313,9 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
     : 'bg-white border-transparent';
 
   return (
-    <div className="min-h-dvh flex flex-col bg-grid relative">
+    // min-h-full, not dvh: the dashboard's mobile top bar already takes
+    // part of the viewport, so dvh pushed the header/footer off-screen.
+    <div className="min-h-full flex flex-col bg-grid relative">
       {/* ── Top bar: close · progress · combo · counter · timer · mute · fullscreen ── */}
       <div className="px-4 pt-4 flex items-center gap-2 md:gap-3 flex-shrink-0">
         <Link
@@ -360,7 +377,7 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
           vanished. Now keyed on idx only (so switching exercises
           still remounts), and the verdict shake/pop is driven
           imperatively by the useEffect above using bodyWrapRef. */}
-      <div className="flex-1 flex items-center justify-center px-4 py-8 relative">
+      <div className="flex-1 flex items-center justify-center px-4 py-6 sm:py-8 relative">
         <div
           key={idx}
           ref={bodyWrapRef}
@@ -397,16 +414,19 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
       </div>
 
       {/* ── Footer feedback banner (Duolingo-style) ── */}
-      <div className={`flex-shrink-0 border-t-2 transition-colors duration-200 ${bannerClasses}`}>
-        <div className="max-w-xl mx-auto px-4 py-5">
+      <div
+        className={`sticky bottom-0 z-20 flex-shrink-0 border-t-2 transition-colors duration-200 ${bannerClasses}`}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="max-w-xl mx-auto px-4 py-4 sm:py-5">
           {verdict === 'pending' ? (
             <p className="text-center text-xs font-bold text-[#845ec2]/60 uppercase tracking-widest">
               Pick an answer to continue
             </p>
           ) : (
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3">
               {/* Big round icon */}
-              <div className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center shadow-md ring-4 ${
+              <div className={`flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-md ring-4 ${
                 verdict === 'correct'
                   ? 'bg-emerald-500 ring-emerald-500/20'
                   : 'bg-rose-500 ring-rose-500/20'
@@ -446,13 +466,12 @@ export function ExerciseRunner({ unit, onComplete, studentId }: Props) {
               {/* Continue — btn-game variant that keys off verdict */}
               <button
                 onClick={handleNext}
-                disabled={saving}
                 autoFocus
-                className={`flex-shrink-0 inline-flex items-center gap-1.5 px-6 py-3 rounded-2xl text-[13px] font-fun font-bold uppercase tracking-wider btn-game ${
+                className={`flex-shrink-0 w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-6 py-3 rounded-2xl text-[13px] font-fun font-bold uppercase tracking-wider btn-game ${
                   verdict === 'correct' ? 'btn-game--emerald' : 'btn-game--rose'
                 }`}
               >
-                {saving ? 'Saving…' : idx + 1 < total ? 'Continue' : 'Finish'}
+                {idx + 1 < total ? 'Continue' : 'Finish'}
                 <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
               </button>
             </div>
@@ -555,7 +574,7 @@ function ListenChooseBody({
           className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-fun font-bold text-white bg-[#845ec2] shadow-md hover:bg-[#6b4c9a] active:scale-95 transition-all"
         >
           <Headphones className={`w-5 h-5 ${playing ? 'animate-pulse' : ''}`} strokeWidth={2.25} />
-          {playing ? 'Reproduciendo…' : 'Escuchar'}
+          {playing ? 'Playing…' : 'Listen'}
         </button>
       </div>
       {resolvedUrl && (
@@ -569,7 +588,7 @@ function ListenChooseBody({
       )}
       {!resolvedUrl && (
         <p className="text-center text-[10px] text-slate-400">
-          Audio pendiente de generación — usando TTS del navegador como fallback.
+          Using your browser's voice for this one.
         </p>
       )}
 
@@ -700,30 +719,10 @@ function FillBlankBody({
     if (first) first.focus();
   }, [ex.id]);
 
-  function normalize(s: string): string {
-    return s
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, ' ')
-      // Fold typographic quotes to their ASCII equivalents. iOS auto-
-      // corrects a straight `'` into the right single quotation mark
-      // `U+2019`, so a student typing "don't" lands on a string that
-      // doesn't match the pool's straight-apostrophe "don't". Covers
-      // left/right single quotes, left/right double quotes, grave and
-      // acute as apostrophe stand-ins.
-      .replace(/[‘’‛′´`]/g, "'")
-      .replace(/[“”‟″]/g, '"');
-  }
-
   function handleCheck() {
     if (locked) return;
     if (vals.some(v => !v.trim())) return; // all blanks must be filled
-    const allCorrect = ex.answers.every((expected, i) => {
-      const got = normalize(vals[i] ?? '');
-      if (got === normalize(expected)) return true;
-      const alts = ex.alts?.[i] ?? [];
-      return alts.some(a => normalize(a) === got);
-    });
+    const allCorrect = gradeFillBlank(ex, vals);
     // Join the student's fills so the review can show what they typed.
     const picked = vals.map(v => v.trim()).join(' / ') || null;
     onGrade(allCorrect, picked);
@@ -965,7 +964,7 @@ function MatchPairsBody({
 // ── End-of-lesson summary ────────────────────────────────────
 
 function SummaryCard({
-  unit, correctCount, totalCount, xpEarned, bestCombo, elapsedSec, wrongAttempts, onRestart,
+  unit, correctCount, totalCount, xpEarned, bestCombo, elapsedSec, wrongAttempts, onRestart, saveState, onRetrySave,
 }: {
   unit:          PracticeUnit;
   correctCount:  number;
@@ -975,6 +974,8 @@ function SummaryCard({
   elapsedSec:    number;
   wrongAttempts: WrongAttempt[];
   onRestart:     () => void;
+  saveState:     SaveState;
+  onRetrySave:   () => void;
 }) {
   const accuracy = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
   const tone =
@@ -987,11 +988,11 @@ function SummaryCard({
   const timeLabel = `${mins}:${secs.toString().padStart(2, '0')}`;
 
   return (
-    <div className="min-h-dvh flex items-center justify-center p-6 relative overflow-hidden bg-grid">
+    <div className="min-h-full flex items-center justify-center p-4 sm:p-6 relative overflow-hidden bg-grid">
       {/* Confetti burst — auto-unmounts after ~1.6s */}
       <ConfettiBurst active count={48} />
 
-      <div className="w-full max-w-md game-card rounded-3xl p-8 text-center relative z-10 animate-ft-pop">
+      <div className="w-full max-w-md game-card rounded-3xl p-5 sm:p-8 text-center relative z-10 animate-ft-pop">
         <div className="text-5xl mb-3">{tone.icon}</div>
         <h2 className={`font-fun text-3xl font-bold leading-tight mb-1 ${tone.text}`}>
           {tone.label}
@@ -1032,8 +1033,20 @@ function SummaryCard({
         )}
         {starsForAccuracy(accuracy / 100) < 2 && (
           <p className="mb-4 text-xs text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">
-            Necesitas al menos 2 estrellas (70%) para desbloquear la siguiente unidad. ¡Inténtalo de nuevo!
+            You need at least 2 stars (70%) to unlock the next unit. Give it another go!
           </p>
+        )}
+
+        {saveState === 'saving' && (
+          <p role="status" className="mb-4 text-xs font-semibold text-[#6b4c9a]">Saving your progress…</p>
+        )}
+        {saveState === 'error' && (
+          <div role="alert" className="mb-4 flex items-center justify-between gap-3 text-left text-xs text-rose-800 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl">
+            <span>Your progress wasn&apos;t saved. Check your connection.</span>
+            <button type="button" onClick={onRetrySave} className="flex-shrink-0 font-bold underline underline-offset-2 py-1">
+              Try again
+            </button>
+          </div>
         )}
 
         {wrongAttempts.length > 0 && (
@@ -1127,6 +1140,9 @@ function MistakeRow({ attempt, index }: { attempt: WrongAttempt; index: number }
         </span>
         <p className="text-sm font-semibold text-[#2D1B4E] leading-snug">
           {exercise.prompt}
+          {exercise.type === 'fill-blank' && (
+            <span className="block mt-1 font-normal">{exercise.sentence}</span>
+          )}
         </p>
       </div>
 

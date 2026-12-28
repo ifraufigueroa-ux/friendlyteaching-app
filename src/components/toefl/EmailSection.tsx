@@ -44,7 +44,7 @@ export function EmailSection({
   function submit(auto = false) {
     if (!auto && confirmSubmit && wordCount < prompt.minWords) {
       const ok = confirm(
-        `Solo llevas ${wordCount} palabras (mínimo ${prompt.minWords}). ¿Enviar igual?`,
+        `You only have ${wordCount} words (minimum ${prompt.minWords}). Submit anyway?`,
       );
       if (!ok) return;
     }
@@ -59,7 +59,7 @@ export function EmailSection({
         taskName="Write an Email"
         emoji="📧"
         title="Responde el email — resuelve, no describas."
-        subtitle={`Mínimo ${prompt.minWords} palabras · ${prompt.timerMin} min · cubre los 3 puntos`}
+        subtitle={`Minimum ${prompt.minWords} words · ${prompt.timerMin} min · cover all 3 points`}
         right={<TimerPill leftSec={left} practiceMode={practiceMode} />}
       />
 
@@ -145,7 +145,7 @@ export function EmailSection({
               className="text-[10px] font-black uppercase tracking-[0.3em]"
               style={{ color: B.purpleMed }}
             >
-              📮 Tu respuesta
+              📮 Your answer
             </span>
             <div className="flex items-center gap-2">
               {canShowSample && (
@@ -158,9 +158,9 @@ export function EmailSection({
                     color:      B.goldDeep,
                     border:     `1px solid ${B.gold}66`,
                   }}
-                  title="Ver un email modelo score 5/5"
+                  title="See a 5/5 model email"
                 >
-                  ⭐ Ver ejemplo
+                  ⭐ See example
                 </button>
               )}
               <WordCountMeter count={wordCount} min={prompt.minWords} />
@@ -171,7 +171,7 @@ export function EmailSection({
             value={text}
             onChange={e => setText(e.target.value)}
             autoFocus
-            placeholder={'Hola…\n\n(Contesta directo. Salúdalo, resuelve los 3 puntos y cierra con una línea de despedida.)'}
+            placeholder={'Hi…\n\n(Reply directly. Greet them, cover the 3 points and finish with a closing line.)'}
             spellCheck
             className="w-full min-h-[420px] px-4 py-3.5 rounded-2xl text-[15px] text-[#2D1B4E] leading-relaxed focus:outline-none resize-y transition-shadow"
             style={{
@@ -190,7 +190,7 @@ export function EmailSection({
               {onSnapshot && <AutosaveChip />}
             </div>
             <SubmitButton onClick={() => submit(false)}>
-              ✓ Continuar al Debate →
+              ✓ Continue to Discussion →
             </SubmitButton>
           </div>
         </BrandCard>
@@ -198,7 +198,7 @@ export function EmailSection({
 
       {sampleOpen && prompt.sampleAnswer && (
         <SampleAnswerModal
-          title="Email modelo · score 5/5"
+          title="Model email · score 5/5"
           text={prompt.sampleAnswer.text}
           whyItWorks={prompt.sampleAnswer.whyItWorks}
           onClose={() => setSampleOpen(false)}

@@ -37,7 +37,7 @@ export default function XpBar({ totalXp, level, compact }: Props) {
             {level}
           </div>
           <div>
-            <p className="text-sm font-bold text-[#5A3D7A]">Nivel {level} — {title}</p>
+            <p className="text-sm font-bold text-[#5A3D7A]">Level {level} — {title}</p>
             <p className="text-xs text-gray-500">{totalXp} XP total</p>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function XpBar({ totalXp, level, compact }: Props) {
         />
       </div>
       <p className="text-[10px] text-gray-400 mt-1 text-right">
-        {needed - current} XP para nivel {level + 1}
+        {needed - current} XP to level {level + 1}
       </p>
     </div>
   );

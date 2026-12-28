@@ -169,7 +169,7 @@ export default function StudentAtcInterviewPage() {
       setRecState('recording');
     } catch (err) {
       console.error('[atc-interview] mic error:', err);
-      setRecError('No se pudo acceder al micrófono. Revisa los permisos del navegador.');
+      setRecError('We couldn’t access your microphone. Check your browser permissions.');
       setRecState('error');
     }
   }
@@ -190,7 +190,7 @@ export default function StudentAtcInterviewPage() {
 
     const blob = new Blob(chunks.current, { type: recMime });
     if (blob.size === 0) {
-      setRecError('La grabación quedó vacía. Revisa el micrófono y prueba de nuevo.');
+      setRecError('The recording was empty. Check your microphone and try again.');
       setRecState('error');
       return;
     }
@@ -237,9 +237,9 @@ export default function StudentAtcInterviewPage() {
       });
       if (!transcript || transcript.trim().length < 3) {
         await updateDoc(doc(db, 'atcInterviewResponses', uid, 'responses', ref.id), {
-          aiError: 'Transcripción vacía o muy corta.',
+          aiError: 'Transcript empty or too short.',
         });
-        setRecError('No alcanzamos a escucharte. Prueba de nuevo, hablando más cerca del micrófono.');
+        setRecError('We couldn’t hear you. Try again, closer to the microphone.');
         setRecState('error');
         return;
       }
@@ -278,7 +278,7 @@ export default function StudentAtcInterviewPage() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error('[atc-interview] record pipeline error:', msg);
-      setRecError(`Falló la calificación: ${msg}. Tu grabación quedó guardada en el historial.`);
+      setRecError(`Grading failed: ${msg}. Your recording is saved in your history.`);
       setRecState('error');
     }
   }
@@ -297,12 +297,12 @@ export default function StudentAtcInterviewPage() {
   const lastAttempt = lastAttemptId ? rows.find(r => r.id === lastAttemptId) : null;
 
   return (
-    <div className={`${isFullscreen ? '' : 'min-h-screen'} bg-grid`}>
+    <div className={`${isFullscreen ? '' : 'min-h-full'} bg-grid`}>
       <div className={isFullscreen ? 'p-4' : 'p-4 sm:p-6 lg:p-8'}>
         {!isFullscreen && (
           <TopBar
             title="ATC Interview"
-            subtitle="Práctica para tu entrevista en la DGAC. Cada respuesta se graba, se transcribe y se califica por IA."
+            subtitle="Practice for your DGAC interview. Every answer is recorded, transcribed and graded by AI."
             breadcrumbs={[
               { label: 'Dashboard', href: '/dashboard/student' },
               { label: 'ATC Interview' },
@@ -340,9 +340,9 @@ export default function StudentAtcInterviewPage() {
                 ATC Interview
               </h1>
               <p className="font-serif italic text-sm text-[#334155] leading-relaxed" style={{ fontVariationSettings: '"SOFT" 50' }}>
-                Graba tu respuesta a cada pregunta. La IA la transcribe y te
-                califica (0-5 + feedback). Sin límite de intentos — practica
-                hasta sentirte listo.
+                Record your answer to each question. The AI transcribes it and
+                grades it (0-5 + feedback). Unlimited attempts — practice
+                until you feel ready.
               </p>
             </div>
           </div>
@@ -493,7 +493,7 @@ export default function StudentAtcInterviewPage() {
             <div className="rounded-3xl bg-white border border-sky-200 shadow-sm p-5">
               <p className="font-fun text-sm font-bold text-[#0c4a6e] mb-3 inline-flex items-center gap-2">
                 <Flame className="w-4 h-4 text-amber-500" strokeWidth={2.4} />
-                Tu historial en esta pregunta
+                Your history on this question
               </p>
               <div className="space-y-2">
                 {currentHistory.slice(0, 5).map(a => (
@@ -501,7 +501,7 @@ export default function StudentAtcInterviewPage() {
                 ))}
                 {currentHistory.length > 5 && (
                   <p className="text-[11px] text-slate-400 italic text-center">
-                    + {currentHistory.length - 5} más atrás.
+                    + {currentHistory.length - 5} older.
                   </p>
                 )}
               </div>
@@ -541,9 +541,9 @@ function RecorderPanel({
         <button type="button" onClick={onStart}
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-sky-600 to-cyan-500 shadow-md hover:shadow-lg">
           <Mic className="w-4 h-4" strokeWidth={2.5} />
-          Grabar respuesta
+          Record answer
         </button>
-        <p className="text-[11px] text-sky-700 mt-2">Habla 60-90 segundos. Al detener, la IA transcribe y califica.</p>
+        <p className="text-[11px] text-sky-700 mt-2">Speak for 60-90 seconds. When you stop, the AI transcribes and grades it.</p>
       </div>
     );
   }
@@ -556,12 +556,12 @@ function RecorderPanel({
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
           </span>
-          Grabando · {mm}:{ss}
+          Recording · {mm}:{ss}
         </div>
         <div className="flex justify-center gap-2">
           <button type="button" onClick={onStop}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-rose-600 to-pink-500 shadow-md">
-            <StopCircle className="w-4 h-4" strokeWidth={2.5} /> Detener y calificar
+            <StopCircle className="w-4 h-4" strokeWidth={2.5} /> Stop and grade
           </button>
           <button type="button" onClick={onCancel}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-rose-700 bg-white border-2 border-rose-200">
@@ -575,8 +575,8 @@ function RecorderPanel({
   if (state === 'uploading' || state === 'transcribing' || state === 'grading') {
     const label =
       state === 'uploading'    ? 'Subiendo audio…' :
-      state === 'transcribing' ? 'Transcribiendo con IA…' :
-                                 'Calificando con IA…';
+      state === 'transcribing' ? 'Transcribing with AI…' :
+                                 'Grading with AI…';
     return (
       <div className="rounded-2xl bg-violet-50 border-2 border-violet-200 p-4 text-center">
         <div className="inline-flex items-center gap-2 text-violet-700 font-bold text-sm">
@@ -591,11 +591,11 @@ function RecorderPanel({
     return (
       <div className="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4 text-center">
         <div className="inline-flex items-center gap-2 text-emerald-700 font-bold text-sm mb-2">
-          <CheckCircle2 className="w-4 h-4" strokeWidth={2.5} /> Respuesta calificada
+          <CheckCircle2 className="w-4 h-4" strokeWidth={2.5} /> Answer graded
         </div>
         <button type="button" onClick={onRetry}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-sky-700 bg-white border-2 border-sky-200 hover:border-sky-400">
-          <Mic className="w-3.5 h-3.5" strokeWidth={2.5} /> Grabar otra vez
+          <Mic className="w-3.5 h-3.5" strokeWidth={2.5} /> Record again
         </button>
       </div>
     );
@@ -606,7 +606,7 @@ function RecorderPanel({
     <div className="rounded-2xl bg-rose-50 border-2 border-rose-200 p-4">
       <div className="inline-flex items-start gap-2 text-rose-700 text-sm mb-2">
         <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" strokeWidth={2.5} />
-        <span>{error || 'Algo salió mal.'}</span>
+        <span>{error || 'Something went wrong.'}</span>
       </div>
       <button type="button" onClick={onRetry}
         className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-rose-700 bg-white border-2 border-rose-200">
@@ -648,7 +648,7 @@ function AttemptCard({ attempt, isLatest, compact }: {
 
       {attempt.transcript && !compact && (
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 mb-2">
-          <p className="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Transcripción</p>
+          <p className="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Transcript</p>
           <p className="text-[13px] text-slate-700 leading-snug italic">&ldquo;{attempt.transcript}&rdquo;</p>
         </div>
       )}

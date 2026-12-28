@@ -197,7 +197,7 @@ export function SpeakingSection({
       setPhase('speak');
     } catch (err) {
       console.error('[speaking] mic error:', err);
-      setError('No se pudo acceder al micrófono. Revisa los permisos del navegador.');
+      setError('We couldn’t access your microphone. Check your browser permissions.');
       setPhase('intro');
       setMicStatus('denied');
     }
@@ -217,7 +217,7 @@ export function SpeakingSection({
     const blob = new Blob(chunks.current, { type: recMime });
     if (blob.size === 0) {
       console.error('[speaking] empty recording — no audio chunks');
-      setError('La grabación quedó vacía. Revisa el micrófono y prueba de nuevo.');
+      setError('The recording was empty. Check your microphone and try again.');
       setPhase('speak');
       return;
     }
@@ -279,7 +279,7 @@ export function SpeakingSection({
       <div className="w-full max-w-2xl">
         <BrandCard>
           <p className="text-sm text-[#5A3D7A]/70 text-center py-8">
-            Sin tasks disponibles en esta sección.
+            No tasks available in this section.
           </p>
         </BrandCard>
       </div>
@@ -287,7 +287,7 @@ export function SpeakingSection({
   }
 
   const doneIds = new Set(recordings.map(r => r.promptId));
-  const finalMsg = finalTaskSavingMessage ?? 'Última task. Al terminar arranca la calificación con AI (~1-2 min).';
+  const finalMsg = finalTaskSavingMessage ?? 'Last task. AI grading starts when you finish (~1-2 min).';
   const totalItems = items.length;
   const humanTaskNumber = pIdx + 1;
 
@@ -300,7 +300,7 @@ export function SpeakingSection({
           eyebrow={`TOEFL · Speaking · Interview intro`}
           emoji="🎙️"
           title={`Topic: ${interviewTopic ?? ''}`}
-          subtitle="4 preguntas · 45s cada una · sin preparación"
+          subtitle="4 questions · 45s each · no prep time"
         />
         <BrandCard>
           <div
@@ -318,8 +318,8 @@ export function SpeakingSection({
             </p>
           </div>
           <p className="text-[12px] text-gray-600 text-center mb-4">
-            Vas a escuchar 4 preguntas seguidas sobre el mismo tema. Después de cada pregunta,
-            arranca tu tiempo de <strong style={{ color: B.purple }}>45 segundos</strong> — sin preparación.
+            You will hear 4 questions in a row on the same topic. After each one,
+            your time starts: <strong style={{ color: B.purple }}>45 seconds</strong> — no prep time.
           </p>
           <div className="flex justify-center gap-2 flex-wrap">
             <button
@@ -331,10 +331,10 @@ export function SpeakingSection({
                 color:      B.purple,
               }}
             >
-              🔊 Escuchar intro
+              🔊 Listen to the intro
             </button>
             <SubmitButton onClick={() => setInterviewIntroPending(false)}>
-              Empezar interview →
+              Start interview →
             </SubmitButton>
           </div>
         </BrandCard>
@@ -353,12 +353,12 @@ export function SpeakingSection({
         eyebrow={eyebrow}
         emoji={isLR ? '🔁' : '🎤'}
         title={
-          phase === 'intro'   ? (isLR ? 'Escucha la frase y repítela exactamente.' : 'Escucha la pregunta, luego responde.')
-          : phase === 'playing' ? (isLR ? 'Escuchando frase…' : 'Escuchando pregunta…')
-          : phase === 'speak'   ? (isLR ? 'Repite ahora — habla claro.' : 'Responde — 45s para tu idea.')
-                                : 'Guardando tu grabación…'
+          phase === 'intro'   ? (isLR ? 'Listen to the sentence and repeat it exactly.' : 'Listen to the question, then answer.')
+          : phase === 'playing' ? (isLR ? 'Playing sentence…' : 'Playing question…')
+          : phase === 'speak'   ? (isLR ? 'Repeat now — speak clearly.' : 'Answer — 45s for your idea.')
+                                : 'Saving your recording…'
         }
-        subtitle={isLR ? `Ventana de grabación · ${recordSec}s` : '45s de respuesta · sin prep'}
+        subtitle={isLR ? `Recording window · ${recordSec}s` : '45s to answer · no prep'}
         right={
           <div className="flex gap-1.5 flex-wrap justify-end max-w-[220px]">
             {items.map((it, i) => {
@@ -402,7 +402,7 @@ export function SpeakingSection({
           {isLR
             ? (
               <p className="text-[13px] text-[#5A3D7A]/80 leading-relaxed italic">
-                Vas a escuchar una frase. Repítela exactamente como la oíste, con la misma pronunciación.
+                You will hear a sentence. Repeat it exactly as you heard it, with the same pronunciation.
               </p>
             )
             : (
@@ -428,10 +428,10 @@ export function SpeakingSection({
             }}
           >
             <span>
-              {micStatus === 'checking'    && '🎙 Verificando micrófono…'}
-              {micStatus === 'denied'      && '⚠ Micrófono bloqueado. Habilita permisos y recarga.'}
-              {micStatus === 'unsupported' && '⚠ Tu navegador no soporta grabación. Usa Chrome/Edge/Firefox actualizado.'}
-              {micStatus === 'unknown'     && '⚠ Estado del micrófono desconocido.'}
+              {micStatus === 'checking'    && '🎙 Checking microphone…'}
+              {micStatus === 'denied'      && '⚠ Microphone blocked. Allow access and reload.'}
+              {micStatus === 'unsupported' && '⚠ Your browser doesn’t support recording. Use an up-to-date Chrome, Edge or Firefox.'}
+              {micStatus === 'unknown'     && '⚠ Microphone status unknown.'}
             </span>
             {micStatus === 'denied' && (
               <button
@@ -443,7 +443,7 @@ export function SpeakingSection({
                 }}
                 className="text-red-700 underline whitespace-nowrap font-bold"
               >
-                Reintentar
+                Try again
               </button>
             )}
           </div>
@@ -453,12 +453,12 @@ export function SpeakingSection({
           <div className="text-center space-y-4 py-2">
             <p className="text-[12px] text-gray-600">
               {isLR
-                ? <>Toca &ldquo;Escuchar frase&rdquo;. Cuando termine, tendrás <strong style={{ color: B.purple }}>{recordSec}s</strong> para repetirla.</>
-                : <>Toca &ldquo;Escuchar pregunta&rdquo;. Cuando termine, tendrás <strong style={{ color: B.purple }}>{recordSec}s</strong> para responder.</>
+                ? <>Tap &ldquo;Play sentence&rdquo;. When it ends, you will have <strong style={{ color: B.purple }}>{recordSec}s</strong> to repeat it.</>
+                : <>Tap &ldquo;Play question&rdquo;. When it ends, you will have <strong style={{ color: B.purple }}>{recordSec}s</strong> to answer.</>
               }
             </p>
             <SubmitButton onClick={startPromptPlayback} disabled={micStatus !== 'ok'}>
-              🔊 {isLR ? 'Escuchar frase' : 'Escuchar pregunta'}
+              🔊 {isLR ? 'Play sentence' : 'Play question'}
             </SubmitButton>
             {recordings.length > 0 && (
               <p className="text-[10px] text-gray-400">
@@ -484,9 +484,9 @@ export function SpeakingSection({
               <span className="w-2 h-6 rounded-full animate-pulse" style={{ background: B.purpleMed, animationDelay: '600ms' }} />
             </div>
             <p className="text-[11px] font-black uppercase tracking-[0.35em]" style={{ color: B.purpleMed }}>
-              {isLR ? 'Escuchando frase' : 'Escuchando pregunta'}
+              {isLR ? 'Playing sentence' : 'Playing question'}
             </p>
-            <p className="text-[12px] text-gray-500">La grabación arranca automáticamente al terminar.</p>
+            <p className="text-[12px] text-gray-500">Recording starts automatically when it ends.</p>
           </div>
         )}
 
@@ -507,10 +507,10 @@ export function SpeakingSection({
               </div>
             </div>
             <p className="text-[11px] font-black uppercase tracking-[0.35em] text-red-600 flex items-center justify-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" /> Grabando
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" /> Recording
             </p>
             <p className="text-[12px] text-gray-500">
-              {isLR ? 'Repite la frase exacta que escuchaste.' : 'Se corta sola al llegar a 0.'}
+              {isLR ? 'Repeat the exact sentence you heard.' : 'It stops by itself at 0.'}
             </p>
             <button
               onClick={stopSpeaking}
@@ -526,10 +526,10 @@ export function SpeakingSection({
           <div className="text-center py-8">
             <div className="w-12 h-12 rounded-full border-4 border-t-transparent animate-spin mx-auto mb-3"
               style={{ borderColor: B.purpleMed, borderTopColor: 'transparent' }} />
-            <p className="text-sm font-black" style={{ color: B.purpleDeep }}>Guardando audio…</p>
+            <p className="text-sm font-black" style={{ color: B.purpleDeep }}>Saving audio…</p>
             <p className="text-[11px] text-gray-500 mt-1">
               {pIdx < items.length - 1
-                ? 'Cuando termine, pasamos a la próxima task.'
+                ? 'When it finishes, we move to the next task.'
                 : finalMsg}
             </p>
           </div>

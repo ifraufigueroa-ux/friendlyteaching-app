@@ -85,7 +85,7 @@ export function TimerPill({ leftSec, practiceMode }: { leftSec: number; practice
       <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest"
         style={{ background: 'rgba(16,185,129,0.15)', color: '#059669', border: '1px solid rgba(16,185,129,0.35)' }}>
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-        Práctica · sin timer
+        Practice · no timer
       </span>
     );
   }
@@ -108,7 +108,7 @@ export function TimerPill({ leftSec, practiceMode }: { leftSec: number; practice
 
 /** Word-count meter — small horizontal progress bar with target ratio. */
 export function WordCountMeter({
-  count, min, label = 'palabras',
+  count, min, label = 'words',
 }: {
   count: number;
   min:   number;

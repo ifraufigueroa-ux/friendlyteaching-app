@@ -134,7 +134,7 @@ export default function FriendlisteningsLibrary() {
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-[#E8D8F5] to-[#FFFDF5] text-[#2E2A33]">
+    <div className="relative min-h-full bg-gradient-to-br from-[#E8D8F5] to-[#FFFDF5] text-[#2E2A33]">
       <div className="max-w-5xl mx-auto px-4 pt-6 pb-20">
         {/* ── Header ───────────────────────────────────────── */}
         <div className="flex items-center gap-3 mb-6">

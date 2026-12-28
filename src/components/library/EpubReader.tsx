@@ -384,7 +384,7 @@ export default function EpubReader({ book, studentId, initialCfi, onClose }: Pro
           type="button"
           onClick={onClose}
           className="w-9 h-9 rounded-xl flex items-center justify-center text-[#5A3D7A] bg-[#F7EFFF] border border-[#E5D9F2] hover:bg-[#EEDFFB] transition-colors flex-shrink-0"
-          aria-label="Cerrar"
+          aria-label="Close"
         >
           <ArrowLeft className="w-4 h-4" strokeWidth={2.5} />
         </button>
@@ -403,8 +403,8 @@ export default function EpubReader({ book, studentId, initialCfi, onClose }: Pro
             onClick={() => applyFont(fontScale - FONT_STEP)}
             disabled={fontScale <= FONT_MIN}
             className="w-8 h-8 rounded-lg border border-[#E5D9F2] bg-white text-[#5A3D7A] hover:bg-[#F7EFFF] disabled:opacity-40 inline-flex items-center justify-center transition-colors"
-            aria-label="Letra más chica"
-            title="Letra más chica"
+            aria-label="Smaller text"
+            title="Smaller text"
           >
             <Minus className="w-3.5 h-3.5" strokeWidth={2.5} />
           </button>
@@ -414,8 +414,8 @@ export default function EpubReader({ book, studentId, initialCfi, onClose }: Pro
             onClick={() => applyFont(fontScale + FONT_STEP)}
             disabled={fontScale >= FONT_MAX}
             className="w-8 h-8 rounded-lg border border-[#E5D9F2] bg-white text-[#5A3D7A] hover:bg-[#F7EFFF] disabled:opacity-40 inline-flex items-center justify-center transition-colors"
-            aria-label="Letra más grande"
-            title="Letra más grande"
+            aria-label="Larger text"
+            title="Larger text"
           >
             <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
           </button>
@@ -423,7 +423,7 @@ export default function EpubReader({ book, studentId, initialCfi, onClose }: Pro
             type="button"
             onClick={onClose}
             className="ml-2 w-8 h-8 rounded-lg border border-[#E5D9F2] bg-white text-slate-400 hover:text-[#5A3D7A] hover:bg-[#F7EFFF] inline-flex items-center justify-center transition-colors"
-            aria-label="Cerrar"
+            aria-label="Close"
           >
             <X className="w-4 h-4" strokeWidth={2.5} />
           </button>
@@ -436,9 +436,9 @@ export default function EpubReader({ book, studentId, initialCfi, onClose }: Pro
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#5A3D7A] bg-[#FBF8F3]">
             <Loader2 className="w-8 h-8 animate-spin" strokeWidth={2.25} />
             <div className="text-center">
-              <p className="font-fun font-bold text-sm">Cargando libro…</p>
+              <p className="font-fun font-bold text-sm">Loading book…</p>
               <p className="text-[11px] text-slate-500 mt-1">
-                Primera vez puede tardar unos segundos mientras baja el ePub.
+                The first time can take a few seconds while the book downloads.
               </p>
             </div>
           </div>
@@ -471,8 +471,8 @@ export default function EpubReader({ book, studentId, initialCfi, onClose }: Pro
               type="button"
               onClick={() => renditionRef.current?.prev()}
               className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#E5D9F2] text-[#5A3D7A] shadow-sm hover:bg-[#F7EFFF] flex items-center justify-center transition-colors"
-              aria-label="Página anterior"
-              title="Página anterior (←)"
+              aria-label="Previous page"
+              title="Previous page (←)"
             >
               <ChevronLeft className="w-5 h-5" strokeWidth={2.5} />
             </button>
@@ -480,8 +480,8 @@ export default function EpubReader({ book, studentId, initialCfi, onClose }: Pro
               type="button"
               onClick={() => renditionRef.current?.next()}
               className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#E5D9F2] text-[#5A3D7A] shadow-sm hover:bg-[#F7EFFF] flex items-center justify-center transition-colors"
-              aria-label="Página siguiente"
-              title="Página siguiente (→)"
+              aria-label="Next page"
+              title="Next page (→)"
             >
               <ChevronRight className="w-5 h-5" strokeWidth={2.5} />
             </button>
@@ -556,8 +556,8 @@ function SelectionToolbar({
         }`}
       >
         {existing
-          ? <><Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} /> Quitar</>
-          : <><Highlighter className="w-3.5 h-3.5" strokeWidth={2.5} /> Destacar</>}
+          ? <><Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} /> Remove</>
+          : <><Highlighter className="w-3.5 h-3.5" strokeWidth={2.5} /> Highlight</>}
       </button>
     </div>
   );
@@ -603,7 +603,7 @@ function DictionaryPopover({
           type="button"
           onClick={onClose}
           className="w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 hover:bg-white inline-flex items-center justify-center"
-          aria-label="Cerrar"
+          aria-label="Close"
         >
           <X className="w-3.5 h-3.5" strokeWidth={2.5} />
         </button>
@@ -611,7 +611,7 @@ function DictionaryPopover({
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
         {state.loading && (
           <div className="inline-flex items-center gap-2 text-xs text-slate-500">
-            <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2.5} /> Buscando…
+            <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2.5} /> Searching…
           </div>
         )}
         {state.error && (
@@ -619,7 +619,7 @@ function DictionaryPopover({
         )}
         {state.entry && state.entry.found === false && (
           <p className="text-xs text-slate-500">
-            No encontramos esta palabra en el diccionario. Inténtalo con solo la raíz (sin plural o -ing).
+            We couldn’t find this word in the dictionary. Try the base form (no plural or -ing).
           </p>
         )}
         {state.entry && state.entry.found !== false && (state.entry.meanings ?? []).map((m, i) => (

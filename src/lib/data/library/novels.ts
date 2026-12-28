@@ -36,11 +36,11 @@ export interface LibraryBook {
 }
 
 export const LIBRARY_LEVEL_NAMES: Record<LibraryLevel, string> = {
-  A:  'Básico a Pre-Intermedio',
-  B1: 'Intermedio',
-  B2: 'Intermedio Alto',
-  C1: 'Avanzado',
-  C2: 'Competencia Bilingüe',
+  A:  'Elementary to Pre-Intermediate',
+  B1: 'Intermediate',
+  B2: 'Upper Intermediate',
+  C1: 'Advanced',
+  C2: 'Proficiency',
 };
 
 /** Derive the Standard Ebooks direct .epub URL from a catalogue page.

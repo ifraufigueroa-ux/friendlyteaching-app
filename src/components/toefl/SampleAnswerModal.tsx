@@ -35,7 +35,7 @@ export function SampleAnswerModal({
           <button
             onClick={onClose}
             className="text-xl text-emerald-800/50 hover:text-emerald-900 leading-none px-2"
-            aria-label="Cerrar"
+            aria-label="Close"
           >
             ✕
           </button>
@@ -43,7 +43,7 @@ export function SampleAnswerModal({
         <div className="overflow-y-auto p-5 space-y-4">
           <div>
             <p className="text-[9px] font-black uppercase tracking-widest text-emerald-700/70 mb-1.5">
-              Texto modelo
+              Model text
             </p>
             <div className="rounded-lg bg-emerald-50/40 border border-emerald-100 p-4 text-[13px] text-gray-800 whitespace-pre-wrap leading-relaxed">
               {text}
@@ -52,7 +52,7 @@ export function SampleAnswerModal({
           {whyItWorks && whyItWorks.length > 0 && (
             <div>
               <p className="text-[9px] font-black uppercase tracking-widest text-emerald-700/70 mb-1.5">
-                Por qué funciona
+                Why it works
               </p>
               <ul className="text-[12px] text-gray-700 list-disc pl-5 space-y-1">
                 {whyItWorks.map((s, i) => <li key={i}>{s}</li>)}
@@ -60,7 +60,7 @@ export function SampleAnswerModal({
             </div>
           )}
           <p className="text-[10px] text-emerald-800/60 italic pt-1">
-            💡 Usa el modelo como referencia, no lo copies. El AI grader detecta respuestas que replican el ejemplo.
+            💡 Use the model as a reference, don’t copy it. The AI grader detects answers that replicate the example.
           </p>
         </div>
       </div>

@@ -255,7 +255,7 @@ export default function VocabReviewPage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-grid">
+    <div className="min-h-full bg-grid">
       <div className="max-w-3xl mx-auto px-4 py-6 md:py-10">
         <div className="mb-5">
           <Link

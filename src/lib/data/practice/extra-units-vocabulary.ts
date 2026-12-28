@@ -610,7 +610,7 @@ export const EXTRA_UNITS_VOCABULARY: PracticeUnit[] = [
       { id: 'b2-vev-01', type: 'multiple-choice', prompt: 'Species at risk of disappearing are…', options: ['endangered', 'sustainable', 'biodegradable', 'renewable'], correctIndex: 0 },
       { id: 'b2-vev-02', type: 'multiple-choice', prompt: 'Cutting down large areas of forest is called…', options: ['pollution', 'extinction', 'deforestation', 'drought'], correctIndex: 2 },
       { id: 'b2-vev-03', type: 'fill-blank', prompt: 'Complete.', sentence: 'Solar and wind power are examples of ___ energy.', answers: ['renewable'] },
-      { id: 'b2-vev-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'Governments need to ___ carbon emissions. (collocation: cut)', answers: ['reduce'], alts: [['cut']] },
+      { id: 'b2-vev-04', type: 'fill-blank', prompt: 'Complete.', sentence: 'Governments need to ___ carbon emissions. (collocation: cut)', answers: ['reduce'], alts: [['cut', 'lower']] },
       { id: 'b2-vev-05', type: 'multiple-choice', prompt: 'A prolonged period without rain is a…', options: ['flood', 'storm', 'breeze', 'drought'], correctIndex: 3 },
       { id: 'b2-vev-06', type: 'match-pairs', prompt: 'Match the pair.', pairs: [
         { left: 'greenhouse',   right: 'gas' },

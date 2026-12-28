@@ -169,7 +169,7 @@ export default function FriendlywritingRunner(
   if (!ready || !allowed) return null;
   if (!lesson) {
     return (
-      <div className="min-h-screen bg-[#FFFDF5] text-[#2E2A33] flex items-center justify-center p-8">
+      <div className="min-h-full bg-[#FFFDF5] text-[#2E2A33] flex items-center justify-center p-8">
         <div className="text-center max-w-md">
           <p className="font-serif text-2xl mb-2">Lesson not found</p>
           <p className="text-sm text-[#7A7387] mb-6">We couldn't find a FriendlyWriting lesson with that id.</p>
@@ -190,7 +190,7 @@ export default function FriendlywritingRunner(
   if (submittedId) {
     return (
       <div
-        className="min-h-screen flex items-center justify-center p-6"
+        className="min-h-full flex items-center justify-center p-6"
         style={{ background: `linear-gradient(135deg, ${paletteFrom} 0%, ${paletteTo} 100%)` }}
       >
         <div className="max-w-xl w-full bg-white rounded-3xl shadow-2xl p-10 text-center">
@@ -225,7 +225,7 @@ export default function FriendlywritingRunner(
   }
 
   return (
-    <div className="min-h-screen text-[#2E2A33]" style={{ background: '#FFFDF5' }}>
+    <div className="min-h-full text-[#2E2A33]" style={{ background: '#FFFDF5' }}>
       {/* Thin progress bar at the very top */}
       <div className="fixed top-0 inset-x-0 h-1 bg-black/5 z-50">
         <div
