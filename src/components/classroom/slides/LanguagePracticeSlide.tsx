@@ -12,6 +12,7 @@
 // A perfect run (zero wrongs) awards 3 stars; every mistake docks a
 // star, floors at 1.
 'use client';
+import { sameSentence } from '@/lib/text/contractions';
 import { useMemo, useRef, useState } from 'react';
 import type { Slide, PracticeItem } from '@/types/firebase';
 import SlideThemeToggle from '../SlideThemeToggle';
@@ -578,7 +579,9 @@ function ErrorCorrectionCard({
   const [checked, setChecked] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const isCorrect = checked && looseEq(draft, item.answer);
+  // Contracted and full forms are both right ("She isn't" / "She is not").
+  const matches = () => looseEq(draft, item.answer) || sameSentence(draft, item.answer);
+  const isCorrect = checked && matches();
 
   function check() {
     if (!draft.trim() || checked) return;
@@ -587,7 +590,7 @@ function ErrorCorrectionCard({
     const parentRect = cardRef.current?.offsetParent?.getBoundingClientRect();
     const x = rect && parentRect ? rect.left - parentRect.left + rect.width / 2 : 0;
     const y = rect && parentRect ? rect.top  - parentRect.top  + 60                : 0;
-    onResult(looseEq(draft, item.answer), x, y);
+    onResult(matches(), x, y);
   }
   function retry() {
     setDraft('');

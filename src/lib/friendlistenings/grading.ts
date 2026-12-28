@@ -8,6 +8,7 @@
 // scripts/_audit-friendlistenings.ts enforces it.
 
 import type { FLGapFill, FLLesson, FLQuestion } from '@/types/friendlistenings';
+import { matchesEitherForm, otherForms } from '@/lib/text/contractions';
 
 export type FLAnswer =
   | { kind: 'mcq';        picked: string | null; locked: boolean }
@@ -33,8 +34,26 @@ export function blankCount(q: FLGapFill): number {
 export function isBlankCorrect(q: FLGapFill, i: number, value: string): boolean {
   const got = normaliseAnswer(value ?? '');
   if (!got) return false;
-  return [q.answers[i] ?? '', ...(q.alts?.[i] ?? [])]
-    .some(x => normaliseAnswer(x) === got);
+  const accepted = [q.answers[i] ?? '', ...(q.alts?.[i] ?? [])].map(normaliseAnswer);
+  // Neighbouring blanks have no text between them; use their answers as
+  // context so "I ___ ___" still knows what surrounds each one.
+  const parts = q.sentence.split('___');
+  return matchesEitherForm(got, accepted, {
+    before: parts[i]?.trim() ? parts[i] : q.answers[i - 1] ?? '',
+    after:  parts[i + 1]?.trim() ? parts[i + 1] : q.answers[i + 1] ?? '',
+  });
+}
+
+/** The question with every accepted contracted/full form spelled out in
+ *  `alts`, for the offline HTML export, which only compares strings. */
+export function withBothForms<T extends FLQuestion>(q: T): T {
+  if (q.kind !== 'gap-fill') return q;
+  const alts = q.answers.map((ans, i) => {
+    const own = q.alts?.[i] ?? [];
+    const extra = [ans, ...own].flatMap(otherForms).filter(v => isBlankCorrect(q, i, v));
+    return [...new Set([...own, ...extra])];
+  });
+  return { ...q, alts };
 }
 
 export function isAnswerCorrect(q: FLQuestion, a: FLAnswer | undefined): boolean {

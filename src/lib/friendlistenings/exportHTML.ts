@@ -10,7 +10,8 @@
 // network calls once downloaded. Everything the runner reads comes from the
 // `LESSON` and `AUDIO_URI` globals the server-side page bakes into the file.
 
-import type { FLLesson } from '@/types/friendlistenings';
+import type { FLLesson, FLQuestion } from '@/types/friendlistenings';
+import { withBothForms } from './grading';
 
 export interface ExportProgress {
   (message: string): void;
@@ -65,7 +66,9 @@ function blobToDataURL(blob: Blob): Promise<string> {
 function buildHTML(lesson: FLLesson, audioDataUri: string | null): string {
   // Escape `</` inside JSON so a stray close-script in lesson text can't
   // break out of the inline <script>.
-  const lessonJSON = JSON.stringify(lesson).replace(/</g, '\\u003c');
+  const lessonJSON = JSON.stringify(lesson, (_key, value) =>
+    value?.kind === 'gap-fill' ? withBothForms(value as FLQuestion) : value,
+  ).replace(/</g, '\\u003c');
   const audioJSON  = JSON.stringify(audioDataUri).replace(/</g, '\\u003c');
   const title      = escapeHTML(lesson.title);
   const subtitle   = escapeHTML(lesson.subtitle);

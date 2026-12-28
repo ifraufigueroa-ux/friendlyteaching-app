@@ -18,6 +18,7 @@
 
 'use client';
 
+import { samePiece, speechPieces } from '@/lib/text/contractions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Mic, Square, RotateCcw, Loader2, Check, X as XIcon, ArrowRight, Sparkles } from 'lucide-react';
 import type { PronunciationExercise } from '@/types/practice';
@@ -48,40 +49,32 @@ const MAX_RECORD_MS = 30_000;
 
 // ── Helpers ──────────────────────────────────────────────────
 
-/** Normalise a phrase for scoring: lowercase, strip punctuation,
- *  collapse whitespace. */
-function normalise(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[.,!?;:"“”'()\[\]]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+/** The words as shown on screen, apostrophes included. */
+function displayWords(s: string): string[] {
+  return s.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w));
 }
 
-function tokenise(s: string): string[] {
-  const n = normalise(s);
-  return n.length === 0 ? [] : n.split(' ');
+/** A display word without its surrounding punctuation, for hints and logs. */
+function bareWord(w: string): string {
+  return w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 }
 
 /** Word-level alignment: for each target word, is there a match in the
  *  transcript? Allows a 2-word look-ahead so an inserted filler
- *  ("umm") doesn't throw off the rest of the sentence. */
-function scorePerWord(target: string[], said: string[]): boolean[] {
-  const hits: boolean[] = [];
+ *  ("umm") doesn't throw off the rest of the sentence. "I'd like" counts
+ *  for "I would like" and vice versa. */
+function scorePerWord(target: string[], transcript: string): boolean[] {
+  const said = speechPieces(transcript);
   let j = 0;
-  for (let i = 0; i < target.length; i++) {
-    const want = target[i];
-    let matched = false;
-    for (let k = j; k < Math.min(said.length, j + 3); k++) {
-      if (said[k] === want) {
-        matched = true;
-        j = k + 1;
-        break;
+  return target.map(word => {
+    const pieces = speechPieces(word);
+    return pieces.map(want => {
+      for (let k = j; k < Math.min(said.length, j + 3); k++) {
+        if (samePiece(said[k], want)) { j = k + 1; return true; }
       }
-    }
-    hits.push(matched);
-  }
-  return hits;
+      return false;
+    }).every(Boolean);
+  });
 }
 
 // ── Component ─────────────────────────────────────────────────
@@ -113,7 +106,7 @@ export default function PronunciationBody({
   const chunksRef   = useRef<Blob[]>([]);
   const maxTimerRef = useRef<number | null>(null);
 
-  const targetTokens = tokenise(ex.targetPhrase);
+  const targetTokens = displayWords(ex.targetPhrase);
 
   // Only commit a grade ONCE per exercise. Later retries can improve
   // the visible score but can't flip the runner's verdict.
@@ -209,9 +202,8 @@ export default function PronunciationBody({
       if (!res.ok) throw new Error(`Whisper failed: ${res.status}`);
       const data = await res.json() as { text?: string };
       const transcriptText = data.text ?? '';
-      const said = tokenise(transcriptText);
       setTranscript(transcriptText);
-      const hits = scorePerWord(targetTokens, said);
+      const hits = scorePerWord(targetTokens, transcriptText);
       setPerWordHits(hits);
       // Accumulate words ever matched across retries — missedWords is
       // the complement at commit time.
@@ -235,7 +227,7 @@ export default function PronunciationBody({
         onGrade(true);
         // Log the attempt for teacher visibility. Fire-and-forget.
         if (studentId && unitId) {
-          const missedWords = targetTokens.filter((_, i) => !everMatchedRef.current.has(i));
+          const missedWords = targetTokens.filter((_, i) => !everMatchedRef.current.has(i)).map(bareWord);
           void logPronunciationAttempt({
             studentId,
             unitId,
@@ -328,7 +320,7 @@ export default function PronunciationBody({
     hasGradedRef.current = true;
     onGrade(false);
     if (studentId && unitId) {
-      const missedWords = targetTokens.filter((_, i) => !everMatchedRef.current.has(i));
+      const missedWords = targetTokens.filter((_, i) => !everMatchedRef.current.has(i)).map(bareWord);
       void logPronunciationAttempt({
         studentId,
         unitId,
@@ -356,7 +348,7 @@ export default function PronunciationBody({
   const nearPass  = accuracyPct !== null && !passed && accuracyPct >= nearPct;
 
   const focusedWordHint = focusedWord !== null && perWordHits[focusedWord] === false
-    ? hintForWord(targetTokens[focusedWord])
+    ? hintForWord(bareWord(targetTokens[focusedWord]))
     : null;
 
   return (
@@ -417,7 +409,7 @@ export default function PronunciationBody({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
                   <span className="font-fun font-extrabold text-lg text-[#4b3869]">
-                    {targetTokens[focusedWord!]}
+                    {bareWord(targetTokens[focusedWord!])}
                   </span>
                   <span className="font-mono text-sm text-amber-700 bg-white border border-amber-200 rounded-full px-2 py-0.5">
                     {focusedWordHint.ipa}
