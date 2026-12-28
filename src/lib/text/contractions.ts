@@ -113,11 +113,14 @@ export function matchesEitherForm(
   });
 }
 
-/** Whole sentences: "I'd like a coffee" = "I would like a coffee". */
-export function sameSentence(a: string, b: string): boolean {
+/** Whole sentences: "I'd like a coffee" = "I would like a coffee". A noun
+ *  may also host 's ("Ana's going"), but only on the typed side: expanding
+ *  the model answer would turn a possessive ("Ana's car") into "Ana is car". */
+export function sameSentence(typed: string, expected: string): boolean {
   const flat = (v: string) => normalizeAnswer(v).replace(/[.,;:!?"()[\]]/g, '').replace(/\s+/g, ' ').trim();
-  const mine = readings(flat(a));
-  return [...readings(flat(b))].some(v => mine.has(v));
+  const got = flat(typed);
+  const mine = new Set([got, got.replace(/'s\b/g, ' is'), got.replace(/'s\b/g, ' has')].flatMap(v => [...readings(v)]));
+  return [...readings(flat(expected))].some(v => mine.has(v));
 }
 
 /** Contracted or full versions of one answer, for places that can only
