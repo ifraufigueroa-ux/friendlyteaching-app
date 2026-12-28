@@ -45,7 +45,7 @@ export function useStudentWeeklyIelts(studentId: string) {
         const rows = snap.docs
           .map((d: QueryDocumentSnapshot<DocumentData>) =>
             ({ id: d.id, ...(d.data() as Omit<WeeklyIeltsAssignment, 'id'>) }));
-        rows.sort((a, b) => {
+        rows.sort((a: WeeklyIeltsAssignment, b: WeeklyIeltsAssignment) => {
           const am = a.updatedAt?.toMillis?.() ?? 0;
           const bm = b.updatedAt?.toMillis?.() ?? 0;
           return bm - am;
@@ -79,8 +79,8 @@ export function useTeacherWeeklyIelts(teacherId: string) {
     );
     const unsub = onSnapshot(
       q,
-      (snap) => {
-        setAssignments(snap.docs.map((d) =>
+      (snap: QuerySnapshot<DocumentData>) => {
+        setAssignments(snap.docs.map((d: QueryDocumentSnapshot<DocumentData>) =>
           ({ id: d.id, ...(d.data() as Omit<WeeklyIeltsAssignment, 'id'>) })));
         setLoading(false);
       },

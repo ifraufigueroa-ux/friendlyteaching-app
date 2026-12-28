@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   doc, getDoc, onSnapshot, runTransaction, serverTimestamp, setDoc,
-  type DocumentData, type Transaction,
+  type DocumentData, type DocumentSnapshot, type Transaction,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { DPPAnswer, DPPSession, DPPStatus } from '@/types/daily-practice-placement';
@@ -43,7 +43,7 @@ export function useDailyPracticePlacement(uid: string) {
     const ref = doc(db, 'dailyPracticePlacement', uid);
     const unsub = onSnapshot(
       ref,
-      (snap) => {
+      (snap: DocumentSnapshot<DocumentData>) => {
         if (snap.exists()) {
           setSession(snap.data() as DPPSession);
         } else {

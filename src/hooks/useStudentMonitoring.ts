@@ -21,7 +21,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   collection, doc, onSnapshot, query, orderBy, limit,
-  type DocumentData, type FirestoreError, type QuerySnapshot,
+  type DocumentData, type DocumentSnapshot, type FirestoreError,
+  type QueryDocumentSnapshot, type QuerySnapshot,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { PracticeProgress, PracticeSession, PracticeLevel } from '@/types/practice';
@@ -66,7 +67,7 @@ export function useStudentMonitoring(studentId: string): StudentMonitoringData {
 
     const unsubProgress = onSnapshot(
       doc(db, 'practiceProgress', studentId),
-      (snap) => {
+      (snap: DocumentSnapshot<DocumentData>) => {
         setProgress(snap.exists() ? (snap.data() as PracticeProgress) : null);
         markSettled();
       },
@@ -75,7 +76,7 @@ export function useStudentMonitoring(studentId: string): StudentMonitoringData {
 
     const unsubPlacement = onSnapshot(
       doc(db, 'dailyPracticePlacement', studentId),
-      (snap) => {
+      (snap: DocumentSnapshot<DocumentData>) => {
         setPlacement(snap.exists() ? (snap.data() as DPPSession) : null);
         markSettled();
       },
@@ -89,7 +90,7 @@ export function useStudentMonitoring(studentId: string): StudentMonitoringData {
         limit(SESSION_HISTORY_LIMIT),
       ),
       (snap: QuerySnapshot<DocumentData>) => {
-        const rows: MonitoringSession[] = snap.docs.map((d) => {
+        const rows: MonitoringSession[] = snap.docs.map((d: QueryDocumentSnapshot<DocumentData>) => {
           const raw = d.data() as PracticeSession;
           const total = raw.totalCount || 0;
           const correct = raw.correctCount || 0;

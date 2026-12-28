@@ -13,7 +13,7 @@ import { useEffect, useMemo, useState, useCallback } from 'react';
 import {
   collection, doc, onSnapshot, setDoc, serverTimestamp,
   query, orderBy, limit,
-  type QuerySnapshot, type DocumentData, type FirestoreError,
+  type QuerySnapshot, type QueryDocumentSnapshot, type DocumentData, type FirestoreError,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { VocabSessionDoc } from '@/types/vocab';
@@ -76,7 +76,7 @@ export function useVocabSessionHistory(studentId: string | null): UseVocabSessio
     const unsub = onSnapshot(
       q,
       (snap: QuerySnapshot<DocumentData>) => {
-        const list: VocabSessionDoc[] = snap.docs.map(d => ({ id: d.id, ...(d.data() as Omit<VocabSessionDoc, 'id'>) }));
+        const list: VocabSessionDoc[] = snap.docs.map((d: QueryDocumentSnapshot<DocumentData>) => ({ id: d.id, ...(d.data() as Omit<VocabSessionDoc, 'id'>) }));
         setSessions(list);
         setLoading(false);
       },

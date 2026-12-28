@@ -17,7 +17,7 @@ import { useEffect, useState } from 'react';
 import {
   doc, setDoc, getDoc, onSnapshot, collection, query, where, orderBy,
   serverTimestamp, type DocumentData, type FirestoreError,
-  type QuerySnapshot, type QueryDocumentSnapshot,
+  type DocumentSnapshot, type QuerySnapshot, type QueryDocumentSnapshot,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { HtmlLessonResponse } from '@/types/firebase';
@@ -36,7 +36,7 @@ export function useHtmlLessonResponse(studentId: string, lessonId: string) {
     const ref = doc(db, 'htmlLessonResponses', docIdFor(lessonId, studentId));
     const unsub = onSnapshot(
       ref,
-      (snap) => {
+      (snap: DocumentSnapshot<DocumentData>) => {
         if (snap.exists()) {
           setResponse({ id: snap.id, ...(snap.data() as Omit<HtmlLessonResponse, 'id'>) });
         } else {
@@ -76,7 +76,7 @@ export function useLessonHtmlResponses(lessonId: string) {
             ({ id: d.id, ...(d.data() as Omit<HtmlLessonResponse, 'id'>) }),
         );
         // Sort client-side by updatedAt desc — avoids needing a composite index.
-        rows.sort((a, b) => {
+        rows.sort((a: HtmlLessonResponse, b: HtmlLessonResponse) => {
           const am = a.updatedAt?.toMillis?.() ?? 0;
           const bm = b.updatedAt?.toMillis?.() ?? 0;
           return bm - am;

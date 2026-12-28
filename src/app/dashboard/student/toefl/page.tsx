@@ -20,7 +20,10 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { collection, getDocs, orderBy, query, where, limit } from 'firebase/firestore';
+import {
+  collection, getDocs, orderBy, query, where, limit,
+  type DocumentData, type QueryDocumentSnapshot,
+} from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import TopBar from '@/components/layout/TopBar';
 import {
@@ -133,7 +136,7 @@ export default function StudentToeflHubPage() {
           limit(10),
         );
         const snap = await getDocs(q);
-        setHistory(snap.docs.map(d => ({ id: d.id, ...(d.data() as Omit<TOEFLSession, 'id'>) })));
+        setHistory(snap.docs.map((d: QueryDocumentSnapshot<DocumentData>) => ({ id: d.id, ...(d.data() as Omit<TOEFLSession, 'id'>) })));
       } catch (err) {
         console.warn('[student-toefl] history load failed:', err);
         setHistory([]);
