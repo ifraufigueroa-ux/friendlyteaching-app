@@ -18,7 +18,7 @@ import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw, Volume2, X } from 'lucid
 import { FitSlide, useStage, type StageFrame, type StageLayout } from '@/components/lesson/LessonStage';
 import { buildQuickSlides, type QuickSlide } from '@/lib/practice/quickLessonSlides';
 import { cuesForSlide, type Cue } from '@/lib/practice/narration';
-import { NARRATIONS } from '@/lib/data/practice/narration';
+import { useLessonVoice } from '@/hooks/useLessonVoice';
 import { useNarration, type NarrationState } from '@/hooks/useNarration';
 import type { PracticeUnit, QuickLesson } from '@/types/practice';
 
@@ -119,7 +119,7 @@ function Deck({ unit, quick, layout, scale }: { unit: PracticeUnit; quick: Quick
   const support = es ? esSlides[idx] : undefined;
 
   // ── Voice ──
-  const narration = NARRATIONS[unit.id];
+  const narration = useLessonVoice(unit.id);
   const [voiceOn, setVoiceOn] = useState(false);
   const [slow, setSlow] = useState(false);
   const voice = useNarration(narration?.audio, unit.level, slow);
@@ -198,9 +198,9 @@ function Deck({ unit, quick, layout, scale }: { unit: PracticeUnit; quick: Quick
   );
 
   const bigButton = `btn-game ${stage ? 'h-14 px-9 text-[20px]' : 'h-13 flex-1 px-4 text-[17px]'} rounded-2xl font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap`;
-  const startButtons = narration ? (
+  const startButtons = narration !== null ? (
     <>
-      <button type="button" data-primary onClick={() => start(true)} className={bigButton} style={{ ...FUN, minHeight: 52 }}>
+      <button type="button" data-primary disabled={!narration} onClick={() => start(true)} className={bigButton} style={{ ...FUN, minHeight: 52 }}>
         <Volume2 className="w-5 h-5" strokeWidth={2.5} /> Start with voice
       </button>
       <button type="button" onClick={() => start(false)} className={`btn-game btn-game--ghost rounded-2xl font-semibold whitespace-nowrap ${stage ? 'h-14 px-7 text-[19px]' : 'px-4 text-[16px]'}`} style={{ ...FUN, minHeight: 52 }}>
@@ -378,7 +378,7 @@ function ReadySlide({ count, es, stage }: { count: number; es: boolean; stage: b
 
 type Mark = 'now' | 'covered';
 type MarkRange = { range: [number, number]; mark: Mark };
-type Part = 'heading' | 'body' | 'tip' | 'example';
+type Part = 'heading' | 'words' | 'body' | 'tip' | 'example';
 
 /** Where `show` sits in the text once the ** marks are gone. */
 function rangeOf(text: string, show: string): [number, number] | null {
@@ -395,7 +395,7 @@ function ideaLines(text: string, cues: Cue[], part: 'body' | 'tip'): string[] {
     .filter(at => at > 0);
   if (cues.some(c => c.at.part === part)) {
     const cuts = [0, ...starts, text.length];
-    return cuts.slice(0, -1).map((at, i) => text.slice(at, cuts[i + 1]).trim().replace(/,$/, '')).filter(Boolean);
+    return cuts.slice(0, -1).map((at, i) => text.slice(at, cuts[i + 1]).trim().replace(/\s*[,·/]$/, '')).filter(Boolean);
   }
   return text.replace(/([^.\s]{3,}[.!?]["”)]*)\s+(?=["“(]?[A-Z])/g, '$1\n').split('\n');
 }
@@ -472,8 +472,8 @@ function ContentSlide({ slide, support, stage, theme, cues, allCues, state, onHe
         )}
         {words.length > 0 && (
           <ul className={`mt-5 flex flex-wrap ${stage ? 'gap-2.5' : 'gap-1.5'}`}>
-            {words.map(w => (
-              <li key={w} className={`rounded-2xl font-medium ${stage ? 'px-4 py-2 text-[20px]' : 'px-3 py-1.5 text-[16px]'}`} style={{ ...FUN, background: stage ? theme.tint : '#fff', border: `2px solid ${theme.color}` }}>{w}</li>
+            {words.map((w, i) => (
+              <li key={w} className={`rounded-2xl font-medium transition-colors duration-300 ${stage ? 'px-4 py-2 text-[20px]' : 'px-3 py-1.5 text-[16px]'}`} style={{ ...FUN, background: marks(slide.words[i] ?? '', 'words').length ? LIT : stage ? theme.tint : '#fff', border: `2px solid ${theme.color}` }}>{w}</li>
             ))}
           </ul>
         )}
@@ -481,14 +481,15 @@ function ContentSlide({ slide, support, stage, theme, cues, allCues, state, onHe
           {groupTiles(slide.paragraphs.flatMap(p => ideaLines(p, allCues, 'body'))).map(l => {
             if (typeof l === 'string') return <p key={l} style={{ textWrap: 'pretty' }}>{line(l, 'body')}</p>;
             return (
-              <ul key={l[0]} className="flex gap-2.5">
+              <ul key={l[0]} className="flex flex-wrap gap-2.5">
                 {l.map(t => {
-                  const [, big, small] = /^(.+?)\s*\((.+)\)\.?$/.exec(t) ?? [null, t, ''];
+                  const [, big, small] = /^(.+?)\s*\((.+)\)\.?$/.exec(t) ?? [null, t.replace(/\.$/, ''), ''];
+                  const pair = / [→↔] /.test(big);
                   const lit = marks(t, 'body').some(m => m.mark === 'now');
                   return (
-                    <li key={t} className={`flex-1 rounded-2xl text-center transition-colors duration-300 ${stage ? 'px-3 py-4' : 'px-1.5 py-3'}`}
-                      style={{ background: lit ? LIT : stage ? theme.tint : '#fff', border: `3px solid ${theme.color}` }}>
-                      <span className={`block font-bold leading-none ${stage ? 'text-[40px]' : 'text-[28px]'}`}>{big}</span>{' '}
+                    <li key={t} className={`rounded-2xl text-center transition-colors duration-300 ${stage ? 'px-3 py-4' : 'px-1.5 py-3'}`}
+                      style={{ flex: `1 1 ${stage ? 150 : 92}px`, background: lit ? LIT : stage ? theme.tint : '#fff', border: `3px solid ${theme.color}` }}>
+                      <span className={`block font-bold leading-none ${pair ? (stage ? 'text-[26px]' : 'text-[19px] whitespace-nowrap') : stage ? 'text-[40px]' : 'text-[28px]'}`}>{big}</span>{' '}
                       {small && <span className={`block mt-2 leading-tight ${stage ? 'text-[18px]' : 'text-[14.5px]'}`}>{small.replace(/\//g, ', ')}</span>}
                     </li>
                   );
@@ -526,7 +527,8 @@ function ContentSlide({ slide, support, stage, theme, cues, allCues, state, onHe
                   <span>{line(sides[1], 'example', index)}</span>
                 </span>
               ) : line(ex.en, 'example', index)}
-              {esText && <span lang="es" className={`block mt-1 leading-snug text-[#5e4f72] ${stage ? 'text-[16px]' : 'text-[14.5px]'}`} style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}><Marked text={esText} marks={[]} /></span>}
+              {/* The Spanish line may hold the answer: it waits with it. */}
+              {esText && <span lang="es" className={`${marks(ex.en, 'example', index).some(m => m.mark === 'covered') ? 'invisible' : ''} block mt-1 leading-snug text-[#5e4f72] ${stage ? 'text-[16px]' : 'text-[14.5px]'}`} style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}><Marked text={esText} marks={[]} /></span>}
             </span>
           );
           const cls = `w-full text-left rounded-2xl flex items-center gap-3 leading-[1.4] transition-colors duration-300 ${stage ? 'px-5 py-3.5 text-[21px]' : 'px-3.5 py-2.5 text-[17.5px]'}`;

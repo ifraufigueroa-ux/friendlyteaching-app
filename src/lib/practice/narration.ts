@@ -16,7 +16,7 @@ import type { QuickSlide } from '@/lib/practice/quickLessonSlides';
 export type Gap = 'breath' | 'sentence' | 'absorb' | 'repeat' | 'think';
 
 export type CueAt =
-  | { section: number; part: 'heading' | 'body' | 'tip' }
+  | { section: number; part: 'heading' | 'words' | 'body' | 'tip' }
   | { section: number; part: 'example'; index: number }
   | { part: 'ready' };
 

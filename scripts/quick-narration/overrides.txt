@@ -1,0 +1,1256 @@
+// Spoken versions of the lines that cannot be read as they are written.
+// Format: see build.ts. Check with: npx tsx scripts/quick-narration/check.mts
+
+=a0-greetings
+0b Use “hello” or “hi” when you meet someone.
+0b Use “goodbye” or “bye” when you leave.
+0b Time-of-day greetings are “good morning”, “good afternoon”, and “good evening”.
+1b Give your name with “My name is”, or “I am”.
+1b Ask for a name with “What is your name?”
+1b Say where you are from with “I am from”.
+1e2 What is your name? >sentence
+1e2 My name is Pedro. >repeat
+1b Reply to a new introduction with “Nice to meet you”.
+2h Finally, “How are you?” and polite words.
+2e1 The teacher helps you. >think
+2e1 *Thank you! >repeat
+2e2 You bump into someone. >think
+2e2 *Sorry! >repeat
+2e3 You ask for something. >think
+2e3 *Can I have water, please? >repeat
+
+=a0-numbers
+1h Next, numbers thirteen to twenty. The “teen” family. {Numbers 13 to 20 — the "-teen" family}
+1b From thirteen to nineteen, we take the small number and add “teen”. {From 13 to 19 we take the small number and add "-teen".}
+1b Stress is on the “teen” ending. {Stress is on the "-teen" ending.}
+1b Twenty drops the “teen”, and has a different ending. {20 ("twenty") drops the "-teen" and has a different ending.}
+1e0 Thirteen, {thirteen} | fourteen, {fourteen} | fifteen. {fifteen}
+1e1 Sixteen, {sixteen} | seventeen. {seventeen}
+1e2 Eighteen, {eighteen} | nineteen, {nineteen} | twenty. {twenty}
+1t Watch the spelling: thirteen, fifteen, and eighteen are the irregular ones.
+1t Also careful: fifteen, {Also careful: fifteen (15)} | and fifty, {fifty (50)} | sound similar. The stress is different. {sound similar — the stress is different.}
+2b Age takes “to be”. {Age takes "to be":} | Say “I am fifteen”. {"I am 15"} | Not “I have fifteen”. {(not "I have 15").}
+2b For “how many” questions, answer with the number alone.
+2e0 How old are you? >sentence
+2e0 I am fifteen. {I am 15.} >repeat
+
+=a1-family
+0h First, close family.
+0e0 Mother, {mother} | father. {father} >breath
+0e0 Together: parents. {together: parents} >repeat
+0e1 Sister, {sister} | brother. {brother} >breath
+0e1 Together: siblings. {together: siblings} >repeat
+0e2 Daughter, {daughter} | son. {son}
+0e3 Husband, {husband} | wife. {wife}
+1b One step further out in the family tree.
+1b Note: “cousin” is gender-neutral in English. {Note "cousin" is gender-neutral in English} | It is the same word for male and female. {same word for male and female}
+1e0 Grandmother, {grandmother} | grandfather. {grandfather} >breath
+1e0 Together: grandparents. {together: grandparents} >repeat
+1e1 Aunt, {aunt} | uncle. {uncle}
+1e2 Cousin. {cousin}
+2h Next, nephews and nieces. {Nephews and nieces}
+2b Your brother's or sister's children are your nephew, a boy, or your niece, a girl. {Your brother's or sister's children are your nephew (boy) or niece (girl).}
+2e0 Your nephew is your brother's or sister's son. {nephew (sobrino) = your brother/sister's son}
+2e1 Your niece is your brother's or sister's daughter. {niece (sobrina) = your brother/sister's daughter}
+3b Possessives go before the noun, and they don't change for singular or plural. {Possessives go BEFORE the noun, and do NOT change for singular/plural.}
+3b “My brother” and “my sisters” both use “my”.
+3e1 His sister is ten. {His sister is 10.}
+3t “His” or “her” depends on the owner, not the thing owned. {His vs. her depends on the OWNER, not the thing owned.}
+3t John and his sister. The owner is John. {"John and his sister" (owner = John)}
+3t Mary and her brother. The owner is Mary. {"Mary and her brother" (owner = Mary).}
+
+=a2-present-simple
+0b Use the present simple for things that are always true, routines, and permanent states.
+0b Not for things happening right now. {Not for things happening right now} | That is the present continuous. {(that is present continuous).}
+1h Next, the third person “S”. {Third person "-s"}
+1b For he, she, and it, add “S”. {For he / she / it, add "-s"} | Or add “E-S” after S, S-H, C-H, X, and O. {(or "-es" after -s, -sh, -ch, -x, -o).}
+1b Verbs ending in a consonant plus “Y” turn the “Y” into “I-E-S”. {Verbs ending in consonant + "y" turn the y into "ies".}
+1e0 He works, {he works} | she studies, {she studies} | it goes. {it goes}
+1t Negatives and questions use “do” or “does”, {Negatives and questions use "do / does"} | and the main verb loses the “S”. {and the main verb LOSES the -s:}
+1t She doesn't work here. {"She doesn't work here"} | Not “doesn't works”. {NOT "doesn't works".}
+2h Finally, questions. {Questions}
+2b Yes or no questions: do or does, the subject, and the base verb. {Yes/no questions: do/does + subject + base verb.}
+2b W-H questions: the question word first, then the same order. {WH-questions: WH-word + do/does + subject + base verb.}
+2b The main verb has no “S”, because “does” already carries it. {The main verb has NO -s because "does" already carries it.}
+2e0 Does he work on Saturdays? >sentence
+2e0 Yes, he does. >sentence
+2e0 No, he doesn't. >repeat
+2e1 What time do you wake up?
+
+=a2-daily-routines
+1b Always means one hundred percent of the time. {always ≈100%}
+1b Usually, about ninety. {usually ≈90%}
+1b Often, seventy. {often ≈70%}
+1b Sometimes, fifty. {sometimes ≈50%}
+1b Rarely, ten. {rarely ≈10%}
+1b And never, zero. {never ≈0%}
+2h Next, minimal pairs: the Spanish-speaker traps. {Minimal pairs — the Spanish-speaker traps}
+2b Spanish has one “ee” sound. English has two. {Spanish has one "i" sound. English has two:}
+2b The short one, as in “ship”, is relaxed. {short /ɪ/ (relaxed, mouth slightly open)}
+2b The long one, as in “sheep”, is tense, with a wide smile. {long /iː/ (tense, smile wide).}
+2b Confusing them changes the word.
+2e0 Ship. {ship} >breath
+2e0 Sheep. {sheep} >repeat
+2e1 He lives here. {lives /ɪ/ (he lives here)} >breath
+2e1 Autumn leaves. {leaves /iː/ (autumn leaves)} >repeat
+2e2 Fit, {fit} | feet. {feet} >repeat
+2e2 Sit, {sit} | seat. {seat} >repeat
+2e3 One man. {man} >breath
+2e3 Two men. {men} >repeat
+2t For the long sound, push the corners of your mouth out, as if smiling for a photo. {Long /iː/ = push the corners of your mouth OUT, as if smiling for a photo.}
+2t For the short sound, stay relaxed. {Short /ɪ/ = relaxed, neutral.}
+3e2 Go to work. {go to work} >repeat
+3e2 Go to the gym. {to the gym} >repeat
+3e2 Go to school. {to school} >repeat
+
+=b1-past-vs-present-perfect
+2h Finally, “for” versus “since”. {"For" vs. "since"}
+2e0 Use “for” with a duration. {for + duration:} >breath
+2e0 I have lived here for five years. {"I have lived here for 5 years."}
+2e0 She has worked here for a long time.
+2e1 Use “since” with a starting point. {since + starting point:} >breath
+2e1 I have lived here since twenty nineteen. {"I have lived here since 2019."}
+2e1 She has worked here since January.
+2e2 If you can answer “how long?” with a number, use “for”.
+2e2 If you can answer “starting when?” with a date, use “since”. >absorb
+
+=b2-conditionals
+0h First, the zero and first conditionals. The real ones. {Zero + First (real)}
+0b The zero conditional is for facts and general truths. {Zero: facts and general truths.}
+0b The first conditional is for likely, real situations in the future. {First: likely real situations in the future.}
+0b Both use present forms in the “if” clause.
+1h Next, second and third. The unreal ones. {Second + Third (unreal)}
+1b The second conditional: imaginary present, or unlikely future. {Second: imaginary present / unlikely future} | If I were, I would. {"if I were / would".}
+1b The third conditional: past regret, or an impossible situation. {Third: past regret or impossible situation} | If I had, I would have. {"if I had / would have".}
+1t Mixed conditionals: {Mixed conditionals:} | If I had studied harder, in the past, {"If I had studied harder (past),} | I would have a better job now. {I would have a better job now (present result)."}
+1t Tenses can combine when the two halves live in different times.
+2h Finally, related structures: “I wish” and “I'd rather”. {Related structures: "I wish" and "I'd rather"}
+2e0 I wish, plus past perfect, for past regret. {I wish + past perfect for past regret:} >breath
+2e0 I wish I had taken that job.
+2e1 I wish, plus past simple, for present regret. {I wish + past simple for present regret:} >breath
+2e1 I wish I spoke Japanese.
+2e2 I'd rather, plus base verb, for a polite preference. {I'd rather + base verb for a polite preference:} >breath
+2e2 I'd rather not help you.
+2e3 I'd rather, plus past simple, when the subject is someone else. {I'd rather + past simple when the subject is someone else:} >breath
+2e3 I'd rather you didn't smoke here.
+
+=a0-colors
+0h First, core colors.
+1h Next, color and noun order. {Color + noun order}
+1b In English, the color goes before the noun, never after.
+1b Say “a red car”. {Say "a red car"} | Not “a car red”. {NOT "a car red".}
+2h Finally, primary and secondary colors. {Primary vs. secondary colors}
+2b The three primary colors are red, blue, and yellow. {The three primary colors are red, blue, yellow.}
+2b Every other color is made by mixing primaries. {Every other color (green, orange, purple…) is made by mixing primaries.}
+2e0 Red, {red} | blue, {blue} | yellow. {yellow}
+2e1 Blue and yellow make green. {green (blue + yellow)}
+2e1 Red and yellow make orange. {orange (red + yellow)}
+2e1 Red and blue make purple. {purple (red + blue)}
+
+=a1-have-got
+0h First, “have got” and “have”. {Have got vs. have}
+0e0 I have got two sisters. >breath
+0e0 I have two sisters. {I have two sisters.} >repeat
+1b With “have got”, the auxiliary is “have” or “has”.
+1b Negatives: “haven't got”, “hasn't got”.
+1b Questions: “Have you got?”
+2b Short answers reuse only “have” or “has”, {Short answers reuse ONLY "have / has"} | not “do” or “does”. {NOT "do / does".}
+2b Never “Yes, I do got”, or “Yes, she does”.
+
+=a2-past-simple
+0h First, regular verbs. Just add “E-D”. {Regular verbs — just add "-ed"}
+0b Most verbs add “E-D” for the past. {Most verbs add "-ed" for the past.}
+0b “Arrive” is a regular verb: {"Arrive" is the regular verb this drill tests:} | he arrived at eight thirty.
+0e0 Work, {work} | worked. {worked} >repeat
+0e0 Play, {play} | played. {played} >repeat
+0e0 Study, {study} | studied. {studied} >repeat
+0e1 Arrive, {arrive} | arrived. {arrived} >repeat
+0e1 Finish, {finish} | finished. {finished} >repeat
+0e1 Start, {start} | started. {started} >repeat
+0t A final “Y” after a consonant turns to “I-E-D”. {Final -y after a consonant turns to -ied:} | Study, studied. {study → studied} | Try, tried. {try → tried.}
+1e9 Be, {be} | was, {was} | were. {were} >sentence
+1e9 I was tired, they were happy. >repeat
+2h Finally, negatives and questions use “did”.
+2b For negatives and questions, we use “did” or “didn't”, {For negatives and questions we use "did / didn't"} | and the main verb goes back to the base form. {and the main verb goes back to the base form}
+
+=b1-phrasal-verbs
+0b A phrasal verb is a verb plus a small word, like up, off, or out. {A phrasal verb is a verb + small word (up, off, out, on, after…)}
+0b The combined meaning is usually not guessable from the parts. {whose combined meaning is usually NOT guessable from the parts.}
+0b “Give up” means to quit, not to give something upward.
+0b Memorise them as single units.
+1h Next, the ten phrasals in this drill. {The 10 phrasals in this drill}
+1e2 Pick someone up. {pick (sb) up} >breath
+1e2 To collect someone, for example by car. {to collect someone (by car, from a place).}
+1e2 Can you pick me up at the station at seven? {Can you pick me up at the station at 7?} >repeat
+1e5 Turn down. >breath
+1e5 To reject an offer, a job, or an invitation. {to reject (an offer, a job, an invitation).}
+1e5 She turned down the job. >repeat
+1e6 Work out. {work out} >breath
+1e6 One: to exercise. {(a) to exercise} | Two: to solve, or figure out. {(b) to solve / figure out.}
+1e6 I work out three times a week. >repeat
+1e6 We worked out the answer. >repeat
+1t Also in the drill: “call off” means to cancel. {Also appears in the drill: call off = to cancel}
+1t Let's call off the meeting. {("Let's call off the meeting").}
+1t Think “cancel” when you see it.
+2h Finally, separable and inseparable verbs. {Separable vs. inseparable}
+2b Some can be split by their object. {Some can be split by their object} | Pick me up. Pick him up. {(pick ME up / pick up ME ✗ but pick HIM up ✓).}
+2b Others cannot. Look after the kids, {Others cannot (look AFTER the kids} | never “look the kids after”. {never "look the kids after").}
+2b When the object is a pronoun, separable phrasal verbs must split. {When the object is a PRONOUN (it, me, him, them), separable phrasal verbs MUST split.}
+2e0 Separable: pick up the box. {Separable: pick up the box} | Pick the box up. {pick the box up} | Pick it up. {pick it up}
+2e1 Inseparable: look after the kids. {Inseparable: look after the kids}
+2e2 With a pronoun: turn it off. {Pronoun rule: turn it off}
+
+=b1-reported-speech
+0e0 “I work” becomes: he said he worked. {"I work" → he said he worked}
+0e1 “I am working” becomes: he said he was working. {"I am working" → he said he was working}
+0e2 “I have finished” becomes: he said he had finished. {"I have finished" → he said he had finished}
+0e3 “I saw you” becomes: she said she had seen me. {"I saw you" → she said she had seen me}
+0e4 “I was eating” becomes: he said he had been eating. {"I was eating" → he said he had been eating}
+0e5 “I am tired” becomes: she said she was tired. {"I am tired" → she said she was tired}
+0e6 “I will call” becomes: he said he would call. {"I will call" → he said he would call}
+0e7 “I can help” becomes: she said she could help. {"I can help" → she said she could help}
+0e8 “I must go” becomes: he said he had to go. {"I must go" → he said he had to go}
+0e9 “I may come” becomes: she said she might come. {"I may come" → she said she might come}
+1h Next, “said” or “told”. {"Said" vs. "told"}
+1e0 She said that she was busy.
+1e1 She told me that she was busy.
+1e2 Don't say “she told that”. The person is missing. {She told that she was busy. (missing the person)} >absorb
+1e3 Don't say “she said me”. {She said me that she was busy.} >absorb
+1e4 And don't say “she told to me”. {She told to me that she was busy.} >absorb
+1t The simple rule: “said”, plus the sentence. {Simple rule: "said" + (that) + sentence;} | “Told”, plus someone, plus the sentence. {"told" + someone + (that) + sentence.}
+2h Next, reporting questions: the word order changes. {Reporting questions — word order changes}
+2b When you report a question, drop the question word order.
+2b Use statement order, subject and then verb, {Use STATEMENT order (subject + verb)} | and drop “do”, “does”, and “did”. {and drop "do/does/did".}
+2b Yes or no questions take “if” or “whether”. {Yes/no questions take "if" or "whether".}
+2t The classic error is keeping the question structure: {The classic error is keeping the question structure:} | “He asked where do I live” is wrong. {"He asked where DO I live" — wrong.}
+2t In reported questions, the word order is a regular sentence.
+3b Different reporting verbs take different grammar patterns.
+3b Some take a gerund, some take the infinitive, and some take an object. {Some take a gerund (-ing), some take the infinitive (to + verb), some take an object.}
+3e0 Suggest, plus I-N-G. {suggest + -ing} >breath
+3e0 He suggested going.
+3e1 Offer, promise, or agree, plus “to” and the verb. {offer / promise / agree + to + verb} >breath
+3e1 She offered to do it.
+3e2 Advise, ask, or tell someone to do something. {advise / ask / tell + someone + to + verb} >breath
+3e2 She told me to be quiet.
+3e3 Apologise for, plus I-N-G. {apologise for + -ing} >breath
+3e3 He apologised for being late.
+4b Change “I”, “you”, and “my”, based on the new speaker. {Change "I / you / my" based on the new speaker.}
+4b Time markers shift too. {Also shift time markers:} | Now becomes then. {now → then} | Today, that day. {today → that day} | Tomorrow, the next day. {tomorrow → the next day.}
+
+=b2-passive-voice
+0b The form is “to be”, in the same tense as the active sentence, plus the past participle. {Form: "to be" in the same tense as the active sentence + past participle.}
+0b The object of the active sentence becomes the subject of the passive.
+1h Next, the passive in every tense. {Passive in every tense (the table)}
+1e0 Present simple. {present simple:} >breath
+1e0 Houses are built.
+1e1 Present continuous. {present continuous:} >breath
+1e1 The bridge is being repaired.
+1e2 Past simple. {past simple:} >breath
+1e2 The cake was eaten.
+1e3 Past continuous. {past continuous:} >breath
+1e3 The road was being fixed yesterday.
+1e4 Present perfect. {present perfect:} >breath
+1e4 The deal has been signed.
+1e5 Past perfect. {past perfect:} >breath
+1e5 The cake had been eaten before I arrived.
+1e6 Future. {future:} >breath
+1e6 The report will be sent tomorrow.
+1e7 Future perfect. {future perfect:} >breath
+1e7 The job will have been done by Friday.
+1e8 Modals. {modals:} >breath
+1e8 It can be done. {It can be done} | It might be done. {might be done} | It should be done. {should be done}
+1t The participle is always the same form across tenses. {The participle (built / eaten / signed / sent) is always the SAME form across tenses} | Only the “be” piece moves. {only the "be" piece moves.}
+2h Finally, when to prefer the passive.
+2b Use the passive when the doer is unknown, {Use passive when the doer is unknown ("my phone was stolen"),} | when it is obvious, {obvious ("he was arrested" — by the police, of course),} | or when you want to emphasise the action over the actor. {or you want to emphasise the action over the actor}
+2t Only transitive verbs, verbs that take an object, can be passive.
+2t “She arrived” has no object, so there's no passive form.
+
+=b2plus-hedging
+1b A flat “no”, or “that's wrong”, is almost always too much.
+1b Substitute an opener that acknowledges the other side first, then raises your concern.
+1e0 Instead of “That won't work”, say: {for "That won't work."} >breath
+1e0 I'm not sure that would work.
+1e1 Instead of “No, bad idea”, say: {for "No, bad idea."} >breath
+1e1 I can see where you're coming from, but I'm not sure it's the right fit.
+1e2 Instead of “You're wrong”, say: {for "You're wrong."} >breath
+1e2 That's not quite right, I think.
+1e3 With respect. >breath
+1e3 A polite signal that pushback is coming. >absorb
+2e0 Instead of “It is a fact that”, say: {for "It is a fact that…"} >breath
+2e0 It tends to be the case that.
+2e1 I would say that a different approach might work better.
+2e2 Arguably. >breath
+2e2 It opens the claim to disagreement, without retracting it. {opens the claim to disagreement without retracting it.} >absorb
+2e3 In some sense. >breath
+2e3 It adds qualification, without walking the claim back. {adds qualification without walking the claim back.} >absorb
+3e0 I wonder if we might look at this from a different angle.
+3e1 If I may. >breath
+3e1 A polite request to take the floor before speaking. >absorb
+4e1 Around ten percent. {around ten percent} | About ten percent. {about ten percent.}
+
+=b2plus-inversion-cleft
+1h Next, the conditional without “if”. {Conditional without "if"}
+1b In formal writing, you can drop “if”, and invert the subject and the auxiliary. {In formal writing you can drop "if" and invert the subject + auxiliary.}
+1b It is most common in third conditionals and formal letters.
+1e0 Had I known, I would have come.
+1e1 Were I you, I would take the job.
+1e2 Should you need help, please call.
+1t This sounds literary and formal. {This sounds literary / formal.}
+1t Use it in essays and business email, not in casual chat.
+2h Finally, cleft sentences: spotlight one part.
+2b Split a sentence in two to spotlight one part.
+2b There are three common patterns. Watch them in the examples. {Three common patterns: "It was X who/that…", "It was at TIME that…" and "What X did was…".}
+
+=a0-this-that-these-those
+0h Near and far. {Near / Far}
+0b Near you: this, for one. {Near you: this (singular),} | These, for more than one. {these (plural).}
+0b Far from you: that, for one. {Far from you: that (singular),} | Those, for more than one. {those (plural).}
+0t If you can touch it, say “this” or “these”. {If you can touch it → this / these.}
+0t If you need to point, say “that” or “those”. {If you need to point → that / those.}
+
+=a0-articles-a-an-the
+0h First, “a” or “an”. {a vs an}
+0b Use “a” before a consonant sound. {"a" before a consonant SOUND;}
+0b Use “an” before a vowel sound. {"an" before a vowel SOUND.}
+0b Listen to the first sound, not the first letter.
+0e0 A cat, {a cat} | a university. {a university}
+0e1 An apple, {an apple} | an hour. {an hour}
+1b Use “the” when the listener knows exactly which one. {Use "the" when the listener knows exactly which one}
+1b Maybe we mentioned it already, {because we mentioned it already,} | or maybe it is unique, like the sun or the moon. {or because it is unique (the sun, the moon).}
+1t Don't use an article when you speak in general. {No article with general plural / uncountable nouns:}
+1t Say “I love music”. {"I love music",} | Not “I love the music”. {NOT "I love the music".}
+
+=a0-plurals
+0b Book, books. {book → books} >repeat
+0b Dish, dishes. {dish → dishes} >repeat
+0b City, cities. {city → cities} >repeat
+0b Potato, potatoes. {potato → potatoes} >repeat
+1b Memorise these. {Memorise these:}
+1b Man, men. {man → men} >repeat
+1b Woman, women. {woman → women} >repeat
+1b Child, children. {child → children} >repeat
+1b Foot, feet. {foot → feet} >repeat
+1b Tooth, teeth. {tooth → teeth} >repeat
+1b Person, people. {person → people} >repeat
+1b Mouse, mice. {mouse → mice} >repeat
+1t Remember: “the people are”. {Remember: "the people are"}
+1t The verb is plural. {(plural, verb in plural).}
+
+=a1-present-continuous
+0b I am running. {"I am running"}
+0b She is reading. {"She is reading"}
+0b They are talking. {"They are talking".}
+0b The I-N-G form marks that the action is in progress now. {The -ing form marks the action is in progress now.}
+1b For the negative, put “not” after “be”: {Negative: not after be →} | I am not working. {"I am not working".}
+1b For a question, “be” goes first: {Question: be goes first →} | Are you working? {"Are you working?"}
+1t Watch the spelling. {Spelling:} | Run, running: double the consonant. {"run → running" (double consonant),} | Write, writing: drop the “E”. {"write → writing" (drop -e),} | Lie, lying: “I-E” becomes “Y”. {"lie → lying" (ie → y).}
+
+=a1-object-pronouns
+0h First, the pairs. {The pair table}
+0b I, me. {I ↔ me} >sentence
+0b You, you. {you ↔ you} >sentence
+0b He, him. {he ↔ him} >sentence
+0b She, her. {she ↔ her} >sentence
+0b It, it. {it ↔ it} >sentence
+0b We, us. {we ↔ us} >sentence
+0b They, them. {they ↔ them.} >absorb
+1h Finally, after verbs and prepositions. {After verbs + prepositions}
+1b Use the object form after a verb, like love, see, call, or know. {Both after a verb (love, see, call, know)}
+1b And use it after prepositions, like with, for, to, or about. {and after prepositions (with, for, to, about) use the OBJECT form.}
+1e0 Come with me. {Come with me}
+1t The Spanish words “le”, “la”, and “lo” become him, her, or it. {Spanish "le / la / lo" all collapse into HIM / HER / IT depending on gender + role.}
+
+=a1-possessive-s
+0h First, singular: apostrophe “S”. {Singular: 's}
+0b A name, or a singular noun, plus apostrophe “S”, means that person owns it. {Name / singular noun + apostrophe + s = that person owns it.}
+1h Finally, plurals that already end in “S”. {Plural ending in -s: s'}
+1b If the noun is plural, and ends in “S” already, {If the noun is plural AND ends in -s already,} | just add the apostrophe after it. {just add the apostrophe after it (no second s).}
+1t Irregular plurals keep the apostrophe “S”: {Irregular plurals keep the 's:} | children's, women's, people's.
+
+=a2-present-perfect-intro
+0b “Ever”, in questions, and “never”, are the classic markers. {"ever" (in questions) and "never" are the classic markers.}
+0b There is no specific time, only whether it happened at all. {No specific time — only whether it happened at all.}
+1h Finally, just, already, and yet. {Just / already / yet}
+1b “Just” means a moment ago. {just = a moment ago.}
+1b “Already” means earlier than expected. {already = earlier than expected.}
+1b “Yet” means up until now, in questions and negatives. {yet = up until now (questions / negatives).}
+1t Don't use the present perfect with “yesterday”, “last”, or “ago”. {DON'T use present perfect with "yesterday / last / ago"}
+1t Those need the past simple. {those need past simple.}
+
+=a2-first-conditional
+0b If, plus the present simple, {If + present simple,} | then “will”, plus the base verb. {will + base verb.}
+0b The clauses can swap: {The clauses can swap:} | We will stay home if it rains. {"We will stay home if it rains" works too.}
+0b Use a comma only when “if” is first.
+0t Never put “will” in the “if” clause. {Never put WILL in the "if" clause:} | “If it will rain” is wrong. {"If it will rain" → ✗}
+1b You can use other modals in the result clause, for nuance. {You can use other modals in the result clause for nuance:}
+1b May, might, or could: less certain. {may / might / could (less certain),}
+1b Can: ability. {can (ability),} | Should: advice. {should (advice).}
+
+=a2-comparatives-and-superlatives
+0b Add E-R to compare, {Add -er (compare)} | and E-S-T for the top. {-est (top).}
+0b Double the final consonant after a short vowel: {Double the final consonant after short vowel:} | big, bigger, biggest. {big → bigger → biggest.}
+0e0 Fast, {fast} | faster, {faster} | fastest. {fastest}
+0e1 Big, {big} | bigger, {bigger} | biggest. {biggest}
+0e2 Nice, {nice} | nicer, {nicer} | nicest. {nicest}
+1h Finally, long adjectives and irregulars. {Long adjectives + irregulars}
+1b With three or more syllables, use “more” or “most” and the adjective. {3+ syllables → "more" / "most" + adjective.}
+1b Two-syllable adjectives ending in “Y” take I-E-R or I-E-S-T. {2-syllable adjectives ending in -y → -ier / -iest.}
+1e0 Expensive, {expensive} | more expensive, {more expensive} | the most expensive. {the most expensive}
+1e1 Happy, {happy} | happier, {happier} | happiest. {happiest}
+1e2 Good, better, best. {good → better → best} >repeat
+1e2 Bad, worse, worst. {bad → worse → worst} >repeat
+1e2 Far, further, furthest. {far → farther/further → farthest/furthest} >repeat
+1t Use “than” after a comparative, | and “the” before a superlative. {THE before a superlative.}
+
+=b1-present-perfect-continuous
+0h First, structure and meaning. {Structure + meaning}
+0b Have or has, plus “been”, plus the verb in I-N-G. {have/has + been + verb-ing.}
+0b It is typical with “for”, “since”, “all day”, and “lately”. {Typical with "for / since / all day / lately".}
+1h Finally, compared with the present perfect simple. {vs Present Perfect simple}
+1b The perfect simple focuses on the result. {Perfect simple = focus on the RESULT / completion.}
+1b The perfect continuous focuses on the activity, or its duration. {Perfect continuous = focus on the ACTIVITY / its duration.}
+1t Stative verbs, like know, believe, love, and want, {Stative verbs (know, believe, love, want)} | do not usually go in the continuous form. {do not usually go in continuous form.}
+
+=b1-past-perfect
+1b Look for “by the time”, “before”, “after”, “when”, “already”, “just”, and “never”. {"by the time", "before", "after", "when", "already", "just", "never" + past perfect.}
+1t If the past actions happened in a clear sequence, first A, then B, {If the past actions happened in clear sequence (first A, then B),} | two past simples are fine. {past simple + past simple is fine.}
+1t The past perfect adds nuance about the order. {Past perfect adds nuance about ordering.}
+
+=b1-modals-advice-obligation
+0h First, advice: should.
+1h Finally, obligation: “must” or “have to”. {Obligation: must vs have to}
+1b “Must” is internal: it comes from the speaker. {"must" is internal / spoken authority.}
+1b “Have to” is an external rule, or a habit. {"have to" is external rule or habit.}
+1e2 You don't have to come. {You don't have to come} >breath
+1e2 It is not necessary. {(= not necessary).} >sentence
+1e3 You mustn't smoke here. {You mustn't smoke here} >breath
+1e3 It is forbidden. {(= forbidden).} >sentence
+1t “Don't have to” and “mustn't” look similar, but mean opposite things. Be careful. {"don't have to" and "mustn't" look similar but mean opposite things — be careful.}
+
+=b2-third-conditional
+0b If, plus had, plus the past participle. {If + had + past participle,}
+0b Then would, could, or might, plus have, plus the past participle. {would / could / might + have + past participle.}
+0b Both halves describe things that did not happen.
+1h Finally, nuance with would, could, and might. {Nuance with would / could / might}
+1b “Would have” is a clear result. {would have = clear result}
+1b “Could have” is a possibility. {could have = possibility}
+1b “Might have” is an uncertain possibility. {might have = uncertain possibility.}
+1t A common error: “If I would have” is wrong. {Common error: "If I would have…" is wrong}
+1t Use “If I had”, plus the past participle. {use "If I HAD + past participle".}
+
+=b2-causative-have
+0b Have, or get, plus the thing, plus the past participle. {have (or get) + THING + past participle.}
+0b The focus is on the result, not the doer. {Focus is on the result on the thing, not the doer.}
+1t Spanish speakers often say “I cut my hair”. {Spanish speakers often say "I cut my hair"} | If a hairdresser did it, you need the causative. {if a hairdresser did it, you need the causative.}
+
+=b2-wish-regret
+0h First, the present wish. {Present wish — wish + past}
+0b Use the past simple to wish things were different now.
+0b “If only” works the same.
+1h Next, past regret. {Past regret — wish + past perfect}
+1b Use “had”, plus the past participle, to regret a past event. {Use had + past participle to regret a past event.}
+2h Finally, complaints. {Complaint — wish + would}
+2b Use “wish”, plus “would”, to complain about something someone else repeatedly does. {"wish + would + verb" to complain about something SOMEONE ELSE repeatedly does.}
+2b You don't usually say “I wish I would”. {Not usually "I wish I would".}
+2t After “wish”, “I were”, not “I was”, is the standard formal choice. {After "wish", "I were" (not "I was") is the standard formal choice} | It works like the second conditional. {like second conditional.}
+
+=b2plus-cleft-sentences
+0h First, the “it” cleft. {It-cleft}
+0b Start with “it is”, or “it was”. Then the part you want to emphasise. Then “who”, or “that”, and the rest. {"It + be + emphasised part + who/that + rest".}
+0b It is great for correcting information, or spotlighting who, when, or where. {Great for correcting information or spotlighting who / when / where.}
+1h Finally, the “what” cleft. {What-cleft}
+1b Start with “what”, the subject, and the verb. Then “be”, and the part you want to emphasise. {"What + subject + do/did/is + be + emphasised part".}
+1b It puts the spotlight on the action, or the object. {Puts the spotlight on the ACTION or OBJECT.}
+
+=b2plus-participle-clauses
+0h First, the I-N-G participle. It is active. {-ing participle (active)}
+0b When the subject of both clauses is the same, | drop the subject, and use the first verb in I-N-G. {drop the subject and conjugate the first verb as -ing.}
+1h Finally, the past participle. It is passive. {-ed participle (passive)}
+1e1 The book, which was written in 1920, is still popular. {The book, (which was) written in 1920, is still popular.} >breath
+1e1 The book, written in 1920, is still popular. {The book, written in 1920, is still popular.} >repeat
+1t Keep the subject of both clauses the same, or the participle sounds dangling.
+1t “Walking home, the rain started” is wrong. The rain wasn't walking! {"Walking home, the rain started" ✗ (rain wasn't walking!).}
+
+=c1-mandative-subjunctive
+0b In modern English, the subjunctive survives mainly after these mandative verbs.
+0b The verb stays in its base form. {The verb stays in its base form:}
+0b “That he be present”, not “is”. {"that he BE present" (not "is"),} | “That she resign”, not “resigns”. {"that she RESIGN" (not "resigns").}
+1b These are fixed subjunctive phrases. {Fixed subjunctive phrases:}
+1b God save the Queen. {"God save the Queen",} | Be that as it may. {"Be that as it may",} | Long live the king. {"Long live the king",} | So be it. {"So be it".}
+1t In less formal English, you'll often hear “I insist that he is present”, | or “that he should be present”. Both are accepted. {or "…that he SHOULD be present" — both accepted.}
+1t The bare base form is the mark of a formal register. {The bare base form is the mark of C1/formal register.}
+
+=c1-future-perfect-continuous
+0e0 By twenty thirty, we will have launched three products. {By 2030, we will have launched three products.}
+1b Use it for duration, up to the future point.
+1b It is common with “for” and a time period. {Common with "for" + time period.}
+1t Common signals: “by next year”, “by the time”, “by twenty thirty”. {Common signals: "by next year / by the time / by 2030".}
+1t If you don't have a future point, you probably don't need the future perfect.
+
+=a0-there-is-there-are
+0h First, positive and negative. {Positive + negative}
+0b Use “there is” before a singular or uncountable noun. {Use "there is" (there's) before a singular or uncountable noun.}
+0b Use “there are” before plural nouns.
+1b Put “is” or “are” first. {Put "is / are" first:}
+1b Is there a bank near here? | Are there any eggs?
+1t Don't confuse “there is”, for existence, with “it is”, for identification.
+1t There is a book on the table. {"There is a book on the table"} >breath
+1t It is a book. {"It is a book".} >absorb
+
+=a0-prepositions-of-place
+0h The core six. {Core six}
+
+=a0-like-to-vs-like-ing
+0b With like, love, hate, enjoy, and prefer, {With like, love, hate, enjoy, prefer} | most of the time, both patterns have the same meaning. {most of the time both patterns are interchangeable in meaning.}
+1b Native speakers often use I-N-G when they mean “I enjoy this activity in general”. {Native speakers tend to use -ing when they mean "I enjoy this activity in general"}
+1b And they use the infinitive when they mean “I choose this as a habit”, or in formal contexts. {and the infinitive when they mean "I choose this as a habit" or in formal contexts.}
+1t After “would like”, only the infinitive works.
+1t I would like to study more. {"I would like to study more",} | Not “I would like studying”. {NOT "I would like studying".}
+
+=a1-question-words
+0b What, for a thing or an action. {What (thing / action)}
+0b Where, for a place. {Where (place)}
+0b When, for a time. {When (time)}
+0b Who, for a person. {Who (person)}
+0b Why, for a reason. {Why (reason)}
+0b Which, for a choice. {Which (choice)}
+0b Whose, for the owner. {Whose (owner).}
+1h Finally, “how” plus another word. {How + quantifier}
+1b “How” asks in what way. {How = in what way / to what extent.}
+1b Common combinations: {Common combinations:} | how much, for things you can't count, {how much (uncountable),} | how many, for things you can count, {how many (countable),} | how old, and how often. {how old, how often.}
+1t “Who called you?” asks for the subject, so there is no “did”. {"Who called you?" (asking for the subject → no do-support)}
+1t “Who did you call?” asks for the object, so it needs “did”. {"Who did you call?" (asking for the object → needs did).}
+
+=a1-prepositions-of-time
+0h First, at, on, in. {at · on · in}
+0b From most precise to most general. {From most precise to most general:}
+0b “At” is a point in time. {at = point in time.}
+0b “On” is a full day. {on = full day.}
+0b “In” is a longer period. {in = longer period.}
+0e0 At nine A-M, {at 9 am} | at noon, {at noon} | at midnight, {at midnight} | at the weekend. {at the weekend}
+0e1 On Monday, {on Monday} | on the fifth of July, {on 5 July} | on my birthday. {on my birthday}
+0e2 In twenty twenty-six, {in 2026} | in July, {in July} | in winter, {in winter} | in the morning. {in the morning}
+1b Say “at night”, not “in night”. {"at night" (not "in night"),}
+1b Say “on weekends” in American English, and “at the weekend” in British English. {"on weekends" (US), "at the weekend" (UK),}
+1b Say “in the morning”, “in the afternoon”, and “in the evening”. But “at night”. {"in the morning / afternoon / evening" but "at night".}
+
+=a1-going-to-future
+0b I decided before speaking.
+0b “I'm going to study tonight” means I already planned it.
+1b Something you can see, hear, or feel right now tells you what will happen.
+1e0 Look at those clouds. It's going to rain. {Look at those clouds — it's going to rain.}
+1t “Will” is a spontaneous decision, at the moment of speaking. {"Will" = spontaneous decision at the moment of speaking.}
+1t “Going to” is already planned. {"Going to" = pre-planned.}
+
+=a2-past-continuous
+0h First, background and interruption. {Background vs interruption}
+0b The past continuous is the longer background action. {Past continuous = the longer background action.}
+0b The past simple is the shorter action that interrupts it. {Past simple = the shorter action that interrupts it.}
+0e2 What were you doing at eight last night? {What were you doing at 8 last night?}
+1t Stative verbs, like know, love, and believe, don't take the continuous. {Stative verbs (know, love, believe) don't take continuous:}
+1t Not “I was knowing”. {"I was knowing" ✗} | Say “I knew”. {"I knew".}
+
+=a2-will-vs-going-to
+0b Use “will” for decisions you make as you speak. {Decisions you make AS you speak.}
+0b Also for offers, promises, and predictions you have no special evidence for. {Offers, promises, and future facts/predictions you have no special evidence for.}
+1b Use “going to” for plans already decided before now, {Plans already decided before now,} | or predictions from what you can see. {or predictions from what you can see.}
+
+=a2-too-enough
+0h First, “too”, plus an adjective. {too + adj}
+0b “Too” comes before the adjective. {Comes BEFORE the adjective.}
+0b It has a negative meaning. {Negative connotation.}
+1h Next, an adjective, plus “enough”. {adjective + enough}
+1b “Enough” comes after the adjective. {Comes AFTER the adjective.}
+1b It means “sufficiently”. {Means "sufficiently".}
+2h Finally, “enough”, plus a noun. {enough + noun}
+2b With a noun, “enough” comes before. {BEFORE a noun (any quantity).}
+2b Enough money, {"enough money",} | enough time, {"enough time",} | enough chairs. {"enough chairs".}
+2t A common error: “I am too tired for sleep”. {Common Spanish-speaker error: "I am too tired for sleep"}
+2t Say “I am too tired to sleep”. {should be "to sleep" (infinitive).}
+
+=b1-relative-clauses-defining
+0h First, who, which, and that. {Who / which / that}
+0b Don't use a comma before the clause when it defines who or what you're talking about. {No comma before the clause when it defines who/what you're talking about.}
+1h Finally, where and whose. {Where / whose}
+1b “Where” is for places. | “Whose” is for possession.
+1t If the clause describes the object of the verb, you can drop “who”, “which”, or “that”. {If the clause describes the OBJECT of the verb, you can drop "who / which / that":}
+1t “The book that I read”, or just “the book I read”. {"The book (that) I read" — no pronoun needed.}
+
+=b1-question-tags
+0b Use the same auxiliary. {Use the same auxiliary (be / have / modal / do).}
+0b If the statement is positive, the tag is negative, and vice versa.
+0e0 It's cold, isn't it?
+1b If the main verb is in the present or past simple, with no auxiliary, {If the main verb is in present or past simple with no modal/aux,} | use do, does, or did in the tag. {use do/does/did in the tag.}
+1t Watch out: with “I am”, the tag is “aren't I?” {Watch out: "I am…, aren't I?" (not "amn't I").}
+1t And after “let's”, use “shall we?” {And after "Let's…" use "shall we?".}
+
+=b1-passive-voice-intro
+1b Use it when the doer is unknown, obvious, or less important than the action. {Doer unknown, obvious, or less important than the action/result.}
+1b It is common in news and academic writing.
+1t Only transitive verbs, that take an object, can be made passive.
+1t “She arrived” has no passive form. {"She arrived" → no passive form.}
+
+=b2-mixed-conditionals
+0b If, plus had, and the past participle. Then would, and the base verb. {if + had + pp, would + base verb.}
+0b If I had studied medicine, in the past, {"If I had studied medicine (past),} | I would be a doctor now. {I would be a doctor now (present)."}
+1b If, plus the past simple. Then would have, and the past participle. {if + past simple, would have + pp.}
+1b If I were more organised, {"If I were more organised (I'm not),} | I wouldn't have forgotten. {I wouldn't have forgotten (past)."}
+
+=b2-reported-speech-advanced
+0b For yes or no questions, use “if” or “whether”. {Yes/no questions: use "if" or "whether".}
+0b For W-H questions, keep the question word. {Wh-questions: keep the wh-word.}
+0b In both cases, use statement word order. {In both cases, statement word order (no do-support).}
+1h Finally, reporting commands and requests.
+1b Told or asked, plus the person, plus “to” and the verb. {"told / asked + person + to + verb".}
+1b For the negative, use “not to”. {Negative: "not to".}
+1t Pronouns shift from the original speaker's point of view to the reporter's.
+1t “I love you” becomes “She said she loved me”. {"I love YOU" → She said she loved ME.}
+
+=b2-unreal-past-as-if
+0b The speaker knows the situation isn't true.
+0b Use the past simple after “as if”, or “as though”, for a hypothetical present. {Past simple after "as if / as though" → hypothetical present.}
+1b For imagined past situations, use the past perfect after “as if”, or “as though”. {For imagined past situations use past perfect after "as if / as though".}
+1t If the situation is actually true, use the normal present or past. {If the situation IS actually true, use the normal present/past}
+1t Then, “as if” just means “it seems that”. {"as if" then just means "it seems that".}
+
+=b2plus-nominalization
+0h First, from verb to noun. {Verb → noun}
+0b Replace an action verb with its noun form, and reshape the sentence.
+0e0 They decided. {They decided} >breath
+0e0 The decision was made. {the decision was made.} >repeat
+1h Finally, from adjective to noun. {Adjective → noun}
+1b The classic endings for abstract nouns are “ness”, “ity”, “ence”, “ance”, and “tion”. {Classic abstract-noun suffixes: -ness, -ity, -ence/-ance, -tion.}
+
+=b2plus-passive-reporting
+0h First, “It is said that”. {It + be + pp + that…}
+0b This is the classic news opener. {Classic news opener.}
+0b It introduces a general belief, without naming the source.
+1h Finally, “She is said to”. {Subject + is said to + verb}
+1b This one is more elegant: it brings the subject to the front. {More elegant: brings the subject to the front.}
+1b Use a perfect infinitive, “to have” plus the past participle, for a past reference. {Use a perfect infinitive ("to have + pp") for a past reference.}
+
+=b2plus-discourse-markers-advanced
+1h Next, addition and example.
+1b To add information: furthermore, moreover, in addition, besides. {furthermore / moreover / in addition / besides (add info).}
+1b To give examples: for example, for instance, such as. {for example / for instance / such as (examples).}
+2h Finally, cause and conclusion. {Cause / Conclusion}
+2b For a conclusion: therefore, consequently, as a result, thus. {therefore, consequently, as a result, thus (conclusion).}
+2b For a cause, before a noun: due to, owing to, because of. {due to / owing to / because of (cause + noun).}
+2t Spot the difference. “However” marks a contrast. {Spot the difference: "however" = contrast;}
+2t “Whereas” marks a parallel contrast. {"whereas" = parallel contrast;}
+2t “Despite” and “in spite of” also contrast, but they take a noun after. {"despite + noun / in spite of + noun" also contrast but take a NOUN after.}
+
+=c1-fronting-topicalization
+0b For contrast or emphasis, you can just move the object, or a prepositional phrase, to the front. {For contrast or emphasis, you can just move the object/object-complement/prepositional phrase to the front.}
+1b With negative, restrictive, or directional adverbials at the front, {Negative or restrictive adverbials, directional adverbials at the front} | the auxiliary and the subject invert. {invert aux + subject.}
+
+=c1-inversion-advanced
+0h First, negative and restrictive triggers. {Negative / restrictive triggers}
+0b Invert after: never, rarely, seldom, hardly, scarcely, and no sooner. {After: Never, Rarely, Seldom, Hardly, Scarcely, No sooner,}
+0b Also after: only then, little, under no circumstances, in no way, and not until. {Only (+ then/if/when/by), Little, Under no circumstances, In no way, Not until.}
+1h Finally, patterns with “so” and “such”. {"So / Such" patterns}
+1b “So”, plus an adjective or adverb, the auxiliary, the subject, and “that”. {So + adj/adv + aux + subject + that…}
+1b “Such”, plus a noun phrase, the auxiliary, the subject, and “that”. {Such + noun phrase + aux + subject + that…}
+1t Inversion sounds formal and literary. {Inversion sounds formal / literary.}
+1t Save it for essays, speeches, and punchy openings.
+
+=c1-aspectual-nuance
+0h First, simple or continuous. {Simple vs continuous (nuance)}
+0e0 I live in Lima. >breath
+0e0 It is permanent. {(permanent)} >sentence
+0e1 I'm living in Lima at the moment. >breath
+0e1 It is temporary. {(temporary)} >sentence
+0e2 She is always leaving the lights on. >breath
+0e2 An annoying habit. {(annoying habit)} >sentence
+1h Next, perfect or simple past. {Perfect vs simple past}
+1e0 I lived in Madrid for five years. >breath
+1e0 I don't anymore. {(I don't anymore)} >sentence
+1e1 I have lived in Madrid for five years. >breath
+1e1 And I still do. {(and still do)} >sentence
+2h Finally, the perfect continuous: duration, and still going. {Perfect continuous: duration + ongoing}
+2t Stative verbs, like know, believe, own, and contain, normally stay simple.
+2t If you say “I'm loving it”, you're marking the feeling as fresh, or temporary. {If you say "I'm loving it", you're marking the feeling as fresh/temporary.}
+
+=a0-pronunciation-basics
+0e0 Correct words turn green. {Correct words} >sentence
+0e1 Missed words turn red, with a line under them. {Missed words} >sentence
+0e2 With a score above seventy-five percent, you pass. {Score above 75% = pass.} >absorb
+
+=a1-pronunciation-daily
+0b English has strong and weak syllables.
+0b Hit the content words, like nouns, main verbs, and adjectives, {Hit the content words (nouns, main verbs, adjectives)} | harder than the function words, like do, have, to, and a. {harder than the function words (do, have, to, a).}
+
+=a2-pronunciation-connected
+0b When a word ends in a consonant, and the next starts with a vowel, join them. {When a word ends in a consonant and the next starts with a vowel, join them:}
+0b An apple. {"an apple" → "an_apple".}
+0b Don't stop between them. {Don't stop between.}
+0e0 An apple. {an apple}
+0e1 Look up. {look up}
+0e2 Come in. {come in}
+0t Spanish does the same thing, when you say “tengo un hermano”. {Spanish does the same thing ("tengo un hermano" → "tenguon-ermano").}
+0t Transfer the habit.
+
+=b1-pronunciation-tricky-sounds
+0h First, the “T-H” family. {The "th" family}
+0b The first sound has no voice: think, thin, three. {/θ/ = unvoiced (think, thin, three).}
+0b The second sound has voice: this, that, father. {/ð/ = voiced (this, that, father).}
+0b Both need your tongue between your teeth. {Both need tongue between teeth;} | Spanish “S” and “T” do not. {Spanish /s/ and /t/ do NOT.}
+1h Finally, “S-H” and “C-H”. {/ʃ/ vs /tʃ/}
+1b The first is the “S-H” sound: she, ship. {/ʃ/ is the "sh" sound (she, ship).}
+1b The second is the “C-H” sound: chair, church. {/tʃ/ is the "ch" sound (chair, church).}
+1b Spanish has only one, so practice separating them. {Spanish has only one — practice separating them.}
+1t Ship, chip. {ship/chip,} >repeat
+1t Sheep, cheap. {sheep/cheap,} >repeat
+1t Wash, watch. {wash/watch.} >repeat
+
+=b2-pronunciation-sentence-stress
+0h The beat-timed rule.
+0e0 John will be at the party. {JOHN will BE at the PAR-ty.}
+0e1 The cars that Sam bought are red. {The CARS that SAM BOUGHT are RED.}
+
+=b1-listening-short-dialogues
+0b Don't translate in your head. Answer by what feels right. {Don't translate in your head — answer by what FEELS right.}
+
+=a0-reading-first-words
+0b Read the whole sentence once.
+0b Find the subject, who or what, {Find the subject (who/what)} | and the main word, a verb or an object. {and the main word (verb or object).}
+0b Ignore words you do not know yet. {Ignore words you do not know yet} | They are rarely the answer. {they are rarely the answer.}
+0e0 The cat is on the table. >sentence
+0e0 Where is the cat? {Where is the cat?} >think
+0e0 *On the table. {→ on the table.} >repeat
+0e1 I have two dogs. >sentence
+0e1 How many dogs? >think
+0e1 *Two. {two.} >repeat
+
+=a1-reading-daily-routines
+0b First, skim for keywords: times, days, places. {Skim first for keywords: times, days, places.}
+0b Then read again to get the detail.
+0b If a question asks “when”, look for a number or a day.
+0b If it asks “where”, look for a place.
+0e0 She has coffee at seven A-M. {She has coffee at 7 a.m.} >sentence
+0e0 When? {When?} >think
+0e0 *At seven A-M. {→ 7 a.m.} >repeat
+0e1 They play football on Sundays. >sentence
+0e1 When? {When?} >think
+0e1 *On Sundays. {→ Sundays.} >repeat
+0t Match the question word with the matching word in the text. {Match the question word (when / where / what / who) with the matching word in the text.}
+
+=a2-reading-messages-emails
+0b Ask yourself: what does the writer want? {Ask yourself: What does the writer want?}
+0b It may be an answer, a favour, information, or an apology. {(an answer, a favour, information, an apology).}
+0b The main point is usually in the first or last sentence.
+0e0 Hi Sam, can you bring the laptop tomorrow? >think
+0e0 *The writer wants Sam to bring the laptop. {wants Sam to bring the laptop.} >absorb
+0e1 Sorry, I can't come to lunch today. >think
+0e1 *It is an apology for not coming. {apology for not coming.} >absorb
+
+=b1-reading-news-snippets
+0b Go from the headline, to the first sentence, to the details. {Headline → first sentence → details.}
+0b Read the headline for the topic, the first sentence for the main fact, and the rest for support.
+0e0 “Local café reopens after flood.” {Headline: "Local Café Reopens After Flood"} >breath
+0e0 The headline gives you the topic. {topic.} >absorb
+0e1 “Blue Mug Café reopened on Monday.” {First line: "Blue Mug Café reopened on Monday..."} >breath
+0e1 The first line gives you the main fact. {main fact.} >absorb
+
+=b2-reading-opinion-pieces
+0b Ask: what does the writer want you to believe?
+0b The first or last sentence usually states it.
+0b Then look for linking words: however, because, for example, on the other hand. {Then look for linking words: however, because, for example, on the other hand}
+0b They signal the argument's shape. {they signal the argument's shape.}
+0e0 Remote work has drawbacks, but... {Remote work has drawbacks, but...} >think
+0e0 *The writer is about to argue it's still worth it. {writer is about to argue it's still worth it.} >absorb
+0e1 For example, studies show... {For example, studies show...} >think
+0e1 *Evidence is coming up. {evidence coming up.} >absorb
+0t Distinguish fact, like “thirty percent of workers”, {Distinguish fact ("30% of workers...")} | from opinion, like “I believe”. {from opinion ("I believe...").}
+
+=b2plus-reading-inference
+0b Ask: what must be true for this sentence to make sense?
+0b Pay attention to the tone, {Pay attention to tone (ironic, sincere, cautious),} | the word choice, {word choice (strong vs soft verbs),} | and what the writer leaves out. {and what the writer leaves out.}
+0e0 Of course, I always wake up thrilled on Monday. >think
+0e0 *Probably ironic. {probably ironic.} >absorb
+0e1 She may have had her reasons. >think
+0e1 *The writer doubts her reasons were good. {writer doubts her reasons were good.} >absorb
+
+=c1-reading-academic-register
+0b Read for the author's claim strength.
+0b Is it a definite claim, “shows”, or a tentative one, “suggests”?
+0b Notice qualifiers: “in some cases”, “largely”, “arguably”. | These change the meaning.
+0e0 “Results suggest” is a soft claim. {«Results suggest» = soft claim.} >sentence
+0e1 “Results prove” is a strong claim. {«Results prove» = strong claim.} >sentence
+0e2 “In most contexts” means it is not a universal law. {«In most contexts» = not a universal law.} >absorb
+
+=a0-vocabulary-family-people
+0h First, parents and children.
+1h Finally, brothers, sisters, and grandparents.
+1e1 His grandfather is eighty-two. {His grandfather is 82.}
+1t Wife and husband are a fixed pair. {Wife ↔ husband are a fixed pair.}
+1t Girlfriend and boyfriend are dating. {Girlfriend / boyfriend = dating;} | Wife and husband are married. {wife / husband = married.}
+
+=a1-vocabulary-money-shopping
+0h First, verbs: what you do. {Verbs — what you do}
+0w Buy, bought. {buy (bought)} >repeat
+0w Sell, sold. {sell (sold)} >repeat
+0w Pay, paid. {pay (paid)} >repeat
+0w Spend, spent. {spend (spent)} >repeat
+0w Cost, cost. {cost (cost)} >repeat
+1h Finally, prices and saving. {Describing prices + saving}
+1w Cheap, and the opposite, expensive. {cheap ↔ expensive} | Price. {price} >repeat
+1w Change is the money you get back. {change (= the money you get back)} >sentence
+1w Cash is paper money. {cash (= paper money)} >sentence
+1w A receipt is the paper ticket from the shop. {receipt (= the paper ticket from the shop)} >sentence
+1t “Pay” takes the thing, or the person. {"Pay" takes the thing OR the person:} | I paid the bill. {"I paid the bill"} | I paid the waiter. {"I paid the waiter".}
+1t “Pay for” takes the item. {"Pay for" takes the item:} | I paid for the coffee. {"I paid for the coffee".}
+
+=a2-vocabulary-health-feelings
+0b Say “I feel”, plus an adjective. {"I feel + adjective."}
+0b Common adjectives: tired, {Common adjectives: tired,} | hungry and full, {hungry ↔ full,} | thirsty, {thirsty,} | cold and hot, {cold ↔ hot,} | better and worse. {better ↔ worse.}
+0b “Full” is the opposite of “hungry”. {"Full" is the opposite of "hungry"} | Your stomach is satisfied after a meal. {your stomach is satisfied after a meal.}
+1h Finally, what I have: small illnesses. {What I have (small illnesses)}
+1b Say “I have”, plus “a”, plus the noun. {"I have + a + noun."}
+1b A cold, {a cold,} | a headache, {a headache,} | a fever, {a fever,} | a stomachache, {a stomachache,} | a sore throat. {a sore throat.} >repeat
+1e2 He has a fever of thirty-nine degrees. {He has a fever of 39°C.}
+1t “Sick” and “ill” are both OK. “Ill” is more British. {"Sick" (feeling unwell) and "ill" (same, more British) are both OK.}
+1t “I am sick” means right now. {"I am sick" = right now.}
+1t “I feel sick” can also mean “I want to throw up”.
+
+=b1-vocabulary-relationships-feelings
+0w Trust: believe someone won't hurt you. {trust (= believe someone won't hurt you)} >sentence
+0w Argue: disagree out loud. {argue (= disagree out loud)} >sentence
+0w Forgive: decide to stop being angry. {forgive (= decide to stop being angry)} >sentence
+0w Support: help someone through a hard time. {support (= help someone through a hard time)} >sentence
+0w Apologise: say sorry, and mean it. {apologise (= say sorry and mean it)} >absorb
+1b Get along with someone: have a friendly relationship. {get along (with someone) = have a friendly relationship.}
+1b Fall out with someone: have a fight that ends the friendship. {fall out (with someone) = have a fight that ends the friendship.}
+1b A close friend: someone you share private things with. {a close friend = someone you share private things with.}
+1b Keep in touch: continue to contact each other. {keep in touch = continue to contact each other.}
+1b Break up with someone: end a romantic relationship. {break up (with someone) = end a romantic relationship.}
+
+=b2-vocabulary-business-language
+0b A deadline is the date by which something has to be done. {a deadline = the date by which something has to be done.}
+0b Revenue is the money a company earns. {revenue = money a company earns.}
+0b A stakeholder is anyone affected by a decision. {a stakeholder = anyone affected by a decision (employees, customers, investors).}
+0b A pitch is a short, persuasive presentation. {a pitch = a short, persuasive presentation.}
+0b A quarter is a three-month period. {a quarter = a three-month period (Q1-Q4).}
+0b A milestone is a key checkpoint. {a milestone = a key checkpoint.}
+0e1 Revenue grew eighteen percent this quarter. {Revenue grew 18% this quarter.}
+0t Revenue is not profit. {Revenue ≠ profit.}
+0t Revenue is what you earned. Profit is what's left after costs.
+1h Finally, collocations and phrasal verbs.
+1b Meet a deadline: deliver on time. {meet a deadline (= deliver on time),}
+1b Miss a deadline: be late. {miss a deadline (= be late),}
+1b Scale up: grow a system, a team, or revenue. {scale up (= grow a system / team / revenue),}
+1b Roll out: launch in stages. {roll out (= launch in stages),}
+1b The bottom line: the most important point. {the bottom line (= the most important point, usually financial),}
+1b A key metric: the number that matters most. {a key metric (= the number that matters most).}
+1e1 The plan is to scale up to five hundred users by December. {The plan is to scale up to 500 users by December.}
+1t “Bottom line” has two uses.
+1t In accounting, it is the last line of the income statement: the profit. {Literal (accounting): the last line of the income statement = profit.}
+1t Figuratively, it is the single most important point of your argument. {Figurative: the single most important point of your argument.}
+
+=b2plus-vocabulary-formal-register
+0h First, connotation pairs: the same action, a different lens. {Connotation pairs — same action, different lens}
+0b Assertive is positive. Pushy is negative. {assertive (positive) ↔ pushy (negative).}
+0b Decisive, or bossy. {decisive (positive) ↔ bossy / dictatorial (negative).}
+0b Determined, or stubborn. {determined (positive) ↔ stubborn (negative).}
+0b Frugal, or cheap. {frugal (positive) ↔ cheap (negative).}
+0b Careful, or paranoid. {careful (positive) ↔ paranoid (negative).}
+0b Confident, or arrogant. {confident (positive) ↔ arrogant (negative).}
+0e0 She's very assertive in meetings. >breath
+0e0 The speaker approves. {her view, approving.} >sentence
+0e1 She's really pushy in meetings. >breath
+0e1 The speaker is critical. {someone else's view, critical.} >sentence
+0e2 He's determined. He won't let this go. {He's determined — he won't let this go.} >breath
+0e2 Respectful. {respectful.} >sentence
+0e3 He's stubborn. He won't let this go. {He's stubborn — he won't let this go.} >breath
+0e3 Frustrated. {frustrated.} >sentence
+0t Same facts, different word.
+0t When you choose one of the pair, you broadcast your opinion, whether you want to or not.
+1h Finally, formal and professional swaps. {Formal / professional swaps}
+1b Start: commence, or initiate. {start → commence / initiate.}
+1b Buy: purchase, or acquire. {buy → purchase / acquire.}
+1b Ask for: request. {ask for → request.}
+1b Use: utilise, or employ. {use → utilise / employ.}
+1b Need: require. {need → require.}
+1b Help: assist. {help → assist.}
+1b Find out: discover, or ascertain. {find out → discover / ascertain.}
+1b A lot of: considerable, or substantial. {a lot of → considerable / substantial.}
+1e0 We commenced the audit on the first of September. {We commenced the audit on 1 September.}
+1e2 The firm acquired the start-up for forty-two million dollars. {The firm acquired the start-up for $42 million.}
+
+=c1-vocabulary-nuance-hedging
+0h First, hedging adverbs: degrees of certainty.
+0b Notably: worth highlighting. {notably (= worth highlighting)}
+0b Arguably: one defensible view. {arguably (= one defensible view)}
+0b Ostensibly: on the surface, but possibly otherwise underneath. {ostensibly (= on the surface, possibly otherwise underneath)}
+0b Reportedly: second-hand information. {reportedly (= second-hand information)}
+0b Conceivably: it's possible, but there is no proof. {conceivably (= it's possible, no proof)}
+0b Presumably: a reasonable guess. {presumably (= a reasonable guess)}
+0b Admittedly: I accept this point against me. {admittedly (= I accept this point against me).}
+1h Finally, hedging verbs: softening a claim.
+1b Tends to: it usually does this, not always. {tends to (= it usually does this, not always)}
+1b Appears to: the evidence points this way. {appears to (= the evidence points this way)}
+1b Suggests: the data hints at this. {suggests (= the data hints at this)}
+1b Seems: a visible impression. {seems (= visible impression)}
+1b May well: quite likely. {may well (= quite likely)}
+1b Would seem to: more formal, same idea. {would seem to (= more formal, same idea).}
+1e2 The report suggests a stronger trend in the second quarter. {The report suggests a stronger trend in Q2.}
+
+=a0-pronunciation-numbers-alphabet
+0h First, “teen” or “tee”. {Teen vs ty}
+0b Thirteen has the stress on the second syllable. {Thir-TEEN has the stress on the SECOND syllable.}
+0b Thirty has it on the first. {THIR-ty has it on the FIRST.}
+0b Students who stress both the same way get misheard constantly.
+0e0 Thirteen, {THIR-teen} | thirty. {THIR-ty}
+0e1 Fifteen, {FIF-teen} | fifty. {FIF-ty}
+0e2 Eighteen, {EIGH-teen} | eighty. {EIGH-ty}
+0t If someone asks “Fifty or fifteen?”, they did not mishear. You moved the stress. {If the native asks "fifty or fifteen?", they did not mishear — you moved the stress.}
+1b The letters E, I, A, J, G, and R are difficult for Spanish speakers, {The letters E, I, A, J, G, R trip Spanish speakers} | because their names do not match the Spanish letter names. {because their names do not match Spanish letter names.}
+1e0 The letter E. {E}
+1e1 The letter I. {I}
+1e2 The letter A. {A}
+1e3 The letter J. {J}
+
+=a1-pronunciation-questions
+0b Yes or no questions rise at the end. {Yes/No questions (do, is, can, have) → rise at the end ↗.}
+0b Questions with “what”, “where”, or “why” fall at the end. {Wh- questions (what, where, why, when, who, how) → fall at the end ↘.}
+0e0 Are you ready? {"Are you ready?"}
+0e1 Where are you? {"Where are you?"}
+0e2 Do you speak English? {"Do you speak English?"}
+0e3 Why are you late? {"Why are you late?"}
+0t A yes or no question with a falling intonation sounds like a command. {A yes/no question with FALLING intonation sounds like a command.}
+0t Avoid that.
+
+=a2-pronunciation-ed-endings
+0b After a sound with no voice, it sounds like a “T”: walked. {/t/ after unvoiced sounds (p, k, f, s, sh, ch): "walked" = /wɔːkt/.}
+0b After a sound with voice, it sounds like a “D”: played. {/d/ after voiced sounds and vowels: "played" = /pleɪd/.}
+0b Only after “T” or “D”, it adds a syllable: wanted. {/ɪd/ ONLY after /t/ or /d/: "wanted" = /ˈwɒn-tɪd/.}
+0e0 Stopped, {stopped} | washed, {washed} | kissed, {kissed} | worked. {worked}
+0e1 Lived, {lived} | played, {played} | called, {called} | moved. {moved}
+0e2 Wanted, {wanted} | needed, {needed} | started, {started} | ended. {ended}
+0t “Wanted” has two syllables. “Walked” has only one. {Say "wan-ted" (two syllables) but "walked" (one syllable).}
+0t Only a “T” or a “D” before the ending gets an extra syllable. {Only /t/ or /d/ before the "-ed" gets an extra syllable.}
+
+=b1-pronunciation-word-stress
+0h First, noun and verb pairs. {Noun/verb pairs}
+0e0 A record. {RE-cord (noun)} >breath
+0e0 To record. {re-CORD (verb)} >repeat
+0e1 A present. {PRE-sent (noun)} >breath
+0e1 To present. {pre-SENT (verb)} >repeat
+0e2 The progress. {PRO-gress (noun)} >breath
+0e2 To progress. {pro-GRESS (verb)} >repeat
+0e3 An object. {OB-ject (noun)} >breath
+0e3 To object. {ob-JECT (verb)} >repeat
+1b With endings like “tion”, “ic”, and “ity”, {For -tion / -sion / -ic / -ical / -ity endings,} | the stress typically goes on the syllable before the ending. {stress typically goes on the syllable BEFORE the suffix.}
+1e0 Information. {in-for-MA-tion} | Decision. {de-CI-sion}
+1e1 Economic. {e-co-NO-mic} | Political. {po-LI-ti-cal}
+1e2 University. {u-ni-VER-si-ty}
+
+=b2-pronunciation-weak-forms
+0h First, the small weak sound. {The schwa army}
+0e0 A cup of tea. {"a cup of tea"}
+0e1 I want to go. {"I want to go"}
+0e2 Fish and chips. {"fish and chips"}
+0e3 Faster than me. {"faster than me"}
+0t When you hear a native, and cannot catch a word, it is almost always a weak form. {When YOU hear a native and cannot catch a word — it is almost always a weak form.}
+0t Train your ear to expect that weak sound in the small words. {Train your ear to expect /ə/ in function slots.}
+1e0 Who is this for? {"Who is this for?"} >breath
+1e0 “For” is strong, at the end of the clause. {"FOR" is strong (end of clause).} >absorb
+1e1 I said to the shop, not from it. {"I said TO the shop, not FROM it."} >breath
+1e1 Both are strong, for contrast. {both are strong (contrast).} >absorb
+
+=c1-pronunciation-contrastive-stress
+0b The nucleus, the main stress of the sentence, usually falls on the last content word.
+0b Move it, and you flag contrast or correction.
+0e0 I didn't say he STOLE the money. {"I didn't say he STOLE the money."}
+0e1 I didn't SAY he stole the money. {"I didn't SAY he stole the money."}
+0e2 I didn't say HE stole the money. {"I didn't say HE stole the money."}
+0e3 I didn't say he stole the MONEY. {"I didn't say he stole the MONEY."}
+0t Spanish typically uses word order, where English just shifts the stress. {Spanish typically uses word order ("No dije que robara EL DINERO") where English just shifts stress.}
+0t Move the beat, not the words.
+1e0 It's not RED, it's MAROON. {"It's not RED, it's MAROON."}
+1e1 I have NEVER said that. {"I have NEVER said that."}
+1e2 She IS coming. {"She IS coming."}
+
+=a0-pronunciation-vowel-sounds
+0h Three vowels that are difficult for Spanish speakers. {The three Spanish-trap vowels}
+0b The first is the sound in “cat”. Open your mouth wider than for the Spanish “A”. {/æ/ is the sound in "cat" — wider mouth than Spanish "a".}
+0b The second is the short sound in “ship”. It is shorter than the Spanish “I”. {/ɪ/ is the short sound in "ship" — shorter than Spanish "i".}
+0b The third is the sound in “book”. Relax your lips. {/ʊ/ is the sound in "book" — relaxed lips, not round like Spanish "u".}
+0e0 Cat, {cat} | bag, {bag} | map, {map} | hand. {hand}
+0e1 Ship, {ship} | fish, {fish} | this, {this} | sit. {sit}
+0e2 Book, {book} | good, {good} | foot, {foot} | put. {put}
+0t If you say “sheet” instead of “ship”, people hear something very different. {If you say "sheet" instead of "ship" by using Spanish "i", people hear something very different.}
+0t Short, and relaxed. {Short and relaxed.}
+
+=a1-pronunciation-s-endings
+0b After a sound with no voice, it is a soft “S”: cats, books, stops. {/s/ after unvoiced sounds (p, k, t, f): "cats", "books", "stops".}
+0b After a sound with voice, it sounds like a “Z”: dogs, runs, goes. {/z/ after voiced sounds and vowels: "dogs", "runs", "goes".}
+0b Only after sounds like “S”, “C-H”, or “S-H”, it adds a syllable: buses, watches, washes. {/ɪz/ ONLY after sibilant sounds (s, z, ch, sh, ge): "buses", "watches", "washes".}
+0e0 Cats, {cats} | books, {books} | stops, {stops} | laughs. {laughs}
+0e1 Dogs, {dogs} | runs, {runs} | goes, {goes} | plays. {plays}
+0e2 Buses, {buses} | watches, {watches} | washes, {washes} | pages. {pages}
+0t The last one adds a new syllable. The other two do not. {/ɪz/ adds a new syllable; the other two do not.}
+0t “Cats” has one syllable. {"cats" = 1 syllable,} | “Buses” has two. {"buses" = 2.}
+
+=a2-pronunciation-minimal-pairs
+0h Short and long vowels. {Short vs long vowels}
+0b English has short vowels and long vowels, and they change the word. {English distinguishes short /ɪ/ from long /iː/, short /ʊ/ from long /uː/, short /e/ from long /eɪ/.}
+0b Spanish uses the same vowel for both, so natives often cannot tell what you mean.
+
+0e0 Ship, {ship} | sheep. {sheep}
+0e1 Full, {full} | fool. {fool}
+0e2 Pen, {pen} | pain. {pain}
+0e3 Live, {live} | leave. {leave}
+
+=b1-pronunciation-silent-letters
+0b In knee, know, and knife, the “K” is silent. {kn- (knee, know, knife): k is silent.}
+0b In write, and wrong, the “W” is silent. {wr- (write, wrong): w is silent.}
+0b In comb, climb, and thumb, the “B” is silent. {-mb (comb, climb, thumb): b is silent.}
+0b In night, thought, and high, the “G-H” is silent. {-gh (night, thought, high): gh is silent (or /f/ in "laugh").}
+0b In talk, and walk, the “L” is silent. {-lk (talk, walk): l is silent.}
+0b In hour, and honest, the “H” is silent. {Initial h- (hour, honest): h is silent.}
+0e0 Knee, {knee} | know, {know} | knight. {knight}
+0e1 Write, {write} | wrong. {wrong}
+0e2 Thumb, {thumb} | climb, {climb} | lamb. {lamb}
+0e3 Walk, {walk} | talk. {talk}
+0e4 Hour, {hour} | honest, {honest} | honour. {honour}
+
+=b2-pronunciation-linking-intrusion
+0h Three sounds that link words. {Intrusive /r/, /w/, /j/}
+0b An “R” sound can link words like “law and order”, and “idea of”. {/r/ bridges words ending in /ə/, /ɑː/, /ɔː/: "law_r_and order", "idea_r_of".}
+0b A “W” sound links “go on”, and “do it”. {/w/ bridges /uː/ or /oʊ/: "go_w_on", "do_w_it".}
+0b And a “Y” sound links “see it”, and “play it”. {/j/ bridges /iː/ or /eɪ/: "see_j_it", "play_j_it".}
+0e0 Law and order. {law and order}
+0e1 Go on. {go on}
+0e2 See it. {see it}
+0e3 The idea of. {the idea of}
+
+=c1-pronunciation-tone-attitude
+0b A falling tone sounds final, certain, and closed. {Falling tone ↘ = final, certain, closed.}
+0b A rising tone sounds open, questioning, and inviting. {Rising tone ↗ = open, questioning, inviting.}
+0b A fall-rise shows reservation, or polite doubt. {Fall-rise ↘↗ = reservation ("yes, but…"), polite doubt.}
+0b A rise-fall sounds impressed, surprised, and sometimes sarcastic. {Rise-fall ↗↘ = impressed, surprised, sometimes sarcastic.}
+0e0 That was a great meeting. {"That was a great meeting."} >breath
+0e0 Sincere: the voice falls. {(sincere)} >sentence
+0e1 The same words can be sarcastic: the voice rises, and then falls. {"That was a great meeting." ↗↘ (sarcastic)} >sentence
+0e2 She is very clever... {"She is very clever."} >breath
+0e2 Falling, then rising, it leaves a “but” in the air. {("…but" — reservation)} >sentence
+0e3 Really? {"Really?"} >breath
+0e3 Rising, it sounds interested. {↗ (interested)} | Falling, it sounds dismissive. {↘ (dismissive)} >absorb
+
+=c1-pronunciation-connected-speech-advanced
+0h First, elision: the sound that vanishes. {Elision — the sound that vanishes}
+0b A final “T” or “D” often drops when the next word starts with a consonant: {Final /t/ and /d/ often drop when the next word starts with a consonant:} | next week, old man. {"next week" → "nex week", "old man" → "ol man".}
+0b The “H” in he, his, him, and her drops after a consonant: {The /h/ in he/his/him/her drops after a consonant:} | tell her. {"tell her" → "tell'er".}
+0e0 Next week. {next week}
+0e1 Last Monday. {last Monday}
+0e2 Tell him. {tell him}
+0e3 What do you. {what do you}
+1h Finally, assimilation: the sound that shifts. {Assimilation — the sound that shifts}
+1b A sound changes to match its neighbour.
+1b A final “N” before “P” or “B” becomes an “M”: {Final /n/ before /p/ or /b/ becomes /m/:} | ten pounds. {"ten pounds" → "tem pounds".}
+1b A final “D” before “Y” becomes a “J” sound: {Final /d/ before /y/ becomes /dʒ/:} | would you. {"would you" → "would-ja".}
+1e0 Green park. {green park}
+1e1 Good year. {good year}
+1e2 That you. {that you}
+1e3 Did you eat? {Did you eat?}
+
+=a0-vocabulary-body-parts
+0h First, head and face.
+1h Finally, arms and legs.
+1t Some plurals are irregular. {Some plurals are irregular:} | Tooth, teeth. {tooth → teeth,} | Foot, feet. {foot → feet.}
+1t Memorise these two.
+
+=a0-vocabulary-food-drink
+0h First, breakfast and snacks.
+0b Milk and water are uncountable. {Milk and water are uncountable} | Say “some milk”, not “a milk”. {"some milk", not "a milk".}
+1h Finally, lunch and dinner.
+1t For uncountables, use “some”, {For uncountables, use "some"} | or “a glass of”, “a cup of”, “a piece of”. {or "a glass/cup/piece of …":} | A glass of water. A piece of bread. {a glass of water, a piece of bread.}
+
+=a1-vocabulary-clothes
+1h Finally, footwear and accessories.
+1t For plural-only clothes, like jeans, trousers, and glasses, {For plural-only clothes (jeans, trousers, glasses),} | count with “a pair of”. {count with "a pair of":}
+1t A pair of jeans. {"a pair of jeans",} | Two pairs of trousers. {"two pairs of trousers".}
+
+=a2-vocabulary-jobs
+0b In English, we add “a” before the job. {In English we add "a" before the job:} | He is a lawyer. {"He is a lawyer",} | Not “He is lawyer”. {NOT "He is lawyer".}
+1b Use “in a”, or “at a”, plus the place. {Use "in a + place" or "at a + place":} | I work in an office. {"I work in an office"} | She works at a hospital. {"She works at a hospital".}
+1t Work “as”, plus the job. {The verb is "to work AS" + job,} | Work “in”, or “at”, plus the place. {"to work IN/AT" + place:}
+1t I work as a chef in a hotel. {"I work as a chef in a hotel".}
+
+=a2-vocabulary-travel-transport
+0b Use “by”, plus the transport, for how you travel. {Use "by" + transport for how you travel:} | By plane. By car. {"by plane", "by car".}
+0b There is no article here. {No article here.}
+0b A taxi driver is the person who drives the taxi. {A taxi driver is the person who drives the taxi} | It is the same for a bus driver, or a truck driver. {same word for a bus driver, a truck driver.}
+1h Finally, at the airport and the station. {At the airport / station}
+1b “Luggage” never takes a plural “S”. {Luggage never takes a plural -s.}
+1e1 The flight has a thirty-minute delay. {The flight has a 30-minute delay.}
+1t For hotels, learn these: {For hotel vocabulary:} | book a room, {book / reserve a room,} | check in, check out, | single room, double room, | breakfast included.
+
+=b1-vocabulary-weather-climate
+1h Finally, temperature and conditions.
+
+=b1-vocabulary-technology
+1t “Set up”, the verb, is two words. It means to configure for the first time. {"Set up" (verb, two words) = configure for the first time.}
+1t “Setup”, the noun, is one word. It is the configuration itself. {"Setup" (noun, one word) = the configuration itself.}
+1t Set-up time was ten minutes. {"Set-up time was 10 minutes."}
+
+=b2-vocabulary-work-careers
+0h First, jobs and career progression.
+0b The adjective form is “redundant”. {The adjective form is redundant}
+0b “She was made redundant” means she lost her job, because the company no longer needed her role.
+1h Finally, daily work vocabulary. {Daily work vocab}
+1t Verb collocations to memorise. {Verb collocations to memorise:}
+1t Meet, or miss, a deadline. {meet / miss a deadline;} | Have, or attend, a meeting. {have / attend a meeting;} | Do overtime. {do overtime;}
+1t Take on, or cut back, a workload. {take on / cut back a workload;} | File, or submit, a report. {file / submit a report.}
+
+=b2-vocabulary-environment
+0h First, climate and impact.
+1t Useful collocations. {Collocations:} | Tackle, or combat, climate change. {tackle / combat climate change;} | Cut, or reduce, emissions. {cut / reduce emissions;}
+1t Raise awareness. | Impose a ban. | Pass legislation.
+
+=c1-vocabulary-idioms
+0b Hit the nail on the head: say exactly the right thing. {hit the nail on the head (= say exactly the right thing),}
+0b The ball is in your court: it's your decision now. {the ball is in your court (= it's your decision now),}
+0b Back to the drawing board: start over. {back to the drawing board (= start over),}
+0b Cut corners: skip steps to save time. {cut corners (= skip steps to save time),}
+0b Think outside the box: think creatively. {think outside the box (= creatively),}
+0b On the same page: in agreement. {on the same page (= in agreement),}
+0b Go the extra mile: do more than expected. {go the extra mile (= do more than expected).}
+0e1 We've sent the proposal. The ball is in their court now. {We've sent the proposal — the ball is in their court now.}
+0t Idioms are fixed. You cannot change the words. {Idioms are fixed — you cannot change the words.}
+0t “Hit the hammer on the head” does not exist. {"Hit the hammer on the head" ✗.}
+1h Finally, social and emotional idioms.
+1b Break the ice: start a conversation in a tense setting. {break the ice (= start a conversation in a tense setting),}
+1b Pull someone's leg: tease playfully. {pull someone's leg (= tease playfully),}
+1b Bite the bullet: face something unpleasant head-on. {bite the bullet (= face something unpleasant head-on),}
+1b Feel under the weather: feel unwell. {feel under the weather (= feel unwell),}
+1b Get cold feet: lose your nerve. {get cold feet (= lose nerve),}
+1b Spill the beans: reveal a secret. {spill the beans (= reveal a secret),}
+1b Let the cat out of the bag: reveal it accidentally. {let the cat out of the bag (= reveal accidentally).}
+
+=c1-vocabulary-academic
+0h First, reporting and analysis verbs.
+0t Pair each with the right preposition. {Pair each with the right preposition:} | Investigate into. {investigate INTO,} | Focus on. {focus ON,} | Impact on. {impact ON,} | Correlation between. {correlation BETWEEN.}
+2t Beware of false friends. {Beware of false friends:} | “Actually” means “in fact”. {"actually" = in fact}
+2t For the present, use “currently”, or “at present”. {Use "currently" or "at present" for that.}
+
+=a0-listening-numbers-directions
+0b Prices: ten dollars. {Prices ("ten dollars"),} | Room numbers: room two one two. {room numbers ("room 212"),} | Bus numbers: the forty-two. {bus numbers ("the 42"),}
+0b In phone numbers, say one digit at a time. {phone numbers (one digit at a time).}
+0b Remember: thirteen, and thirty. {Remember thirteen vs thirty.}
+0e0 That's twelve dollars. {"That's 12 dollars."} >breath
+0e0 Twelve, not twenty. {12, not 20.} >absorb
+0e1 Your room is four oh five. {"Your room is 405."}
+0e2 Take bus number seven. {"Take bus number 7."}
+1t Listen for the last direction word in a sentence. {Listen for the LAST direction word in a sentence} | That is usually the key one. {that is usually the key one.}
+
+=a0-listening-shopping
+0t If you don't understand, say “Could you repeat that, please?”
+0t Not “Repeat, please”. That is too direct. {not "Repeat, please" (too direct).}
+
+=a1-listening-everyday-qa
+0b “What” asks for a thing. {What → thing.}
+0b “Where” asks for a place. {Where → place.}
+0b “When” asks for a time. {When → time.}
+0b “Who” asks for a person. {Who → person.}
+0b “How”, plus an adjective, asks for a quantity. {How + adjective → quantity/quality.}
+0b “Why” asks for a reason. {Why → reason.}
+0b Match the question word to the kind of answer.
+0t If the question word is “when”, any answer with a time word is right. {If the question word is "when", any answer with a time word (o'clock, morning, Tuesday, 2026) is right.}
+
+=a1-listening-time-schedule
+0b Seven fifteen, {"7:15" = "seven fifteen"} | or quarter past seven. {"quarter past seven".} >repeat
+0b Seven thirty, {"7:30" = "seven thirty"} | or half past seven. {"half past seven".} >repeat
+0b Seven forty-five, {"7:45" = "seven forty-five"} | or quarter to eight. {"quarter to eight".} >repeat
+0e0 The class starts at a quarter past nine. >think
+0e0 *Nine fifteen. {9:15} >repeat
+0e1 The shop closes at half past eight. >think
+0e1 *Eight thirty. {8:30} >repeat
+0e2 The train leaves at ten to seven. >think
+0e2 *Six fifty. {6:50} >repeat
+0t “Quarter to” means before. {"Quarter TO" means BEFORE:} | Quarter to eight is seven forty-five. {"quarter to 8" = 7:45, not 8:15.}
+
+=a2-listening-restaurant
+1b Could we see the menu? {"Could we see the menu?"} >sentence
+1b I'll have the soup. {"I'll have the …"} >sentence
+1b Is this vegetarian? {"Is this vegetarian?"} >sentence
+1b Could I have the bill, please? {"Could I have the bill, please?"} >sentence
+1b Is service included? {"Is service included?"} >absorb
+1t Steak levels: {Steak levels:} | rare, that is red inside, {rare (red inside),} | medium-rare, | medium, {medium,} | medium-well, | and well-done.
+
+=a2-listening-weather-plans
+0e0 A seventy percent chance of rain this afternoon. {A 70% chance of rain this afternoon.}
+0e1 High of twenty-eight, with scattered showers. {High of 28 with scattered showers.}
+1h Finally, plans: accept or cancel. {Plans — accept or cancel}
+1b To invite: “Shall we?”, “How about?”, or “Do you fancy?” {"Shall we…?", "How about…?", "Do you fancy…?" (UK).}
+1b To accept: “Sure”, or “Sounds good”.
+1b To cancel: “I'm afraid I can't”, or “Something's come up”.
+1e1 I'm afraid I can't make it on Friday.
+1t If you hear “I'm afraid”, a “no” is coming. {If you hear "I'm afraid …", a NO is coming.}
+1t English softens refusals this way.
+
+=b1-listening-travel-conversations
+0e0 Flight B-A three four two to London is now boarding at gate fourteen. {Flight BA 342 to London is now boarding at gate 14.}
+0e1 Flight A-V two one one has been delayed by two hours due to weather. {Flight AV 211 has been delayed by two hours due to weather.}
+0t “Final call” means you have about five minutes left. Run. {"Final call" means you have about 5 minutes left. Run.}
+1e1 Could you store my luggage until six P-M? {Could you store my luggage until 6 p.m.?}
+
+=b1-listening-workplace-basics
+0w Could you help me with this? {"Could you help me with…?"} | I need this by Friday. | Let's push the meeting to Monday. >repeat
+0w The deadline has moved. | Can you give me a hand with this? {"Can you give me a hand with…?"} >repeat
+0e0 Let's push the meeting to three. >think
+0e0 *The meeting moves to three P-M. {the meeting moves to 3 pm.} >absorb
+0e1 The deadline has moved to next Wednesday. >think
+0e1 *The new date is next Wednesday. {new date is next Wednesday.} >absorb
+0t At work, “push” usually means move later. {Verb "push" in work English usually = move LATER.}
+0t “Bring forward” means move earlier. {"Bring forward" = move EARLIER.}
+
+=b2-listening-interviews
+0w Tell me about yourself. | What are your strengths and weaknesses? {"What are your strengths / weaknesses?"} >sentence
+0w Why do you want this role? | Walk me through your C-V. {"Walk me through your CV"} >sentence
+0w Describe a time when you led a team. {"Describe a time when…"} | Where do you see yourself in five years? >sentence
+0e0 Walk me through your C-V. {"Walk me through your CV."} >breath
+0e0 Tell me about it, chronologically. {tell me chronologically.} >absorb
+1h Finally, candidate phrases, and what they mean. {Candidate phrases (and what they mean)}
+
+=b2-listening-news-snippets
+0w Breaking news. | According to officials. | In a statement today.
+0w Reports say. | Analysts believe. | It is understood that.
+
+=c1-listening-inference
+0e0 That's one way of looking at it. >think
+0e0 *Polite disagreement. {polite disagreement.} >absorb
+0e1 It's not bad. {"It's not bad."} >think
+0e1 *It's actually quite good. {it's actually quite good.} >absorb
+0e2 I take your point, but... {"I take your point, but…"} >think
+0e2 *Disagreement is coming. {disagreement coming.} >absorb
+
+=c1-perfect-modals
+0h First, degrees of certainty. {Degree of certainty:}
+0b “Must have”: you are almost sure. {"Must have" = you are almost sure.}
+0b “Might have”, or “could have”: it was possible, but you don't know. {"Might / could have" = it was possible, but you don't know.}
+0b “Can't have”: you are almost sure it did not happen. {"Can't have" = you are almost sure it did NOT happen.}
+1h Next, regret and criticism. {Regret and criticism:}
+1b “Should have done”: it was the right thing to do, but you didn't. {"Should have done" = it was the right thing to do, but you didn't.}
+1b “Shouldn't have done”: you did it, but it was wrong. {"Shouldn't have done" = you did it but it was wrong.}
+2b “Could have done”: something was possible, but didn't happen. {"Could have done" without a question = something was possible but didn't happen.}
+2b It often implies a missed chance.
+2t All perfect modals share the same structure: | the modal, plus “have”, plus the past participle. {modal + HAVE + past participle.}
+2t The modal itself never changes form.
+
+=c1-advanced-conditionals
+0h First, dropping “if” with inversion.
+0b In formal, literary English, you can drop “if”, and invert the auxiliary and the subject. {In formal / literary English, you can drop "if" and INVERT the auxiliary and subject.}
+0b It works mainly with “had”, “were”, and “should”.
+0e0 If I had known, I would have told you. {If I had known} >breath
+0e0 Had I known, I would have told you. {Had I known, I would have told you.} >repeat
+0e1 If she were here, she would agree. {If she were here} >breath
+0e1 Were she here, she would agree. {Were she here, she would agree.} >repeat
+0e2 If you should need help, call me. {If you should need help} >breath
+0e2 Should you need help, call me. {Should you need help, call me.} >repeat
+1h Next, “were it not for”, and “had it not been for”. {"Were it not for" / "had it not been for"}
+1b This is a classic hedge for stating a decisive factor. {A classic hedge for stating a decisive factor.}
+1b “Were it not for” is about the present, or the future. {"Were it not for X" = if X did not exist (present / future).}
+1b “Had it not been for” is about the past. {"Had it not been for X" = if X had not existed (past).}
+2h Finally, “were”, plus the subject, plus “to”. {"Were + subject + to…"}
