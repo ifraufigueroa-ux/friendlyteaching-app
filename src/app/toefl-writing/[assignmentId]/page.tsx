@@ -11,6 +11,7 @@
 
 'use client';
 import { useEffect, useState } from 'react';
+import { setGuestTeacher } from '@/lib/apiFetch';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
@@ -100,6 +101,7 @@ export default function ToeflWritingAssignmentPage() {
         if (!snap.exists()) { setUiPhase('not-found'); return; }
         const data = { id: snap.id, ...snap.data() } as TOEFLWritingAssignment;
         setAssignment(data);
+        setGuestTeacher(data.teacherId);
 
         if (data.status === 'completed' || data.status === 'graded') {
           setUiPhase('completed');

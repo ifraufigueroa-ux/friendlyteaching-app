@@ -4,6 +4,7 @@
 // Returns: WritingGradeResult (see src/types/ielts-writing.ts)
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 import type { WritingGradeResult, IELTSVersion, IELTSLetterTone, IELTSBand } from '@/types/ielts-writing';
 
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
@@ -95,6 +96,9 @@ function clampBand(n: unknown): IELTSBand {
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'teacher');
+  if (caller instanceof NextResponse) return caller;
+
   if (!ANTHROPIC_API_KEY) {
     return NextResponse.json(
       { error: 'AI grading not configured. Set ANTHROPIC_API_KEY.' },

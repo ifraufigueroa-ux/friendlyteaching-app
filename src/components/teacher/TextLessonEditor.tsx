@@ -14,6 +14,7 @@
 //
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { getAuth } from 'firebase/auth';
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { storage } from '@/lib/firebase/config';
@@ -167,7 +168,7 @@ export default function TextLessonEditor({ teacherId, initial, onClose }: Props)
     // Storage (e.g. GCP billing account disabled → uploadBytes throws).
     let blob: Blob;
     try {
-      const res = await fetch('/api/tts/elevenlabs', {
+      const res = await apiFetch('/api/tts/elevenlabs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: text.trim(), voiceId }),
@@ -324,7 +325,7 @@ export default function TextLessonEditor({ teacherId, initial, onClose }: Props)
     const setter = useAI ? setGenerating : setGeneratingAlgo;
     setter(true);
     try {
-      const res = await fetch('/api/text-lesson', {
+      const res = await apiFetch('/api/text-lesson', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

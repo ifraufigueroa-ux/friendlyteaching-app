@@ -5,6 +5,7 @@
 // Returns: { title, code, slides[], homeworkSuggestion? }
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
 const CLAUDE_MODEL = process.env.CLAUDE_MODEL ?? 'claude-sonnet-4-6';
@@ -118,6 +119,9 @@ function buildUserPrompt(req: AILessonRequest): string {
 }
 
 export async function POST(request: NextRequest) {
+  const caller = await requireCaller(request, 'teacher');
+  if (caller instanceof NextResponse) return caller;
+
   if (!ANTHROPIC_API_KEY) {
     return NextResponse.json(
       { error: 'AI lesson generation not configured. Set ANTHROPIC_API_KEY in environment variables.' },

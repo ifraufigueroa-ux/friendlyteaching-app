@@ -16,6 +16,7 @@ import type {
   WritingSubmission, EmailSubmission, WritingSectionSubmission,
   TOEFLWritingPrompt, TOEFLEmailPrompt, TOEFLWritingSequence,
 } from '@/types/toefl';
+import { apiFetch } from '@/lib/apiFetch';
 import { writingSectionRawToScaled } from '@/types/toefl';
 
 /** Legacy writing submissions stored before the BAS + Email tasks landed
@@ -113,7 +114,7 @@ async function gradeDiscussion(
     `\n\n${prompt.studentB.name}: ${prompt.studentB.text}`,
   ].join('');
 
-  const res = await fetch('/api/ai-grade-toefl-writing', {
+  const res = await apiFetch('/api/ai-grade-toefl-writing', {
     method:  'POST',
     headers: { 'Content-Type': 'application/json' },
     body:    JSON.stringify({
@@ -150,7 +151,7 @@ async function gradeEmail(
     `\n\nKey points to cover:\n- ${prompt.keyPoints.join('\n- ')}`,
   ].join('');
 
-  const res = await fetch('/api/ai-grade-toefl-writing', {
+  const res = await apiFetch('/api/ai-grade-toefl-writing', {
     method:  'POST',
     headers: { 'Content-Type': 'application/json' },
     body:    JSON.stringify({

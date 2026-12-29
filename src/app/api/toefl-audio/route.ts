@@ -12,6 +12,7 @@
 // same source of truth the runner uses.
 
 import { NextRequest, NextResponse } from 'next/server';
+import { isTeacherId, requireCaller } from '@/lib/server/apiGuard';
 import { initializeApp, cert, getApps, App } from 'firebase-admin/app';
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
@@ -89,16 +90,25 @@ async function ttsLine(text: string, voiceId: string): Promise<Buffer> {
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'guest');
+  if (caller instanceof NextResponse) return caller;
+
   let body: Body;
   try { body = await req.json(); }
   catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }); }
 
-  const { teacherId, mockId, audioId } = body;
+  const { mockId, audioId } = body;
+  // One clip is generated per teacher, so an invented id would cost money.
+  const teacherId = caller.teacherId ?? body.teacherId;
   if (!teacherId || !mockId || !audioId) {
     return NextResponse.json({ error: 'teacherId, mockId and audioId are required' }, { status: 400 });
   }
   if (!ELEVEN_KEY) {
     return NextResponse.json({ error: 'ELEVENLABS_API_KEY not set on the server' }, { status: 500 });
+  }
+
+  if (!caller.teacherId && !await isTeacherId(teacherId)) {
+    return NextResponse.json({ error: 'Unknown teacher' }, { status: 400 });
   }
 
   const audio = findAudio(mockId, audioId);

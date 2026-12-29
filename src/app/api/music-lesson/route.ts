@@ -1,6 +1,7 @@
 // FriendlyTeaching.cl — Music Lesson Generator (10-slide Friendlyrics® format)
 // Strategy: try Claude AI first → fall back to algorithmic generator if unavailable.
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 import { generateMusicLessonAlgorithmically, stripLyricNoise } from '@/lib/utils/musicLessonGenerator';
 import type { Slide, LessonLevel } from '@/types/firebase';
 
@@ -229,6 +230,9 @@ async function generateWithAI(title: string, artist: string, lyrics: string, lev
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'teacher');
+  if (caller instanceof NextResponse) return caller;
+
   let body: MusicLessonRequest;
   try {
     body = await req.json();

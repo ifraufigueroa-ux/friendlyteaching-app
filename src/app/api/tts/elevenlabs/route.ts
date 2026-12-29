@@ -10,6 +10,7 @@
 // then storing the resulting download URL on textData.audioUrl.
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 
 const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY ?? '';
 const DEFAULT_MODEL = 'eleven_multilingual_v2';
@@ -46,6 +47,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'teacher');
+  if (caller instanceof NextResponse) return caller;
+
   if (!ELEVENLABS_API_KEY) {
     return NextResponse.json(
       {

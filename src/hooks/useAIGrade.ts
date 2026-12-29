@@ -3,6 +3,7 @@
 
 'use client';
 import { useState, useCallback } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import type { AIGradeRequest, AIGradeResponse } from '@/app/api/ai-grade/route';
 
 export function useAIGrade() {
@@ -16,7 +17,7 @@ export function useAIGrade() {
     setResult(null);
 
     try {
-      const res = await fetch('/api/ai-grade', {
+      const res = await apiFetch('/api/ai-grade', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(req),

@@ -4,6 +4,7 @@
 // Returns: { placedLevel, feedback, strengths, improvements, rubric: {fluency, grammar, lexis, coherence} }
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
 const CLAUDE_MODEL = process.env.CLAUDE_MODEL ?? 'claude-sonnet-4-6';
@@ -79,6 +80,9 @@ function normalizeLevel(v: unknown): CEFR {
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'guest');
+  if (caller instanceof NextResponse) return caller;
+
   if (!ANTHROPIC_API_KEY) {
     return NextResponse.json({ error: 'AI grading not configured. Set ANTHROPIC_API_KEY.' }, { status: 503 });
   }

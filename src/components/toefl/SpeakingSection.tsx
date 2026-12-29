@@ -20,8 +20,7 @@
 
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { storage } from '@/lib/firebase/config';
+import { apiFetch } from '@/lib/apiFetch';
 import type {
   TOEFLSpeakingPrompt, TOEFLSpeakingSection, TOEFLSpeakingItem,
   SpeakingRecording, TOEFLLiveSnapshot,
@@ -222,25 +221,26 @@ export function SpeakingSection({
       return;
     }
     const ext = bareMime.includes('mp4') ? 'mp4' : bareMime.includes('wav') ? 'wav' : 'webm';
-    const path = `audio/toefl-speaking/${teacherId}/${sessionId}/${item.id}-${Date.now()}.${ext}`;
     try {
-      const sref = storageRef(storage, path);
-      await uploadBytes(sref, blob, { contentType: bareMime });
-      const url = await getDownloadURL(sref);
+      const form = new FormData();
+      form.append('audio', new File([blob], `answer.${ext}`, { type: bareMime }));
+      form.append('teacherId', teacherId);
+      form.append('sessionId', sessionId);
+      form.append('promptId', item.id);
+      const res = await apiFetch('/api/toefl-recording', { method: 'POST', body: form });
+      const saved = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(saved.error ?? `HTTP ${res.status}`);
       const rec: SpeakingRecording = {
         promptId:    item.id,
         taskType:    item.type,
-        storagePath: path,
-        audioUrl:    url,
+        storagePath: saved.storagePath,
+        audioUrl:    saved.audioUrl,
         durationSec: recordSec - speakLeft,
       };
       advanceTo(rec);
     } catch (err) {
-      const code = (err as { code?: string })?.code ?? 'unknown';
-      const msg  = err instanceof Error ? err.message : String(err);
-      const server = (err as { serverResponse?: string })?.serverResponse ?? '';
-      console.error('[speaking] upload error:', { code, msg, server, path });
-      setError(`Error subiendo audio (${code}). ${server.slice(0, 80)}`);
+      console.error('[speaking] upload error:', err);
+      setError(`We couldn’t save your recording: ${err instanceof Error ? err.message : 'unknown error'}. Please record it again.`);
       setPhase('speak');
     }
   }

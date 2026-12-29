@@ -20,6 +20,7 @@
 import type {
   SpeakingRecording, TOEFLSpeakingPrompt, TOEFLSpeakingSection, TOEFLSpeakingItem,
 } from '@/types/toefl';
+import { apiFetch } from '@/lib/apiFetch';
 import { speakingRawToScaled, speakingSectionItems } from '@/types/toefl';
 
 export type SpeakingTaskProgressStatus =
@@ -129,7 +130,7 @@ export async function gradeSpeakingRecordings(
       progress[i] = { ...progress[i], status: 'transcribing' };
       onProgress?.(progress);
 
-      const tRes = await fetch('/api/transcribe-speech', {
+      const tRes = await apiFetch('/api/transcribe-speech', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ audioUrl: rec.audioUrl, language: 'en' }),
@@ -153,7 +154,7 @@ export async function gradeSpeakingRecordings(
       progress[i] = { ...progress[i], status: 'grading' };
       onProgress?.(progress);
 
-      const gRes = await fetch('/api/ai-grade-toefl-speaking', {
+      const gRes = await apiFetch('/api/ai-grade-toefl-speaking', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(graderRequestFor(item, {

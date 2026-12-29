@@ -4,6 +4,7 @@
 // Repairs a missing Firestore profile on login to prevent permanent lock-out.
 
 import { useEffect } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { doc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import { observeAuthState, getUserProfile } from '@/lib/firebase/auth';
@@ -74,7 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             try {
               await updateDoc(doc(db, 'users', user.uid), { status: 'approved' });
               profile = { ...profile, status: 'approved' };
-              fetch('/api/notify', {
+              apiFetch('/api/notify', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

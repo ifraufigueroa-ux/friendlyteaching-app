@@ -12,6 +12,7 @@
 
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch, setGuestTeacher } from '@/lib/apiFetch';
 import { useParams, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import {
@@ -1486,7 +1487,7 @@ function PlacementWritingRunner({
     setSubmitting(true);
     setError('');
     try {
-      const res = await fetch('/api/ai-grade-placement-writing', {
+      const res = await apiFetch('/api/ai-grade-placement-writing', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({
@@ -1655,12 +1656,12 @@ function PlacementSpeakingRunner({
       const form = new FormData();
       form.append('audio', audioBlob, 'audio.webm');
       form.append('language', 'en');
-      const tRes = await fetch('/api/transcribe-speech', { method: 'POST', body: form });
+      const tRes = await apiFetch('/api/transcribe-speech', { method: 'POST', body: form });
       const tJson = await tRes.json();
       const transcript = String(tJson.text ?? '');
 
       // Grade
-      const gRes = await fetch('/api/ai-grade-placement-speaking', {
+      const gRes = await apiFetch('/api/ai-grade-placement-speaking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1798,6 +1799,7 @@ interface SuiteConfig {
 
 export default function PlacementSuitePage() {
   const { teacherId } = useParams<{ teacherId: string }>();
+  useEffect(() => setGuestTeacher(teacherId), [teacherId]);
   const searchParams  = useSearchParams();
 
   const assignmentIdParam   = searchParams.get('assignmentId') ?? '';

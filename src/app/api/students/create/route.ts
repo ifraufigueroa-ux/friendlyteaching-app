@@ -11,6 +11,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { FieldValue } from 'firebase-admin/firestore';
 import { adminAuth, adminDb } from '@/lib/firebase/admin';
+import { sendEmail } from '@/lib/server/email';
 import type { LessonLevel } from '@/types/firebase';
 
 const VALID_LEVELS: LessonLevel[] = ['A0', 'A1', 'A2', 'B1', 'B1+', 'B2', 'C1'];
@@ -125,18 +126,12 @@ export async function POST(req: NextRequest) {
   }
 
   // ── 6. Fire welcome email with credentials (best effort) ────────────────
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://friendlyteaching.cl';
-  fetch(`${appUrl}/api/notify`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      type: 'student_invited',
-      to: email,
-      studentName: fullName,
-      teacherName: caller.fullName ?? 'tu profesor',
-      tempPassword: password,
-      appUrl,
-    }),
+  await sendEmail({
+    type: 'student_invited',
+    to: email,
+    studentName: fullName,
+    teacherName: caller.fullName ?? 'tu profesor',
+    tempPassword: password,
   }).catch((err) => console.warn('[students/create] welcome email failed:', err));
 
   return NextResponse.json({ ok: true, uid });

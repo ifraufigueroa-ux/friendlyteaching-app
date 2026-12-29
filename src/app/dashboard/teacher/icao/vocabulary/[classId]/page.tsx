@@ -14,6 +14,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
@@ -82,7 +83,7 @@ export default function IcaoVocabClassRunner() {
         text:    s.text,
       }));
       setGenerateProgress(`Generando con ElevenLabs (${segments.length} líneas · puede tomar 30–60s)…`);
-      const res = await fetch('/api/tts/elevenlabs-dialogue', {
+      const res = await apiFetch('/api/tts/elevenlabs-dialogue', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ segments }),

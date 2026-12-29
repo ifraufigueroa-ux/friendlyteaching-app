@@ -18,6 +18,7 @@
 //   comprehension.
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 import {
   generateClipLessonAlgorithmically,
   focusFromShort,
@@ -294,6 +295,9 @@ function normalizeSlide(slide: Slide): Slide {
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'teacher');
+  if (caller instanceof NextResponse) return caller;
+
   let body: ClipLessonRequest;
   try {
     body = await req.json();

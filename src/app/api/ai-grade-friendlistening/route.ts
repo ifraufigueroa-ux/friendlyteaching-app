@@ -8,7 +8,7 @@
 // browser, so the endpoint can only be used to grade our own lessons.
 
 import { NextRequest, NextResponse } from 'next/server';
-import { adminAuth } from '@/lib/firebase/admin';
+import { requireCaller } from '@/lib/server/apiGuard';
 import { getFriendlisteningsLesson } from '@/lib/data/friendlistenings';
 import type { FLSpeakingGrade } from '@/lib/friendlistenings/progressStore';
 import type { FLLesson, FLStepProduction } from '@/types/friendlistenings';
@@ -70,10 +70,8 @@ const score = (n: unknown) => Math.max(0, Math.min(5, Math.round(Number(n) || 0)
 const list = (v: unknown) => (Array.isArray(v) ? v.map(String).filter(Boolean).slice(0, 3) : []);
 
 export async function POST(req: NextRequest) {
-  const token = (req.headers.get('authorization') ?? '').replace(/^Bearer /, '');
-  if (!token) return NextResponse.json({ error: 'Missing auth token' }, { status: 401 });
-  try { await adminAuth().verifyIdToken(token); }
-  catch { return NextResponse.json({ error: 'Invalid token' }, { status: 401 }); }
+  const caller = await requireCaller(req, 'student');
+  if (caller instanceof NextResponse) return caller;
 
   if (!ANTHROPIC_API_KEY) return NextResponse.json({ error: 'AI grading is not configured' }, { status: 503 });
 

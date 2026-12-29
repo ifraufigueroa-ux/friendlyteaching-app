@@ -8,6 +8,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { Loader2, Mic, RotateCcw, Square } from 'lucide-react';
 import { getDownloadURL, ref as storageRef, uploadBytes } from 'firebase/storage';
 import { ScoreBadge } from '@/components/friendlistenings/SpeakingFeedback';
@@ -25,10 +26,9 @@ type Phase = 'idle' | 'recording' | 'uploading' | 'transcribing' | 'grading';
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 async function post(url: string, body: unknown): Promise<Response> {
-  const token = await auth.currentUser?.getIdToken();
-  const res = await fetch(url, {
+  const res = await apiFetch(url, {
     method:  'POST',
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    headers: { 'Content-Type': 'application/json' },
     body:    JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);

@@ -11,6 +11,7 @@
 // swaps in the teacher-authored lyrics_game slide at position 4.
 'use client';
 import { useEffect, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { createMovieLesson, updateMovieLesson } from '@/hooks/useMovieLessons';
 import { createMusicLesson, updateMusicLesson } from '@/hooks/useMusicLessons';
 import { parseYouTubeTranscript } from '@/lib/utils/transcriptParser';
@@ -505,7 +506,7 @@ async function generateFullClipDeck(
   clip: ClipData, mode: 'ai' | 'algorithmic', focusOverride?: string,
 ): Promise<{ slides: Slide[]; error?: string }> {
   try {
-    const res = await fetch('/api/clip-lesson', {
+    const res = await apiFetch('/api/clip-lesson', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -529,7 +530,7 @@ async function generateFullSongDeck(
   song: SongData,
 ): Promise<Slide[] | null> {
   try {
-    const res = await fetch('/api/music-lesson', {
+    const res = await apiFetch('/api/music-lesson', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

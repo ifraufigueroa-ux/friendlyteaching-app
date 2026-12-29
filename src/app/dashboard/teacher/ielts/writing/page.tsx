@@ -10,6 +10,7 @@
 
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import TopBar from '@/components/layout/TopBar';
 import FullscreenButton from '@/components/ui/FullscreenButton';
 import { ALL_WRITING_PROMPTS, promptsForVersion } from '@/lib/data/ielts/writing';
@@ -535,7 +536,7 @@ export default function IELTSWritingPage() {
     }
 
     try {
-      const resp = await fetch('/api/ai-grade-ielts-writing', {
+      const resp = await apiFetch('/api/ai-grade-ielts-writing', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

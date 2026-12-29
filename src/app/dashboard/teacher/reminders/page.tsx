@@ -2,6 +2,7 @@
 // Send email + WhatsApp reminders to students before their upcoming classes.
 'use client';
 import { useState, useMemo } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { MessageCircle, Mail, Check, Lightbulb, PartyPopper, AlertTriangle } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { useStudents } from '@/hooks/useStudents';
@@ -52,6 +53,7 @@ function ReminderRow({
   const [sending24, setSending24] = useState(false);
   const [sending1, setSending1] = useState(false);
   const [sent, setSent] = useState<Record<string, boolean>>({});
+  const [failed, setFailed] = useState(false);
 
   const day = DAY_ES[entry.dow] ?? '';
   const phone = student?.phone ?? '';
@@ -64,7 +66,8 @@ function ReminderRow({
     if (isSending) return;
     if (hoursUntil === 24) setSending24(true); else setSending1(true);
     try {
-      await fetch('/api/notify', {
+      setFailed(false);
+      const res = await apiFetch('/api/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -77,7 +80,10 @@ function ReminderRow({
           hoursUntil,
         }),
       });
-      setSent(s => ({ ...s, [key]: true }));
+      if (res.ok) setSent(s => ({ ...s, [key]: true }));
+      else setFailed(true);
+    } catch {
+      setFailed(true);
     } finally {
       if (hoursUntil === 24) setSending24(false); else setSending1(false);
     }
@@ -170,6 +176,7 @@ function ReminderRow({
           </div>
         </div>
       </div>
+      {failed && <p role="alert" className="mt-2 text-xs font-semibold text-red-600">The email was not sent. Use WhatsApp or try again.</p>}
     </div>
   );
 }

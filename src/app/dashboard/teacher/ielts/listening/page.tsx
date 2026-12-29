@@ -10,6 +10,7 @@
 //   · review   → only accessible after submit; walks through with answers shown
 'use client';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
@@ -1483,7 +1484,7 @@ function AudioPanel({
     setGenerating(true);
     try {
       setGenerateProgress(`Generating with ElevenLabs (${segments.length} lines · may take 30-60s)…`);
-      const res = await fetch('/api/tts/elevenlabs-dialogue', {
+      const res = await apiFetch('/api/tts/elevenlabs-dialogue', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ segments }),

@@ -11,9 +11,21 @@
 // Both providers expose the same OpenAI-compatible endpoint shape.
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 
 const GROQ_API_KEY   = process.env.GROQ_API_KEY;
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+
+const MAX_BYTES = 25 * 1024 * 1024;
+
+/** The server downloads this URL, so it may only point at our own Storage. */
+function isOwnRecording(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return u.origin === 'https://firebasestorage.googleapis.com'
+      && /^\/v0\/b\/friendly-scheduling\.(firebasestorage\.app|appspot\.com)\/o\/audio%2F/i.test(u.pathname);
+  } catch { return false; }
+}
 
 interface Provider {
   name:  string;
@@ -43,6 +55,9 @@ function pickProvider(): Provider | null {
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'guest');
+  if (caller instanceof NextResponse) return caller;
+
   const provider = pickProvider();
   if (!provider) {
     return NextResponse.json(
@@ -66,6 +81,9 @@ export async function POST(req: NextRequest) {
     catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }); }
     if (!body.audioUrl) {
       return NextResponse.json({ error: 'Missing audioUrl' }, { status: 400 });
+    }
+    if (!isOwnRecording(body.audioUrl)) {
+      return NextResponse.json({ error: 'audioUrl must be one of our recordings' }, { status: 400 });
     }
     language = body.language ?? 'en';
     try {
@@ -92,6 +110,10 @@ export async function POST(req: NextRequest) {
     audioBlob = audio;
     audioName = audio.name || 'audio.webm';
     language = (form.get('language') as string | null) ?? 'en';
+  }
+
+  if (audioBlob.size > MAX_BYTES) {
+    return NextResponse.json({ error: 'The recording is too long' }, { status: 413 });
   }
 
   const upstream = new FormData();

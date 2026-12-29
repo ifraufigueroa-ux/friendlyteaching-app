@@ -32,10 +32,12 @@ service firebase.storage {
     }
 
     // ── TOEFL Speaking recordings (student answers) ──────────────────────────
-    // DIAGNOSTIC: temporarily permissive to isolate whether the block is at
-    // rules, App Check, or bucket-IAM level.
+    // Closed to browsers. /api/toefl-recording saves them with the Admin SDK
+    // (guests on public links have no account to check here) and players use
+    // the tokenised download URL, which does not go through these rules.
     match /audio/toefl-speaking/{allPaths=**} {
-      allow read, write: if true;
+      allow read:  if isTeacher();
+      allow write: if false;
     }
 
     // ── ATC Interview recordings (student answers) ──────────────────────────

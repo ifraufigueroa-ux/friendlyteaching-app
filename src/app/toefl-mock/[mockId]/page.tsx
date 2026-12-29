@@ -12,6 +12,7 @@
 
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch, setGuestTeacher } from '@/lib/apiFetch';
 import { useParams, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import {
@@ -960,6 +961,7 @@ export default function TOEFLMockPage() {
   const [name, setName] = useState(nameParam);
   const [email, setEmail] = useState(emailParam);
   const [teacherId, setTeacherId] = useState(teacherIdParam);
+  useEffect(() => setGuestTeacher(teacherId), [teacherId]);
 
   // Autonomous student run — hydrate name / email / teacherId from the
   // authenticated profile and jump straight to the intro screen, skipping
@@ -1093,7 +1095,7 @@ export default function TOEFLMockPage() {
   async function generateAudioOnDemand(audioId: string): Promise<string | null> {
     if (!teacherId || !mock) return null;
     try {
-      const res = await fetch('/api/toefl-audio', {
+      const res = await apiFetch('/api/toefl-audio', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ teacherId, mockId: mock.id, audioId }),

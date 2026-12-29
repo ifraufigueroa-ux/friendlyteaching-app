@@ -1,5 +1,6 @@
 // FriendlyTeaching.cl — useHomework hook
 import { useEffect, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import {
   collection, query, where, onSnapshot, orderBy,
   doc, setDoc, updateDoc, deleteDoc, serverTimestamp,
@@ -178,7 +179,7 @@ export async function updateHomeworkFeedback(
 
   // Fire-and-forget email to student (non-critical)
   if (notify?.studentEmail) {
-    fetch('/api/notify', {
+    apiFetch('/api/notify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

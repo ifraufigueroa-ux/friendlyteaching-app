@@ -1,6 +1,7 @@
 // FriendlyTeaching.cl — Teacher Music Lessons (Sounter-style)
 'use client';
 import Image from 'next/image';
+import { apiFetch } from '@/lib/apiFetch';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
@@ -173,7 +174,7 @@ export default function TeacherMusicPage() {
     setGenerating(true);
     setGenerateError('');
     try {
-      const res = await fetch('/api/music-lesson', {
+      const res = await apiFetch('/api/music-lesson', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -30,7 +31,7 @@ export default function RegisterPage() {
       if (result.isNewUser && result.role === 'student') {
         const teacherEmail = process.env.NEXT_PUBLIC_TEACHER_EMAIL;
         if (teacherEmail) {
-          fetch('/api/notify', {
+          apiFetch('/api/notify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -82,7 +83,7 @@ export default function RegisterPage() {
         // Notify teacher (fire-and-forget)
         const teacherEmail = process.env.NEXT_PUBLIC_TEACHER_EMAIL;
         if (teacherEmail) {
-          fetch("/api/notify", {
+          apiFetch("/api/notify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ type: "student_registered", to: teacherEmail, studentName: fullName, appUrl: process.env.NEXT_PUBLIC_APP_URL }),

@@ -8,6 +8,7 @@
 
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import { LessonIcon } from '@/components/friendlistenings/LessonIcon';
 import Link from 'next/link';
 import {
@@ -404,7 +405,7 @@ function AudioPanel({ lesson, audioUrl, onGenerated }: {
     setGenerating(true);
     try {
       setProgress(`Generating with ElevenLabs (${segments.length} lines · may take 30–60s)…`);
-      const res = await fetch('/api/tts/elevenlabs-dialogue', {
+      const res = await apiFetch('/api/tts/elevenlabs-dialogue', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ segments, speed: lesson.audio.speed }),

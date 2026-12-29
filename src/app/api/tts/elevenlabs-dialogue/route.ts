@@ -17,6 +17,7 @@
 // request quota on smaller plans and preserves order predictably.
 
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 
 // Accept both ELEVENLABS_API_KEY (the canonical Next convention) and
 // ELEVEN_KEY (what scripts/bake-ielts-lesson.js and the
@@ -99,6 +100,9 @@ async function generateOne(
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'teacher');
+  if (caller instanceof NextResponse) return caller;
+
   if (!ELEVENLABS_API_KEY) {
     return NextResponse.json(
       { error: 'ElevenLabs no está configurado. Agrega ELEVENLABS_API_KEY en .env.local.' },

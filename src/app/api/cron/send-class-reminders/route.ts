@@ -10,7 +10,7 @@
 //      — the 10-min span absorbs cron jitter without ever skipping one.
 //   4. Dedup via booking.reminderSentAt so a resend never happens, even
 //      if two cron ticks race on the same window boundary.
-//   5. POST to /api/notify with the class_access_link template.
+//   5. Send the class_access_link email.
 //
 // Protected by CRON_SECRET: Vercel sends `Authorization: Bearer $CRON_SECRET`
 // automatically when the env var is set and the schedule is a vercel.json
@@ -18,6 +18,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase/admin';
+import { sendEmail } from '@/lib/server/email';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 
 export const runtime = 'nodejs';
@@ -166,7 +167,6 @@ export async function GET(req: NextRequest) {
 
   const bccEmail = process.env.CLASS_REMINDER_BCC ?? 'friendlyteaching.cl@gmail.com';
   const replyTo = process.env.CLASS_REMINDER_REPLY_TO ?? 'ifraufigueroa@gmail.com';
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://friendlyteaching.cl';
 
   const nowMs = Date.now();
   const windowStartMs = nowMs + WINDOW_MIN_START * 60 * 1000;
@@ -214,25 +214,19 @@ export async function GET(req: NextRequest) {
     const classTimeRange = `${formatHHMM(b.hour, minute)} – ${formatHHMM(endHM.hour, endHM.minute)}-ish`;
 
     try {
-      const notifyRes = await fetch(`${appUrl}/api/notify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'class_access_link',
-          to: b.studentEmail,
-          bcc: bccEmail,
-          replyTo,
-          studentName: b.studentName,
-          classDate,
-          classDayEn,
-          classTimeRange,
-          meetLink,
-        }),
+      const result = await sendEmail({
+        type: 'class_access_link',
+        to: b.studentEmail,
+        bcc: bccEmail,
+        replyTo,
+        studentName: b.studentName,
+        classDate,
+        classDayEn,
+        classTimeRange,
+        meetLink,
       });
-
-      if (!notifyRes.ok) {
-        const err = await notifyRes.text();
-        failed.push({ id, error: err.slice(0, 300) });
+      if (!result.sent) {
+        failed.push({ id, error: (result.error ?? 'not sent').slice(0, 300) });
         continue;
       }
 

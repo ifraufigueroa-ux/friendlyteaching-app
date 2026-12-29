@@ -3,6 +3,7 @@
 
 'use client';
 import { useState, useCallback } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import type { AILessonRequest, AILessonResponse } from '@/app/api/ai-lesson/route';
 
 export function useAILesson() {
@@ -16,7 +17,7 @@ export function useAILesson() {
     setResult(null);
 
     try {
-      const res = await fetch('/api/ai-lesson', {
+      const res = await apiFetch('/api/ai-lesson', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(req),

@@ -11,6 +11,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import TopBar from '@/components/layout/TopBar';
 import FullscreenButton from '@/components/ui/FullscreenButton';
 import type { TOEFLSpeakingPrompt } from '@/types/toefl';
@@ -181,7 +182,7 @@ export default function SpeakingSimulatorPage() {
       const form = new FormData();
       form.append('audio', blob, `simulator-${prompt.id}-${Date.now()}.webm`);
       form.append('language', 'en');
-      const tRes = await fetch('/api/transcribe-speech', { method: 'POST', body: form });
+      const tRes = await apiFetch('/api/transcribe-speech', { method: 'POST', body: form });
       const tJson = await tRes.json().catch(() => ({}));
       if (!tRes.ok) throw new Error(`Transcribe ${tRes.status}: ${tJson?.error ?? 'sin respuesta'}`);
       const transcript = String(tJson.text ?? '').trim();
@@ -200,7 +201,7 @@ export default function SpeakingSimulatorPage() {
       }
 
       setPhase('grading');
-      const gRes = await fetch('/api/ai-grade-toefl-speaking', {
+      const gRes = await apiFetch('/api/ai-grade-toefl-speaking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: prompt.prompt, transcript, durationSec }),

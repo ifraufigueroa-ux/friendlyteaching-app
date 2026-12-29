@@ -17,6 +17,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch } from '@/lib/apiFetch';
 import Link from 'next/link';
 import {
   ArrowLeft, Sparkles, ChevronRight, RotateCcw, Shuffle, CheckCircle2, Globe2,
@@ -222,7 +223,7 @@ export default function StudentAtcInterviewPage() {
 
       // 3 · Whisper
       setRecState('transcribing');
-      const wRes = await fetch('/api/transcribe-speech', {
+      const wRes = await apiFetch('/api/transcribe-speech', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ audioUrl, language: 'en' }),
@@ -246,7 +247,7 @@ export default function StudentAtcInterviewPage() {
 
       // 4 · Grading
       setRecState('grading');
-      const gRes = await fetch('/api/ai-grade-atc-interview', {
+      const gRes = await apiFetch('/api/ai-grade-atc-interview', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({

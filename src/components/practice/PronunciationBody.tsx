@@ -19,6 +19,7 @@
 'use client';
 
 import { samePiece, speechPieces } from '@/lib/text/contractions';
+import { apiFetch } from '@/lib/apiFetch';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Mic, Square, RotateCcw, Loader2, Check, X as XIcon, ArrowRight, Sparkles } from 'lucide-react';
 import type { PronunciationExercise } from '@/types/practice';
@@ -198,7 +199,7 @@ export default function PronunciationBody({
       const fd = new FormData();
       fd.append('audio',    blob, `answer.${ext}`);
       fd.append('language', 'en');
-      const res = await fetch('/api/transcribe-speech', { method: 'POST', body: fd });
+      const res = await apiFetch('/api/transcribe-speech', { method: 'POST', body: fd });
       if (!res.ok) throw new Error(`Whisper failed: ${res.status}`);
       const data = await res.json() as { text?: string };
       const transcriptText = data.text ?? '';

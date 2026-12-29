@@ -6,6 +6,7 @@
 // naively. If ANTHROPIC_API_KEY is missing the route returns 503 and the
 // teacher can still save a minimal 2-slide deck client-side.
 import { NextRequest, NextResponse } from 'next/server';
+import { requireCaller } from '@/lib/server/apiGuard';
 import type { Slide, LessonLevel, ComprehensionMode, PracticeItem } from '@/types/firebase';
 import { generateTextLessonAlgorithmically } from '@/lib/utils/textLessonGenerator';
 
@@ -406,6 +407,9 @@ Generate the 10-slide Friendlytext® CLT lesson JSON now.`;
 }
 
 export async function POST(req: NextRequest) {
+  const caller = await requireCaller(req, 'teacher');
+  if (caller instanceof NextResponse) return caller;
+
   let body: TextLessonRequest;
   try {
     body = await req.json();
