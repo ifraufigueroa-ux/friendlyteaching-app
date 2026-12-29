@@ -31,6 +31,9 @@ import {
   useHtmlLessonResponse,
   saveHtmlLessonAnswers,
 } from '@/hooks/useHtmlLessonResponse';
+import {
+  firestoreSavedWork, managesSavedWork, useHtmlSavedWork, type SaveNowDetail,
+} from '@/hooks/useHtmlSavedWork';
 
 interface Props {
   slide: Slide;
@@ -198,7 +201,11 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
   // ── Student auto-save plumbing ──────────────────────────────
   const { firebaseUser, role } = useAuthStore();
   const studentId = firebaseUser?.uid ?? '';
-  const shouldPersist = role === 'student' && !!lessonId && !!studentId && !isTeacher;
+  // Interactive lessons keep their own list of saved work; the input scan
+  // below would write stale text back into their fields, so it stays off.
+  const ownsSavedWork = useMemo(() => managesSavedWork(rawHtml), [rawHtml]);
+  const isStudentView = role === 'student' && !!lessonId && !!studentId && !isTeacher;
+  const shouldPersist = isStudentView && !ownsSavedWork;
   const { response } = useHtmlLessonResponse(
     shouldPersist ? studentId : '',
     shouldPersist ? (lessonId ?? '') : '',
@@ -211,6 +218,12 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
   // actually ready, since the effect's own cleanHtml dep fires before
   // the iframe has parsed anything.
   const [iframeReady, setIframeReady] = useState(0);
+  const savedWorkStore = useMemo(() => {
+    if (isStudentView) return firestoreSavedWork(studentId, lessonId!, teacherId);
+    // The role can hydrate late; only a known teacher is a preview.
+    return isTeacher || role === 'teacher' ? null : undefined;
+  }, [isStudentView, isTeacher, role, studentId, lessonId, teacherId]);
+  useHtmlSavedWork({ enabled: ownsSavedWork, iframeRef, store: savedWorkStore, userKey: studentId });
   const pendingRef   = useRef<Record<string, string>>({});
   const flushTimerRef = useRef<number | null>(null);
   const [savedAt, setSavedAt] = useState<number | null>(null);
@@ -291,13 +304,13 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
     // "Save Progress" in the classroom chrome — critical because the
     // teacher's HTML often switches pages by replacing the DOM, which
     // destroys <input> values that were never flushed.
-    async function snapshotAllAndSave() {
+    async function snapshotAllAndSave(): Promise<boolean> {
       const current: Record<string, string> = {};
       els.forEach((el, i) => {
         const key = keyFor(el, i);
         current[key] = readValue(el);
       });
-      if (Object.keys(current).length === 0) return;
+      if (Object.keys(current).length === 0) return true;
       if (flushTimerRef.current !== null) {
         window.clearTimeout(flushTimerRef.current);
         flushTimerRef.current = null;
@@ -309,13 +322,18 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
           studentId, lessonId: lessonId!, teacherId, answers: current,
         });
         setSavedAt(Date.now());
+        return true;
       } catch (err) {
         console.warn('[HtmlContentSlide] snapshotAllAndSave failed:', err);
+        return false;
       } finally {
         setSaving(false);
       }
     }
-    const onSaveNow = () => { snapshotAllAndSave(); };
+    const onSaveNow = (ev: Event) => {
+      const result = snapshotAllAndSave();
+      (ev as CustomEvent<SaveNowDetail>).detail?.waitFor.push(result);
+    };
     window.addEventListener('ft-html-save-now', onSaveNow);
 
     // Auto-snapshot before the teacher's HTML pagination can wipe the
@@ -371,10 +389,10 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
   const savedLabel = (() => {
     if (!savedAt) return null;
     const diffS = Math.round((Date.now() - savedAt) / 1000);
-    if (diffS < 5)  return 'Guardado';
-    if (diffS < 60) return `Guardado hace ${diffS}s`;
+    if (diffS < 5)  return 'Saved';
+    if (diffS < 60) return `Saved ${diffS}s ago`;
     const m = Math.floor(diffS / 60);
-    return `Guardado hace ${m}m`;
+    return `Saved ${m}m ago`;
   })();
 
   return (
@@ -396,7 +414,7 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
           // teacher's HTML actually runs. allow-same-origin so the parent
           // can read inputs for auto-save and so relative asset URLs
           // resolve against our origin.
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox"
           className="ft-html-slide flex-1 w-full border-0 min-h-[60vh]"
           onLoad={() => setIframeReady(n => n + 1)}
         />
@@ -412,7 +430,7 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
           {saving ? (
             <>
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-              Guardando…
+              Saving…
             </>
           ) : (
             <>

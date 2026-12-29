@@ -294,15 +294,6 @@ export default function StudentLessonsPage() {
   const startedLessonIds = new Set(progress.map(p => p.lessonId));
   const completedLessonIds = new Set(progress.filter(p => p.status === 'completed').map(p => p.lessonId));
 
-  function slidePercent(lessonId: string, totalSlides: number): number | null {
-    if (!totalSlides) return null;
-    const lp = progress.filter(p => p.lessonId === lessonId && p.status === 'in_progress');
-    if (lp.length === 0) return null;
-    const best = lp.reduce((a, b) => ((a.slideProgress?.length ?? 0) > (b.slideProgress?.length ?? 0) ? a : b));
-    const done = best.slideProgress?.length ?? 0;
-    return Math.round((done / totalSlides) * 100);
-  }
-
   // ── Build unified cards ────────────────────────────────────────
   const cards: UnifiedCard[] = useMemo(() => {
     const out: UnifiedCard[] = [];
@@ -652,13 +643,6 @@ export default function StudentLessonsPage() {
             viewMode === 'list' ? (
               <div className="flex flex-col gap-2 max-w-3xl">
                 {otherCards.map(c => {
-                  const pct = c.kind === 'ft-lesson'
-                    ? (() => {
-                        const a = assignments.find(x => `assign-${x.id}` === c.key);
-                        if (!a?.refId) return null;
-                        return c.isStarted && !c.isCompleted ? slidePercent(a.refId, 999) : null;
-                      })()
-                    : null;
                   return (
                     <CardShell
                       key={c.key}
@@ -671,7 +655,6 @@ export default function StudentLessonsPage() {
                       badgeLabel={c.badgeLabel}
                       isStarted={c.isStarted}
                       isCompleted={c.isCompleted}
-                      pct={pct}
                       assignedAtMs={c.assignedAtMs}
                     />
                   );
@@ -680,13 +663,6 @@ export default function StudentLessonsPage() {
             ) : (
               <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))' }}>
                 {otherCards.map(c => {
-                  const pct = c.kind === 'ft-lesson'
-                    ? (() => {
-                        const a = assignments.find(x => `assign-${x.id}` === c.key);
-                        if (!a?.refId) return null;
-                        return c.isStarted && !c.isCompleted ? slidePercent(a.refId, 999) : null;
-                      })()
-                    : null;
                   return (
                     <CardShell
                       key={c.key}
@@ -698,7 +674,6 @@ export default function StudentLessonsPage() {
                       badgeLabel={c.badgeLabel}
                       isStarted={c.isStarted}
                       isCompleted={c.isCompleted}
-                      pct={pct}
                       assignedAtMs={c.assignedAtMs}
                     />
                   );

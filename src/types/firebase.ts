@@ -847,6 +847,17 @@ export interface HtmlLessonResponse {
   startedAt:  Timestamp;
   updatedAt:  Timestamp;
   submittedAt?: Timestamp;         // optional — only set when the student explicitly "turns it in"
+  savedWork?: Record<string, HtmlSavedWork>; // pieces kept by interactive lessons (see useHtmlSavedWork)
+}
+
+/** One piece of student work (e.g. an essay) from an interactive HTML lesson. */
+export interface HtmlSavedWork {
+  title:     string;
+  subtitle:  string;
+  body:      string;   // plain text, what the teacher reads
+  createdAt: number;   // ms
+  updatedAt: number;   // ms
+  state:     Record<string, unknown>; // private to the lesson, used to resume
 }
 
 export interface FriendlywritingAssignment {

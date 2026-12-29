@@ -127,6 +127,7 @@ function ResponseRow({
   const entries = Object.entries(response.answers ?? {});
   const answered = entries.filter(([, v]) => v !== '' && v !== 'false').length;
   const total    = entries.length;
+  const works    = Object.entries(response.savedWork ?? {}).sort(([, a], [, b]) => b.updatedAt - a.updatedAt);
 
   return (
     <li className="border border-[#E8D5F0] rounded-xl overflow-hidden">
@@ -153,13 +154,26 @@ function ResponseRow({
           </p>
         </div>
         <span className="text-[10px] font-bold text-[#5A3D7A] bg-[#F0E5FF] px-2 py-0.5 rounded-full flex-shrink-0">
-          {answered}/{total}
+          {works.length > 0 ? `${works.length} saved` : `${answered}/${total}`}
         </span>
       </button>
 
       {expanded && (
         <div className="border-t border-[#F0E5FF] bg-[#FAFAFF] px-4 py-3">
-          {entries.length === 0 ? (
+          {works.map(([id, w]) => (
+            <details key={id} className="mb-2 rounded-lg border border-[#E8D5F0] bg-white">
+              <summary className="cursor-pointer px-3 py-2.5 text-sm text-[#2D1B4E]">
+                <span className="font-semibold">{w.title}</span>
+                <span className="block text-xs text-gray-500">
+                  {w.subtitle}. Last edited {new Date(w.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                </span>
+              </summary>
+              <p className="whitespace-pre-wrap border-t border-[#F0E5FF] px-3 py-3 text-sm leading-relaxed text-[#2D1B4E]">
+                {w.body || 'Nothing written yet.'}
+              </p>
+            </details>
+          ))}
+          {works.length > 0 && entries.length === 0 ? null : entries.length === 0 ? (
             <p className="text-xs text-gray-400 italic">Sin respuestas registradas.</p>
           ) : (
             <table className="w-full text-xs">

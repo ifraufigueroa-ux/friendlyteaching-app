@@ -7,6 +7,7 @@ import { useAuthStore } from '@/store/authStore';
 import { findOrCreateProgress, completeProgress, updateProgress } from '@/hooks/useProgress';
 import SlideViewer from '@/components/classroom/SlideViewer';
 import HtmlContentSlide from '@/components/classroom/slides/HtmlContentSlide';
+import type { SaveNowDetail } from '@/hooks/useHtmlSavedWork';
 import Link from 'next/link';
 
 interface PageProps {
@@ -38,12 +39,19 @@ export default function ClassroomPage({ params }: PageProps) {
     // Fire a custom event so HtmlContentSlide snapshots every input
     // currently visible in the iframe and writes it to Firestore before
     // the teacher's HTML pagination can wipe them.
-    try { window.dispatchEvent(new CustomEvent('ft-html-save-now')); }
-    catch { /* non-critical */ }
+    // Each listener reports whether its write went through, so the button
+    // never says "Saved" for work that did not reach the account.
+    const waitFor: Promise<boolean>[] = [];
+    window.dispatchEvent(new CustomEvent<SaveNowDetail>('ft-html-save-now', { detail: { waitFor } }));
     const duration = Math.round((Date.now() - startTimeRef.current) / 60000);
     try {
-      await updateProgress(progressId, { duration });
-      setSaveState('saved');
+      // Offline writes never settle, hence the timeout.
+      const timeout = new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 8000));
+      const results = await Promise.race([
+        Promise.all([...waitFor, updateProgress(progressId, { duration }).then(() => true)]),
+        timeout.then((ok) => [ok]),
+      ]);
+      setSaveState(results.every(Boolean) ? 'saved' : 'error');
     } catch {
       setSaveState('error');
     }
@@ -199,12 +207,12 @@ export default function ClassroomPage({ params }: PageProps) {
                 {saveState === 'saving' ? (
                   <>
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                    Guardando…
+                    Saving…
                   </>
                 ) : saveState === 'saved' ? (
-                  <>✓ Guardado</>
+                  <>✓ Saved</>
                 ) : saveState === 'error' ? (
-                  <>⚠ Reintentar</>
+                  <>⚠ Not saved, try again</>
                 ) : (
                   <>💾 Save Progress</>
                 )}
