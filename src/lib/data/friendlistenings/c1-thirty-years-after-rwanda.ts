@@ -55,6 +55,7 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🕊',
+      slideIntro: "Rwanda's reconciliation is widely discussed and rarely analysed. Francine Umutesi separates three outcomes and names a trade-off.",
       intro: 'The Rwandan reconciliation model is one of the most discussed cases in comparative post-conflict politics. It is also, in the policy world, the most under-analysed. Today, Francine Umutesi separates the three distinct outcomes that are usually bundled together, and names the trade-off most delegations quietly refuse to see. Sources at the bottom of this card.',
       openQuestions: [
         { id: 'li1', prompt: 'What do you already associate with "Rwanda" and "reconciliation"? How much of that is fact, and how much is narrative that circulates in policy slideshows?' },
@@ -63,20 +64,16 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '12 C1 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'reconciliation (model)',     pos: 'noun', translation: 'Un modelo de reconciliación.', example: 'The Rwandan reconciliation model.', definition: 'a national framework for rebuilding social and political life after mass violence' },
         { id: 'v2', word: 'to disaggregate (a composite)', pos: 'verb', translation: 'Desagregar (un compuesto).', example: 'You have to disaggregate it.', definition: 'to separate a bundled whole into its distinct component parts' },
         { id: 'v3', word: 'the Gacaca courts',           pos: 'noun', translation: 'Los tribunales Gacaca (justicia comunitaria).', example: 'The Gacaca courts processed over a million cases.', definition: 'the community-based tribunals Rwanda used to process genocide cases' },
         { id: 'v4', word: 'political space',             pos: 'noun', translation: 'Espacio político.', example: 'The political space in which disagreement is possible has narrowed severely.', definition: 'the practical range of opinions and parties that can function without being suppressed' },
-        { id: 'v5', word: 'unreproducible / transferable', pos: 'adjective', translation: 'No reproducible / transferible.', example: 'That\'s what makes the composite unreproducible.', definition: 'C1 terms for whether a policy outcome can be replicated elsewhere' },
-        { id: 'v6', word: 'a trade-off at the heart of',  pos: 'phrase', translation: 'Una disyuntiva en el corazón de.', example: 'A trade-off at the heart of the model.', definition: 'a structural compromise that cannot be avoided without changing the model itself' },
         { id: 'v7', word: 'under-examined',               pos: 'adjective', translation: 'Poco examinado/a.', example: 'What\'s under-examined is whether the closure that was defensible in 2004 is still defensible in 2024.', definition: 'C1 academic register — "not sufficiently investigated"' },
         { id: 'v8', word: 'public / private lexicon',     pos: 'noun', translation: 'Léxico público / privado.', example: 'The private lexicon has not fully caught up with the public one.', definition: 'C1 sociolinguistic framing — the words used in public spaces vs. the words used at home' },
-        { id: 'v9', word: 'rural prefectures',            pos: 'noun', translation: 'Prefecturas rurales.', example: 'Not until I did fieldwork in rural prefectures did I appreciate how far the framing had penetrated.', definition: 'administrative divisions outside the main cities' },
         { id: 'v10', word: 'doctrinal purity',            pos: 'noun', translation: 'Pureza doctrinal.', example: 'I would lift the courage to prioritise scale over doctrinal purity.', definition: 'strict adherence to a legal or ideological framework at the cost of practical reach' },
         { id: 'v11', word: 'indefinitely postponed',      pos: 'phrase', translation: 'Postergado indefinidamente.', example: 'The assumption that political closure can be indefinitely postponed.', definition: 'C1 phrase — delayed without a specified end point' },
-        { id: 'v12', word: 'the piece the literature is finally ready to ask about', pos: 'phrase', translation: 'La pieza sobre la cual la literatura por fin está lista para preguntar.', example: 'That is the piece the comparative literature is finally ready to ask about.', definition: 'C1 academic framing of a question the field has been avoiding until now' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "disaggregate a composite" is to…',

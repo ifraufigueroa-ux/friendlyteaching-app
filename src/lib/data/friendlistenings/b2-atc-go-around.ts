@@ -79,6 +79,7 @@ export const lessonB2AtcGoAround: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "When something almost goes wrong at work, the talk afterwards matters. Two air traffic controllers go over an aborted landing.",
       intro:     'When things almost go wrong at work, the debrief afterwards is often as important as the moment itself. Today you\'ll hear two air traffic controllers walk through an aborted landing — not in jargon, but as two professionals thinking out loud.',
       hookEmoji: '🛫',
       openQuestions: [
@@ -92,7 +93,7 @@ export const lessonB2AtcGoAround: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: 'Eight chunks you\'ll hear — mixing aviation collocations with the kind of hedging adults use whenever something almost went wrong at work.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'a go-around',             pos: 'noun',        translation: 'Un "frustrado" / aterrizaje abortado: el avión descarta la aproximación, trepa y da la vuelta para intentarlo de nuevo.',     example: 'So. The go-around. Walk me through it.',                            definition: 'an aborted landing attempt; the aircraft climbs out and comes round again' },
         { id: 'v2', word: 'to call it',              pos: 'phrase',      translation: 'Tomar la decisión de parar / cortar algo. Transferible: también se usa fuera de aviación.',                                   example: 'I waited one more beat, saw he still wasn\'t clear, and I called it.', definition: 'to make the decision to stop / abort' },
@@ -102,7 +103,6 @@ export const lessonB2AtcGoAround: FLLesson = {
         { id: 'v6', word: 'spacing',                 pos: 'noun',        translation: 'La separación entre aviones (en millas / segundos). "Textbook spacing" = la separación perfecta del manual.',                  example: 'On paper the spacing was textbook.',                                  definition: 'the distance kept between two aircraft; by extension: any orderly gap' },
         { id: 'v7', word: 'the deck',                pos: 'noun',        translation: 'Jerga de controlador para "la pista" (en inglés también "the runway"). Se usa coloquialmente entre pilotos y controladores.',  example: 'The Dash shouldn\'t have been that slow off the deck.',               definition: 'informal name for the runway (pilot/controller slang)' },
         { id: 'v8', word: 'better safe than sorry',  pos: 'idiom',       translation: 'Más vale prevenir que lamentar — expresión fija, idéntica en español como idea.',                                              example: 'Yeah. Better safe than sorry.',                                       definition: 'it\'s wiser to be cautious even if it turns out to have been unnecessary' },
-        { id: 'v9', word: 'approach controller',     pos: 'noun',        translation: 'Controlador de aproximación: gestiona los aviones en la fase de aproximación al aeropuerto y los entrega a torre antes del aterrizaje.',                                                          example: 'Alice, the approach controller, had set up five-mile spacing on final before handing the aircraft off to tower.',  definition: 'the air traffic controller who manages arriving aircraft on approach and hands them off to the tower before landing' },
       ],
       quiz: [
         {
@@ -148,6 +148,7 @@ export const lessonB2AtcGoAround: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "Alice is senior; Charlie is early in his career. An hour ago, a landing was aborted. What will they talk about?",
       intro: 'Two controllers after a shift. One is senior (Alice, approach). One is early career (Charlie, tower). An aborted landing happened an hour ago.',
       questions: [
         {
@@ -408,6 +409,7 @@ export const lessonB2AtcGoAround: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Think of a time something went wrong, or almost did, and you had to talk it through with someone afterwards.",
       intro:        'Think of a time at work (or in your studies, in sport, driving) when something almost went wrong — or did go wrong — and you had to debrief with someone afterwards.',
       mode:         'speaking',
       prompt:       'Record 60 seconds about a close call at work, in your studies, in sport or on the road. Say what happened, what you or others should have done, what shouldn\'t have happened, and how it would have ended if one thing had been different. Use should have or shouldn\'t have three times, and one full third conditional.',

@@ -15,12 +15,25 @@ import type { FLAnswer } from '@/lib/friendlistenings/grading';
 
 const COLLECTION = 'friendlisteningProgress';
 
+/** AI feedback on a recorded answer. Scores go from 0 to 5. */
+export interface FLSpeakingGrade {
+  score:        number;
+  rubric:       { fluency: number; content: number; languageUse: number; coverage: number };
+  feedback:     string;
+  strengths:    string[];
+  improvements: string[];
+}
+
 export interface FLSpeaking {
   audioUrl:    string;
   storagePath: string;
   durationSec: number;
   transcript:  string;
   recordedAt:  string;   // ISO
+  /** Missing until the AI has graded it (and on recordings from before). */
+  grade?:      FLSpeakingGrade;
+  /** Older attempts, newest first. */
+  previous?:   { audioUrl: string; recordedAt: string; score: number | null }[];
 }
 
 /** What the student's client writes. */

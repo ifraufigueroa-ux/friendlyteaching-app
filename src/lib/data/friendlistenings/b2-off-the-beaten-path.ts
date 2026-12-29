@@ -71,6 +71,7 @@ export const lessonB2OffTheBeatenPath: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Picture yourself travelling solo. Today you'll hear an interview with Luna, just back from four months in Southeast Asia.",
       intro:     'Take a second and picture travelling solo. It doesn\'t matter if you never have — just thinking about it brings images, wishes, maybe some fears. Today you\'ll listen to an interview with Luna, a traveller who just got back from four months in Southeast Asia.',
       hookEmoji: '🎒',
       openQuestions: [
@@ -84,6 +85,7 @@ export const lessonB2OffTheBeatenPath: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
+      slideIntro: "Eight expressions Luna uses. They are your key to understanding her at natural speed.",
       intro: 'Before you listen, look at these 8 expressions Luna uses. They\'re chunks native speakers drop all the time — your key to understanding at natural speed.',
       items: [
         { id: 'v1', word: 'jet-lagged',         pos: 'adjective', translation: 'Tired and out of sync after a long flight across time zones.',       example: 'I\'m jet-lagged but on cloud nine.',           soundsLike: 'JET-lagd',       definition: 'suffering from jet lag' },

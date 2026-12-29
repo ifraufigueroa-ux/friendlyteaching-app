@@ -38,6 +38,7 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '👨‍🏫',
+      slideIntro: "A small thing from a teacher can stay with us for life. For Álvaro, it was a green notebook with one simple rule.",
       intro: 'Sometimes a small thing from a teacher stays with us for the rest of our life. Today Álvaro tells us about a small green notebook his physics teacher gave him when he was fifteen — and the one simple rule inside.',
       openQuestions: [
         { id: 'li1', prompt: 'Is there a teacher from your school years you still remember? What was special about them?' },

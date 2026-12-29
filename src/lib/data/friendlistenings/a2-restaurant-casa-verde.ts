@@ -89,6 +89,7 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Think about the last time you ate out with a friend. Today Olivia and Theo are hungry, and they need to order.",
       intro:     'Think about the last time you went out to eat with a friend. Today you will hear Olivia and Theo at a restaurant called Casa Verde. They are hungry and they need to decide what to order.',
       hookEmoji: '🍽️',
       openQuestions: [
@@ -436,6 +437,7 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You are planning dinner with a friend tonight. Write a short message with your plan.",
       intro:        'Imagine you are planning dinner with a friend tonight. Write a short message proposing the plan: what to share, what to drink, and how to pay.',
       mode:         'writing',
       prompt:       'Write 4–5 sentences inviting a friend to dinner. Use at least 3 of the chunks from this lesson: "I\'ll have / I\'ll try", "Could we…?", "Do you want to share…?", "Let\'s split it", or "way better than…".',

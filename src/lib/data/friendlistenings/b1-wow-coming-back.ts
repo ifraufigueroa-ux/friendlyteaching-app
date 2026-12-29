@@ -87,6 +87,7 @@ export const lessonB1WowComingBack: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Nico wants to try World of Warcraft but isn't sure. He asks Samir about the cost, the time and the people.",
       intro:     'Nico wants to start playing World of Warcraft but he isn\'t sure. He asks his friend Samir — who started back in 2014 — the questions that always come up: is it worth it, how much does it cost, how much time does it take, and will I make friends? Before you listen, tell me more about YOUR history with the game.',
       hookEmoji: '🎮',
       openQuestions: [
@@ -101,6 +102,7 @@ export const lessonB1WowComingBack: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
+      slideIntro: "Eight chunks gamers use all the time. Most of them are everyday English outside the game too.",
       intro: 'Eight chunks you\'ll hear in any gamer conversation. Most of them work OUTSIDE the game too — "team up with", "log in", "kick out", "a couple of hours a week" are all everyday English.',
       items: [
         { id: 'v1', word: 'to log in / to log off',    pos: 'phrasal-verb', translation: 'Entrar (iniciar sesión) / salir de una cuenta o del juego.',                                 example: 'We log in together every Thursday night.',                                  definition: 'to enter or leave an online account or game' },
@@ -437,6 +439,7 @@ export const lessonB1WowComingBack: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Your teacher has never tried your favourite game, sport or hobby. Convince them, in the same casual style as Samir.",
       intro:        'Roleplay with your teacher. Your teacher is a friend who has never played your favourite game, sport or hobby. Convince them to try it — using the same casual register Samir uses with Nico.',
       mode:         'speaking',
       prompt:       'Roleplay with your teacher for about 60 seconds. Your teacher wants to try your favourite game, sport or hobby. Give advice with "if": say what happens if they practise, make an offer ("If you want, I can…") and give two options. Use at least four sentences with "if".',

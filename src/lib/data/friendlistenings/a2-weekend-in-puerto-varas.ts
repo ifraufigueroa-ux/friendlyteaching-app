@@ -92,6 +92,7 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Think about your last weekend away, even just one night. Today Clara tells Mateo about her weekend in Puerto Varas.",
       intro:     'Think about the last time you went somewhere for the weekend — even just one night. Today you will hear Clara tell her friend Mateo about her weekend in Puerto Varas, in the south of Chile.',
       hookEmoji: '🏞️',
       openQuestions: [

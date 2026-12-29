@@ -45,6 +45,7 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📻',
+      slideIntro: "What was daily life like the year you were born? Today Camila asks her uncle Jorge about May 1998.",
       intro: 'Everyone has a "year they were born" that they know almost nothing about. Today Camila asks her uncle Jorge what the normal, daily world looked like in May 1998. His answer is not about famous events — it\'s about how the FUTURE felt to people then.',
       openQuestions: [
         { id: 'li1', prompt: 'What year were you born? Do you know anything about what daily life was like that year?' },
@@ -53,14 +54,12 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'the famous stuff / the normal stuff', pos: 'phrase', translation: 'Lo famoso / lo cotidiano.', example: 'Not the famous stuff — the normal stuff.', definition: 'a casual B1 pair to distinguish headline events from daily life' },
         { id: 'v2', word: 'a library',                       pos: 'noun',         translation: 'Una biblioteca.',            example: 'You went to the library or you asked your uncle.', definition: 'a public building full of books' },
         { id: 'v3', word: 'a parking lot',                   pos: 'noun',         translation: 'Un estacionamiento.',        example: 'That empty parking lot near the stadium.', definition: 'an open flat area for leaving cars' },
         { id: 'v4', word: 'to trust (someone)',              pos: 'verb',         translation: 'Confiar en alguien.',         example: 'She didn\'t trust your grandfather.',     definition: 'to believe someone is safe or reliable' },
         { id: 'v5', word: 'to assume',                       pos: 'verb',         translation: 'Suponer, dar por hecho.',    example: 'We just assumed the future would be okay.', definition: 'to think something is true without checking' },
-        { id: 'v6', word: 'to keep getting + comparative',   pos: 'phrase',       translation: 'Seguir siendo cada vez más (algo).', example: 'People believed things would keep getting better.', definition: 'B1 continuous-improvement structure' },
         { id: 'v7', word: 'strange',                         pos: 'adjective',    translation: 'Extraño/a.',                  example: 'That\'s a strange thing to miss.',       definition: 'unusual, not what you would expect' },
         { id: 'v8', word: 'a generation',                    pos: 'noun',         translation: 'Una generación.',            example: 'Your generation gets to decide that.',    definition: 'all the people born around the same time' },
         { id: 'v9', word: 'a job (= responsibility)',        pos: 'noun',         translation: 'Una tarea / responsabilidad.', example: 'That\'s a harder job than mine was.',   definition: 'here: a responsibility, something someone must do' },

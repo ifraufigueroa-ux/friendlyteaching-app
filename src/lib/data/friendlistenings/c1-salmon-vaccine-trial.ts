@@ -86,6 +86,7 @@ export const lessonC1SalmonVaccineTrial: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "SRS is the most expensive disease in salmon farming. Two immunologists review a vaccine trial and plan their next pitch.",
       intro:     'In salmon aquaculture, Piscirickettsia salmonis (SRS) is the most expensive disease on the planet. Today you\'ll hear two immunologists review preliminary results from a joint vaccine trial — and decide how to pitch the next phase to their grant committee.',
       hookEmoji: '🐟',
       openQuestions: [
@@ -154,6 +155,7 @@ export const lessonC1SalmonVaccineTrial: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "Antibodies look strong, but protection was 40%, not the 65% they promised. Guess how they handle it.",
       intro: 'Two scientists are looking at a trial where antibody responses are strong but the field-challenge RPS came in at 40% instead of the 65% they promised the grant committee. Guess how they handle it.',
       questions: [
         {

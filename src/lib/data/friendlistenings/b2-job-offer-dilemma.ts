@@ -75,6 +75,7 @@ export const lessonB2JobOfferDilemma: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "A big decision is rarely just about you. Today Elena calls Nico: she has been offered her dream job in Berlin.",
       intro:     'A big life decision is rarely about just you. Today you\'ll hear Elena call her friend Nico because she\'s been offered her dream job in Berlin — and the decision isn\'t simple.',
       hookEmoji: '📞',
       openQuestions: [
@@ -88,6 +89,7 @@ export const lessonB2JobOfferDilemma: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
+      slideIntro: "Eight chunks that drive the conversation. You need them for honest talk about work and big decisions.",
       intro: 'These 8 chunks drive the conversation. They\'re the kind of language B2 speakers need for real adult conversations — work, big decisions, honest talk.',
       items: [
         { id: 'v1', word: 'to sound off',           pos: 'phrase',    translation: 'Sonar raro / mal (en un mensaje o llamada).',                       example: 'You sounded off in your message.',                            definition: 'to seem different / not right' },

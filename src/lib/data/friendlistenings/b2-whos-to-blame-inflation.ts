@@ -48,6 +48,7 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📉',
+      slideIntro: "When prices rise, we look for one villain. Economist Mateo Linares says the headlines miss a third explanation.",
       intro: 'When prices rise, the public conversation looks for one visible villain — usually the supermarket or the central bank. Today economist Mateo Linares refuses the binary and names a third mechanism the headlines almost never touch: concentrated-market pricing.',
       openQuestions: [
         { id: 'li1', prompt: 'In your country, who does the public blame for inflation? Does that match what the data probably shows?' },
@@ -56,18 +57,16 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'inflation',                     pos: 'noun',   translation: 'Inflación.',                    example: 'Who\'s to blame for inflation.',                        definition: 'the general rise in prices over time' },
         { id: 'v2', word: 'a supply shock',                pos: 'noun',   translation: 'Un shock de oferta.',           example: 'A genuine supply shock — energy, shipping, grains.', definition: 'a sudden unexpected rise in production costs' },
         { id: 'v3', word: 'monetary overhang',             pos: 'noun',   translation: 'Exceso monetario / resaca monetaria.', example: 'A monetary overhang from the pandemic response.', definition: 'leftover excess money in the system from past stimulus' },
-        { id: 'v4', word: 'to work (something) off',       pos: 'phrasal-verb', translation: 'Ir drenando / absorber.',   example: 'We\'re still working it off.',                          definition: 'to slowly reduce a stock or burden over time' },
         { id: 'v5', word: 'concentrated market',           pos: 'noun',   translation: 'Mercado concentrado.',         example: 'Grocery retail is three or four companies.',          definition: 'a market dominated by very few firms' },
         { id: 'v6', word: 'market power',                   pos: 'noun',  translation: 'Poder de mercado.',             example: 'Market power meeting opportunity.',                     definition: 'the ability of a firm to set prices above competitive levels' },
         { id: 'v7', word: 'sellers\' inflation',            pos: 'noun',  translation: 'Inflación de los vendedores.',  example: 'That\'s the sellers\' inflation argument.',               definition: 'B2 economics theory: price rises driven by firms\' pricing power, not just costs' },
         { id: 'v8', word: 'margin',                          pos: 'noun',  translation: 'Margen (de ganancia).',         example: 'Margin data in 2024 was unusually high.',              definition: 'the share of revenue that becomes profit' },
         { id: 'v9', word: 'empirically supported',           pos: 'phrase', translation: 'Respaldado empíricamente.',     example: 'Is it empirically supported?',                          definition: 'confirmed by data, not just theory' },
-        { id: 'v10', word: 'to march against (something/someone)', pos: 'phrase', translation: 'Manifestarse contra.',   example: 'People don\'t march against structures.',               definition: 'to publicly protest against a specific target' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Empirically supported" means…',

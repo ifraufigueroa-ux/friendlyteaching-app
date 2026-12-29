@@ -45,6 +45,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🤝',
+      slideIntro: "Elena ran a cafe with her best friend for twelve months. Today she tells Rocío what she would do differently.",
       intro: 'Mixing friendship and work is one of the most common quiet ways people lose each other. Today Elena tells Rocío what twelve months of running a cafe with her best friend taught her — and the three things she would do differently now.',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever worked with a close friend or family member? How did it go?' },
@@ -53,15 +54,13 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'to sign a lease',               pos: 'phrase'       ,  translation: 'Firmar un contrato de alquiler.', example: 'We signed the lease on the energy of the idea.', definition: 'to commit to renting a space' },
         { id: 'v2', word: 'to burn out',                   pos: 'phrasal-verb', translation: 'Agotarse / quemarse.',            example: 'What happens if one of us burns out?',           definition: 'to become exhausted from sustained pressure' },
         { id: 'v3', word: 'a procedure',                   pos: 'noun',         translation: 'Un procedimiento.',               example: 'The small daily disagreements that don\'t have a procedure.', definition: 'an agreed way of handling a type of situation' },
-        { id: 'v4', word: 'to argue about (something)',    pos: 'verb',         translation: 'Discutir por (algo).',           example: 'We spent two days arguing about it.',           definition: 'to disagree verbally, often repeatedly' },
         { id: 'v5', word: 'in writing',                    pos: 'phrase',       translation: 'Por escrito.',                    example: 'If we had agreed in writing in month one.',      definition: 'written down, usually in a contract or document' },
         { id: 'v6', word: 'staffing',                      pos: 'noun',         translation: 'Dotación de personal.',          example: 'Who decides staffing?',                          definition: 'decisions about who to hire or assign to work' },
-        { id: 'v7', word: 'to be more complicated than it needs to be', pos: 'phrase', translation: 'Estar complicando algo más de lo necesario.', example: 'Making this more complicated than it needs to be.', definition: 'adding unnecessary complexity to a simple situation (often a dismissal phrase)' },
         { id: 'v8', word: 'by and large',                  pos: 'phrase',       translation: 'En general.',                     example: 'By and large, it isn\'t money.',                 definition: 'B1+ hedged generalisation' },
         { id: 'v9', word: 'ego',                           pos: 'noun',         translation: 'El ego.',                         example: 'Because of money or ego.',                       definition: 'the part of you that cares about being right or important' },
         { id: 'v10', word: 'to end it before you begin',   pos: 'phrase',       translation: 'Planear el final antes de empezar.', example: 'Plan how you want to end it before you begin.', definition: 'to decide the exit terms of a project at the start, not at the end' },

@@ -71,6 +71,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Do you know your neighbors? Do you say hi in the hallway? Today Camila and Bruno meet for the first time.",
       intro:     'Think about your neighbors for a moment. Do you know them? Do you say hi in the hallway? Today you will listen to Camila and Bruno, two neighbors meeting for the first time.',
       hookEmoji: '🏠',
       openQuestions: [
@@ -414,6 +415,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You just met a new neighbor. Introduce yourself in writing, and ask them ONE question.",
       intro:        'Imagine you just met a new neighbor in your building. Introduce yourself in writing: your name, where you\'re from, what you do, and ONE question for them.',
       mode:         'writing',
       prompt:       'Write a short introduction (4–6 sentences). Use at least 3 of the chunks from this lesson: "Nice to meet you", "I\'m from…", "What about you?", "What do you do?", or "See you around".',

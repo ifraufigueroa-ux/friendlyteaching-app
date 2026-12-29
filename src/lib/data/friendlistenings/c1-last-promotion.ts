@@ -76,6 +76,7 @@ export const lessonC1LastPromotion: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Two people compete for the same job and one of them wins. Today you'll hear the conversation they finally have.",
       intro:     'When two people compete for the same opportunity and one of them wins, the conversation they eventually have — if they have it at all — is where the real work happens. Today you\'ll hear one of those conversations.',
       hookEmoji: '🥃',
       openQuestions: [
@@ -408,6 +409,7 @@ export const lessonC1LastPromotion: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Think of a hard conversation you've had, or still need to have. Open it out loud with your teacher.",
       intro:        'Think of a hard conversation you\'ve had — or one you still need to have. Roleplay with your teacher: open that conversation out loud, as if it were happening right now.',
       mode:         'speaking',
       prompt:       'Roleplay a hard conversation with your teacher — about 90 seconds of talking. Your teacher will play the other person (colleague, friend, family member — you pick). Use at least 3 of the chunks from this lesson: "I\'m not going to beat around the bush", "Cards on the table", "I\'d be lying if I said…", "It came down to…", "With the benefit of hindsight…", "The story I was telling myself…". Lean into hedging and vulnerability — this register rewards honesty, not polish.',

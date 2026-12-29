@@ -53,6 +53,7 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🏫',
+      slideIntro: "Five years after the 2020 school closures, what survived? Dr Elena Ríos gives a narrower, more honest answer.",
       intro: 'Five years after the 2020 school closures, the question "what survived?" is still being asked. The honest answer is narrower, less heroic, and more revealing than the transformation story. Today Dr Elena Ríos names the three practices that actually bedded down — and the one price signal the system is still not reckoning with.',
       openQuestions: [
         { id: 'li1', prompt: 'In schools you know (your own, your kids\', the one near you), what pandemic-era practice is still in use? What was quietly abandoned?' },
@@ -61,16 +62,14 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'to bed down',          pos: 'phrasal-verb', translation: 'Consolidarse, asentarse.', example: 'Three practices have genuinely bedded down.', definition: 'to become a stable, durable part of a system' },
         { id: 'v2', word: 'to tail off',          pos: 'phrasal-verb', translation: 'Desaparecer gradualmente.', example: 'Everything else has tailed off.', definition: 'to decline slowly to nothing' },
         { id: 'v3', word: 'asynchronous content',  pos: 'noun', translation: 'Contenido asincrónico.', example: 'Asynchronous content as a default scaffold.', definition: 'content students access on their own time, not live' },
-        { id: 'v4', word: 'to walk (something) back', pos: 'phrasal-verb', translation: 'Revertir, dar marcha atrás.', example: 'A significant cohort of teachers has walked back their unpaid hours.', definition: 'to withdraw a previous commitment' },
         { id: 'v5', word: 'the goodwill cushion',  pos: 'noun', translation: 'El colchón de buena voluntad.', example: 'The system runs with less goodwill cushion than it did in 2019.', definition: 'the unpaid extra work people do out of loyalty, which absorbs system shortfalls' },
         { id: 'v6', word: 'a hidden subsidy',       pos: 'noun', translation: 'Un subsidio oculto.', example: 'The unpaid cushion was always a hidden subsidy.', definition: 'an unrecognised transfer of value, usually from workers to the system' },
         { id: 'v7', word: 'a long-overdue price signal', pos: 'phrase', translation: 'Una señal de precio largamente postergada.', example: 'Its removal is a long-overdue price signal.', definition: 'a market or social indicator that forces a correction that should have come earlier' },
-        { id: 'v8', word: 'narrower but more honest', pos: 'phrase', translation: 'Más acotado, pero más honesto.', example: 'I want to be narrow on purpose.', definition: 'B2+ reframe — reducing the scope of a claim to raise its credibility' },
         { id: 'v9', word: 'comfortable framing',    pos: 'noun', translation: 'Un enfoque cómodo / una narrativa fácil.', example: 'Mostly comfortable framing on top of that uncomfortable number.', definition: 'a version of events written to avoid the harder implications' },
         { id: 'v10', word: 'a pandemic casualty / a legacy', pos: 'noun', translation: 'Una víctima de la pandemia / un legado.', example: 'A pandemic casualty — or a legacy.', definition: 'two competing frames for what the pandemic left behind' },
       ],

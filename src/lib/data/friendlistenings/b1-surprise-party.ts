@@ -73,6 +73,7 @@ export const lessonB1SurpriseParty: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Think about the best (or worst) party you've been to. Today Mila and Reuben plan a surprise 30th birthday for Amara.",
       intro:     'Think about the best (or worst) party you\'ve been to recently. What made it work — or not? Today you\'ll hear Mila and Reuben plan a surprise 30th birthday for their friend Amara.',
       hookEmoji: '🎉',
       openQuestions: [
@@ -393,6 +394,7 @@ export const lessonB1SurpriseParty: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Plan a small event out loud: a birthday, a goodbye dinner, a day out. Use at least 3 chunks from this lesson.",
       intro:        'Your turn. Plan a mini-event out loud. You can pick: a friend\'s birthday, a going-away dinner, a weekend day out, or a flatmate\'s Sunday roast. Try to use at least 3 of the chunks from this lesson.',
       mode:         'speaking',
       prompt:       'Record 60 seconds planning an event. Include where, when, how many people, what you\'ll handle and what you want the other person to handle. Use at least 3 of: "What if we…?", "That could work", "I was thinking of…", "Deal".',

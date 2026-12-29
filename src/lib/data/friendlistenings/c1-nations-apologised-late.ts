@@ -58,6 +58,7 @@ export const lessonC1NationsApologisedLate: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🙇',
+      slideIntro: "Some state apologies change the historical record. Others only close the file. Ingrid Lövgren names what separates them.",
       intro: 'In the last twenty-five years, state apologies for historical harm have become a diplomatic genre of their own. Some of them have genuinely moved the historical record. Others have, in Ingrid Lövgren\'s phrase, "re-sealed the archive" — the ceremony ended, the files went quiet again. Today she names the three things that distinguish one kind from the other. Sources at the bottom of this card.',
       openQuestions: [
         { id: 'li1', prompt: 'Has your country ever offered — or received — a state apology? Did anything change afterwards?' },
@@ -66,16 +67,12 @@ export const lessonC1NationsApologisedLate: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '12 C1 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'a reparative instrument',  pos: 'noun', translation: 'Un instrumento reparativo.', example: 'A financial or reparative instrument that cannot be quietly withdrawn.', definition: 'a formal mechanism (law, treaty, fund) that compensates for historical harm' },
         { id: 'v2', word: 'archival release',          pos: 'noun', translation: 'Apertura de los archivos.', example: 'An archival release — the records go from classified to accessible.', definition: 'the formal declassification of government records' },
-        { id: 'v3', word: 'to move the record',        pos: 'phrase', translation: 'Mover (hacer avanzar) el registro histórico.', example: '"Moved the record" apologies.', definition: 'to cause the historical record to be re-opened, revised or extended' },
-        { id: 'v4', word: 'to re-seal the archive',    pos: 'phrase', translation: 'Re-sellar el archivo.', example: '"Re-sealed the archive" apologies.', definition: 'to close the record again after a ceremonial reopening — a public performance that prevents further scrutiny' },
         { id: 'v5', word: 'a reckoning (with)',        pos: 'noun', translation: 'Un ajuste de cuentas (con).', example: 'A reckoning with a national audience.', definition: 'a hard honest accounting for past actions' },
-        { id: 'v6', word: 'to be contested in domestic politics', pos: 'phrase', translation: 'Ser contestado en la política interna.', example: 'It is being contested in domestic British politics.', definition: 'to provoke debate at home — a sign the apology has real cost' },
         { id: 'v7', word: 'to draw blood',              pos: 'idiom', translation: 'Herir / causar un costo real.', example: 'The one that has drawn blood.', definition: 'to impose a real political or personal cost; figurative use' },
-        { id: 'v8', word: 'to stake (one\'s) career on', pos: 'phrase', translation: 'Jugarse la carrera por.', example: 'Nobody is personally staking a career on it.', definition: 'to tie your professional future to the outcome of a specific commitment' },
         { id: 'v9', word: 'with some justification',    pos: 'phrase', translation: 'Con alguna razón / con razón parcial.', example: 'Criticised, with some justification, for routing through aid frameworks.', definition: 'C1 hedged concession — the criticism has merit but is not the whole story' },
         { id: 'v10', word: 'a gesture addressed to',    pos: 'phrase', translation: 'Un gesto dirigido a.', example: 'A gesture addressed to an international audience, not a reckoning with a national one.', definition: 'C1 framing for performative actions aimed at the wrong audience' },
         { id: 'v11', word: 'to ship with (something)',  pos: 'verb', translation: 'Enviar / incluir junto con (algo).', example: 'Whether those three things ship with it.', definition: 'C1 tech-adjacent usage — to be included at the point of delivery' },

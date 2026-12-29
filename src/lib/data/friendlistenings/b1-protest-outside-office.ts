@@ -50,6 +50,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🪧',
+      slideIntro: "A protest passes under your window. Should you be down there? Today Nico and Pau try to answer honestly over lunch.",
       intro: 'A lot of us have watched a protest pass under our window and asked ourselves the uncomfortable question: "should I be down there?" Today Nico and Pau try to answer it honestly over lunch.',
       openQuestions: [
         { id: 'li1', prompt: 'When you see a march in your city, do you usually join it, watch from a distance, or keep walking?' },
@@ -58,15 +59,13 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'a march / a protest', pos: 'noun', translation: 'Una marcha / una protesta.', example: 'The march at eleven.', definition: 'a group of people walking together to make a public demand' },
         { id: 'v2', word: 'a deadline', pos: 'noun', translation: 'Una fecha límite.', example: 'I had that two-o\'clock deadline.', definition: 'the latest time something must be done by' },
         { id: 'v3', word: 'chill (casual)', pos: 'adjective', translation: 'Tranquilo/a, relajado/a.', example: 'The police were chill about it.', definition: 'calm, not tense' },
         { id: 'v4', word: 'to show up', pos: 'phrasal-verb', translation: 'Aparecer / presentarse.', example: 'Somebody has to show up.', definition: 'to arrive at a place, often when you are expected' },
-        { id: 'v5', word: 'to go on (something)', pos: 'phrasal-verb', translation: 'Suceder, pasar.', example: 'Honest, what\'s going on.', definition: 'to happen' },
         { id: 'v6', word: 'to feel guilty', pos: 'phrase', translation: 'Sentirse culpable.', example: 'I feel guilty.', definition: 'to feel bad because you think you did something wrong' },
-        { id: 'v7', word: 'honestly', pos: 'adverb', translation: 'Sinceramente.', example: 'Honestly? Maybe three hundred.', definition: 'to say the truth, even if it is uncomfortable' },
         { id: 'v8', word: 'stuck (on something)', pos: 'adjective', translation: 'Atascado/a (en algo), sin saber qué hacer.', example: 'That\'s where I get stuck too.', definition: 'unable to decide or move forward' },
         { id: 'v9', word: 'to back out (of)', pos: 'phrasal-verb', translation: 'Echarse para atrás (de un plan).', example: 'If we back out, we buy each other the ugly coffee.', definition: 'to decide not to do something you promised' },
         { id: 'v10', word: 'Deal.', pos: 'phrase', translation: 'Trato. / Hecho.', example: 'Deal.', definition: 'spoken agreement to a short promise' },

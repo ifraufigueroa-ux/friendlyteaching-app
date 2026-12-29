@@ -76,6 +76,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Vaccines protect cats and dogs, but a few animals have side-effects. Today two vets talk about what has happened this year.",
       intro:     'Vaccines protect cats and dogs from serious illness, but a small number of animals have side-effects after the shot. Most are mild — a short fever, a sore leg, some swelling at the injection site. Today you\'ll hear two vets talk about what has happened at their clinic this year.',
       hookEmoji: '🐾',
       openQuestions: [

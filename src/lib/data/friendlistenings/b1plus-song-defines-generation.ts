@@ -46,6 +46,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🎵',
+      slideIntro: "Every generation has a song that \"defines\" it, and it's often not the famous one. Teo tries to name his. Paz pushes back.",
       intro: 'Every generation thinks a certain song "defines" them — but in hindsight, it\'s often not the famous one. Today Teo tries to name the 2020s one for his generation, and his uncle Paz pushes back, then listens. Something small shifts.',
       openQuestions: [
         { id: 'li1', prompt: 'If you had to name the song that defines YOUR generation, which would it be — and why?' },
@@ -54,17 +55,15 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'a generation',             pos: 'noun',        translation: 'Una generación.',             example: 'My generation will remember…',             definition: 'all the people born around the same time' },
         { id: 'v2', word: 'in hindsight',             pos: 'phrase',      translation: 'En retrospectiva.',           example: 'We only realised in hindsight.',           definition: 'B1+ phrase: looking back on something now, with the knowledge we have now' },
         { id: 'v3', word: 'a (generational) shift',   pos: 'noun',        translation: 'Un cambio (generacional).',    example: 'That\'s a generational shift in itself.',  definition: 'a meaningful change in habits or values between generations' },
         { id: 'v4', word: 'to stream (a song)',       pos: 'verb',        translation: 'Reproducir en streaming.',    example: 'The song people stream when they can\'t sleep.', definition: 'to listen online, without downloading' },
         { id: 'v5', word: 'the chorus',               pos: 'noun',        translation: 'El estribillo.',              example: 'The whole chorus is just her repeating…', definition: 'the part of a song that repeats, usually the most memorable' },
-        { id: 'v6', word: 'to play (something) to death', pos: 'phrase',  translation: 'Escuchar algo hasta el cansancio.', example: 'I would have played it to death.',       definition: 'B1+ exaggeration: to listen to something so many times you almost get tired of it' },
         { id: 'v7', word: 'mind you',                 pos: 'phrase',      translation: 'Eso sí / dicho esto.',         example: 'Mind you, the Gen X one wasn\'t "Smells Like Teen Spirit" either.', definition: 'B1+ mid-paragraph qualifier' },
         { id: 'v8', word: 'a small artist / a huge artist', pos: 'phrase', translation: 'Un/a artista pequeño/a / enorme.', example: 'Small artist, maybe twelve million plays.', definition: 'descriptors of commercial scale, not quality' },
-        { id: 'v9', word: 'to push back (on something)', pos: 'phrasal-verb', translation: 'Rebatir (algo).',          example: 'His uncle pushes back, then listens.',    definition: 'to question or resist a claim before accepting part of it' },
         { id: 'v10', word: 'you might be right',      pos: 'phrase',      translation: 'Puede que tengas razón.',     example: 'You might be right.',                     definition: 'B1+ hedged concession — admits possibility without full agreement' },
       ],
       quiz: [

@@ -103,6 +103,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "\"AI goes rogue\" makes a great headline. The reality is usually less dramatic. Sophia and Tom talk through a story from last night's news.",
       intro:     'AI is in the news almost every week now, and the headlines often frame these stories in dramatic ways: "AI goes rogue", "AI turns on humans". The reality tends to be less science-fiction — and more about what someone forgot to put a guardrail on. Today you\'ll hear two friends, Sophia and Tom, talk through a news story they both half-watched the night before.',
       hookEmoji: '📰',
       openQuestions: [
@@ -116,6 +117,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key phrasal verbs',
+      slideIntro: "Eight short, informal phrasal verbs that British speakers use to discuss the news. They carry this conversation.",
       intro: 'When British speakers discuss a news story over coffee, they lean hard on phrasal verbs — short, high-frequency, informal. These eight carry most of the conversation you\'re about to hear.',
       items: [
         { id: 'v1', word: 'to come out',          pos: 'phrasal-verb', translation: 'Salir a la luz / hacerse público (una noticia, una historia, un libro, una canción).',                                     example: 'Did you see that story that came out last night?',                                      definition: 'to become public or be released' },
@@ -171,6 +173,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "Two friends, neither of them in tech, try to make sense of what happened at the bank. What will they say?",
       intro: 'Two friends are catching up over coffee about the news story. Neither of them works in tech — they\'re just regular citizens trying to make sense of what happened at the bank.',
       questions: [
         {
@@ -436,6 +439,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Pick a real news story you saw recently. Retell it to a friend over imaginary coffee, Sophia-style.",
       intro:        'Pick a real news story you saw recently — about AI, a political scandal, a corporate screw-up, anything. Record yourself retelling it to a friend over imaginary coffee, Sophia-style.',
       mode:         'speaking',
       prompt:       'Record 60 seconds. Cover: (1) what the story was about and when it came out, (2) what the headlines claimed, (3) what really happened, if it was different, (4) how the people responsible reacted. Use at least 4 of: came out, rolled out, broke out of, covered up, shut down, locked down, owned up to, caught on to, "went rogue", "covered its tracks", "this is the bit that really got me", "…, isn\'t it".',

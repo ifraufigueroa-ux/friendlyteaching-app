@@ -81,6 +81,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "A TMS is the software that manages every shipment. Today a consultant tells his client that part of the launch will be late.",
       intro:     'A Transport Management System (TMS) is the software a logistics team uses to buy, tender, track and audit every shipment. Today you\'ll hear a consultant tell his client that the visibility part of the launch won\'t make it on time — and propose a way to go live anyway.',
       hookEmoji: '🧭',
       openQuestions: [
@@ -425,6 +426,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You're the consultant, and your system will go live only in part. Record 90 seconds: the honest version and a plan.",
       intro:        'You\'re the consultant. A SaaS or systems rollout you own (TMS, WMS, ERP, CRM, procurement tool — pick one you know) is going to go live partial. Record 90 seconds giving your client the honest version and a plan.',
       mode:         'speaking',
       prompt:       'Record 90 seconds. Cover: (1) a one-line description of the problem, (2) what the project depends on, (3) the modules that will go live on time, (4) the fallback for what isn\'t ready, (5) when the missing piece will realistically land. Use at least 3 of: "What we\'re seeing is…", "a hard dependency on", "walk it back to", "I\'m not loving…".',

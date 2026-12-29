@@ -39,6 +39,7 @@ export const lessonA2ExamIFailed: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📝',
+      slideIntro: "Everyone fails an exam at some point. Today Carola tells us about her three failed driving tests.",
       intro: 'Everyone fails an exam at some point — a driving test, an English certificate, a university entrance test. Today Carola tells us about her three failed driving tests, and what she says to friends now who fail an exam.',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever failed an important exam? Which one?' },

@@ -66,6 +66,7 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "In big cities, neighbours can live side by side for years and only say \"hi\". This bothers Pato. Clara has a simple suggestion.",
       intro:     'In a lot of big cities, people live next to each other for years without saying anything beyond "hi" in the elevator. Pato just noticed that about his own building — and it\'s been bothering him. His friend Clara has a simple suggestion.',
       hookEmoji: '🚪',
       openQuestions: [

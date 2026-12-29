@@ -63,6 +63,7 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "No conversation, no fight: just \"unfollow\". Luna did this to an old friend. Rafa asks if it was cruel or just honest.",
       intro:     'Unfollowing someone online — quietly, without telling them — has become one of the most common ways we end relationships in the 21st century. No conversation, no fight, just a quiet subtraction. Today Luna confesses she did this to an old friend, and Rafa pushes her to look at whether the silence was cruel or just honest.',
       hookEmoji: '📱',
       openQuestions: [
@@ -75,16 +76,14 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: '10 B1+ expressions from the conversation.',
+      intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'to unfollow',           pos: 'verb',         translation: 'Dejar de seguir (en redes sociales).',               example: 'I unfollowed Pilar last month.',               definition: 'to stop seeing someone\'s posts in your social media feed' },
         { id: 'v2', word: 'to confess',            pos: 'verb',         translation: 'Confesar.',                                          example: 'Can I confess something weird?',                definition: 'to admit something privately, often slightly embarrassing' },
         { id: 'v3', word: 'to drift apart',        pos: 'phrasal-verb', translation: 'Distanciarse (poco a poco, sin pelea).',             example: 'I\'ve been drifting apart from her for years.', definition: 'to slowly lose closeness without a specific reason' },
         { id: 'v4', word: 'a quiet exit',          pos: 'phrase',       translation: 'Una salida silenciosa (sin anunciarse).',            example: 'The unfollow is just a quiet exit.',            definition: 'ending something without a public announcement' },
-        { id: 'v5', word: 'to keep in touch',      pos: 'phrase',       translation: 'Mantenerse en contacto.',                            example: 'The feed was keeping us in touch.',             definition: 'to stay in contact with someone over time' },
         { id: 'v6', word: 'cruel',                 pos: 'adjective',    translation: 'Cruel.',                                             example: 'Is unfollowing someone cruel?',                 definition: 'causing pain on purpose or without care' },
         { id: 'v7', word: 'honest about',          pos: 'phrase',       translation: 'Ser honesto respecto a.',                            example: 'Just honest about where we are with people.',    definition: 'telling the truth about a specific thing' },
-        { id: 'v8', word: 'it bothers me',         pos: 'phrase',       translation: 'Me molesta.',                                        example: 'Doesn\'t it bother you?',                        definition: 'something makes you feel uncomfortable or worried' },
         { id: 'v9', word: 'to come up (topic)',    pos: 'phrasal-verb', translation: 'Surgir (un tema en conversación).',                   example: 'The question wouldn\'t even come up.',          definition: 'to be mentioned in a conversation' },
         { id: 'v10', word: 'by habit',             pos: 'phrase',       translation: 'Por costumbre.',                                     example: 'The people I\'ve kept in my feed by habit.',    definition: 'because you have always done it, not for a specific reason' },
       ],

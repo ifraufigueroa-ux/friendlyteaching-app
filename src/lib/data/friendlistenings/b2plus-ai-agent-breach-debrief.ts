@@ -82,6 +82,7 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "In November 2025 Anthropic disclosed a large attack run by an AI agent. Today a SOC lead walks her boss through one like it.",
       intro:     'In November 2025 Anthropic published what it called the first disclosure of a large-scale, AI-agent-orchestrated cyberattack campaign — an agent doing the reconnaissance, pivoting, and exfiltration a red team would normally do by hand, only at machine speed. Today you\'ll hear a SOC lead walk her boss through exactly that kind of incident the morning after.',
       hookEmoji: '🚨',
       openQuestions: [
@@ -95,6 +96,7 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key phrasal verbs',
+      slideIntro: "You already know the tech terms. These eight phrasal verbs are what you need to TELL the story out loud.",
       intro: 'Eight phrasal verbs, every single one of them lifted from the debrief itself. The tech vocabulary (SIEM, IAM, S3, exfiltration, volumetric rule) you already handle — so this list targets the connective English a native security engineer uses to TELL the story out loud.',
       items: [
         { id: 'v1', word: 'to tip (sb) off',         pos: 'phrasal-verb', translation: 'Alertar, poner sobre aviso — a menudo por una señal pequeña.',              example: 'What tipped us off was the pace.',                                      definition: 'to give someone a warning or hint about something, often subtle' },
@@ -204,6 +206,7 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
     {
       kind:      'gist',
       title:     'Listen for the gist',
+      slideIntro: "Listen ONCE, all the way through. Catch the shape of the story. The specifics come next.",
       intro:     'Listen all the way through ONCE. Catch the SHAPE of the story — the moment Elise realised this wasn\'t a human, the vector, and Grant\'s final instructions. Specifics come next.',
       listenFor: [
         'What exactly tipped the SOC team off that this wasn\'t human',
@@ -447,6 +450,7 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Think of an incident, near-miss or weird signal you know well. Brief an imaginary CTO on it, out loud.",
       intro:        'Think of a recent incident, near-miss, or weird signal you\'ve seen in your own infrastructure — or an industry incident you followed closely. Brief an imaginary CTO on it, out loud.',
       mode:         'speaking',
       prompt:       'Record 60–90 seconds briefing an imaginary CTO on a security incident, real or invented. Cover: (1) the first clue, (2) what you think the attacker did, (3) the detail that worries you, (4) who you think it was, without claiming certainty. Use at least 3 phrases from Step 6 and 3 phrasal verbs from the vocabulary list.',

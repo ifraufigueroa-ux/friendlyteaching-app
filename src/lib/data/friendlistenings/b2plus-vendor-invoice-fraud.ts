@@ -105,6 +105,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Someone pretends to be a company you trust and sends new bank details. Today a finance controller describes a near-miss.",
       intro:     'The highest-loss cybercrime category reported to the FBI every year through 2024 isn\'t ransomware or data breach — it\'s invoice fraud. Someone pretends to be a company you already trust and asks for the next payment to go to a new bank account. Today you\'ll hear a finance controller walking IT security through a near-miss from last night. Before we hit play, a quick warm-up — react from your own experience, no "right answer".',
       hookEmoji: '💸',
       openQuestions: [
@@ -119,6 +120,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key chunks',
+      slideIntro: "Eight chunks, five of them phrasal verbs, for talking about an invoice-fraud near-miss.",
       intro: 'Eight chunks — 5 of them phrasal verbs — that carry most of the weight when a finance team talks to security about an invoice-fraud near-miss.',
       items: [
         { id: 'v1', word: 'a look-alike domain',             pos: 'noun',         translation: 'Un dominio registrado con un nombre casi idéntico al legítimo (una letra cambiada, "rn" en lugar de "m"), para engañar la vista.',          example: '"Either a look-alike domain the attacker registered, or they got inside the real Novatek mailbox."',    definition: 'a domain registered with a name that is almost identical to a trusted one, designed to pass a quick visual check' },
@@ -450,6 +452,7 @@ export const lessonB2PlusVendorInvoiceFraud: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Tell a friend about an invoice-fraud near-miss: one from the news, one you heard, or one you make up.",
       intro:        'Step into the role of someone briefing a friend who runs a small business, or telling the story at a dinner table. You\'re describing an invoice-fraud near-miss — one from the news, one a friend told you, or one you make up that feels real.',
       mode:         'speaking',
       prompt:       'Record 90 seconds. Cover: (1) what the fake request looked like and why it was convincing, (2) the one detail that didn\'t fit, (3) how long the attacker had been inside, (4) the first thing to do in the next hour, (5) one new habit you\'d recommend. Use at least 3 of: "walk me through", "that\'s the part that caught them out", "the one that keeps me up", "I\'d rather be having this call than writing an insurance claim".',

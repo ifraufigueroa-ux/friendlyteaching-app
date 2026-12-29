@@ -1,4 +1,8 @@
-// Friendlistenings® — standalone HTML exporter.
+// Friendlistenings® — standalone HTML exporter: the scrolling guide.
+//
+// The live class uses the slide deck (LessonDeck). This is the version to
+// download and keep. Both read the same lesson file, so a new lesson gets
+// both without extra work.
 //
 // Packages a lesson + its generated audio into a single self-contained .html
 // file the teacher can send over WhatsApp / email. The audio MP3 is inlined
@@ -36,7 +40,7 @@ export async function exportLessonToHTML(
   }
 
   onProgress?.('Building HTML…');
-  const html = buildHTML(lesson, audioDataUri);
+  const html = buildGuideHTML(lesson, audioDataUri);
 
   const htmlBlob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const url      = URL.createObjectURL(htmlBlob);
@@ -63,7 +67,7 @@ function blobToDataURL(blob: Blob): Promise<string> {
 
 // ─── Page template ──────────────────────────────────────────
 
-function buildHTML(lesson: FLLesson, audioDataUri: string | null): string {
+export function buildGuideHTML(lesson: FLLesson, audioDataUri: string | null): string {
   // Escape `</` inside JSON so a stray close-script in lesson text can't
   // break out of the inline <script>.
   const lessonJSON = JSON.stringify(lesson, (_key, value) =>
@@ -394,6 +398,12 @@ button { font: inherit; cursor: pointer; }
 .speaking-stub .title { font-size: 14px; font-weight: 600; color: #4A2060; margin: 6px 0 2px; }
 .speaking-stub .sub { font-size: 12px; color: #7A7387; margin: 0; }
 
+.sources { margin-top: 16px; border: 2px solid #E8D8F5; border-radius: 16px; background: #fff; padding: 12px 16px; font-size: 13px; }
+.sources summary { cursor: pointer; font-weight: 700; color: #4A2060; }
+.sources ul { margin: 10px 0 0; padding-left: 18px; }
+.sources li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.sources a { color: #6B4585; }
+
 /* navigation */
 .nav {
   display: flex; align-items: center; justify-content: space-between;
@@ -606,6 +616,18 @@ function renderStepBody(step) {
   }
 }
 
+function renderSources() {
+  const refs = LESSON.references || [];
+  if (!refs.length) return '';
+  let items = '';
+  for (const r of refs) {
+    const link = /^https?:\\/\\//.test(r.url || '')
+      ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open source</a>' : '';
+    items += '<li>' + esc(r.citation) + (r.note ? ' <em>' + esc(r.note) + '</em>' : '') + link + '</li>';
+  }
+  return '<details class="sources"><summary>Sources (' + refs.length + ')</summary><ul>' + items + '</ul></details>';
+}
+
 function renderLeadIn(step) {
   let items = '';
   for (let i = 0; i < step.openQuestions.length; i++) {
@@ -622,6 +644,7 @@ function renderLeadIn(step) {
   return (
     '<p class="prose">' + esc(step.intro) + '</p>' +
     '<div class="grid-1">' + items + '</div>' +
+    renderSources() +
     '<p class="tip">💡 No right answers here — this step just warms your brain up for what\\'s coming.</p>'
   );
 }
@@ -772,8 +795,8 @@ function renderProduction(step) {
       '</div>')
     : ('<div class="speaking-stub">' +
         '<p class="big">🎙️</p>' +
-        '<p class="title">Audio recording — record on your favourite app</p>' +
-        '<p class="sub">Target: ' + (step.minSeconds || 60) + ' seconds. Share it back with your teacher.</p>' +
+        '<p class="title">Record your answer in the online lesson</p>' +
+        '<p class="sub">Target: ' + (step.minSeconds || 60) + ' seconds. You get a transcript and feedback there. No internet? Record it on your phone and send it to your teacher.</p>' +
       '</div>');
 
   return (

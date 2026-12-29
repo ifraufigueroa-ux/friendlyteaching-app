@@ -84,6 +84,7 @@ export const lessonB2PlusDevSupplyChainAttack: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "AI assistants sometimes recommend a package that doesn't exist. Attackers then publish it. A developer finds out the hard way.",
       intro:     'Through 2024-2026 attackers have leaned hard on the "supply chain" — attacking the libraries developers install rather than the apps themselves. The newest twist: AI coding assistants sometimes recommend a package that doesn\'t really exist, and an attacker races to publish a malicious version under that exact name. Today you\'ll hear a security engineer walking a developer through one of those overnight.',
       hookEmoji: '🛡️',
       openQuestions: [
@@ -437,6 +438,7 @@ export const lessonB2PlusDevSupplyChainAttack: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You're a developer. Pick a real, or very realistic, incident. Record 90 seconds explaining it honestly to security.",
       intro:        'You\'re a developer. Pick a real incident (or a very realistic one): an exposed secret, a bad dependency, a misconfigured IAM role, an AI-generated snippet that leaked something. Record 90 seconds explaining it to a security engineer — honestly.',
       mode:         'speaking',
       prompt:       'Record 90 seconds. Cover: (1) a one-line summary of what you found or what caught it, (2) how the risky thing got in (AI suggestion, copy-paste, old habit…), (3) the blast radius — what\'s potentially exposed, (4) what you\'re rotating / taking down / locking down, (5) what you\'re changing in your workflow so it doesn\'t happen again. Use at least 3 of: "that\'s what saved us", "treat X like Y", "that\'s already a red flag", "take it down", "I\'d rather hear it like this than at a postmortem".',

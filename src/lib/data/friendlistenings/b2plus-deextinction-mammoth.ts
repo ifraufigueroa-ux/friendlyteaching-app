@@ -52,6 +52,7 @@ export const lessonB2PlusDeextinctionMammoth: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🦣',
+      slideIntro: "Is it \"bringing back the mammoth\", or a gene-edited elephant? And is it worth the money? Two scientists disagree, respectfully.",
       intro: 'Colossal Biosciences is close to producing elephants that express mammoth cold-adaptation genes. The framing matters: is this "bringing back the mammoth", or "a gene-edited Asian elephant that can live in the Arctic"? And if conservation money is finite — which it always is — is this the best place to spend it? Today you\'ll hear two scientists disagree in front of their class, respectfully. Peer-reviewed sources at the bottom of this card.',
       openQuestions: [
         { id: 'li1', prompt: 'If we could, should we bring back a species we extincted ourselves (dodo, thylacine)? What makes that different from bringing back a species that would have died anyway?' },
@@ -60,7 +61,7 @@ export const lessonB2PlusDeextinctionMammoth: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: 'Ten items — five science-policy nouns and five C1 debate moves.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'de-extinction', pos: 'noun', translation: 'Desextinción — restaurar o reconstruir una especie extinta (en sentido estricto o funcional).', example: 'De-extinction protects fewer species per dollar than extant-species conservation.', definition: 'the attempt to restore an extinct species, either literally or as an ecological proxy' },
         { id: 'v2', word: 'opportunity cost', pos: 'noun', translation: 'Costo de oportunidad — el valor del siguiente mejor uso de un recurso.', example: 'The ethical objection isn\'t just cost — it\'s opportunity cost.', definition: 'the value of what you give up by choosing one option over another' },
@@ -70,8 +71,6 @@ export const lessonB2PlusDeextinctionMammoth: FLLesson = {
         { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente).', example: 'I\'d push back on that assumption.', definition: 'to politely challenge a claim or premise' },
         { id: 'v7', word: 'granted (on sth)', pos: 'phrase', translation: 'Concedido — concesión educada sobre un punto específico.', example: 'Granted on the headline arithmetic. But the counterfactual…', definition: 'concession phrase that explicitly accepts one point before challenging the rest' },
         { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que — subordinador C1 que limita el alcance.', example: 'Insofar as the mammoth programme pays for Asian-elephant science, the ethics hold.', definition: 'subordinator marking the scope within which a claim holds' },
-        { id: 'v9', word: 'to subsidise (sth)', pos: 'verb', translation: 'Subsidiar — financiar o apoyar algo financieramente.', example: 'The whale-watching industry subsidises unloved kelp research.', definition: 'to financially support an activity that would otherwise cost more than it earns' },
-        { id: 'v10', word: 'to shift (the argument)', pos: 'verb', translation: 'Cambiar el ángulo de la discusión (a menudo porque el primero no prosperó).', example: 'Let me shift. The ethical objection, not the economic one.', definition: 'to deliberately change which aspect of a question you\'re pressing' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a species is "extant", it is…', options: [{ id: 'a', text: 'extinct in the wild but surviving in zoos' }, { id: 'b', text: 'recently discovered and not yet classified' }, { id: 'c', text: 'still alive today — the opposite of extinct' }], correct: 'c', explain: '"Extant" is the opposite of "extinct". Vaquitas and Asian elephants are extant.' },

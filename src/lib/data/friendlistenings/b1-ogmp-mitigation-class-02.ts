@@ -93,6 +93,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Two engineers decide how to handle methane during a maintenance stop. Play it at 0.85× first, then at 1×.",
       intro:     'Today you join a short O&M meeting where two engineers decide how to handle methane emissions during a scheduled maintenance stop. The vocabulary is heavy — set the player to 0.85× for the first pass, then try 1× once the ideas feel solid. Every concept in the audio is unpacked in the Vocab section below first.',
       hookEmoji: '🛠️',
       openQuestions: [
@@ -106,6 +107,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
     {
       kind:  'vocab',
       title: 'The 8 concepts for this class',
+      slideIntro: "Read these once before the audio. You will hear every one of them, and the exercises add no new words.",
       intro: 'Read these once before the audio. Each one appears explicitly in the dialogue. This is the complete OGMP mitigation vocabulary set for Class 2 — no new words in the exercises below.',
       items: [
         { id: 'v1', word: 'vent recovery',                      pos: 'noun', translation: 'Recuperación de venteos — capturar el gas que, de otro modo, se liberaría a la atmósfera.',                                 example: 'Our program focuses on vent recovery, seals, and maintenance stops.',                                definition: 'capturing gas that would otherwise be vented directly to the atmosphere' },
@@ -416,6 +418,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You are the environmental engineer. Record a 90-second update about ONE mitigation measure from today.",
       intro:        'You are the environmental engineer. Record a 90-second post-meeting status update (think: follow-up voice note to the ops director) about ONE mitigation measure from today — vent recovery, orifice-plate replacement, or mobile flaring.',
       mode:         'speaking',
       prompt:       'Record 90 seconds. Cover: (1) the measure you chose and what it does in one line, (2) when you recover the gas and when you flare it, (3) the expected impact with "about" or "roughly", (4) where you stand against the 2023 baseline, (5) one limitation for the risk register. Use at least 3 of: "focus on", "is down about N%", "on track to", "one operational limitation is…".',

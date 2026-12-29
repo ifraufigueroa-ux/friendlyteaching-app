@@ -84,6 +84,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Most of the job is drinks and seatbelts. Then every second counts. Two flight attendants debrief after an emergency landing.",
       intro:     'Cabin crew spend most of their working lives on the small, safe things — a drink pass, a seatbelt check — and a tiny slice of it on the moments when every second counts. In today\'s audio two flight attendants debrief in a crew hotel, two hours after a mid-flight medical emergency forced an unscheduled landing.',
       hookEmoji: '✈️',
       openQuestions: [
@@ -97,12 +98,11 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: 'Nine chunks you\'ll hear — mixing cabin-crew / medical collocations with the kind of hedging a senior professional uses during a high-stakes debrief. Most of these transfer out of aviation.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'unresponsive',           pos: 'adjective',    translation: 'Inconsciente / que no responde a estímulos — término clínico estándar en una llamada de emergencia.',                                              example: '"14A, unresponsive, not breathing normally."',                                   definition: 'not reacting to voice or touch — the standard clinical word for "not awake and not responding"' },
         { id: 'v2', word: 'to come round',          pos: 'phrasal-verb', translation: 'Volver en sí / recuperar la conciencia tras un desmayo o paro.',                                                                                  example: '"He came round about four cycles later."',                                       definition: 'to regain consciousness after fainting or being unconscious' },
         { id: 'v3', word: 'to take over',           pos: 'phrasal-verb', translation: 'Hacerse cargo / asumir el mando de una tarea en curso.',                                                                                           example: '"Dr. Reeves… took over the primary survey like she\'d done it a hundred times."', definition: 'to assume control of a task someone else had started' },
-        { id: 'v4', word: 'to hold it together',    pos: 'phrase',       translation: 'Mantener la compostura / no desarmarse bajo presión. Transferible a cualquier situación emocional difícil.',                                      example: '"You held it together up there. By any stretch of the word, you did."',          definition: 'to keep your composure and keep functioning under emotional pressure' },
         { id: 'v5', word: 'to kick in',             pos: 'phrasal-verb', translation: 'Activarse / empezar a surtir efecto. Se usa con medicamentos, entrenamiento, instinto, adrenalina.',                                               example: '"It kicks in before the thinking does."',                                        definition: 'to start to take effect, often suddenly and automatically' },
         { id: 'v6', word: 'to page / to page for',  pos: 'verb',         translation: 'Llamar públicamente a alguien por un sistema de megafonía (PA). En aviación: "hacer un llamado" por el PA.',                                       example: '"Who made the call to page for medical assistance?"',                            definition: 'to call for someone over a loudspeaker or PA system' },
         { id: 'v7', word: 'to divert',              pos: 'verb',         translation: 'Desviar el vuelo a un aeropuerto distinto del previsto (por emergencia, clima, técnica).',                                                         example: '"Had the captain not diverted when he did…"',                                    definition: '(aviation) to redirect a flight to an airport other than the planned destination' },
@@ -165,6 +165,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "A flight was diverted for a medical emergency. Nadia is senior; Kai is eight months in. What will they talk about?",
       intro: 'Two cabin crew, just off a flight that was diverted for a medical emergency. Nadia is the senior; Kai is eight months into the job. They\'re in a hotel lobby in Denver.',
       questions: [
         {
@@ -338,6 +339,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
+      slideIntro: "Four chunks for any high-stakes debrief, from medicine to law to operations.",
       intro: 'Four B2+ chunks that do the heavy lifting in any high-stakes professional debrief — not just cabin crew. Each one lifts cleanly into a medical, legal, operational or incident post-mortem at work.',
       chunks: [
         {
@@ -432,6 +434,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Pick a moment when you, or a colleague, had to perform under real pressure. Then debrief it.",
       intro:        'Pick a moment in your professional life (or in sport, driving, caregiving, studying) where you had to perform under real pressure — or where you watched a colleague do so and had to debrief with them afterwards.',
       mode:         'speaking',
       prompt:       'Record 75 seconds debriefing an imaginary junior colleague about a high-pressure event. Cover: (1) an invitation to go back over it, (2) one thing that impressed you, (3) the moment when training took over, (4) one personal, strong opinion, said with care. Use at least 3 of: "walk through it while it\'s still fresh", "What struck me was…", "X kicks in before Y does", "If I\'m being candid…".',

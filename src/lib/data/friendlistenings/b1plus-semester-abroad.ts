@@ -46,6 +46,7 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌍',
+      slideIntro: "Study-abroad stories are usually trips and photos. Today Pablo tells Agus the honest version, with the two hard months.",
       intro: 'Study-abroad stories usually come in postcard form: trips, photos, friends. The real thing often has a quieter and harder middle chapter. Today Pablo gives Agus the honest version of his five-year-old Lisbon semester — including the two months he nearly came home.',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever lived in another country or city for more than a month? Did it have a hard middle chapter?' },
@@ -54,16 +55,14 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'an exchange (programme)',   pos: 'noun',         translation: 'Un intercambio (programa de estudios).', example: 'I\'m about to apply for the Lisbon exchange.', definition: 'a program where you study abroad for a semester or a year' },
         { id: 'v2', word: 'to be worth it',             pos: 'phrase',      translation: 'Valer la pena.',                     example: 'Was it worth it?',                               definition: 'to be a good decision given the cost' },
         { id: 'v3', word: 'a postcard (= idealised image)', pos: 'noun',   translation: 'Una postal (imagen idealizada).',     example: 'The first six weeks were a postcard.',           definition: 'B1+ metaphor for a beautiful, simplified version of something' },
         { id: 'v4', word: 'to half-speak (a language)', pos: 'verb',        translation: 'Hablar a medias (un idioma).',       example: 'Classes in a language I half-spoke.',             definition: 'to understand and speak partially, not fluently' },
-        { id: 'v5', word: 'to be outside (a conversation)', pos: 'phrase', translation: 'Quedar afuera (de una conversación).', example: 'I was always a little outside every conversation.', definition: 'B1+ metaphor for feeling socially excluded despite being present' },
         { id: 'v6', word: 'loneliness',                 pos: 'noun',        translation: 'Soledad (como sensación dolorosa).', example: 'The loneliness was real.',                        definition: 'the painful feeling of being alone' },
         { id: 'v7', word: 'a coward',                   pos: 'noun',        translation: 'Un/a cobarde.',                      example: 'Nobody would have called me a coward.',           definition: 'a person without courage to face something difficult' },
-        { id: 'v8', word: 'to nod at (someone)',        pos: 'phrasal-verb', translation: 'Asentir con la cabeza a alguien.',   example: 'We mostly nodded at each other.',                 definition: 'to move your head up and down to show agreement or hello' },
         { id: 'v9', word: 'mind you',                   pos: 'phrase',      translation: 'Eso sí / dicho esto.',               example: 'Mind you, that\'s probably the real thing.',      definition: 'B1+ qualifier that adds an important "but" without changing direction' },
         { id: 'v10', word: 'quiet (as a period of life)', pos: 'adjective',  translation: 'Tranquilo (como etapa de la vida).', example: 'The last two months were quiet.',                 definition: 'B1+ metaphor: calm, without drama, neither bad nor exciting' },
       ],

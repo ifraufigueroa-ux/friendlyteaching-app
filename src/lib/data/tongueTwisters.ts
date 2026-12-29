@@ -51,11 +51,25 @@ export const TWISTER_SOUND_META: Record<TwisterSound, TwisterSoundMeta> = {
   'th':    { label: 'TH',       icon: '🦷', ipa: '/θ/ /ð/',    gradient: 'from-emerald-500 to-teal-600',    chipBg: 'bg-emerald-500', chipText: 'text-white', note: 'Lengua entre los dientes, no la S.' },
   'r-l':   { label: 'R / L',    icon: '🌊', ipa: '/r/ /l/',    gradient: 'from-rose-500 to-pink-600',       chipBg: 'bg-rose-500',    chipText: 'text-white', note: 'Clásico par difícil para hispanohablantes.' },
   'w-v':   { label: 'W / V',    icon: '🫧', ipa: '/w/ /v/',    gradient: 'from-sky-500 to-indigo-500',      chipBg: 'bg-sky-500',     chipText: 'text-white', note: 'Labios redondos vs. dientes y labio inferior.' },
-  'p-b':   { label: 'P / B',    icon: '🫧', ipa: '/p/ /b/',    gradient: 'from-amber-500 to-orange-600',    chipBg: 'bg-amber-500',   chipText: 'text-white', note: 'Oclusivas bilabiales — aspira la P.' },
-  't-d':   { label: 'T / D',    icon: '👅', ipa: '/t/ /d/',    gradient: 'from-fuchsia-500 to-purple-600',  chipBg: 'bg-fuchsia-500', chipText: 'text-white', note: 'Alveolares — toca el paladar justo detrás de los dientes.' },
-  'k-g':   { label: 'K / G',    icon: '🔥', ipa: '/k/ /g/',    gradient: 'from-red-500 to-orange-500',      chipBg: 'bg-red-500',     chipText: 'text-white', note: 'Velares — la parte trasera de la lengua.' },
+  'p-b':   { label: 'P / B',    icon: '⛵', ipa: '/p/ /b/',    gradient: 'from-amber-500 to-orange-600',    chipBg: 'bg-amber-500',   chipText: 'text-white', note: 'Oclusivas bilabiales — aspira la P.' },
+  't-d':   { label: 'T / D',    icon: '🎲', ipa: '/t/ /d/',    gradient: 'from-fuchsia-500 to-purple-600',  chipBg: 'bg-fuchsia-500', chipText: 'text-white', note: 'Alveolares — toca el paladar justo detrás de los dientes.' },
+  'k-g':   { label: 'K / G',    icon: '👑', ipa: '/k/ /g/',    gradient: 'from-red-500 to-orange-500',      chipBg: 'bg-red-500',     chipText: 'text-white', note: 'Velares — la parte trasera de la lengua.' },
   'ch-j':  { label: 'CH / J',   icon: '🧃', ipa: '/tʃ/ /dʒ/',  gradient: 'from-violet-500 to-indigo-600',   chipBg: 'bg-violet-500',  chipText: 'text-white', note: 'Africadas — contacto breve y suelta de aire.' },
   'mixed': { label: 'Mixed',    icon: '🎭', ipa: 'mixed',      gradient: 'from-slate-600 to-slate-800',     chipBg: 'bg-slate-700',   chipText: 'text-white', note: 'Clásicos y rompe-lenguas de sonido variado.' },
+};
+
+// Illustrated flashcards for the face-down side, like the Random Topics
+// deck. The art already carries the sound, the drawing and our mascot.
+// 'mixed' has no drawing yet and keeps the gradient design.
+export const TWISTER_CARD_IMAGE: Partial<Record<TwisterSound, string>> = {
+  's-sh': '/tongue-twisters/s-sh.webp',
+  'th':   '/tongue-twisters/th.webp',
+  'r-l':  '/tongue-twisters/r-l.webp',
+  'w-v':  '/tongue-twisters/w-v.webp',
+  'p-b':  '/tongue-twisters/p-b.webp',
+  't-d':  '/tongue-twisters/t-d.webp',
+  'k-g':  '/tongue-twisters/k-g.webp',
+  'ch-j': '/tongue-twisters/ch-j.webp',
 };
 
 export const TONGUE_TWISTERS: TongueTwister[] = [

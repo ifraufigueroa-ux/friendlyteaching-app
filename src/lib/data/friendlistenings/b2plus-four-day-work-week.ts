@@ -86,6 +86,7 @@ export const lessonB2PlusFourDayWorkWeek: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "The four-day week now has real data behind it. But does it work everywhere? A labour economist faces a sceptical reporter.",
       intro:     'Three years ago, "a four-day week with no pay cut" was fringe. Today, Iceland, the UK, Spain and now parts of Japan and Portugal have run multi-year pilots with real data attached. The question has moved on — it isn\'t anymore "would it be nice?" but "where does the evidence actually generalise?" Today\'s interview is with a labour economist who co-authored the largest UK pilot and a sceptical business reporter who thinks the sample is rigged by design. Peer-reviewed sources at the bottom of this card.',
       hookEmoji: '🗓️',
       openQuestions: [
@@ -97,12 +98,10 @@ export const lessonB2PlusFourDayWorkWeek: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: 'Ten items — five from the research-policy vocabulary this debate uses and five hedging / register moves for taking positions that aren\'t extreme.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'a pilot (trial)', pos: 'noun', translation: 'Un piloto o ensayo — prueba a pequeña escala antes de un despliegue amplio.', example: 'Nearly all companies kept the four-day week when the pilot ended.', definition: 'a small-scale controlled trial of a policy or product before wider rollout' },
         { id: 'v2', word: 'to generalise (to sth)', pos: 'verb', translation: 'Generalizar — extender una conclusión más allá del grupo en que se observó.', example: 'Why should I believe the result generalises to retail?', definition: 'to extend a finding from a studied group to a broader population or context' },
-        { id: 'v3', word: 'sample bias', pos: 'noun', translation: 'Sesgo de muestra — distorsión que surge cuando la muestra no representa a la población.', example: 'The pilots suffer from sample bias toward knowledge-work firms.', definition: 'distortion in a study\'s results caused by an unrepresentative sample' },
-        { id: 'v4', word: 'to hold up (over time)', pos: 'phrasal-verb', translation: 'Mantenerse, aguantar (en el tiempo, bajo presión).', example: 'Retention effects have held up at four years.', definition: 'to remain valid or effective over time or under scrutiny' },
         { id: 'v5', word: 'a headline result', pos: 'noun', translation: 'Resultado principal / titular de un estudio.', example: 'The headline result was a 7% productivity bump.', definition: 'the single most-reported finding of a study, often simpler than the actual data' },
         { id: 'v6', word: 'granted', pos: 'phrase', translation: 'Concedido — marcador de concesión educada antes de contraatacar.', example: 'Granted. But the pilot cluster is suspicious.', definition: 'C1 concession opener; pairs with a pivot ("but / yet / however")' },
         { id: 'v7', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que — subordinador C1 que limita el alcance de una afirmación.', example: 'Insofar as a firm\'s output is cognitive, the model works.', definition: 'advanced subordinator marking the scope within which a claim holds' },

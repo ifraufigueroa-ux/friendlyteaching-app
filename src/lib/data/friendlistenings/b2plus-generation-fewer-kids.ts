@@ -54,6 +54,7 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '👶',
+      slideIntro: "Governments offer cash, bonuses and tax breaks, and births keep falling. Soo-jin Park says they're solving the wrong problem.",
       intro: 'The "fertility crisis" conversation keeps generating the same policy response — cash transfers, baby bonuses, tax breaks — and the same disappointing outcome. Demographer Soo-jin Park argues that the standard response is solving the wrong problem. Sources at the bottom of this card.',
       openQuestions: [
         { id: 'li1', prompt: 'In your country, are people having fewer children than a generation ago? How is the public conversation about it framed — as a crisis, a choice, a problem for the economy?' },
@@ -62,10 +63,9 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'fertility rate',        pos: 'noun', translation: 'Tasa de fertilidad.', example: 'Korea\'s fertility rate hit zero-point-six.', definition: 'the average number of children born per woman of reproductive age' },
-        { id: 'v2', word: 'a misdiagnosis',        pos: 'noun', translation: 'Un diagnóstico erróneo.', example: 'You\'ve said that\'s a misdiagnosis.', definition: 'identifying the wrong cause of a problem' },
         { id: 'v3', word: 'a care-economy decision',pos: 'noun', translation: 'Una decisión sobre la economía del cuidado.', example: 'It\'s a care-economy decision.', definition: 'a decision shaped by how a society organises unpaid care work' },
         { id: 'v4', word: 'to defer (a decision)', pos: 'verb', translation: 'Posponer (una decisión).', example: 'She defers.', definition: 'to postpone a decision — often repeatedly' },
         { id: 'v5', word: 'domestic labour',       pos: 'noun', translation: 'Trabajo doméstico.', example: 'How much of the domestic labour will actually be shared?', definition: 'the unpaid household work needed to run a family' },
@@ -73,7 +73,6 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
         { id: 'v7', word: 'insofar as / to the extent that', pos: 'phrase', translation: 'En la medida en que.', example: 'Insofar as a cash transfer compensates a family… To the extent that a government is serious…', definition: 'C1-adjacent scope subordinators' },
         { id: 'v8', word: 'uncomfortable evidence',pos: 'phrase', translation: 'Evidencia incómoda.', example: 'The timing is the uncomfortable evidence most responses skip.', definition: 'evidence that doesn\'t fit the preferred narrative' },
         { id: 'v9', word: 'theatre (policy theatre)', pos: 'noun', translation: 'Teatro (político / de políticas).', example: 'Everything else is theatre.', definition: 'actions taken for visibility, not for effect' },
-        { id: 'v10', word: 'legal protection against career penalty', pos: 'phrase', translation: 'Protección legal contra el castigo profesional (por maternidad).', example: 'Legal protection against career penalty.', definition: 'laws preventing employers from penalising parents for taking leave' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Insofar as" signals that…',

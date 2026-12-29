@@ -54,6 +54,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌡',
+      slideIntro: "Movements don't win just because they are morally louder. Noor Haddad explains the choices behind the 2026 climate strike.",
       intro: 'Social movements that succeed don\'t usually do so because they were morally louder than earlier ones — they do it because they made strategic choices the earlier ones didn\'t. Today, sociologist Noor Haddad explains exactly which strategic choices the 2026 climate strike made, and refuses the moral framing on the way in. Sources below.',
       openQuestions: [
         { id: 'li1', prompt: 'When a protest movement in your country succeeded or failed, could you name the STRATEGIC reason why — or do you tend to say "the public wasn\'t ready"?' },
@@ -62,14 +63,12 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'to fizzle out',           pos: 'phrasal-verb', translation: 'Apagarse, perder fuerza.', example: 'The earlier mobilisations fizzled out.', definition: 'to lose energy gradually and come to nothing' },
         { id: 'v2', word: 'to hold (one\'s) fire',   pos: 'idiom', translation: 'Contener el fuego / esperar antes de actuar.', example: 'They held their fire for eleven months.', definition: 'to delay a decisive action deliberately, for tactical reasons' },
         { id: 'v3', word: 'a measurable demand',     pos: 'noun', translation: 'Una demanda medible.', example: 'A measurable, revocable demand.', definition: 'a request specific enough that you can check whether it was met' },
-        { id: 'v4', word: 'to walk (something) back',pos: 'phrasal-verb', translation: 'Retroceder / revertir algo.', example: 'Something a minister could actually walk back by Tuesday.', definition: 'to reverse a public position or decision' },
         { id: 'v5', word: 'to hollow out',           pos: 'phrasal-verb', translation: 'Vaciar de contenido.', example: 'They hollowed out the business case against them.', definition: 'to empty something of its substance while leaving the shell' },
-        { id: 'v6', word: 'to cultivate a defection',pos: 'phrase', translation: 'Cultivar una deserción (interna).', example: 'They cultivated a defection — a mid-career civil servant.', definition: 'to encourage an insider to publicly change sides' },
         { id: 'v7', word: 'a sunset clause',         pos: 'noun', translation: 'Una cláusula de caducidad.', example: 'They set a sunset clause on the action.', definition: 'a built-in end date after which something stops automatically' },
         { id: 'v8', word: 'the base rate',           pos: 'noun', translation: 'La tasa base.', example: 'The base rate changes.', definition: 'the typical level of something across many cases — a statistical baseline' },
         { id: 'v9', word: 'to resist the frame (of)', pos: 'phrase', translation: 'Rebatir el marco (de).', example: 'Let me resist the frame of your question.', definition: 'to refuse to answer inside the assumptions of a question' },

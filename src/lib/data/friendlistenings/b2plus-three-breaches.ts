@@ -92,6 +92,7 @@ export const lessonB2PlusThreeBreaches: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Three real breaches made the news. Someone looks back and asks one simple question: how did the attackers get in?",
       intro:     'You have already heard three security stories told from inside a team. This time, someone looks back at three real breaches that made the news and asks a simple question: how did the attackers get in?',
       hookEmoji: '🔓',
       openQuestions: [

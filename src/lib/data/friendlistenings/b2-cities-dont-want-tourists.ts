@@ -48,6 +48,7 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🏨',
+      slideIntro: "Why would a city ask for fewer tourists? Lara Ferretti says \"ungrateful\" is the wrong word for Barcelona, Lisbon and Kyoto.",
       intro: 'A city that officially discourages its visitors is a strange sight. Today Lara Ferretti pushes back on the easy "ungrateful" label and names what Barcelona, Lisbon and Kyoto are actually doing when they say "fewer, please". The vocabulary is "carrying capacity" and "externality".',
       openQuestions: [
         { id: 'li1', prompt: 'Has over-tourism visibly changed a city or neighbourhood you know?' },
@@ -56,10 +57,9 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'to discourage',             pos: 'verb',    translation: 'Desincentivar / desalentar.',   example: 'Barcelona has discouraged tourism this year.',        definition: 'to try to make people choose not to do something' },
-        { id: 'v2', word: 'a fraction of GDP',          pos: 'phrase',  translation: 'Una fracción del PIB.',          example: 'Depends on tourism for serious fractions of GDP.',     definition: 'a measurable share of a country\'s economic output' },
         { id: 'v3', word: 'carrying capacity',          pos: 'noun',    translation: 'Capacidad de carga.',           example: 'The current model has reached a carrying capacity.',  definition: 'the maximum sustainable level before damage starts' },
         { id: 'v4', word: 'to outweigh the benefits',   pos: 'phrase',  translation: 'Superar los beneficios.',       example: 'The costs now outweigh the benefits at the margin.',    definition: 'to be larger than the benefits' },
         { id: 'v5', word: 'unaffordable',               pos: 'adjective', translation: 'Inasequible.',                example: 'Unaffordable at local salaries.',                      definition: 'too expensive for most people to buy' },
@@ -67,7 +67,6 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
         { id: 'v7', word: 'self-evidently good',        pos: 'phrase',  translation: 'Evidentemente bueno (sin discusión).', example: 'More visitors was treated as self-evidently good.', definition: 'treated as obviously good without needing argument' },
         { id: 'v8', word: 'a threshold',                pos: 'noun',    translation: 'Un umbral.',                    example: 'There is a specific threshold.',                       definition: 'the level at which something changes meaningfully' },
         { id: 'v9', word: 'to buy (something) time',    pos: 'phrase',  translation: 'Ganar tiempo para (algo).',     example: 'It buys the central districts time to reset rents.',    definition: 'to create space for a slow process to happen' },
-        { id: 'v10', word: 'to defend (a decision) out loud', pos: 'phrase', translation: 'Defender (una decisión) en público.', example: 'To say that threshold out loud and defend it.', definition: 'to argue for a controversial choice publicly, not quietly' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Carrying capacity" means…',

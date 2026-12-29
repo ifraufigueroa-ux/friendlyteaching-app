@@ -49,6 +49,7 @@ export const lessonB2CityWipedOffMap: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🧱',
+      slideIntro: "A city can be destroyed, dismantled or simply abandoned. Irina Voloshina explains what Pripyat teaches us about cities.",
       intro: 'A city can be destroyed by war, dismantled by hand, or simply abandoned. Today historian Irina Voloshina argues that the third kind — Pripyat, evacuated in three hours in 1986 — teaches the strangest and most important lesson about what a city actually is.',
       openQuestions: [
         { id: 'li1', prompt: 'When you think of a city that "stopped existing", what\'s the first image that comes to mind? Dresden? Chernobyl? A ghost town near you?' },
@@ -57,17 +58,15 @@ export const lessonB2CityWipedOffMap: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'to be wiped off the map',        pos: 'phrase',  translation: 'Ser borrado/a del mapa.',       example: 'The city that was wiped off the map.',               definition: 'to cease to exist as a functioning place' },
         { id: 'v2', word: 'to disappear',                    pos: 'verb',   translation: 'Desaparecer.',                   example: 'Cities that disappeared.',                            definition: 'to stop existing or being present' },
         { id: 'v3', word: 'to be evacuated',                 pos: 'phrase', translation: 'Ser evacuado/a.',                example: 'The city was evacuated in three hours.',             definition: 'to be ordered to leave a place because of emergency' },
-        { id: 'v4', word: 'to be bombed',                    pos: 'phrase', translation: 'Ser bombardeado/a.',             example: 'Dresden was bombed.',                                 definition: 'to be destroyed by bombs in war' },
         { id: 'v5', word: 'to be dismantled',                pos: 'phrase', translation: 'Ser desmantelado/a.',            example: 'Palmyra was dismantled.',                              definition: 'to be taken apart piece by piece' },
         { id: 'v6', word: 'ongoing decisions',               pos: 'phrase', translation: 'Decisiones continuas.',          example: 'Millions of small ongoing decisions.',                definition: 'B2 phrase: choices that continue over time, not single events' },
         { id: 'v7', word: 'infrastructure',                  pos: 'noun',   translation: 'Infraestructura.',               example: 'Infrastructure is just scaffolding.',                  definition: 'the basic physical systems that serve a place (roads, utilities, buildings)' },
         { id: 'v8', word: 'scaffolding (metaphor)',          pos: 'noun',   translation: 'Andamiaje (metáfora).',          example: 'Infrastructure is just scaffolding.',                  definition: 'B2 metaphor: a support structure that doesn\'t count as the real thing' },
-        { id: 'v9', word: 'by any X measure',                pos: 'phrase', translation: 'Según cualquier medida de X.',   example: 'By any architectural measure, the city still exists.', definition: 'B2 analytical phrase: according to any way of measuring X' },
         { id: 'v10', word: 'the distinction',                pos: 'noun',   translation: 'La distinción.',                 example: 'Pripyat teaches us the distinction.',                 definition: 'a meaningful difference between two concepts' },
       ],
       quiz: [

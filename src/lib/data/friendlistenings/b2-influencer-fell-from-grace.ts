@@ -49,6 +49,7 @@ export const lessonB2InfluencerFell: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '⬇️',
+      slideIntro: "We call it \"cancellation\". Dr. Aysha Patel says the word mixes three different things, and hides the real question.",
       intro: 'Every few weeks, a public figure loses their sponsors in forty-eight hours. We call it "cancellation". Today Dr. Aysha Patel argues the word collapses three different things into one, and that the real question — can someone come back? — is the one nobody is designing for.',
       openQuestions: [
         { id: 'li1', prompt: 'When a public figure loses sponsors suddenly, is the right word "justice", "cancellation", or something more specific?' },
@@ -57,16 +58,14 @@ export const lessonB2InfluencerFell: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'a cancellation (= public exit)',  pos: 'noun',   translation: 'Una cancelación (expulsión pública).', example: 'The press called it a cancellation.',               definition: 'B2 media term for a rapid public loss of audience and sponsors' },
         { id: 'v2', word: 'a social sanction',                pos: 'noun',   translation: 'Una sanción social.',           example: 'The social sanction — public criticism, lost audience.', definition: 'informal community-level punishment via criticism and distance' },
         { id: 'v3', word: 'a commercial cut-off',             pos: 'noun',   translation: 'Un corte comercial.',           example: 'The commercial cut-off — sponsors leaving within hours.', definition: 'formal loss of contracts and revenue' },
         { id: 'v4', word: 'brand-safety',                     pos: 'noun',   translation: 'Seguridad de marca.',           example: 'Driven by brand-safety contracts.',                   definition: 'the industry-wide practice of distancing brands from controversial figures' },
-        { id: 'v5', word: 'the possibility of re-entry',      pos: 'phrase', translation: 'La posibilidad de reincorporarse.', example: 'The possibility of re-entry.',                     definition: 'the question of whether (and how) a person can rejoin public life' },
         { id: 'v6', word: 'proportionate / calibrated to X',  pos: 'phrase', translation: 'Proporcional / calibrado a X.', example: 'Calibrated to proportionality.',                       definition: 'B2 critical phrase: matching the response to the severity' },
         { id: 'v7', word: 'a trending timeline',              pos: 'noun',   translation: 'Un timeline en tendencia.',     example: 'Fear of being named on a trending timeline.',         definition: 'a social platform feed that currently has mass public attention' },
-        { id: 'v8', word: 'a different arithmetic',           pos: 'phrase', translation: 'Una matemática distinta.',      example: 'Those are different arithmetics.',                     definition: 'B2 metaphor: a process with different values and inputs' },
         { id: 'v9', word: 'no process — just time',           pos: 'phrase', translation: 'No hay proceso — solo tiempo.', example: 'There is no process. There is just time.',             definition: 'B2 rhetorical framing: the absence of a designed mechanism' },
         { id: 'v10', word: 'in clear language',               pos: 'phrase', translation: 'En lenguaje claro.',            example: 'I\'d rather that argument happen now, in clear language.', definition: 'B2 register move: calmly, before an emotional moment' },
       ],

@@ -66,6 +66,7 @@ export const lessonB1WhichGymShouldIJoin: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Think about the last time you chose between two or three similar places. Today a friend does exactly that, out loud.",
       intro:     'Think about the last time you had to choose between two or three similar places — a gym, a café, an apartment, a school. You probably compared them in your head: closer, cheaper, nicer, better. Today you\'ll hear a friend do exactly that out loud.',
       hookEmoji: '🏋️',
       openQuestions: [
@@ -79,6 +80,7 @@ export const lessonB1WhichGymShouldIJoin: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
+      slideIntro: "Learn these 8 words before you listen. People use them all the time to compare places and services.",
       intro: 'Before you listen, learn these 8 words. They come up naturally in the conversation and are very common when people compare services or places.',
       items: [
         { id: 'v1', word: 'membership',        pos: 'noun',         translation: 'La suscripción mensual o anual que pagas para pertenecer a un gimnasio, club, etc.',    example: 'Membership is twenty-eight dollars a month.',    soundsLike: 'MEM-ber-ship',  definition: 'the fee you pay to be part of a club or gym' },
@@ -292,6 +294,7 @@ export const lessonB1WhichGymShouldIJoin: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice how she compares',
+      slideIntro: "These patterns show how we compare things, plus the little words that make a comparison sound natural.",
       intro: 'Look at these patterns from the transcript. They cover the main shapes of comparatives and superlatives — plus the little words native speakers add before them to sound natural.',
       chunks: [
         {

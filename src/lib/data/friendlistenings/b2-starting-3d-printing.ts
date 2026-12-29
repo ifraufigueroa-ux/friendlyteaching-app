@@ -80,6 +80,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Diana wants to start 3D printing but gets lost in the reviews. She asks Max, who has been printing for three years.",
       intro:     'Diana wants to start 3D printing but keeps getting lost in reviews. She asks her friend Max, who\'s been printing for three years, to walk her through it. Expect a lot of comparing one option to another — and a lot of "if…" sentences.',
       hookEmoji: '🖨️',
       openQuestions: [
@@ -93,6 +94,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
+      slideIntro: "Eight casual chunks a friend uses to tell you what's worth it and what isn't.",
       intro: 'Eight chunks you\'ll hear in any hobbyist-to-beginner conversation. The register is casual and advisory — the language of a friend telling you what\'s worth it and what isn\'t.',
       items: [
         { id: 'v1', word: 'to talk (sb) through (sth)', pos: 'phrasal-verb', translation: 'Explicarle algo paso a paso, con paciencia, a alguien.',              example: 'Can you talk me through it like I\'m five?',                      definition: 'to explain something slowly and in detail to someone' },
@@ -422,6 +424,7 @@ export const lessonB2Starting3dPrinting: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You're thinking about a new hobby. Your teacher has done it for years. Ask them for advice.",
       intro:        'Roleplay with your teacher. You\'re thinking about starting a hobby (any hobby — 3D printing, baking sourdough, learning guitar, getting into chess). Your teacher is the friend who\'s been doing it for years. Ask for advice.',
       mode:         'speaking',
       prompt:       'Roleplay with your teacher for about 90 seconds. You want to start a new hobby and your teacher has done it for years. Ask about a real option (if I buy…), an imaginary one (if I had more time…) and something that is too late to change (if I had started earlier…). Use each conditional at least once.',

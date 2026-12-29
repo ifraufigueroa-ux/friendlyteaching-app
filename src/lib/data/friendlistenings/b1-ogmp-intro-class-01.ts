@@ -90,6 +90,7 @@ export const lessonB1OgmpIntroClass01: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Your first OGMP 2.0 briefing. Marion explains the whole framework to a new hire. Play it at 0.85× the first time.",
       intro:     'Today is your first OGMP 2.0 briefing. You will hear Marion explain the whole framework to a new hire — the vocabulary every methane meeting assumes but almost never defines. Start the audio at 0.85× for the first pass. Every concept in the dialogue is unpacked in Vocab below first.',
       hookEmoji: '📘',
       openQuestions: [
@@ -103,6 +104,7 @@ export const lessonB1OgmpIntroClass01: FLLesson = {
     {
       kind:  'vocab',
       title: 'The 8 concepts for this class',
+      slideIntro: "Learn these BEFORE the audio. Marion uses every one of them, and Class 2 builds on them.",
       intro: 'Learn these BEFORE the audio. Each one comes up explicitly in Marion\'s explanation. These are the foundations Class 2 (mitigation) will build on.',
       items: [
         { id: 'v1', word: 'methane (CH₄)',                         pos: 'noun', translation: 'Metano — el principal componente del gas natural; mucho más potente que el CO₂ en el corto plazo.',                                                   example: 'Cutting methane is the fastest way to slow down warming in the short term.',                                                   definition: 'the main component of natural gas; traps much more heat than CO₂ over a 20-year horizon' },
@@ -319,6 +321,7 @@ export const lessonB1OgmpIntroClass01: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
+      slideIntro: "Five moves Marion uses to explain a complex topic clearly. Reuse them with a colleague or a client.",
       intro: 'Five reusable moves Marion makes to teach a complex topic without being condescending. You will reuse them whenever you need to explain OGMP to a colleague, a client, or yourself.',
       chunks: [
         {

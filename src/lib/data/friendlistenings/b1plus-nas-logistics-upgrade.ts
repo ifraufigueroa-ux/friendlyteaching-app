@@ -83,6 +83,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "A NAS platform books delivery slots with every big retailer in one place. Dispatch no longer jumps between six websites.",
       intro:     'NAS stands for Network Appointment Schedule — the system a 3PL uses to book delivery slots (or "appointments") at every retailer distribution centre it serves. Big retailers run their own portals: Target has one, Walmart has one, Home Depot has one. A NAS platform plugs into all of them at once, so dispatch doesn\'t have to tab between six websites, and a last-minute reschedule from a receiver lands on the dispatcher\'s screen in seconds — not when the driver arrives at the dock.',
       hookEmoji: '📋',
       openQuestions: [
@@ -423,6 +424,7 @@ export const lessonB1PlusNasLogisticsUpgrade: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You're the dispatch lead, and a manual process costs time and money. Record 90 seconds explaining the problem and the plan.",
       intro:        'You\'re the dispatch lead at a 3PL (or any operations role you know — pick one). A manual, high-volume process you own is eating people\'s time and costing real money. Record 90 seconds explaining the situation and the plan to a vendor you\'re on a call with.',
       mode:         'speaking',
       prompt:       'Record 90 seconds. Cover: (1) who or what is at the limit, (2) what is slipping today and what it costs you, (3) one concern you want the vendor to address, (4) something they don\'t need to worry about, (5) what you need so you can explain it to your CFO. Use at least 3 of: "to be maxed out", "I\'m not loving…", "that\'s covered", "walk it back to".',

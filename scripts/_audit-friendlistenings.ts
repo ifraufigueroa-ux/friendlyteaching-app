@@ -3,6 +3,9 @@
 // Exits 1 when there is a blocker. Reads local files only.
 
 import { FRIENDLISTENINGS_LESSONS } from '../src/lib/data/friendlistenings';
+import { buildGuideHTML } from '../src/lib/friendlistenings/exportHTML';
+import { buildLessonSlides } from '../src/lib/friendlistenings/lessonSlides';
+import { SLIDE_INTRO_MAX } from '../src/types/friendlistenings';
 import { blankCount, gradedQuestions, isAnswerCorrect, normaliseAnswer } from '../src/lib/friendlistenings/grading';
 
 const only = process.argv[2];
@@ -15,6 +18,16 @@ for (const lesson of FRIENDLISTENINGS_LESSONS) {
   const warn  = (m: string) => warnings.push(`${lesson.id}: ${m}`);
   const questions = gradedQuestions(lesson);
   const prediction = lesson.steps.flatMap(s => s.kind === 'prediction' ? s.questions : []);
+
+  // Every lesson ships as slides (live class) and as a scrolling guide
+  // (download). Slides need short panel texts and at most 10 words.
+  lesson.steps.forEach((step, i) => {
+    const text = step.slideIntro ?? step.intro;
+    if (text.length > SLIDE_INTRO_MAX) block(`step ${i + 1} needs a slideIntro of ${SLIDE_INTRO_MAX} characters or less (now ${text.length})`);
+    if (step.kind === 'vocab' && (step.items.length < 8 || step.items.length > 10)) block(`${step.items.length} vocabulary words (8 is the norm, 10 the limit)`);
+  });
+  for (const layout of ['stage', 'phone'] as const) if (buildLessonSlides(lesson, layout).length < 10) block(`the ${layout} slides are incomplete`);
+  if (!buildGuideHTML(lesson, null).includes(lesson.id)) block('the downloadable guide does not build');
 
   // Teacher rule (2026-12-28): Step 6 teaches ONE grammar structure or a set
   // of chunks, never both.

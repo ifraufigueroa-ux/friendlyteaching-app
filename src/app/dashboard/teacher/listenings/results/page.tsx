@@ -6,6 +6,7 @@
 
 'use client';
 
+import SpeakingFeedback from '@/components/friendlistenings/SpeakingFeedback';
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import TopBar from '@/components/layout/TopBar';
@@ -246,9 +247,7 @@ function ResultDetail({ lesson, progress }: { lesson: FLLesson; progress: FLProg
             progress.speaking ? (
               <div className="space-y-2">
                 <audio controls className="w-full" src={progress.speaking.audioUrl} preload="none" />
-                <p className="text-sm text-[#2E2A33] whitespace-pre-wrap">
-                  {progress.speaking.transcript || 'No transcript available.'}
-                </p>
+                <SpeakingFeedback speaking={progress.speaking} />
               </div>
             ) : <p className="text-sm text-[#7A7387]">No recording yet.</p>
           ) : (

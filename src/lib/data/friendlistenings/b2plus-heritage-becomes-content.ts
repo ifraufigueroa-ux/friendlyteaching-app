@@ -65,6 +65,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Have content creators changed heritage tourism into something different? Marcus pushes Ines Caravaggio to defend her view.",
       intro:     'The question Ines Caravaggio sits with isn\'t "is tourism bad?" — it\'s whether the shift from visitors to content creators has changed heritage tourism into something categorically different. On a Sunday-morning programme, host Marcus pushes her to defend that distinction against the standard "every generation complains about the one after it" rebuttal. Sources at the bottom of this card.',
       hookEmoji: '📸',
       openQuestions: [
@@ -77,13 +78,11 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: '10 B2+ items — five analytical nouns + five argument moves.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'heritage',                 pos: 'noun',   translation: 'Patrimonio (cultural, histórico, natural).',          example: 'Heritage tourism has crossed a line.',             definition: 'historical or cultural things inherited from the past that a group values' },
         { id: 'v2', word: 'extraction',               pos: 'noun',   translation: 'Extracción — llevarse valor sin dejar compensación.',  example: 'Content extraction rather than exchange.',          definition: 'taking value from a place or group without giving anything back in proportion' },
         { id: 'v3', word: 'footfall',                 pos: 'noun',   translation: 'Flujo de visitantes (literal: pisadas).',             example: 'Attention produces footfall, not funding.',         definition: 'the volume of people physically visiting a place' },
-        { id: 'v4', word: 'the aftermath',            pos: 'noun',   translation: 'Las secuelas / lo que queda después.',                 example: 'The community keeps the aftermath.',                definition: 'what remains after a destructive or difficult event' },
-        { id: 'v5', word: 'the dominant model',       pos: 'noun',   translation: 'El modelo dominante.',                                 example: 'The dominant visit is forty seconds long.',          definition: 'the pattern that governs the majority of cases now' },
         { id: 'v6', word: 'to push back on (the framing)', pos: 'phrase', translation: 'Rebatir / objetar (la forma en que se plantea).',  example: 'I\'d push back on the framing.',                      definition: 'to reject the way a question is posed before answering it' },
         { id: 'v7', word: 'insofar as',               pos: 'phrase', translation: 'En la medida en que.',                                 example: 'Insofar as a traveller stayed three days, we were in one kind of relationship.', definition: 'to the degree that; sets a precise scope for a claim' },
         { id: 'v8', word: 'to the extent that',       pos: 'phrase', translation: 'En la medida en que.',                                 example: 'To the extent that attention has translated into resources, I\'d concede the point.', definition: 'bounded concession — concedes only within a specific scope' },

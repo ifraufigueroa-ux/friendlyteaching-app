@@ -55,6 +55,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🚸',
+      slideIntro: "The 1951 Refugee Convention is under pressure. Leila Nasrallah separates what the law expanded from what politics selected.",
       intro: 'The 1951 Refugee Convention wrote a category that has been under pressure for seventy years and under acute pressure for the last decade. Today Leila Nasrallah separates what has legally expanded from what has politically selected, and names the gap that still has no instrument. Sources below.',
       openQuestions: [
         { id: 'li1', prompt: 'In your country, which displaced populations have been recognised as "refugees" in the last five years? Which have been refused?' },
@@ -63,7 +64,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '12 C1 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'the 1951 Convention',       pos: 'noun', translation: 'La Convención de 1951 (sobre el Estatuto de los Refugiados).', example: 'The 1951 Convention still requires a well-founded fear of persecution.', definition: 'the founding international treaty that defines refugee status' },
         { id: 'v2', word: 'persecution',               pos: 'noun', translation: 'Persecución.', example: 'A well-founded fear of persecution.', definition: 'systematic hostile treatment targeting an individual or group' },
@@ -71,11 +72,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
         { id: 'v4', word: 'selective reading',          pos: 'noun', translation: 'Lectura selectiva.', example: 'What we\'ve seen is a selective reading, and the selection is political.', definition: 'applying a legal category unevenly across similar cases' },
         { id: 'v5', word: 'politically contingent',     pos: 'phrase', translation: 'Políticamente contingente.', example: 'The Directive was always politically contingent, not legally contingent.', definition: 'dependent on political conditions, not legal ones' },
         { id: 'v6', word: 'legible (to a coalition)',   pos: 'adjective', translation: 'Legible (para una coalición).', example: 'How legible the harm is to the receiving country\'s political coalition.', definition: 'C1 metaphorical use — understandable and acceptable to a specific political audience' },
-        { id: 'v7', word: 'indiscriminately',           pos: 'adverb', translation: 'Sin distinción.', example: 'A rising sea level does not persecute. It displaces indiscriminately.', definition: 'affecting people without distinguishing between them — the opposite of targeted persecution' },
-        { id: 'v8', word: 'the limit written into the text', pos: 'phrase', translation: 'El límite inscrito en el texto.', example: 'That\'s the limit written into the original text.', definition: 'C1 framing for a boundary that is intentional, not accidental' },
         { id: 'v9', word: 'a parallel instrument',      pos: 'noun', translation: 'Un instrumento paralelo.', example: 'There is no parallel instrument for climate displacement sixty years later.', definition: 'a separate legal mechanism for a case not covered by the original' },
-        { id: 'v10', word: 'to play out',               pos: 'phrasal-verb', translation: 'Desarrollarse / terminar.', example: 'That\'s where most of the uncertainty will play out.', definition: 'C1 phrasal verb — to unfold over time' },
-        { id: 'v11', word: 'to honour (a reading)',     pos: 'verb', translation: 'Honrar (una interpretación).', example: 'Whether the political coalition will honour the courts\' reading.', definition: 'to respect in practice what has been formally decided' },
         { id: 'v12', word: 'paradoxically',             pos: 'adverb', translation: 'Paradójicamente.', example: 'Paradoxically, that is not what the Convention protects against.', definition: 'C1 hedge — signalling an unexpected consequence' },
       ],
       quiz: [

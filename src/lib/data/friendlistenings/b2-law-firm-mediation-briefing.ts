@@ -81,6 +81,7 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Winning a case and giving the client what they need aren't always the same. Marcus helps Harper see that before a mediation.",
       intro:     'In law, winning the case and getting the client what they actually need aren\'t always the same thing. Today you\'ll hear a senior partner, Marcus, push a sharp associate, Harper, to see that difference before she walks into a mediation.',
       hookEmoji: '⚖️',
       openQuestions: [
@@ -313,6 +314,7 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
+      slideIntro: "Four chunks that do the heavy lifting when someone gives advice. Partners use them; associates soon will.",
       intro: 'Four chunks that do the heavy lifting in advice conversations like this one — the kind of language partners use with associates, and associates will soon need with clients.',
       chunks: [
         {
@@ -408,6 +410,7 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Think of a real decision where the legal answer and the best outcome didn't quite match. You have to brief someone on it.",
       intro:        'Think of a real decision you\'ve had to brief someone on — a partner, a client, a manager — where the legal answer and the best outcome didn\'t line up perfectly.',
       mode:         'speaking',
       prompt:       'Record 60 seconds briefing an imaginary senior partner on a case or decision. Cover: (1) where you are on the argument, (2) your realistic estimate, (3) what the other side actually seems to want, (4) what you plan to offer. Use at least 3 of: "between the lines", "something like X, maybe Y on a good day", "put it on the table and see who flinches", "lead with X, not Y".',

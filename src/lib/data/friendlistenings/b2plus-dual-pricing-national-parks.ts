@@ -114,6 +114,7 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Many famous parks charge foreigners several times more than locals. A tourist and an economist argue about it over coffee.",
       intro:     'Many famous national parks — Galápagos, Machu Picchu, Torres del Paine — charge foreigners several times more than locals. It\'s legal and common. Today you\'ll hear an American tourist and the Chilean economist who helped design the fee argue about it over coffee.',
       hookEmoji: '🏔️',
       openQuestions: [
@@ -127,18 +128,16 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: 'Ten items — five from the policy / economics vocabulary a C1 speaker needs to follow this kind of debate, and five register moves that let you argue, concede and push back without sounding either rude or wishy-washy.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1',  word: 'dual pricing',            pos: 'noun',         translation: 'Precio diferenciado (típicamente nacionales vs. extranjeros) por el mismo bien o servicio.',                                                           example: 'Dual pricing is standard in national parks across the Global South.',                   definition: 'the policy of charging different prices to different groups (usually residents vs non-residents) for the same good or service' },
         { id: 'v2',  word: 'willingness-to-pay (WTP)', pos: 'noun',        translation: 'Disposición a pagar — concepto económico que mide cuánto estaría dispuesto a pagar un consumidor por un bien, incluso si el precio actual es menor.',   example: 'A tourist\'s willingness-to-pay is dramatically higher than a resident\'s.',             definition: 'the maximum amount a consumer would be prepared to pay for a good, often higher than the market price' },
         { id: 'v3',  word: 'to capture surplus',      pos: 'phrase',       translation: 'Captar excedente — extraer, vía el precio, el valor adicional que un consumidor estaría dispuesto a pagar.',                                            example: 'The extra forty dollars captures surplus that would otherwise sit on the table.',       definition: 'to extract, through the price you set, the extra value a consumer would pay above the market minimum' },
-        { id: 'v4',  word: 'price elasticity',        pos: 'noun',         translation: 'Elasticidad-precio — cuánto cambia la demanda cuando cambia el precio.',                                                                                 example: 'The elasticity work from Nepal suggests foreign visitation holds up at higher fees.',   definition: 'the sensitivity of demand to a change in price — "elastic" demand falls fast when price rises; "inelastic" demand barely moves' },
         { id: 'v5',  word: 'price discrimination',    pos: 'noun',         translation: 'Discriminación de precios — práctica económica de cobrar distinto a distintos grupos por el mismo producto. Término técnico, no necesariamente moral.',  example: 'What looks like discrimination is often standard price discrimination.',                definition: 'an economic practice of charging different prices to different groups; the term is technical, not moral' },
         { id: 'v6',  word: 'to push back on (sth)',   pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente) una idea o framing, sin rechazarla por completo.',                                                                example: 'I\'d push back on that framing.',                                                      definition: 'to politely resist or challenge an idea without flatly rejecting it' },
         { id: 'v7',  word: 'granted',                 pos: 'phrase', translation: 'Concedido / de acuerdo — marcador de concesión educada antes de contraatacar.',                                                                      example: 'Granted — but isn\'t the deeper issue the framing?',                                   definition: 'short discourse marker that concedes a point just made, before pivoting to a counter-move' },
         { id: 'v8',  word: 'insofar as',              pos: 'phrase',  translation: 'En la medida en que — subordinador C1 que limita el alcance de una afirmación.',                                                                       example: 'Insofar as the US can rely on federal tax revenue, it doesn\'t have to do this.',       definition: 'advanced subordinator that marks the scope within which a claim holds' },
         { id: 'v9',  word: 'to hold up (under sth)',  pos: 'phrasal-verb', translation: 'Resistir, aguantar (bajo presión, bajo escrutinio, bajo precio más alto).',                                                                               example: 'Foreign visitation holds up remarkably well under higher fees.',                        definition: 'to withstand pressure or scrutiny over time' },
-        { id: 'v10', word: 'on principle',            pos: 'phrase',       translation: 'Por principio — por una convicción general, no por un cálculo caso-a-caso.',                                                                             example: 'Some tourists object to dual pricing on principle, not just on cost.',                  definition: 'because of a general moral conviction, not because of the specific numbers involved' },
       ],
       quiz: [
         {
@@ -184,6 +183,7 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "Ben is a tourist. Camila designed the fee he just paid. Commit to a few guesses before you press play.",
       intro: 'Ben is a tourist, Camila is the economist who designed the fee he just paid. Before pressing play, commit to a few guesses — the conversation is more rewarding if you already have a hypothesis to test.',
       questions: [
         {
@@ -362,6 +362,7 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Notice these expressions',
+      slideIntro: "Four moves to argue like Camila: give a little, push back politely, and admit the limits of your claim.",
       intro: 'Four C1 moves that let you argue like Camila — concede what deserves conceding, push back without flat rejection, hedge the limits of your own claim. Lift them straight into your Writing or Speaking.',
       chunks: [
         {
@@ -457,6 +458,7 @@ export const lessonB2PlusDualPricingNationalParks: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Take a side: not the one you agree with, but the one you resist. Argue it for 90 seconds.",
       intro:        'Take a side. Not the side you think is right — the side that will push your English hardest. Pick the position you find yourself resisting instinctively, and argue it. 90 seconds.',
       mode:         'speaking',
       prompt:       'Pick ONE position and defend it for 90 seconds: either (a) dual pricing is a legitimate tool of conservation economics and should be used more widely, or (b) dual pricing is a form of discrimination that happens to be convenient for governments. Cover: (1) your position in one sentence; (2) your strongest argument; (3) ONE concession to the other side; (4) up to what point you agree; (5) a one-sentence close. Use at least THREE of: "Granted. But…", "I\'d push back on that framing", "insofar as…", "Up to a point, yes. Past a point, no".',

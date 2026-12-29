@@ -48,6 +48,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🧱',
+      slideIntro: "History becomes a neat story; the people who lived it remember a messier one. Helga crossed the Berlin Wall on 9 November 1989.",
       intro: 'Big historical moments — the fall of a wall, the end of a war, the first vote after a dictatorship — get told, inside a generation, as neat stories. The people who actually lived them often remember something messier. Today, Helga, who crossed the Berlin Wall on the night of 9 November 1989, tells Valeria what the grand story leaves out.',
       openQuestions: [
         { id: 'li1', prompt: 'Is there a big historical event in your country that your grandparents lived through? Have you asked them what it was really like?' },
@@ -56,7 +57,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'an anniversary',  pos: 'noun', translation: 'Un aniversario.', example: 'It\'s a big anniversary this month.', definition: 'the date each year when an event is remembered' },
         { id: 'v2', word: 'a rumour',        pos: 'noun', translation: 'Un rumor.', example: 'We had heard a rumour on the radio.', definition: 'information shared between people that may or may not be true' },
@@ -64,9 +65,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
         { id: 'v4', word: 'to turn around',  pos: 'phrasal-verb', translation: 'Darse vuelta, volverse.', example: 'I walked three blocks. I turned around.', definition: 'to change the direction you were walking in' },
         { id: 'v5', word: 'to figure out',   pos: 'phrasal-verb', translation: 'Resolver, descifrar.', example: 'My friends were still trying to figure out which doctor to see.', definition: 'to find the answer through thought' },
         { id: 'v6', word: 'the following (day/week)', pos: 'phrase', translation: 'El día / la semana siguiente.', example: 'I didn\'t drink champagne until the following Saturday.', definition: 'the one that comes after' },
-        { id: 'v7', word: 'in your view',    pos: 'phrase', translation: 'Según tu opinión / a tu modo de ver.', example: 'What does the big story get wrong, in your view?', definition: 'according to how you personally see things' },
         { id: 'v8', word: 'in fact',         pos: 'phrase', translation: 'De hecho.', example: 'In fact, half of them lost their jobs within two years.', definition: 'adds a stronger, often surprising, piece of evidence' },
-        { id: 'v9', word: 'to take (something) away from (someone)', pos: 'phrase', translation: 'Quitarle algo (a alguien).', example: 'I don\'t want to be the woman who takes the good moment away from you.', definition: 'to remove something valuable someone had' },
         { id: 'v10', word: 'to match (something)', pos: 'verb', translation: 'Coincidir con (algo).', example: 'The rest of life slowly moved to match it.', definition: 'to become the same as; to fit' },
       ],
       quiz: [

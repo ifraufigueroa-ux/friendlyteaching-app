@@ -67,6 +67,7 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "AI hasn't replaced coders, but it has changed what \"senior\" means. Isabel Marín, a CTO, defends that view against Marcus.",
       intro:     'In roughly three years, AI coding tools have moved from novelty to default workflow for the majority of professional developers. The headline debate — "will AI replace coders?" — has quietly been overtaken by a stranger, less tidy one: AI hasn\'t replaced coders, but it has reshuffled what "senior" means, who gets paid a premium, and which tier of the profession is quietly carrying the cost of the adjustment. Today Isabel Marín, CTO of a Santiago fintech, is pushed by weekend host Marcus to defend that reshuffling against the easy "every generation says the sky is falling" rebuttal. Sources at the bottom of this card.',
       hookEmoji: '💻',
       openQuestions: [
@@ -80,19 +81,15 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: '12 C1 items — six analytical nouns + six argument moves.',
+      intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'reallocation (vs collapse)', pos: 'noun',   translation: 'Reasignación (vs. colapso).',                          example: 'The case isn\'t about collapse. It\'s about reallocation.',    definition: 'the redistribution of resources, roles or value — NOT their destruction' },
-        { id: 'v2', word: 'to commodify (something)',    pos: 'verb',   translation: 'Convertir (algo) en commodity — barato, intercambiable.', example: 'The fluency that earned you your stripes has been commodified.', definition: 'to turn a previously scarce skill or product into a cheap, interchangeable one' },
-        { id: 'v3', word: 'architectural intuition',     pos: 'noun',   translation: 'Intuición arquitectónica (criterio técnico profundo).', example: 'The critique you need is architectural intuition against plausible-but-wrong patterns.', definition: 'the trained ability to sense where a design will fail before it does' },
-        { id: 'v4', word: 'the mid-level engineer',      pos: 'noun',   translation: 'El ingeniero de nivel intermedio.',                     example: 'It\'s the mid-level engineer who\'s caught between the two.',   definition: 'the engineer between junior and senior — 3–7 years of experience' },
         { id: 'v5', word: 'the writing on the wall',     pos: 'idiom',  translation: 'La señal de que algo va a pasar (indicio claro).',       example: 'The writing on the wall is clearest for the people who built their identity around typing fast.', definition: 'a clear sign that a difficult change is coming — Biblical idiom' },
         { id: 'v6', word: 'to earn (your) stripes',      pos: 'idiom',  translation: 'Ganarse los galones (demostrar tu nivel con esfuerzo).', example: 'The fluency that earned you your stripes.',                     definition: 'to prove your competence through hard, visible work' },
         { id: 'v7', word: 'arguably',                    pos: 'adverb', translation: 'Podría decirse que.',                                    example: 'Arguably a defensible one.',                                     definition: 'C1 hedge — signals "I believe this, but the point is contestable"' },
         { id: 'v8', word: 'by and large',                pos: 'phrase', translation: 'En general, por lo general.',                            example: 'By and large, the fluency that earned you your stripes has been commodified.', definition: 'overall; mostly; with exceptions acknowledged' },
         { id: 'v9', word: 'insofar as',                  pos: 'phrase', translation: 'En la medida en que.',                                    example: 'Insofar as a senior engineer split their time evenly between writing and reviewing…', definition: 'scope subordinator — true to this degree, not beyond' },
         { id: 'v10', word: 'to pivot (an argument)',    pos: 'verb',   translation: 'Pivotear (un argumento) — reorientarlo sin concederlo.',  example: 'She pivoted without apologising.',                              definition: 'to redirect an argument so the conversation moves without you giving ground' },
-        { id: 'v11', word: 'to be overruled by (X)',    pos: 'phrase', translation: 'Ser superado por / perder el peso en una discusión con (X).', example: 'Gradually overruled by it.',                                  definition: 'to have your judgement set aside — usually by a person or a system with more weight' },
         { id: 'v12', word: 'to internalise (a framing)',pos: 'verb',   translation: 'Interiorizar (un enfoque).',                              example: 'Not until you internalise that framing will your taste start transferring.', definition: 'to make an external idea part of how you instinctively think' },
       ],
       quiz: [

@@ -46,6 +46,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📚',
+      slideIntro: "\"Young people don't read.\" Lina works in publishing and refuses that easy answer. She names three things nobody says.",
       intro: 'Every industry in trouble has a comfortable explanation. Today Lina, who works inside publishing, refuses the easy one — "young people don\'t read" — and names three things she doesn\'t hear in the industry conversations. All three point back at the industry, not the reader.',
       openQuestions: [
         { id: 'li1', prompt: 'When was the last time you finished a paper book? What did you like or dislike about reading it that way?' },
@@ -54,13 +55,11 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'physical / paper book',       pos: 'phrase',   translation: 'Libro físico / en papel.',    example: 'Physical book sales are down thirty-two percent.', definition: 'a traditional printed book, not e-book or audiobook' },
-        { id: 'v2', word: 'to be down X percent',        pos: 'phrase',   translation: 'Haber bajado un X por ciento.', example: 'Down thirty-two percent in five years.',             definition: 'to have fallen by that proportion' },
         { id: 'v3', word: 'the usual explanation',       pos: 'phrase',   translation: 'La explicación habitual.',    example: 'The usual explanation is "young people don\'t read anymore".', definition: 'the common first-reach answer' },
         { id: 'v4', word: 'in real terms',               pos: 'phrase',   translation: 'En términos reales.',          example: 'More expensive, in real terms, than ever.',          definition: 'adjusted for inflation; comparing purchasing power' },
-        { id: 'v5', word: 'the minimum wage',            pos: 'noun',     translation: 'El salario mínimo.',          example: 'If a person earns the minimum wage.',                definition: 'the lowest hourly or monthly pay allowed by law' },
         { id: 'v6', word: 'categorically different',     pos: 'phrase',   translation: 'Cualitativamente distinto.',  example: 'Something categorically different.',                  definition: 'B1+ analytical phrase: different in kind, not just degree' },
         { id: 'v7', word: 'a format problem',            pos: 'phrase',   translation: 'Un problema de formato.',     example: 'That\'s not a value problem — it\'s a format problem.', definition: 'B1+ analytical framing: the issue is the shape, not the quality' },
         { id: 'v8', word: 'to hold the line (on X)',     pos: 'phrase',   translation: 'Mantener la línea / no ceder en X.', example: 'If we\'d held the line on length.',             definition: 'to refuse to compromise on a specific standard' },

@@ -53,6 +53,7 @@ export const lessonB2PlusAIDiagnosisDoctor: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🩺',
+      slideIntro: "Medical AI now beats doctors at some tasks. But who is responsible when it gets one wrong? An emergency doctor explains.",
       intro: 'Medical AI now outperforms clinicians at specific tasks in controlled studies. In the ward, the story is messier — the model flags something the doctor has ruled out; the model misses something the doctor caught; and when a patient is harmed, both the law and the hospital look at the human who was holding the pen. Today you\'ll hear an emergency-medicine physician walk through where responsibility actually lands. Peer-reviewed sources at the bottom of this card.',
       openQuestions: [
         { id: 'li1', prompt: 'If a diagnostic AI with 95% accuracy disagrees with your doctor, whose judgement do you trust — and what information would change your answer?' },
@@ -62,17 +63,15 @@ export const lessonB2PlusAIDiagnosisDoctor: FLLesson = {
     },
     {
       kind: 'vocab', title: 'Key vocabulary',
-      intro: 'Ten items — five medical-AI nouns and five C1 moves for arguing about expertise and responsibility.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'calibrated trust', pos: 'noun', translation: 'Confianza calibrada — nivel de confianza ajustado a la evidencia específica.', example: 'What we need is calibrated trust, not blanket trust or blanket distrust.', definition: 'trust that is tuned to the specific evidence for a specific claim, not a general stance' },
         { id: 'v2', word: 'automation bias', pos: 'noun', translation: 'Sesgo de automatización — tendencia a deferir a un sistema automatizado incluso cuando se equivoca.', example: 'Over-reliance and knee-jerk distrust are both forms of automation bias.', definition: 'the systematic tendency to over-defer (or over-reject) automated recommendations relative to their actual accuracy' },
-        { id: 'v3', word: 'to override (sth)', pos: 'verb', translation: 'Anular, invalidar una decisión o señal.', example: 'If I override the model and it was right, I harmed a patient.', definition: 'to cancel or overrule a signal, decision, or control' },
         { id: 'v4', word: 'miscalibrated', pos: 'adjective', translation: 'Mal calibrado — cuyo nivel de confianza no corresponde a su precisión real.', example: 'Clinicians over-rely on these tools even when they\'re demonstrably miscalibrated.', definition: 'producing confidence levels that don\'t match actual accuracy — often overconfident' },
         { id: 'v5', word: 'clinician-in-the-loop', pos: 'noun', translation: 'Clínico en el circuito — modelo donde el profesional supervisa y puede intervenir, pero no aprueba cada decisión.', example: 'FDA guidance talks about "clinician-in-the-loop" rather than "clinician-approves-every-call".', definition: 'a regulatory/design pattern where a human professional supervises an automated system without needing to approve every action' },
         { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente).', example: 'I\'d push back on that framing.', definition: 'to politely challenge a claim or premise' },
         { id: 'v7', word: 'granted', pos: 'phrase', translation: 'Concedido — concesión educada.', example: 'Granted. But Wong et al. suggests clinicians over-rely.', definition: 'C1 concession opener' },
         { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que.', example: 'Insofar as the clinician has time, calibrated trust is achievable.', definition: 'subordinator marking the scope within which a claim holds' },
-        { id: 'v9', word: 'asymmetry', pos: 'noun', translation: 'Asimetría — desequilibrio entre lados comparables.', example: 'Physicians are liable in both directions — that\'s the asymmetry.', definition: 'an unequal distribution between two sides of a situation that logically ought to be balanced' },
         { id: 'v10', word: 'a pretence', pos: 'noun', translation: 'Una ficción, una apariencia que no refleja la realidad.', example: '"Clinician-approves-every-call" is a pretence when the ED is full.', definition: 'a stated claim or process that doesn\'t match what actually happens in practice' },
       ],
       quiz: [

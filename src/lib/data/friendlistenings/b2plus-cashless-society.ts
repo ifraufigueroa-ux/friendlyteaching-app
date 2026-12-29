@@ -58,6 +58,7 @@ export const lessonB2PlusCashlessSociety: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '💳',
+      slideIntro: "Over 97% of payments in Sweden are already digital. It's convenient, but who gets left out? A researcher is pushed to answer.",
       intro: 'Sweden is on a legislated path to a near-cashless economy by 2030. Over 97% of transactions are already digital. The surface story is convenience. The quieter story is who the transition quietly excludes — and whether a critical minority can be sacrificed for the efficiency of the majority. Today you\'ll hear a researcher pushed on radio about exactly that. Peer-reviewed sources at the bottom of this card.',
       openQuestions: [
         { id: 'li1', prompt: 'In your own context, who still relies on cash — and what would change for them if it disappeared tomorrow?' },
@@ -67,13 +68,11 @@ export const lessonB2PlusCashlessSociety: FLLesson = {
     },
     {
       kind: 'vocab', title: 'Key vocabulary',
-      intro: 'Ten items — five policy-ethics nouns and five C1 moves for arguing about exclusion without sounding either alarmist or dismissive.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'infrastructure-neutral', pos: 'adjective', translation: 'Neutral en términos de infraestructura — una decisión presentada como "solo" tecnológica.', example: 'Treating the removal of cash as infrastructure-neutral hides its distributional effects.', definition: 'presented as a purely technical/logistical change with no social consequences' },
         { id: 'v2', word: 'a distributional effect', pos: 'noun', translation: 'Un efecto distributivo — cómo se reparten los costos/beneficios entre grupos.', example: 'The strongest argument is distributional, not privacy-based.', definition: 'an effect that falls differently on different groups within a population' },
-        { id: 'v3', word: 'coercive control', pos: 'noun', translation: 'Control coercitivo — forma de abuso donde la víctima pierde autonomía financiera o de movimiento.', example: 'Cash protects victims of coercive financial control.', definition: 'a pattern of abuse in which one person restricts another\'s autonomy, often financial' },
         { id: 'v4', word: 'to leave a trail', pos: 'phrase', translation: 'Dejar rastro — registro verificable de una transacción o acción.', example: 'Cash is the only payment that doesn\'t leave a trail.', definition: 'to produce a record that can later be inspected' },
-        { id: 'v5', word: 'to close a gap', pos: 'phrase', translation: 'Cerrar una brecha — resolver completamente una disparidad.', example: 'Digital-inclusion programmes narrow the gap but don\'t close it.', definition: 'to fully resolve a disparity, as opposed to merely reducing it' },
         { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente) un framing.', example: 'I\'d push back on the word "edge".', definition: 'to politely challenge a claim or framing' },
         { id: 'v7', word: 'granted', pos: 'phrase', translation: 'Concedido — concesión educada antes de pivotear.', example: 'Granted, those are real groups. But…', definition: 'C1 concession opener; pairs with a pivot' },
         { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que.', example: 'Programmes narrow the gap insofar as users can be found.', definition: 'subordinator marking the scope within which a claim holds' },

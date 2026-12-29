@@ -78,6 +78,7 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Consultants often have to give clients bad news. Today a project is behind, but the consultant has a way to hit the February target.",
       intro:     'In logistics consulting, half the job is delivering difficult updates to a client without losing them. Today you\'ll hear a consultant tell his client the distribution-network project is behind — and offer a way to still hit her February target.',
       hookEmoji: '🚚',
       openQuestions: [
@@ -91,6 +92,7 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key chunks',
+      slideIntro: "Eight chunks for a real client meeting. You'll hear them all here, and you can reuse them in any industry.",
       intro: 'These 8 chunks are the ones any B1 consultant needs in a real client sync. They\'re generic enough to reuse across industries — but you\'ll hear them all here.',
       items: [
         { id: 'v1', word: 'to jump on (a call)',        pos: 'phrasal-verb', translation: 'Sumarse / meterse a una llamada o reunión, especialmente con poca anticipación.', example: 'Thanks for jumping on.',                                           definition: 'to join a call or meeting quickly' },
@@ -408,6 +410,7 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You're the consultant and a project is behind. Talk for 90 seconds: give the client the update and a plan.",
       intro:        'You\'re the consultant. A client project is behind — pick one you know (a network redesign, a transport tender, a warehouse-management rollout, an inventory review). Record 90 seconds giving the client the update + a plan.',
       mode:         'speaking',
       prompt:       'Record 90 seconds. Cover: (1) an honest opener, (2) what was more complex than expected, (3) the reduced scope you\'re proposing for phase one, (4) what you\'ll deliver and when, (5) a line to help your client explain this to their boss. Use at least 3 of: "I\'ll be straight with you", "turned out to be…", "push back on", "I\'d rather hear it now than later".',

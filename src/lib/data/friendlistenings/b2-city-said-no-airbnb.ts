@@ -54,6 +54,7 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🏨',
+      slideIntro: "In 2026 Barcelona moved to end short-term tourist rentals. A one-off, or the start of a pattern? Mateo asks Alma Serra.",
       intro: 'Barcelona announced in 2026 that it was effectively eliminating short-term tourist rentals across central districts. The decision is divisive. Today, journalist Mateo pushes urban geographer Alma Serra to say whether this is a one-off, a populist move, or the start of a broader pattern. Sources at the bottom of this card.',
       openQuestions: [
         { id: 'li1', prompt: 'In your own city, has short-term rental activity (Airbnb and similar) changed who lives in central neighbourhoods? If yes, how can you tell?' },
@@ -62,17 +63,15 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items — five policy nouns, five argument moves.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'housing-first policy', pos: 'noun', translation: 'Política orientada a la vivienda como prioridad.', example: 'The first serious housing-first policy in a decade.', definition: 'a policy that treats residents\' access to housing as the top priority above other interests' },
         { id: 'v2', word: 'a scapegoat',          pos: 'noun', translation: 'Un chivo expiatorio.', example: 'Tourists are an easy scapegoat.', definition: 'a group blamed for a problem to avoid blaming a more complicated cause' },
-        { id: 'v3', word: 'the rent gap / mechanism', pos: 'noun', translation: 'La brecha de alquiler / el mecanismo.', example: 'That\'s the mechanism.', definition: 'the economic process that drives a specific market outcome' },
         { id: 'v4', word: 'displacement',         pos: 'noun', translation: 'Desplazamiento.', example: 'Whether that displacement equals the harm being prevented.', definition: 'the forced or pressured movement of people or activity from one place to another' },
         { id: 'v5', word: 'inner ring (of a city)',pos: 'noun', translation: 'Primera corona (de barrios de una ciudad).', example: 'The inner ring still has slack.', definition: 'the belt of neighbourhoods around the historic centre' },
         { id: 'v6', word: 'to push back on (something)', pos: 'phrase', translation: 'Rebatir / cuestionar algo.', example: 'Doesn\'t this just push the problem to the suburbs?', definition: 'to question a claim rather than accept it' },
         { id: 'v7', word: 'granted / admittedly', pos: 'phrase', translation: 'Reconozco que… / Es cierto que…', example: 'Granted, the measure is popular because tourists are an easy scapegoat.', definition: 'concession markers before you pivot' },
         { id: 'v8', word: 'by our reading / by and large', pos: 'phrase', translation: 'A nuestro juicio / en términos generales.', example: 'By our reading, it doesn\'t.', definition: 'B2 hedged attribution of a claim to the speaker\'s own analysis' },
-        { id: 'v9', word: 'the narrative (that) the industry pushed', pos: 'phrase', translation: 'La narrativa que impulsó la industria.', example: 'The "one spare flat" narrative is the one the industry pushed.', definition: 'the specific story a lobby promoted because it was politically useful' },
         { id: 'v10', word: 'to redistribute (a cost)', pos: 'verb', translation: 'Redistribuir (un costo).', example: 'The cost is being redistributed to a tier of neighbourhoods that can absorb some of it.', definition: 'to move a burden from one group to another, usually one more able to carry it' },
       ],
       quiz: [

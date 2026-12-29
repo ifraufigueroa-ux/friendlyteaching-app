@@ -83,12 +83,20 @@ export interface FLChunk {
 }
 
 // ─── Steps (discriminated union) ────────────────────────────
+//
+// One lesson file feeds two versions: the slide deck for the live class and
+// the scrolling guide students download. `intro` is the full text, used in
+// the guide. `slideIntro` is the short one for the slides: write it whenever
+// `intro` is longer than SLIDE_INTRO_MAX (the audit blocks it otherwise).
+
+export const SLIDE_INTRO_MAX = 140;
 
 /** Step 1 — Lead-in. Hook + schema-activation questions. */
 export interface FLStepLeadIn {
   kind:          'lead-in';
   title:         string;              // "Antes de empezar"
   intro:         string;              // 1-2 sentences framing the topic in ES
+  slideIntro?: string;
   hookImage?:    string;              // optional /public/... path
   hookEmoji?:    string;
   openQuestions: FLOpenQuestion[];    // 2-3 discussion prompts
@@ -99,6 +107,7 @@ export interface FLStepVocab {
   kind:  'vocab';
   title: string;                      // "Vocabulario clave"
   intro: string;
+  slideIntro?: string;
   items: FLVocabItem[];               // 6-8
   quiz:  FLMCQ[];                     // 2-4 quick checks
 }
@@ -108,6 +117,7 @@ export interface FLStepPrediction {
   kind:      'prediction';
   title:     string;                  // "¿Qué vas a escuchar?"
   intro:     string;
+  slideIntro?: string;
   questions: FLMCQ[];                 // 2-3 — explanations shown after gist
 }
 
@@ -116,6 +126,7 @@ export interface FLStepGist {
   kind:              'gist';
   title:             string;          // "Escucha general"
   intro:             string;
+  slideIntro?: string;
   listenFor:         string[];        // 2-3 ES pointers shown next to the player
   questions:         (FLMCQ | FLTrueFalse)[];
   allowTranscript?:  boolean;         // usually false on gist
@@ -126,6 +137,7 @@ export interface FLStepDetail {
   kind:             'detail';
   title:            string;           // "Escucha detallada"
   intro:            string;
+  slideIntro?: string;
   questions:        (FLMCQ | FLGapFill | FLTrueFalse)[];
   allowTranscript?: boolean;          // usually true on detail
 }
@@ -136,6 +148,7 @@ export interface FLStepLanguageAwareness {
   kind:   'language-awareness';
   title:  string;                     // "Fijate en estas expresiones"
   intro:  string;
+  slideIntro?: string;
   chunks: FLChunk[];                  // 4-6
 }
 
@@ -145,6 +158,7 @@ export interface FLStepControlledPractice {
   kind:       'controlled-practice';
   title:      string;                 // "Práctica guiada"
   intro:      string;
+  slideIntro?: string;
   activities: (FLGapFill | FLMCQ)[];  // 4-6
 }
 
@@ -153,6 +167,7 @@ export interface FLStepProduction {
   kind:          'production';
   title:         string;              // "Ahora vos"
   intro:         string;
+  slideIntro?: string;
   mode:          'speaking' | 'writing';
   prompt:        string;
   targetChunks?: string[];            // chunk ids the student should try to use

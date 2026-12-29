@@ -100,6 +100,7 @@ export const lessonB2PlusRiverTurnedGreen: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "In late 2026, a mine spill reached Santiago's river. Listen for facts, accusations and the company's own explanation.",
       intro:     'In late 2026, spills from a copper mine reached the river that runs through Santiago. This lesson was written while the case was still open, so listen carefully for what is a fact, what is an accusation, and what is the company\'s own explanation.',
       hookEmoji: '🏞️',
       openQuestions: [

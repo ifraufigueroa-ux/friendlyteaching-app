@@ -39,6 +39,7 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📺',
+      slideIntro: "Carla's family stopped watching the news for one month. All the news. Today she tells us what happened.",
       intro: 'Today, Carla tells us about a small experiment in her family. For one month, they stopped watching the news. All the news. She tells us what happened.',
       openQuestions: [
         { id: 'li1', prompt: 'Do you watch the news every day? Where — on TV, on the phone, or on the radio?' },

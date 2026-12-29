@@ -1,33 +1,49 @@
 // Friendlistenings® — recorder for the speaking production step.
 //
-// Record → upload to audio/friendlistenings-speaking/{uid}/ → transcribe.
-// The recording is handed over as soon as the upload finishes; a failed
-// transcription never costs the student their audio.
+// Same flow as the ATC interview practice: record → upload to
+// audio/friendlistenings-speaking/{uid}/ → transcribe → AI feedback.
+// The recording is handed over as soon as the upload finishes, so a failed
+// transcript or grade never costs the student their audio.
 
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Mic, RotateCcw, Square } from 'lucide-react';
+import { Loader2, Mic, RotateCcw, Square } from 'lucide-react';
 import { getDownloadURL, ref as storageRef, uploadBytes } from 'firebase/storage';
-import { storage } from '@/lib/firebase/config';
-import type { FLSpeaking } from '@/lib/friendlistenings/progressStore';
+import { ScoreBadge } from '@/components/friendlistenings/SpeakingFeedback';
+import { auth, storage } from '@/lib/firebase/config';
+import type { FLSpeaking, FLSpeakingGrade } from '@/lib/friendlistenings/progressStore';
 
 const MAX_SECONDS = 300;
+const KEEP_ATTEMPTS = 4;
 const MIME_CANDIDATES = [
   'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4',
 ];
 
-type Phase = 'idle' | 'recording' | 'uploading' | 'transcribing';
+type Phase = 'idle' | 'recording' | 'uploading' | 'transcribing' | 'grading';
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-export default function SpeakingRecorder({ uid, lessonId, minSeconds, value, onChange }: {
+async function post(url: string, body: unknown): Promise<Response> {
+  const token = await auth.currentUser?.getIdToken();
+  const res = await fetch(url, {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body:    JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
+  return res;
+}
+
+export default function SpeakingRecorder({ uid, lessonId, minSeconds, value, onChange, onOpenFeedback }: {
   /** Empty when nobody's work should be saved (teacher preview). */
   uid:        string;
   lessonId:   string;
   minSeconds: number;
   value:      FLSpeaking | null;
   onChange:   (s: FLSpeaking) => void;
+  /** Show the full feedback, transcript and older attempts. */
+  onOpenFeedback: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [seconds, setSeconds] = useState(0);
@@ -80,6 +96,15 @@ export default function SpeakingRecorder({ uid, lessonId, minSeconds, value, onC
     }
   }
 
+  function cancel() {
+    if (recorder.current) {
+      recorder.current.onstop = null;
+      if (recorder.current.state === 'recording') recorder.current.stop();
+    }
+    release();
+    setPhase('idle');
+  }
+
   async function deliver(blob: Blob, durationSec: number) {
     if (blob.size === 0) {
       setError('The recording came out empty. Check your microphone and try again.');
@@ -96,6 +121,9 @@ export default function SpeakingRecorder({ uid, lessonId, minSeconds, value, onC
       saved = {
         audioUrl: await getDownloadURL(target), storagePath, durationSec,
         transcript: '', recordedAt: new Date().toISOString(),
+        previous: value
+          ? [{ audioUrl: value.audioUrl, recordedAt: value.recordedAt, score: value.grade?.score ?? null }, ...(value.previous ?? [])].slice(0, KEEP_ATTEMPTS)
+          : [],
       };
       onChange(saved);
     } catch (err) {
@@ -105,73 +133,98 @@ export default function SpeakingRecorder({ uid, lessonId, minSeconds, value, onC
       return;
     }
 
-    setPhase('transcribing');
+    await evaluate(saved);
+  }
+
+  /** Transcript, then AI feedback. Either can fail without losing the audio. */
+  async function evaluate(recording: FLSpeaking) {
+    setError(null);
+    let current = recording;
     try {
-      const res = await fetch('/api/transcribe-speech', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ audioUrl: saved.audioUrl, language: 'en' }),
+      if (!current.transcript) {
+        setPhase('transcribing');
+        const res = await post('/api/transcribe-speech', { audioUrl: current.audioUrl, language: 'en' });
+        const { text } = (await res.json()) as { text: string };
+        if (!text || text.trim().length < 3) {
+          setError('We could not hear you in this recording. Try again, closer to the microphone.');
+          setPhase('idle');
+          return;
+        }
+        current = { ...current, transcript: text };
+        onChange(current);
+      }
+      setPhase('grading');
+      const res = await post('/api/ai-grade-friendlistening', {
+        lessonId, transcript: current.transcript, durationSec: current.durationSec,
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const { text } = (await res.json()) as { text: string };
-      onChange({ ...saved, transcript: text });
+      onChange({ ...current, grade: (await res.json()) as FLSpeakingGrade });
     } catch (err) {
-      console.warn('[SpeakingRecorder] transcription failed:', err);
+      console.warn('[SpeakingRecorder] feedback failed:', err);
+      setError('Your recording is saved, but the feedback did not arrive.');
     }
     setPhase('idle');
   }
 
   if (!uid) {
     return (
-      <p className="rounded-2xl border-2 border-dashed border-[#9B72B8] bg-white p-6 text-center text-sm text-[#4A2060]">
-        🎙️ Recording is off in this view. Students record their answer here ({minSeconds}+ seconds).
+      <p className="rounded-2xl border-2 border-dashed border-[#9B72B8] bg-white px-5 py-4 text-center text-[15px] text-[#4A2060]">
+        Students record their answer here (about {minSeconds} seconds) and get a transcript and feedback. Recording is off in this view.
       </p>
     );
   }
 
-  const busy = phase === 'uploading' || phase === 'transcribing';
+  const busy = phase === 'uploading' || phase === 'transcribing' || phase === 'grading';
+  const grade = value?.grade;
+
+  if (phase === 'recording') {
+    return (
+      <div className="rounded-2xl border-2 border-[#E87BAD] bg-[#FBE7F1] px-5 py-4 flex items-center justify-center gap-4 flex-wrap">
+        <span className="inline-flex items-center gap-3 text-[24px] font-extrabold text-[#4A2060] tabular-nums" role="timer">
+          <span className="w-4 h-4 rounded-full bg-[#D6336C] animate-pulse motion-reduce:animate-none" />
+          {clock(seconds)} <span className="text-[16px] font-semibold text-[#6B6478]">of {clock(minSeconds)}</span>
+        </span>
+        <button type="button" onClick={() => recorder.current?.stop()} className="h-11 px-5 rounded-xl text-[16px] font-bold text-white bg-[#B8336A] inline-flex items-center gap-2 active:scale-95 transition">
+          <Square className="w-4 h-4" fill="currentColor" /> Stop and get feedback
+        </button>
+        <button type="button" onClick={cancel} className="h-11 px-3 text-[15px] font-bold text-[#7A3B5F] underline underline-offset-4">Cancel</button>
+      </div>
+    );
+  }
+  if (busy) {
+    return (
+      <p role="status" className="rounded-2xl border-2 border-[#E8D8F5] bg-[#F6F0FA] px-5 py-6 text-[17px] font-bold text-[#4A2060] flex items-center justify-center gap-3">
+        <Loader2 className="w-5 h-5 animate-spin" strokeWidth={2.5} />
+        {phase === 'uploading' ? 'Saving your recording…' : phase === 'transcribing' ? 'Writing the transcript…' : 'Preparing your feedback…'}
+      </p>
+    );
+  }
   return (
-    <div className="rounded-2xl border-2 border-dashed border-[#9B72B8] bg-white p-5 space-y-3">
-      {phase === 'recording' ? (
-        <div className="flex items-center justify-center gap-4 flex-wrap">
-          <span className="font-serif text-2xl font-black text-[#4A2060] tabular-nums">
-            🔴 {clock(seconds)} <span className="text-sm text-[#7A7387]">/ {clock(minSeconds)}</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => recorder.current?.stop()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-black text-white bg-[#E87BAD] active:scale-95 transition"
-          >
-            <Square className="w-4 h-4" strokeWidth={2.5} /> Stop and send
-          </button>
-        </div>
-      ) : (
-        <div className="text-center space-y-2">
-          <button
-            type="button"
-            onClick={start}
-            disabled={busy}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-black text-white bg-[#9B72B8] disabled:opacity-50 active:scale-95 transition"
-          >
-            {value ? <RotateCcw className="w-4 h-4" strokeWidth={2.5} /> : <Mic className="w-4 h-4" strokeWidth={2.5} />}
-            {phase === 'uploading' ? 'Uploading…' : phase === 'transcribing' ? 'Writing the transcript…' : value ? 'Record again' : 'Start recording'}
-          </button>
-          <p className="text-[12px] text-[#7A7387]">
-            Target: {minSeconds} seconds. {value ? 'A new recording replaces this one.' : 'Your teacher will hear it.'}
-          </p>
-        </div>
-      )}
-      {value && phase !== 'recording' && (
-        <div className="space-y-2">
-          <audio controls className="w-full" src={value.audioUrl} preload="metadata" />
-          {value.transcript && (
-            <p className="text-[13px] text-[#2E2A33] bg-[#FFFDF5] border border-[#E8D8F5] rounded-xl px-3 py-2">
-              {value.transcript}
-            </p>
+    <div className="rounded-2xl border-2 border-dashed border-[#9B72B8] bg-white px-4 py-3.5 space-y-3">
+      {value && (
+        <>
+          <audio controls className="w-full h-11" src={value.audioUrl} preload="metadata" />
+          {grade && (
+            <div className="flex items-start gap-3">
+              <ScoreBadge score={grade.score} />
+              <p lang="es" className="flex-1 text-[15.5px] leading-snug text-[#2E2A33]">{grade.feedback}</p>
+            </div>
           )}
-        </div>
+        </>
       )}
-      {error && <p role="alert" className="text-[12px] text-[#B23A5E] text-center">{error}</p>}
+      {error && <p role="alert" className="text-[15px] font-semibold text-[#B23A5E]">{error}</p>}
+      <div className="flex items-center justify-center gap-x-4 gap-y-2 flex-wrap">
+        <button type="button" onClick={start} className="h-11 px-5 rounded-xl text-[16px] font-bold text-white bg-[#9B72B8] inline-flex items-center gap-2 active:scale-95 transition">
+          {value ? <RotateCcw className="w-4 h-4" strokeWidth={2.5} /> : <Mic className="w-5 h-5" strokeWidth={2.5} />}
+          {value ? 'Record again' : 'Record your answer'}
+        </button>
+        {value && !grade && (
+          <button type="button" onClick={() => void evaluate(value)} className="h-11 text-[15px] font-bold text-[#6B4585] underline underline-offset-4">Get feedback</button>
+        )}
+        {value && (grade || value.transcript) && (
+          <button type="button" onClick={onOpenFeedback} className="h-11 text-[15px] font-bold text-[#6B4585] underline underline-offset-4">See all the details</button>
+        )}
+      </div>
+      {!value && <p className="text-center text-[14px] text-[#6B6478]">Speak for about {minSeconds} seconds. You get a transcript and feedback, and your teacher can listen too.</p>}
     </div>
   );
 }

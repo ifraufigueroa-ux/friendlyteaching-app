@@ -45,6 +45,7 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🗳',
+      slideIntro: "Two people who love each other voted for opposite candidates. Today Clara and Martín try to talk about it well.",
       intro: 'When two people you love vote for candidates that feel opposite, the conversation after an election is one of the hardest conversations in family life. Today Clara and Martín try to have it well. Nobody raises their voice. That makes it harder, not easier.',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever had a serious political disagreement with someone in your family? How did it end?' },
@@ -53,15 +54,13 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'to vote for / to vote against', pos: 'phrase'       , translation: 'Votar a favor / en contra.',   example: 'I voted the way I did.',                      definition: 'to choose a candidate (for) or reject one (against)' },
         { id: 'v2', word: 'to shrink',                    pos: 'verb',         translation: 'Encogerse / contraerse.',      example: 'The factory has been shrinking for ten years.', definition: 'to become smaller in size or number' },
         { id: 'v3', word: 'a program (policy)',           pos: 'noun',         translation: 'Un programa (político).',      example: 'The numbers in her program.',                 definition: 'a political party\'s plan of government' },
         { id: 'v4', word: 'to be hostile to',             pos: 'phrase',       translation: 'Ser hostil hacia.',            example: 'Hostile to her existence for four years.',     definition: 'to actively oppose or attack a group of people' },
         { id: 'v5', word: 'to trump (something)',         pos: 'verb',         translation: 'Prevalecer sobre / imponerse a.', example: 'That trumped the factory argument.',       definition: 'to be more important than another consideration' },
-        { id: 'v6', word: 'to make a promise',            pos: 'phrase'       ,  translation: 'Hacer una promesa.',           example: 'I promised her I would.',                     definition: 'to commit to doing something for someone' },
-        { id: 'v7', word: 'the voting booth',             pos: 'noun',         translation: 'La cabina de votación.',      example: 'I thought about her a lot in the booth.',     definition: 'the small private space where you fill out your ballot' },
         { id: 'v8', word: 'to weigh (something) differently', pos: 'verb',    translation: 'Sopesar / valorar distinto.',  example: 'Something real that I just weighed differently.', definition: 'to give a factor more or less importance than another person does' },
         { id: 'v9', word: 'to keep showing up',           pos: 'phrase',      translation: 'Seguir estando presentes.',    example: 'We keep showing up.',                          definition: 'to continue being present for someone, especially through hard times' },
         { id: 'v10', word: 'mind you',                    pos: 'phrase',      translation: 'Eso sí / dicho esto.',          example: 'Mind you — I voted the way I did because…',   definition: 'B1+ mid-paragraph qualifier, adds important "but"' },

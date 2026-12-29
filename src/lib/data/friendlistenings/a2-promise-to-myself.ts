@@ -57,6 +57,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "A promise is something you say you will do. At eighteen, Marta made three promises to herself. What happened ten years later?",
       intro:     'Think about a promise. A promise is something you say you will do. Sometimes we make promises to other people. Sometimes we make promises to ourselves. Today, Marta tells us a short story about three promises she made when she was eighteen — and what happened ten years later.',
       hookEmoji: '📝',
       openQuestions: [

@@ -90,6 +90,7 @@ export const lessonB1BakeryCatchUp: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Think about the last time you ran into someone by chance. Today two old classmates, Leo and Nora, meet at a bakery.",
       intro:     'Think about the last time you unexpectedly ran into someone you hadn\'t seen in a while. What did you talk about? Today you\'ll hear Leo and Nora — old classmates — bump into each other at a bakery and catch up in about two minutes.',
       hookEmoji: '🥐',
       openQuestions: [
@@ -158,6 +159,7 @@ export const lessonB1BakeryCatchUp: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "Two old classmates meet by chance at a bakery. Guess where the conversation goes.",
       intro: 'You know the title — Leo and Nora are old classmates meeting by chance at a bakery. Before you press play, make a guess about where the conversation goes.',
       questions: [
         {
@@ -429,6 +431,7 @@ export const lessonB1BakeryCatchUp: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You run into a classmate you haven't seen in two years. Write what you'd tell them about your life.",
       intro:        'Imagine you run into an old classmate you haven\'t seen in two years. Write what you\'d tell them about your life — one job/study change, one recent life change, and one plan you\'re considering.',
       mode:         'writing',
       prompt:       'Write 4–6 sentences for an old classmate you haven\'t seen in two years. Say what you were doing the last time you met, what you were doing when a big change happened, and what happened next. Use past continuous three times, and "when" + past simple twice.',

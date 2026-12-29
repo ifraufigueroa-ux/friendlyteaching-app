@@ -48,6 +48,7 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📱',
+      slideIntro: "Many of us try to use our phone less, and fail. Today Diego tells Mariana about the three small rules that worked for him.",
       intro: 'A lot of us have tried to use our phone less, and failed. Today Diego tells Mariana what actually worked for him — not an app, not a retreat, but three small rules his girlfriend held him to. The interesting part is what he found when he stopped.',
       openQuestions: [
         { id: 'li1', prompt: 'How often do you check your phone? Have you ever tried to use it less?' },
@@ -56,12 +57,11 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '9 B1 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'to check (one\'s phone)',     pos: 'verb',         translation: 'Revisar (el celular).',       example: 'I used to check it every five minutes.',       definition: 'to look at something quickly for new information' },
         { id: 'v2', word: 'a rule',                      pos: 'noun',         translation: 'Una regla.',                  example: 'She suggested three small rules.',              definition: 'something you must or must not do' },
         { id: 'v3', word: 'dramatic',                    pos: 'adjective',    translation: 'Dramático/a, exagerado/a.',   example: 'Nothing dramatic.',                              definition: 'big and emotional; very serious or showy' },
-        { id: 'v4', word: 'to break (a rule / a promise)', pos: 'verb',       translation: 'Romper (una regla / una promesa).', example: 'I broke the rules twice in the first week.', definition: 'to fail to keep a rule or promise' },
         { id: 'v5', word: 'weird',                       pos: 'adjective',    translation: 'Raro/a, extraño/a.',          example: 'Then it got weird.',                              definition: 'strange, not normal' },
         { id: 'v6', word: 'to avoid (something)',        pos: 'verb',         translation: 'Evitar (algo).',              example: 'I\'d been using the phone to avoid my own boredom.', definition: 'to stay away from something' },
         { id: 'v7', word: 'boredom',                     pos: 'noun',         translation: 'Aburrimiento.',               example: 'To avoid my own boredom.',                       definition: 'the feeling of having nothing interesting to do' },

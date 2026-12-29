@@ -125,6 +125,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Data centres are growing fast, often next to small towns. Tonight a council member and a neighbour talk before a public meeting.",
       intro:     'Data centres are the quiet heart of the internet — the places where your messages, your videos, your AI tools actually live. In the last two years they have grown fast, and more of them are being built next to small towns. Tonight you will hear a council member and a neighbour, two hours before a public meeting. Before we hit play, a quick warm-up — just react from your own life. There are no wrong answers here.',
       hookEmoji: '🏛️',
       openQuestions: [
@@ -139,6 +140,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key chunks',
+      slideIntro: "Eight chunks neighbours use to talk about a big new company. Every phrasal verb here has a REGULAR past form.",
       intro: 'Eight chunks for tonight — five of them phrasal verbs — that carry most of the weight when neighbours talk about a big new company that has just arrived. Notice: every phrasal verb here uses a REGULAR past form, so the present perfect feels friendly ("has talked to", "has asked about").',
       items: [
         { id: 'v1', word: 'to speak up',                pos: 'phrasal-verb', translation: 'Decir lo que piensas, especialmente en una reunión o cuando hay silencio y hace falta una voz. Es regular: speak → speaked? No — "spoke" es el pasado. Acá lo usamos en IMPERATIVO ("speak up!") para evitar la trampa.', example: '"Someone has to speak up at the meeting tonight."',                                                              definition: 'to say what you think, especially when others are silent' },
@@ -388,6 +390,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
     {
       kind:  'language-awareness',
       title: 'Present perfect — three forms, regular verbs only',
+      slideIntro: "One structure, three shapes: positive, negative and question. Every verb here is REGULAR, so it adds -ed.",
       intro: 'The grammar we just met lives in three shapes: a positive statement, a negative statement, and a question. Every example here uses a REGULAR verb (one that adds -ed in the past). The irregulars come in a later lesson — for now, three clean shapes with one rule.',
       chunks: [
         {
@@ -488,6 +491,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Your small town just got a big tech building. Tell your cousin what's happening. Use only regular verbs.",
       intro:        'You live in a small town that just got a big new tech building. Tell your cousin — who lives far away — what\'s happening. Keep every present-perfect verb regular (one that adds -ed).',
       mode:         'speaking',
       prompt:       'Record 60-90 seconds. You MUST use all three forms of the present perfect, every time with a regular (-ed) verb:\n\n  1. ONE positive statement — something that HAS happened. Use "has / have + regular -ed". Examples: "The company has changed…", "I have talked to…", "The neighbours have waited…".\n\n  2. ONE negative statement — something that HAS NOT happened yet. Use "hasn\'t / haven\'t + regular -ed". Examples: "The company hasn\'t answered…", "The council haven\'t called us back…".\n\n  3. ONE question — something you want to know. Use "Have you / Has he + regular -ed …?". Examples: "Have you talked to the mayor?", "Has the company promised anything in writing?".\n\nStick to this verb list to stay on regulars: called, emailed, talked, asked, waited, looked, answered, changed, promised, needed, finished, started, arrived, opened.',

@@ -45,6 +45,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📱',
+      slideIntro: "Social apps rarely die in a scandal. They die quietly. Today Sofía Han shows Paul what that looks like in the data.",
       intro: 'Social apps rarely die in a scandal. They die quietly. Today Sofía Han shows Paul what the slow death of an app actually looks like from inside its data — and why the warning was readable eighteen months before anyone noticed.',
       openQuestions: [
         { id: 'li1', prompt: 'Is there a social app you used to open every day that you now barely use? What was the quiet reason you stopped?' },
@@ -53,7 +54,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'weekly users',                pos: 'phrase',   translation: 'Usuarios semanales.',           example: 'From 180 million weekly users to under 20 million.', definition: 'the number of unique people who use a product in a given week' },
         { id: 'v2', word: 'a scandal',                    pos: 'noun',     translation: 'Un escándalo.',                 example: 'There was no scandal.',                               definition: 'a public moral crisis that damages reputation' },
@@ -61,9 +62,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
         { id: 'v4', word: 'to rage-quit',                  pos: 'verb',   translation: 'Irse con rabia.',               example: 'They didn\'t rage-quit.',                               definition: 'to leave a product in anger, publicly' },
         { id: 'v5', word: 'the long-tail audience',        pos: 'noun',   translation: 'La audiencia de larga cola.',   example: 'A long-tail audience still scrolling.',                 definition: 'the many light users of a product who collectively carry most activity' },
         { id: 'v6', word: 'to optimise for (a metric)',    pos: 'verb',    translation: 'Optimizar para (una métrica).', example: 'Optimised for the metric that was easiest to move.',   definition: 'to redesign a product so one specific number goes up' },
-        { id: 'v7', word: 'quality of the feed',           pos: 'phrase',  translation: 'Calidad del feed.',             example: 'Lowered the quality of the feed.',                      definition: 'the perceived usefulness and interest of what users see' },
         { id: 'v8', word: 'share-to-DM ratio',             pos: 'noun',    translation: 'Relación compartir/mensaje directo.', example: 'The share-to-DM ratio had been falling.',          definition: 'the share of posts users send privately vs. interact with publicly — a social-liveness proxy' },
-        { id: 'v9', word: 'the dashboard',                 pos: 'noun',    translation: 'El tablero (de métricas).',    example: 'Nobody was pointing at it on the quarterly review.',    definition: 'the interface where teams track product KPIs' },
         { id: 'v10', word: 'the social contract (of X)',   pos: 'phrase',  translation: 'El contrato social (de X).',    example: 'The social contract of the app has broken.',            definition: 'B2 analytical phrase: the implicit promise that makes users keep coming back' },
       ],
       quiz: [

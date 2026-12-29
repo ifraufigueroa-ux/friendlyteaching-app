@@ -54,6 +54,7 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🗳',
+      slideIntro: "Years into a relationship, you find out your partner voted for someone you can't stand. Emma and Tomás talk about it honestly.",
       intro: 'Finding out, years into a relationship, that your partner voted for a candidate you can\'t stand is an uncomfortable discovery — not because of the politics, but because of what the discovery reveals about how much of the other person you don\'t actually know. Today, Emma and Tomás sit with that question honestly.',
       openQuestions: [
         { id: 'li1', prompt: 'In your family or relationship, do you know how the other people vote? Is it talked about, or avoided?' },
@@ -62,13 +63,11 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B1+ items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'to bring (something) up',  pos: 'phrasal-verb', translation: 'Sacar un tema (en conversación).', example: 'I\'ve been waiting for you to bring it up.', definition: 'to introduce a topic into a conversation' },
-        { id: 'v2', word: 'to put (something) off',   pos: 'phrasal-verb', translation: 'Postergar, dejar para después.', example: 'I\'ve been putting it off.', definition: 'to delay doing something, often because it\'s hard' },
         { id: 'v3', word: 'to find out',              pos: 'phrasal-verb', translation: 'Enterarse, descubrir.', example: 'When I found out, I thought…', definition: 'to learn a piece of information for the first time' },
         { id: 'v4', word: 'to bother (someone)',      pos: 'verb', translation: 'Molestar a alguien.', example: 'That\'s the part that bothered me.', definition: 'to cause discomfort or worry' },
-        { id: 'v5', word: 'to be defensive',          pos: 'phrase', translation: 'Estar a la defensiva.', example: 'I would have been defensive.', definition: 'to react as if under attack, even if you aren\'t' },
         { id: 'v6', word: 'to be on the same team',   pos: 'phrase', translation: 'Estar en el mismo equipo.', example: 'We trust each other to be on the same team about everything.', definition: 'to be aligned, to want the same outcome' },
         { id: 'v7', word: 'a distinction',            pos: 'noun', translation: 'Una distinción, una diferencia clave.', example: 'That\'s a big distinction.', definition: 'a difference that matters' },
         { id: 'v8', word: 'uncomfortable',            pos: 'adjective', translation: 'Incómodo/a.', example: 'We\'ve learned something uncomfortable.', definition: 'causing a difficult but not harmful feeling' },

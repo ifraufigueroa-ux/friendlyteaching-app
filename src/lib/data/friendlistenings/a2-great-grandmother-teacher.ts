@@ -39,6 +39,7 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '👵',
+      slideIntro: "Schools were very different in the past. Today Mariana tells us about Rosa, her great-grandmother, a country teacher in 1952.",
       intro: 'A lot of families have a story about a grandmother or a grandfather who taught in a very different school. Today, Mariana tells us about her great-grandmother Rosa — a country teacher in 1952.',
       openQuestions: [
         { id: 'li1', prompt: 'Did your grandparents go to school? For how many years?' },
@@ -47,7 +48,7 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '9 A2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight words and phrases from the story. Read them before you listen.',
       items: [
         { id: 'v1', word: 'a classroom',     pos: 'noun', translation: 'Un aula.', example: 'A classroom with twenty-eight kids.', definition: 'the room where a teacher teaches' },
         { id: 'v2', word: 'a country school',pos: 'noun', translation: 'Una escuela rural.', example: 'A teacher in a small country school.', definition: 'a school in the countryside, not in a city' },
@@ -57,7 +58,6 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
         { id: 'v6', word: 'to share',        pos: 'verb', translation: 'Compartir.', example: 'The kids shared the books.', definition: 'to use something together' },
         { id: 'v7', word: 'to get angry',    pos: 'phrase', translation: 'Enojarse.', example: 'She never got angry.', definition: 'to become not calm, in a bad way' },
         { id: 'v8', word: 'a projector',     pos: 'noun', translation: 'Un proyector.', example: 'I teach with a projector.', definition: 'a machine that puts an image on the wall' },
-        { id: 'v9', word: 'a laptop',        pos: 'noun', translation: 'Un notebook / laptop.', example: 'Thirty laptops in my class.', definition: 'a small computer you can carry' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "country school" is in…',

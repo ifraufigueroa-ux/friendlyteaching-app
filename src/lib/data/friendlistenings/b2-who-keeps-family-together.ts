@@ -64,6 +64,7 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "In most families, one person remembers every birthday. Sociologists call it \"kinwork\". What happens when that person stops?",
       intro:     'In most families, there is one person who remembers the birthdays, routes the awkward dinner invitations, and knows which cousin is not speaking to which uncle. Sociologists have a name for the invisible job this person does — "kinwork". Today Nora Álvarez, who has spent a decade studying it, explains why it keeps falling on one specific person — and what happens the year they decide to stop. Sources at the bottom of this card.',
       hookEmoji: '🏡',
       openQuestions: [
@@ -76,17 +77,15 @@ export const lessonB2WhoKeepsFamilyTogether: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: '10 B2 items — six substantive nouns + four argument moves.',
+      intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'kinwork',                pos: 'noun',      translation: 'Trabajo invisible de mantener a una familia conectada (término académico).', example: 'Kinwork is noticing that your mother-in-law\'s birthday is on Sunday.', definition: 'the unseen labour of organising and maintaining extended-family relationships' },
         { id: 'v2', word: 'invisible labour',       pos: 'noun',      translation: 'Trabajo invisible.',                                  example: 'That\'s part of why it stays invisible.',        definition: 'work that is real but not noticed or counted as work' },
-        { id: 'v3', word: 'the mental load',        pos: 'noun',      translation: 'La carga mental.',                                     example: 'The mental load of managing a family.',          definition: 'the cognitive weight of anticipating and co-ordinating' },
         { id: 'v4', word: 'a learned script',       pos: 'noun',      translation: 'Un guión aprendido (comportamiento internalizado).',  example: 'It\'s a learned script.',                         definition: 'behaviour you were taught until it feels like personality' },
         { id: 'v5', word: 'to burn out',            pos: 'phrasal-verb', translation: 'Quemarse, agotarse.',                               example: 'Say she burns out, or just decides to step back.', definition: 'to become exhausted from sustained pressure' },
         { id: 'v6', word: 'to step back',           pos: 'phrasal-verb', translation: 'Dar un paso al costado, retirarse.',                 example: 'She decides to step back.',                       definition: 'to stop being actively involved in something' },
         { id: 'v7', word: 'to fall apart',          pos: 'phrasal-verb', translation: 'Derrumbarse, desmoronarse.',                        example: 'The family doesn\'t fall apart.',                 definition: 'to break into pieces; to stop working' },
         { id: 'v8', word: 'granted / admittedly',   pos: 'phrase',    translation: 'Reconozco que… / Es cierto que…',                     example: 'Granted, it feels indistinguishable from caring.', definition: 'concession markers before you pivot to your point' },
-        { id: 'v9', word: 'to add up (to)',         pos: 'phrasal-verb', translation: 'Sumar hasta llegar a.',                             example: 'It adds up to the equivalent of a part-time job.', definition: 'to total a surprising amount when counted together' },
         { id: 'v10', word: 'to rely on (someone)',  pos: 'phrasal-verb', translation: 'Depender de alguien.',                              example: 'The system had been relying on her.',             definition: 'to depend on someone doing something consistently' },
       ],
       quiz: [

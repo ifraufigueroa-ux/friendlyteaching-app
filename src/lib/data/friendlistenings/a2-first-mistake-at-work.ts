@@ -38,6 +38,7 @@ export const lessonA2FirstMistakeAtWork: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '💼',
+      slideIntro: "Everyone has a \"first mistake at work\" story. Camilo's happened one Tuesday morning at a cafe, when he was nineteen.",
       intro: 'Everyone has a "first mistake at work" story. Today Camilo tells us about his — one Tuesday morning at a cafe, when he was nineteen. The story is small. The lesson stayed with him.',
       openQuestions: [
         { id: 'li1', prompt: 'What was your first job? Were you nervous on the first day?' },

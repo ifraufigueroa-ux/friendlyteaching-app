@@ -37,6 +37,7 @@ export const lessonA2MissAboutHometown: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌆',
+      slideIntro: "People who move away often miss small, surprising things. Today Fer tells us three things she misses about her town.",
       intro: 'When people move away from their hometown, they miss things. But the real things they miss are usually small and surprising — not what a tourist would expect. Today Fer tells us three small things she misses about her coastal town.',
       openQuestions: [
         { id: 'li1', prompt: 'Do you live in the same town where you were born? If not, what do you miss?' },

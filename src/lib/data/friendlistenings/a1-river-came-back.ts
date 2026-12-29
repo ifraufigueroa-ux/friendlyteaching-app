@@ -40,6 +40,7 @@ export const lessonA1RiverCameBack: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌊',
+      slideIntro: "Pedro lives in a small town in the mountains. For three years, the river near his house is dry. Then, one morning…",
       intro: 'Pedro lives in a small town in the mountains. For three years, the river next to his house is dry. Today, he tells us about one special morning.',
       openQuestions: [
         { id: 'li1', prompt: 'Is there a river, a lake or the sea near your house?' },

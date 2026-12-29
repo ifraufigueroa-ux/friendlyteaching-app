@@ -45,6 +45,7 @@ export const lessonB2RobotBehindBar: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🤖',
+      slideIntro: "Automation promises lower costs and the same service. Ismael automated his café eleven months ago. Today he tells Clara the truth.",
       intro: 'Automation is often sold as a simple trade: lower costs, same output. Ismael automated his café eleven months ago and tells Clara what actually happened — including the quiet loss of customers nobody warned him about.',
       openQuestions: [
         { id: 'li1', prompt: 'In your daily life, which human service job would you NOT want to be automated? Why?' },
@@ -53,13 +54,11 @@ export const lessonB2RobotBehindBar: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '10 B2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'a barista',                        pos: 'noun',    translation: 'Un/a barista.',                  example: 'Replaced the barista.',                              definition: 'a person who makes coffee professionally' },
         { id: 'v2', word: 'a sales pitch',                    pos: 'noun',    translation: 'Un discurso de venta.',          example: 'Smaller than the sales pitch.',                       definition: 'the prepared speech or claim used to sell something' },
-        { id: 'v3', word: 'human-resources headaches',        pos: 'phrase',  translation: 'Dolores de cabeza de recursos humanos.', example: 'No human-resources headaches.',             definition: 'the recurring problems that come with managing employees' },
         { id: 'v4', word: 'a regular (customer)',             pos: 'noun',    translation: 'Un/a cliente habitual.',         example: 'The regulars who stopped.',                           definition: 'a customer who comes back often' },
-        { id: 'v5', word: 'to stop quietly',                   pos: 'phrase', translation: 'Dejar de venir sin decir nada.', example: 'They just stopped. Quietly. No complaints.',          definition: 'to leave a business without complaining or giving a reason' },
         { id: 'v6', word: 'revenue',                           pos: 'noun',   translation: 'Ingresos.',                      example: 'Revenue from repeat customers is down twenty-eight percent.', definition: 'the money a business earns from sales' },
         { id: 'v7', word: 'traffic (= visits)',                pos: 'noun',   translation: 'Flujo de clientes.',             example: 'Good traffic. Different people.',                     definition: 'the number of customers coming in' },
         { id: 'v8', word: 'unpaid relationship infrastructure', pos: 'phrase', translation: 'Infraestructura de relaciones no remunerada.', example: 'That\'s unpaid relationship infrastructure.', definition: 'B2 analytical phrase: the human work that holds loyalty, usually uncounted' },

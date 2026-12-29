@@ -79,6 +79,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "18 tonnes of salmon, and a plane that closes in a few hours. A duty manager in Santiago decides what flies and what waits.",
       intro:     'Air cargo lives or dies by the uplift window — the few hours before a freighter closes its ramp. In this listening, a duty manager at Santiago airport cargo has to decide what makes the flight and what gets rolled, without breaking the cold chain on 18 tonnes of salmon.',
       hookEmoji: '✈️',
       openQuestions: [
@@ -92,6 +93,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key chunks',
+      slideIntro: "Eight chunks you hear every day in air cargo. The patterns behind them work in any job.",
       intro: 'Eight chunks you hear every day on an air cargo station. They\'re specific enough to sound like you work in this industry — but the patterns (modals, first conditional, phrasal verbs) transfer anywhere.',
       items: [
         { id: 'v1', word: 'the uplift window',          pos: 'noun',         translation: 'La ventana de tiempo para cargar un vuelo antes del cut-off.',                              example: 'We\'re still making the uplift window.',                            definition: 'the time window to load a flight before the ramp closes' },
@@ -437,6 +439,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You're the duty manager with an urgent shipment. Record 90 seconds calling your airline with an update and a plan.",
       intro:        'You\'re the duty manager. Pick a hot-shipment scenario you know (cherries at season peak, pharma with a dry-ice timer, an AOG part for a grounded aircraft). Record 90 seconds calling your airline with an update and a plan.',
       mode:         'speaking',
       prompt:       'Record 90 seconds. Cover: (1) a one-line opener, (2) what slipped and by how much, (3) what makes this flight and what rolls, (4) how you\'re protecting the cargo that waits, (5) what you\'ll send, to whom and by when. Use at least 3 of: "Quick one —", "I\'d rather X than Y", "walk me through…", "Good call…".',

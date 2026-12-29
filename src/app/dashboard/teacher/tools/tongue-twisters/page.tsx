@@ -11,6 +11,7 @@ import TopBar from '@/components/layout/TopBar';
 import FullscreenButton from '@/components/ui/FullscreenButton';
 import {
   TONGUE_TWISTERS,
+  TWISTER_CARD_IMAGE,
   TWISTER_SOUNDS,
   TWISTER_SOUND_META,
   TWISTER_DIFFICULTIES,
@@ -72,12 +73,13 @@ function TwisterCard({
   small?: boolean;
 }) {
   const meta = TWISTER_SOUND_META[twister.sound];
+  const cardImage = TWISTER_CARD_IMAGE[twister.sound];
 
   return (
     <button
       onClick={onClick}
       disabled={!onClick}
-      className={`relative ${small ? 'w-40 h-56' : 'w-[26rem] h-[34rem]'} cursor-pointer disabled:cursor-default group focus:outline-none`}
+      className={`relative ${small ? 'w-40 aspect-[430/607]' : 'w-[26rem] h-[34rem]'} cursor-pointer disabled:cursor-default group focus:outline-none`}
       style={{ perspective: '1500px' }}
     >
       <div
@@ -88,6 +90,19 @@ function TwisterCard({
         }}
       >
         {/* ── Face-down ─────────────────────────────────────────────── */}
+        {cardImage ? (
+          <div
+            className="absolute inset-0 overflow-hidden group-hover:scale-[1.03] group-disabled:group-hover:scale-100 transition-transform"
+            style={{
+              backfaceVisibility: 'hidden',
+              borderRadius: '18.6% / 13.2%',   // the corner radius of the art
+              boxShadow: '0 6px 14px -6px rgba(31,22,56,0.3)',
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cardImage} alt={`${meta.label} flashcard`} draggable={false} className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
+          </div>
+        ) : (
         <div
           className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${meta.gradient} shadow-2xl border-2 border-white/20 overflow-hidden flex flex-col items-center justify-center text-white p-6 group-hover:scale-[1.03] group-disabled:group-hover:scale-100 transition-transform`}
           style={{ backfaceVisibility: 'hidden' }}
@@ -102,6 +117,7 @@ function TwisterCard({
           <p className={`${small ? 'text-[9px]' : 'text-[11px]'} text-white/50 mt-1 font-mono`}>{meta.ipa}</p>
           {!small && <p className="text-[11px] text-white/40 mt-3">Click to reveal</p>}
         </div>
+        )}
 
         {/* ── Face-up ───────────────────────────────────────────────── */}
         <div
@@ -400,7 +416,7 @@ export default function TongueTwistersPage() {
             </h1>
             <p className="text-sm text-[#5A3D7A]/70 max-w-lg mx-auto">
               Saca una carta al azar, escucha el modelo con TTS y repítelo tres
-              veces seguido sin trabarte. Filtrá por sonido target para apuntar
+              veces seguido sin trabarte. Filtra por sonido target para apuntar
               a /r-l/, /th/ o lo que estén trabajando.
             </p>
           </div>

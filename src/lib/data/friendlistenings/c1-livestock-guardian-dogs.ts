@@ -122,6 +122,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "For decades, the answer to pumas was to remove them. Now trained dogs protect the flock. Sofía explains her Patagonian programme.",
       intro:     'For most of the twentieth century, the default response to a predator taking livestock was to remove the predator. Over the last two decades that consensus has reversed — trained guardian dogs now sit at the centre of evidence-based protection, and the conversation has shifted from "control the predator" to "change the pasture\'s risk profile". Today you\'ll hear Sofía, a wildlife ecologist, on her Patagonian programme against puma depredation. Sources below.',
       hookEmoji: '🐕',
       openQuestions: [
@@ -135,15 +136,13 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
-      intro: 'Ten items — five phrasal verbs that do the heavy lifting in any research or project conversation at C1, plus five technical / ethology nouns the LGD literature treats as shorthand.',
+      intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
         { id: 'v1',  word: 'livestock depredation',       pos: 'noun',         translation: 'Depredación de ganado — pérdida de animales de granja por acción de depredadores (término técnico de manejo de fauna).',    example: 'We cut livestock depredation by around seventy-eight percent.',                         definition: 'the loss of farm animals to predators (wildlife-management term of art)' },
         { id: 'v2',  word: 'a non-lethal deterrent',      pos: 'noun',         translation: 'Un disuasivo no letal — método que desalienta al depredador sin matarlo (perros, llamas, cercas, luces).',                   example: 'The meta-analysis of non-lethal deterrents backs up what we saw in the field.',          definition: 'any intervention that discourages a predator without killing it (dogs, llamas, fencing, lights)' },
         { id: 'v3',  word: 'an apex predator',            pos: 'noun',         translation: 'Un depredador tope — el que está en lo más alto de la cadena trófica local.',                                                 example: 'For apex predators, you really do need a trained guardian dog.',                         definition: 'the top predator in an ecosystem — nothing hunts it in turn' },
         { id: 'v4',  word: 'imprinting / critical window',pos: 'noun',         translation: 'Impronta / ventana crítica — período temprano del desarrollo en el que un cachorro se vincula con una especie o individuo.', example: 'Coppinger characterised eight weeks as part of the critical bonding window.',             definition: 'the early-life learning window during which a young animal bonds with a species or individual' },
         { id: 'v5',  word: 'a working line (vs show line)',pos: 'noun',        translation: 'Línea de trabajo (vs. línea de exhibición) — cría seleccionada por desempeño funcional, no por apariencia.',                  example: 'The behavioural phenotype of working lines has diverged from show lines.',               definition: 'a breeding line selected for functional performance, as opposed to appearance ("show line")' },
-        { id: 'v6',  word: 'to see (sth/sb) off',         pos: 'phrasal-verb', translation: 'Ahuyentar, hacer retirar (a un intruso, un competidor).',                                                                    example: 'Donkeys and llamas will see off a single fox or a stray dog.',                            definition: 'to drive an intruder or competitor away, often through display' },
-        { id: 'v7',  word: 'to come up against (sth)',    pos: 'phrasal-verb', translation: 'Enfrentarse a (resistencia, un obstáculo, escepticismo).',                                                                   example: 'We came up against a fair amount of resistance at first.',                                definition: 'to encounter resistance, an obstacle, or a difficulty' },
         { id: 'v8',  word: 'to roll (sth) out',           pos: 'phrasal-verb', translation: 'Desplegar o implementar una iniciativa a escala.',                                                                            example: 'We rolled out trail cameras across the pilot sites.',                                    definition: 'to launch or deploy something widely, often a programme or tool' },
         { id: 'v9',  word: 'to level off',                pos: 'phrasal-verb', translation: 'Estabilizarse tras un cambio fuerte (una curva que se aplana).',                                                              example: 'Not until the second year did the drop level off.',                                      definition: 'to stop changing and become stable after a period of rise or fall' },
         { id: 'v10', word: 'to hold up (against)',        pos: 'phrasal-verb', translation: 'Resistir, aguantar (una presión, un depredador, el tiempo).',                                                                 example: 'Neither llamas nor donkeys hold up against a confirmed puma.',                            definition: 'to withstand pressure or scrutiny over time' },
@@ -192,6 +191,7 @@ export const lessonC1LivestockGuardianDogs: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "Diego, a documentarian, visits Sofía's guardian-dog programme. Commit to a few guesses before you press play.",
       intro: 'Sofía runs a Patagonian livestock-guardian-dog programme and Diego is a documentarian visiting the site. Before pressing play, commit to a few guesses — the lesson scores better when you have a hypothesis to test.',
       questions: [
         {

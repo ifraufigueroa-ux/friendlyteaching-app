@@ -73,6 +73,7 @@ export const lessonB1FirstWeekNewJob: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "The first week at a new job is strange: new people, new rules, a weird coffee machine. Today Leila tells Oscar about hers.",
       intro:     'The first week at a new job is strange — you don\'t know the people, the coffee machine is weird, and you worry about stupid details. Today you\'ll listen to Leila tell her friend Oscar how her first week went.',
       hookEmoji: '💼',
       openQuestions: [
@@ -86,6 +87,7 @@ export const lessonB1FirstWeekNewJob: FLLesson = {
     {
       kind:  'vocab',
       title: 'Key vocabulary',
+      slideIntro: "Eight workplace words and phrases from the conversation. You will meet them all the time in real jobs.",
       intro: 'These 8 items come up in the conversation. They\'re the kind of workplace vocabulary B1 speakers meet all the time at real jobs — worth owning.',
       items: [
         { id: 'v1', word: 'to switch jobs',        pos: 'phrase',    translation: 'Cambiar de trabajo.',                                                   example: 'I think I made the right call switching jobs.', soundsLike: 'SWITCH jobs',   definition: 'to change from one job to another' },

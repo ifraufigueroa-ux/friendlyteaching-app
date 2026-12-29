@@ -40,6 +40,7 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌙',
+      slideIntro: "You open your phone for one minute before bed, and then you can't sleep. Today Daniel tells us about one photo.",
       intro: 'A lot of people say the same thing: "I open the phone for one minute before I sleep, and then I can\'t sleep." Today Daniel tells us about one photo that stayed with him all night.',
       openQuestions: [
         { id: 'li1', prompt: 'Do you look at the news on your phone before you sleep? How do you feel after?' },
@@ -48,13 +49,12 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
       ],
     },
     {
-      kind: 'vocab', title: 'Key vocabulary', intro: '9 A2 items.',
+      kind: 'vocab', title: 'Key vocabulary', intro: 'Eight words and phrases from the story. Read them before you listen.',
       items: [
         { id: 'v1', word: 'to turn off (the light)', pos: 'phrasal-verb', translation: 'Apagar (la luz).', example: 'I turned off the light.', definition: 'to stop the light' },
         { id: 'v2', word: 'a headline', pos: 'noun', translation: 'Un titular.', example: 'Just the headlines.', definition: 'the big words at the top of a news story' },
         { id: 'v3', word: 'dust', pos: 'noun', translation: 'Polvo.', example: 'There was a lot of dust.', definition: 'small grey pieces that come from dry earth' },
         { id: 'v4', word: 'to be awake', pos: 'phrase', translation: 'Estar despierto/a.', example: 'I was still awake at four.', definition: 'not sleeping' },
-        { id: 'v5', word: 'to close one\'s eyes', pos: 'phrase', translation: 'Cerrar los ojos.', example: 'I closed my eyes.', definition: 'to put your eyes down to try to sleep' },
         { id: 'v6', word: 'to be in your head', pos: 'phrase', translation: 'Estar en la cabeza.', example: 'The photo was in my head.', definition: 'to be a thought you cannot stop' },
         { id: 'v7', word: 'far away', pos: 'phrase', translation: 'Lejos.', example: 'He was far away.', definition: 'not near you' },
         { id: 'v8', word: 'to have a good answer', pos: 'phrase', translation: 'Tener una buena respuesta.', example: 'I don\'t have a good answer.', definition: 'to know what to say or think about a question' },

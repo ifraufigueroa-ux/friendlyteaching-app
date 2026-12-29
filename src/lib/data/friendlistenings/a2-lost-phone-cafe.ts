@@ -73,6 +73,7 @@ export const lessonA2LostPhoneCafe: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Think about the last time you lost something important. Today Nora goes back to a café to ask about her phone.",
       intro:     'Think about the last time you lost something important. Maybe your phone, your keys, your wallet. Today you\'ll hear Nora go back to a café to ask if anyone found her phone.',
       hookEmoji: '📱',
       openQuestions: [
@@ -397,6 +398,7 @@ export const lessonA2LostPhoneCafe: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "You left your umbrella at a restaurant yesterday. Go back and ask the waiter. Use at least 3 chunks from this lesson.",
       intro:        'Imagine you left your umbrella at a restaurant yesterday. You go back today to ask. Write the conversation between YOU and the waiter. Try to use at least 3 of the chunks from this lesson.',
       mode:         'writing',
       prompt:       'Write the conversation (6–8 lines) to ask about an umbrella you left at a restaurant. Include: a polite opener, a description, and a warm thank-you if they find it. Use "Excuse me", "I think I left", "What does it look like?", "Here you go", and/or "I really appreciate it".',

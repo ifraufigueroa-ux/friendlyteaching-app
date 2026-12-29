@@ -64,6 +64,7 @@ export const lessonB1ParentsYourAge: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "Many people compare their life to their parents' life at the same age. Diego isn't happy with the result. Sofía sees it differently.",
       intro:     'A lot of people, at some point, start comparing their life to their parents\' life at the same age. Today, Diego has been reading old letters and he\'s not feeling great about the comparison. His friend Sofía has a different view.',
       hookEmoji: '👴',
       openQuestions: [

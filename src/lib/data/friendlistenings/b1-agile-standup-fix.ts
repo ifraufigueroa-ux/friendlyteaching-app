@@ -76,6 +76,7 @@ export const lessonB1AgileStandupFix: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
+      slideIntro: "When standups turn into status reports, nobody says what's really stuck. Mateo tells Emma how he fixed that on his team.",
       intro:     'Standups are the agile coach\'s daily thermometer. When they go well, the team knows where it is. When they drift into status reports, nobody raises what\'s really stuck. Today you\'ll listen to Mateo tell his colleague Emma how he fixed exactly that on his team.',
       hookEmoji: '🧭',
       openQuestions: [
@@ -144,6 +145,7 @@ export const lessonB1AgileStandupFix: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
+      slideIntro: "Mateo's team has standups that run too long. Guess how he fixed it before you press play.",
       intro: 'Mateo is an agile coach on a team whose standups keep running long. He\'s about to tell Emma how he fixed it. Make some guesses before pressing play.',
       questions: [
         {
@@ -404,6 +406,7 @@ export const lessonB1AgileStandupFix: FLLesson = {
     {
       kind:         'production',
       title:        'Now you',
+      slideIntro: "Now you are Mateo. Talk for 60 seconds about one change to how your team works. Use at least 3 chunks.",
       intro:        'Your turn to be Mateo. Record 60 seconds about one change you\'ve made (or want to make) to a ceremony or process on your team. What was the problem, what did you try, what happened? Use at least 3 of the chunks from this lesson.',
       mode:         'speaking',
       prompt:       'Tell a 60-second story about a change you tried on your team\'s standup, retro or planning. Say what the problem was, what you changed, what the result was, and whether anyone was against it. Use at least 3 of: "raise a blocker", "take it offline", "roll it out", "push back".',
