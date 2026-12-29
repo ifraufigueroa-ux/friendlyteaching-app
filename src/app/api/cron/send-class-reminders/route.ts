@@ -146,15 +146,14 @@ interface BookingDoc {
 }
 
 export async function GET(req: NextRequest) {
-  // Vercel sends `Authorization: Bearer $CRON_SECRET` when the env var is
-  // set. In dev the CLI calls this endpoint with no header — accept that
-  // only when CRON_SECRET itself isn't configured.
-  const authHeader = req.headers.get('authorization');
+  // This emails students, so without a secret nobody gets in.
   const expected = process.env.CRON_SECRET;
-  if (expected) {
-    if (authHeader !== `Bearer ${expected}`) {
-      return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
-    }
+  if (!expected) {
+    console.error('[class-reminders] CRON_SECRET not configured');
+    return NextResponse.json({ error: 'Not configured' }, { status: 500 });
+  }
+  if (req.headers.get('authorization') !== `Bearer ${expected}`) {
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
   const meetLink = process.env.GOOGLE_MEET_LINK;
