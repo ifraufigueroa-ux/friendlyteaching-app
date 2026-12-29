@@ -1,0 +1,92 @@
+// The illustrated icon of a Friendlistening. The art lives in
+// public/friendlistenings/icons/<lessonId>.webp (208 px, square, full colour
+// to the edges). Lessons without art yet show the emoji of their cover.
+import type { CSSProperties } from 'react';
+
+const WITH_ICON = new Set([
+  'a1-first-time-voting',
+  'a1-river-came-back',
+  'a1-stopped-watching-news',
+  'a2-couldnt-sleep-from-news',
+  'a2-exam-i-failed',
+  'a2-first-mistake-at-work',
+  'a2-great-grandmother-teacher',
+  'a2-lost-phone-cafe',
+  'a2-miss-about-hometown',
+  'a2-promise-to-myself',
+  'a2-restaurant-casa-verde',
+  'a2-teacher-who-changed-me',
+  'a2-the-new-neighbor',
+  'a2-weekend-in-puerto-varas',
+  'b1-agile-standup-fix',
+  'b1-bakery-catch-up',
+  'b1-datacenter-town-meeting',
+  'b1-first-week-new-job',
+  'b1-logistics-consultancy-sprint-slip',
+  'b1-neighbour-never-talk-to',
+  'b1-ogmp-intro-class-01',
+  'b1-ogmp-mitigation-class-02',
+  'b1-parents-your-age',
+  'b1-phone-habits-changed',
+  'b1-protest-outside-office',
+  'b1-surprise-party',
+  'b1-vet-vaccine-adverse-effects',
+  'b1-what-was-happening-when-i-was-born',
+  'b1-which-gym-should-i-join',
+  'b1-wow-coming-back',
+  'b1plus-airplane-cargo-hot-salmon',
+  'b1plus-election-split-family',
+  'b1plus-nas-logistics-upgrade',
+  'b1plus-semester-abroad',
+  'b1plus-song-defines-generation',
+  'b1plus-stopped-reading-on-paper',
+  'b1plus-thirty-years-wall',
+  'b1plus-tms-cutover-slip',
+  'b1plus-unfollow-without-telling',
+  'b1plus-voted-differently',
+  'b1plus-working-with-best-friend',
+  'b2-ai-agent-goes-rogue',
+  'b2-app-we-all-used',
+  'b2-atc-go-around',
+  'b2-cities-dont-want-tourists',
+  'b2-city-said-no-airbnb',
+  'b2-city-wiped-off-map',
+  'b2-climate-strike-worked',
+  'b2-influencer-fell-from-grace',
+  'b2-job-offer-dilemma',
+  'b2-law-firm-mediation-briefing',
+  'b2-off-the-beaten-path',
+  'b2-robot-behind-the-bar',
+  'b2-starting-3d-printing',
+  'b2-who-keeps-family-together',
+  'b2-whos-to-blame-inflation',
+  'b2plus-ai-agent-breach-debrief',
+  'b2plus-ai-diagnosis-doctor',
+  'b2plus-cabin-crew-medical-emergency',
+  'b2plus-cashless-society',
+  'b2plus-deextinction-mammoth',
+  'b2plus-dev-supply-chain-attack',
+  'b2plus-dual-pricing-national-parks',
+  'b2plus-four-day-work-week',
+  'b2plus-generation-fewer-kids',
+  'b2plus-heritage-becomes-content',
+  'b2plus-pandemic-schools',
+  'b2plus-vendor-invoice-fraud',
+  'c1-developers-adapting-to-ai',
+  'c1-last-promotion',
+  'c1-livestock-guardian-dogs',
+  'c1-nations-apologised-late',
+  'c1-salmon-vaccine-trial',
+  'c1-thirty-years-after-rwanda',
+  'c1-who-gets-to-call-refugee',
+]);
+
+export function LessonIcon({ lessonId, emoji, className = '', style }: {
+  lessonId: string; emoji?: string; className?: string; style?: CSSProperties;
+}) {
+  if (!WITH_ICON.has(lessonId)) {
+    return <span className={`flex items-center justify-center ${className}`} style={style} aria-hidden>{emoji ?? '🎧'}</span>;
+  }
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/friendlistenings/icons/${lessonId}.webp`} alt="" loading="lazy" draggable={false} className={`object-cover select-none ${className}`} />;
+}

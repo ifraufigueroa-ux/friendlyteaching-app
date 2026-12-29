@@ -8,6 +8,7 @@
 
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { LessonIcon } from '@/components/friendlistenings/LessonIcon';
 import Link from 'next/link';
 import {
   ArrowRight, Clock, Headphones,
@@ -208,7 +209,7 @@ export default function FriendlisteningsTeacherIndex() {
                 const assignedNoAudio = rows.filter(l =>
                   !audioReady.has(l.id) && (assignedCountByLesson.get(l.id) ?? 0) > 0,
                 ).length;
-                const previewEmojis = rows.slice(0, 5).map(l => l.cover.emoji ?? '🎧');
+                const previews = rows.slice(0, 5).map(l => <LessonIcon key={l.id} lessonId={l.id} emoji={l.cover.emoji} className="w-full h-full" />);
                 const toStart = Math.max(0, rows.length - withAudio - assignedNoAudio);
                 const sublabel =
                   `${withAudio} audio ready` +
@@ -229,7 +230,7 @@ export default function FriendlisteningsTeacherIndex() {
                       count={rows.length}
                       doneCount={withAudio}
                       inProgressCount={assignedNoAudio}
-                      previewEmojis={previewEmojis}
+                      previews={previews}
                       isOpen={isOpen}
                       onToggle={() => toggleLevel(level)}
                       sublabel={sublabel}
@@ -306,10 +307,10 @@ function TeacherLessonCard({ lesson, assignedCount, onAssign }: {
       {/* Header strip — icon + level chip + metadata */}
       <div className="flex items-start gap-3">
         <div
-          className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+          className="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl overflow-hidden"
           style={{ background: tone + '22', color: tone }}
         >
-          {lesson.cover.emoji ?? '🎧'}
+          <LessonIcon lessonId={lesson.id} emoji={lesson.cover.emoji} className="w-full h-full" />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 flex-wrap">

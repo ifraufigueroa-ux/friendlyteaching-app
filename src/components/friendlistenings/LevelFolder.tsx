@@ -53,7 +53,7 @@ export function LevelFolder({
   count,
   doneCount,
   inProgressCount,
-  previewEmojis,
+  previews,
   isOpen,
   onToggle,
   // Sublabel override — teacher view uses this to replace the student's
@@ -74,7 +74,8 @@ export function LevelFolder({
   count:            number;
   doneCount:        number;
   inProgressCount:  number;
-  previewEmojis:    string[];
+  /** Small lesson icons for the closed folder. */
+  previews:         React.ReactNode[];
   isOpen:           boolean;
   onToggle:         () => void;
   sublabel?:        string;
@@ -132,13 +133,13 @@ export function LevelFolder({
           onClick={onToggle}
           className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-white/50 transition-colors"
         >
-          {/* Overlapping emoji preview — like file stack */}
+          {/* Overlapping icon preview — like file stack */}
           <div className="flex -space-x-2 flex-shrink-0">
-            {previewEmojis.map((e, i) => (
+            {previews.map((e, i) => (
               <span
                 key={i}
-                className="w-9 h-9 rounded-xl bg-white border-2 flex items-center justify-center text-base shadow-sm"
-                style={{ borderColor: `${theme.accent}55`, zIndex: previewEmojis.length - i }}
+                className="w-9 h-9 rounded-xl bg-white border-2 flex items-center justify-center text-base shadow-sm overflow-hidden"
+                style={{ borderColor: `${theme.accent}55`, zIndex: previews.length - i }}
                 aria-hidden
               >
                 {e}

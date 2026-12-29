@@ -10,6 +10,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { LessonIcon } from '@/components/friendlistenings/LessonIcon';
 import Link from 'next/link';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '@/lib/firebase/config';
@@ -203,10 +204,10 @@ export default function FriendlisteningsLibrary() {
                   className="group bg-white/10 hover:bg-white/15 rounded-2xl p-3 flex items-center gap-3 transition-colors"
                 >
                   <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 bg-white/15"
+                    className="w-11 h-11 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 bg-white/15 overflow-hidden"
                     aria-hidden
                   >
-                    {c.emoji ?? '🎧'}
+                    <LessonIcon lessonId={c.lessonId} emoji={c.emoji} className="w-full h-full" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] font-black uppercase tracking-wider text-white/70">
@@ -236,7 +237,7 @@ export default function FriendlisteningsLibrary() {
               const isOpen = !collapsed.has(level);
               const doneHere = rows.filter(r => r.status === 'completed').length;
               const inProgressHere = rows.filter(r => r.status === 'in_progress').length;
-              const emojis = rows.slice(0, 5).map(r => r.emoji ?? '🎧');
+              const previews = rows.slice(0, 5).map(r => <LessonIcon key={r.assignmentId} lessonId={r.lessonId} emoji={r.emoji} className="w-full h-full" />);
               return (
                 <LevelFolder
                   key={level}
@@ -245,7 +246,7 @@ export default function FriendlisteningsLibrary() {
                   count={rows.length}
                   doneCount={doneHere}
                   inProgressCount={inProgressHere}
-                  previewEmojis={emojis}
+                  previews={previews}
                   isOpen={isOpen}
                   onToggle={() => toggleLevel(level)}
                 >
@@ -320,7 +321,7 @@ function LessonCard({ card }: { card: Card }) {
         style={{ background: `linear-gradient(135deg, ${accent}22, ${accent}55)` }}
         aria-hidden
       >
-        <span>{card.emoji ?? '🎧'}</span>
+        <LessonIcon lessonId={card.lessonId} emoji={card.emoji} className="w-16 h-16 rounded-2xl" />
         {isDone && (
           <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center shadow-sm">
             <Check className="w-3 h-3" strokeWidth={3} />
