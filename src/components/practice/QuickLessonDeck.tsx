@@ -355,8 +355,8 @@ function CoverSlide({ unit, summary, summaryEs, stage, actions }: {
     <div className={stage ? 'flex-1 min-w-0' : 'text-center'}>
       <p className={`inline-block rounded-full font-medium px-3.5 py-1 ${stage ? 'text-[17px]' : 'text-[15px]'}`} style={{ ...FUN, background: LIT }}>{unit.level} Quick Lesson</p>
       <h1 className={`mt-3 font-bold leading-[1.05] ${stage ? 'text-[60px]' : 'text-[36px]'}`} style={{ ...FUN, textWrap: 'balance' }}>{unit.title}</h1>
-      <p className={`mt-4 leading-snug ${stage ? 'text-[22px]' : 'text-[17px]'}`} style={FUN}>{summary}</p>
-      {summaryEs && summaryEs !== summary && <p lang="es" className={`mt-2 leading-snug text-[#5e4f72] ${stage ? 'text-[17px]' : 'text-[15px]'}`}>{summaryEs}</p>}
+      <p className={`mt-4 leading-snug ${stage ? 'text-[22px]' : 'text-[17px]'}`} style={FUN}><Marked text={summary} marks={[]} /></p>
+      {summaryEs && summaryEs !== summary && <p lang="es" className={`mt-2 leading-snug text-[#5e4f72] ${stage ? 'text-[17px]' : 'text-[15px]'}`}><Marked text={summaryEs} marks={[]} /></p>}
       {actions && <div className="mt-8 flex gap-3">{actions}</div>}
     </div>
   );
@@ -526,7 +526,7 @@ function ContentSlide({ slide, support, stage, theme, cues, allCues, state, onHe
                   <span>{line(sides[1], 'example', index)}</span>
                 </span>
               ) : line(ex.en, 'example', index)}
-              {esText && <span lang="es" className={`block mt-1 leading-snug text-[#5e4f72] ${stage ? 'text-[16px]' : 'text-[14.5px]'}`} style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>{esText}</span>}
+              {esText && <span lang="es" className={`block mt-1 leading-snug text-[#5e4f72] ${stage ? 'text-[16px]' : 'text-[14.5px]'}`} style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}><Marked text={esText} marks={[]} /></span>}
             </span>
           );
           const cls = `w-full text-left rounded-2xl flex items-center gap-3 leading-[1.4] transition-colors duration-300 ${stage ? 'px-5 py-3.5 text-[21px]' : 'px-3.5 py-2.5 text-[17.5px]'}`;
