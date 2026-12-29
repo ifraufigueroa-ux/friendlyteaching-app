@@ -122,6 +122,8 @@ interface DeckProps {
   lesson:      FLLesson;
   studentId:   string;   // '' for teacher previews — nothing is saved
   assignments: { id: string; teacherId: string; status: FriendlyAssignmentStatus }[];
+  /** The catalog this person came from: teachers and students have their own. */
+  catalogHref: string;
 }
 
 export default function LessonDeck(props: DeckProps) {
@@ -135,7 +137,7 @@ export default function LessonDeck(props: DeckProps) {
   );
 }
 
-function Deck({ lesson, studentId, assignments, layout, scale }: DeckProps & { layout: FLLayout; scale: number }) {
+function Deck({ lesson, studentId, assignments, catalogHref, layout, scale }: DeckProps & { layout: FLLayout; scale: number }) {
   const stage = layout === 'stage';
   const slides = useMemo(() => buildLessonSlides(lesson, layout), [lesson, layout]);
   const last = slides.length - 1;
@@ -323,7 +325,7 @@ function Deck({ lesson, studentId, assignments, layout, scale }: DeckProps & { l
       <button type="button" onClick={restart} className="h-12 px-4 rounded-2xl border-2 border-[#9B72B8] text-[#4A2060] bg-white text-[16px] font-bold inline-flex items-center gap-2">
         <RotateCcw className="w-4 h-4" strokeWidth={2.5} /> {stage ? 'Do it again' : 'Again'}
       </button>
-      <Link href="/dashboard/student/listenings" className={`h-12 rounded-2xl bg-[#9B72B8] text-white font-bold whitespace-nowrap inline-flex items-center justify-center ${stage ? 'text-[19px]' : 'text-[17px]'} ${wide}`}>
+      <Link href={catalogHref} className={`h-12 rounded-2xl bg-[#9B72B8] text-white font-bold whitespace-nowrap inline-flex items-center justify-center ${stage ? 'text-[19px]' : 'text-[17px]'} ${wide}`}>
         More lessons
       </Link>
     </>
@@ -343,7 +345,7 @@ function Deck({ lesson, studentId, assignments, layout, scale }: DeckProps & { l
   );
 
   const close = (
-    <Link href="/dashboard/student/listenings" aria-label="Close lesson" className="w-9 h-9 rounded-lg border-2 border-[#E8D8F5] bg-white text-[#4A2060] flex items-center justify-center shrink-0">
+    <Link href={catalogHref} aria-label="Close lesson" className="w-9 h-9 rounded-lg border-2 border-[#E8D8F5] bg-white text-[#4A2060] flex items-center justify-center shrink-0">
       <X className="w-5 h-5" strokeWidth={2.5} />
     </Link>
   );

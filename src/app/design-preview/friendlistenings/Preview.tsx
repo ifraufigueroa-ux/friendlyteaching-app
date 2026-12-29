@@ -21,7 +21,7 @@ export default function Preview({ initial, audio }: { initial: string; audio?: s
           {FRIENDLISTENINGS_LESSONS.map(l => <option key={l.id} value={l.id}>{l.level} {l.title}</option>)}
         </select>
       </label>
-      <div className="flex-1 min-h-0 overflow-y-auto"><LessonDeck key={lesson.id} lesson={lesson} studentId="" assignments={[]} /></div>
+      <div className="flex-1 min-h-0 overflow-y-auto"><LessonDeck catalogHref="/dashboard/teacher/listenings" key={lesson.id} lesson={lesson} studentId="" assignments={[]} /></div>
     </div>
   );
 }

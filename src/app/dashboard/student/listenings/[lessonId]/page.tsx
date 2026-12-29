@@ -14,7 +14,7 @@ export default function FriendlisteningsPage({ params }: { params: Promise<{ les
 
   // Students only see this lesson if their teacher assigned it. Teachers
   // (and anyone else previewing) pass through.
-  const { ready, allowed, assignments, studentId } = useAssignmentGate('listening', lessonId);
+  const { ready, allowed, assignments, studentId, catalogHref } = useAssignmentGate('listening', lessonId);
   if (!ready || !allowed) return null;
 
   if (!lesson) {
@@ -23,7 +23,7 @@ export default function FriendlisteningsPage({ params }: { params: Promise<{ les
         <div>
           <h1 className="font-serif text-2xl font-bold text-[#4A2060]">Lesson not found</h1>
           <p className="mt-2 text-[#6B6478]">It may have been renamed or unpublished.</p>
-          <Link href="/dashboard/student/listenings" className="mt-4 inline-block font-semibold text-[#6B3F8C] underline underline-offset-4">
+          <Link href={catalogHref} className="mt-4 inline-block font-semibold text-[#6B3F8C] underline underline-offset-4">
             Back to Friendlistenings
           </Link>
         </div>
@@ -31,5 +31,5 @@ export default function FriendlisteningsPage({ params }: { params: Promise<{ les
     );
   }
 
-  return <LessonDeck key={lesson.id} lesson={lesson} studentId={studentId} assignments={assignments} />;
+  return <LessonDeck key={lesson.id} lesson={lesson} studentId={studentId} assignments={assignments} catalogHref={catalogHref} />;
 }

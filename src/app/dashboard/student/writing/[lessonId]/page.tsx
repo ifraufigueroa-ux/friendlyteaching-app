@@ -74,7 +74,7 @@ export default function FriendlywritingRunner(
 
   // Students only see this lesson if their teacher assigned it. Teachers
   // (and anyone else previewing) pass through.
-  const { ready, allowed } = useAssignmentGate('writing', lessonId);
+  const { ready, allowed, homeHref, catalogHref } = useAssignmentGate('writing', lessonId);
 
   // ── Hooks declared unconditionally (no early return above) ──
   const [stepIdx, setStepIdx] = useState(0);
@@ -173,7 +173,7 @@ export default function FriendlywritingRunner(
         <div className="text-center max-w-md">
           <p className="font-serif text-2xl mb-2">Lesson not found</p>
           <p className="text-sm text-[#7A7387] mb-6">We couldn't find a FriendlyWriting lesson with that id.</p>
-          <Link href="/dashboard/student/writing" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2E2A33] text-white text-sm">
+          <Link href={catalogHref} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2E2A33] text-white text-sm">
             <ArrowLeft className="w-4 h-4" /> Back to catalog
           </Link>
         </div>
@@ -207,13 +207,13 @@ export default function FriendlywritingRunner(
           </p>
           <div className="flex gap-3 justify-center">
             <Link
-              href="/dashboard/student/writing"
+              href={catalogHref}
               className="px-5 py-2.5 rounded-xl bg-[#2E2A33] text-white text-sm font-semibold hover:opacity-90 transition"
             >
               Back to catalog
             </Link>
             <Link
-              href="/dashboard/student"
+              href={homeHref}
               className="px-5 py-2.5 rounded-xl bg-white border border-[#E8E4EC] text-[#2E2A33] text-sm font-semibold hover:bg-[#F7F4FA] transition"
             >
               Dashboard
@@ -242,7 +242,7 @@ export default function FriendlywritingRunner(
         <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Link
-              href="/dashboard/student/writing"
+              href={catalogHref}
               className="w-9 h-9 rounded-full bg-[#2E2A33] text-white flex items-center justify-center hover:scale-105 transition flex-shrink-0"
               aria-label="Exit lesson"
             >

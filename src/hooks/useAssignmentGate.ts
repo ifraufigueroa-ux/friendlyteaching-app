@@ -38,5 +38,10 @@ export function useAssignmentGate(product: Product, lessonId: string) {
     router.replace('/dashboard/student/lessons');
   }, [ready, allowed, router]);
 
-  return { ready, allowed, assignments: matching, studentId: isStudent ? uid : '' };
+  // Where "back" and "more lessons" go. Teachers open these same URLs from
+  // their own catalog, and the student one is empty for them.
+  const home = role && !isStudent ? '/dashboard/teacher' : '/dashboard/student';
+  const catalogHref = `${home}/${product === 'listening' ? 'listenings' : 'writing'}`;
+
+  return { ready, allowed, assignments: matching, studentId: isStudent ? uid : '', homeHref: home, catalogHref };
 }
