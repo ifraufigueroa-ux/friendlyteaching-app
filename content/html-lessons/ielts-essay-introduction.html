@@ -110,6 +110,9 @@
   .opt:hover:not(:disabled) { border-color: var(--purple); background: var(--lilac-t); } .opt:disabled { cursor: default; color: var(--mute); border-color: var(--line); }
   .opt.ok, .opt.ok:disabled { border-color: #3E8E42; background: var(--green-t); color: #1E5C22; } .opt.no, .opt.no:disabled { border-color: #C2487D; background: var(--pink-t); color: #9C2E5C; }
   .fb { margin-top: 8px; font-size: 16px; line-height: 1.4; font-weight: 500; color: #1E5C22; } .fb.bad { color: #9C2E5C; } .phone .fb { font-size: 15px; }
+  .src { display: block; margin-top: 6px; font-weight: 500; color: var(--ink); }
+  .phone .opts.col .rest { display: none; }
+  .fb .why { display: block; margin-top: 4px; color: #1E5C22; }
   .srow { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: center; padding: 12px 0; border-top: 2px solid var(--line); } .srow:first-child { border-top: 0; }
   .srow .opts { margin: 0; flex-wrap: nowrap; } .srow .fb { grid-column: 1 / -1; margin: 0; } .phone .srow { grid-template-columns: 1fr; gap: 9px; } .srow .opt { text-align: center; }
   .srow.four { grid-template-columns: 1fr; gap: 9px; } .srow.four .opts { display: grid; grid-template-columns: repeat(4, 1fr); } .phone .srow.four .opts { grid-template-columns: 1fr 1fr; }
@@ -184,9 +187,52 @@ const Q = {}; [
   ['st2', cut('intro'), PARTS, 0],
   ['st3', cut('concl'), PARTS, 3],
   ['st4', cut('bodyA'), PARTS, 1, 'It gives view 1.'],
-  ['in1', 'Which is the best paraphrase of “Cars are banned from the city centre”?', ['Cars are banned from the city centre.', 'Cars banned city centre is happening.', 'A growing number of cities have prohibited private vehicles in their downtown areas.'], 2],
-  ['in2', 'Which is the best paraphrase of “Some people think this is a positive development”?', ['Some believe that this change benefits urban residents.', 'Some people think this is a positive development.', 'This is positive development for some.'], 0],
-  ['in3', 'Which sentence gives a clear position?', ['There are many opinions about this topic.', 'I completely agree that removing cars makes city centres better places to live.', 'This essay will talk about cars.'], 1, 'Opinion essays need a clear position in the introduction.'],
+  // Every wrong option is a real mistake from student essays; the note says which one.
+  ['in1', 'Which is the best paraphrase?<span class="src">“Many employees now work from home instead of in an office.”</span>', [
+    'A large number of staff would now rather work remotely than on company premises.',
+    'A significant number of staff now do their jobs remotely rather than on company premises.',
+    'Many employees now work from their houses instead of working in an office.',
+    'Most staff have given up company premises because remote work is more convenient.'], 1, [
+    '“Would rather” is about what people prefer. The original says what they actually do.',
+    'It changes the vocabulary and the structure, and keeps the meaning.',
+    'The meaning is right, but almost every word is copied.',
+    '“Many” became “most”, and the reason is not in the original.']],
+  ['in2', 'Which is the best paraphrase?<span class="src">“Some people think that governments should spend more money on public transport.”</span>', [
+    'It is argued by some that the state should invest more heavily in buses and trains.',
+    'It is widely accepted that the state should invest more heavily in buses and trains.',
+    'Some people believe that governments should spend more money on public transportation.',
+    'It is argued by some that the state is investing more heavily in buses and trains.'], 0, [
+    'It is still an opinion, it still belongs to “some” people, and the words are new.',
+    '“Widely accepted” means that most people agree. The original says “some people”.',
+    'The meaning is right, but only two words are different.',
+    '“Is investing” describes what is happening. The original says what should happen.']],
+  ['in3', 'Which is the best paraphrase?<span class="src">“Children spend too much time on screens, and this harms their health.”</span>', [
+    'Young people in poor health tend to spend too long on digital devices.',
+    'The time that young people spend on digital devices may influence their well-being.',
+    'Children spend too many hours on screens, and this damages their health.',
+    'The excessive use of digital devices is damaging the well-being of young people.'], 3, [
+    'Cause and effect are reversed: here, poor health comes first.',
+    'It is too weak. “Too much” disappeared, and “may influence” is not “harms”.',
+    'The meaning is right, but the sentence structure is copied.',
+    '“Too much time” became “excessive use”, and both ideas are still there.']],
+  ['in4', 'These all mean the same. Which one has no language mistake?<span class="src">“The number of tourists visiting historic cities has increased.”</span>', [
+    'Historic cities have experienced a rise of visitor numbers.',
+    'The amount of visitors to historic cities has grown.',
+    'Historic cities are attracting a growing number of visitors.',
+    'The number of visitors to historic cities have gone up.'], 2, [
+    'The preposition is wrong: a rise <b>in</b> visitor numbers.',
+    'Visitors can be counted, so use <b>number</b>, not “amount”.',
+    '“Has increased” became “a growing number of”, with correct grammar.',
+    '“The number of” takes a singular verb: the number <b>has</b> gone up.']],
+  ['in5', 'Which sentence gives a clear position?<span class="src">“University education should be free. To what extent do you agree?”</span>', [
+    'Whether higher education should be free is a question that divides public opinion.',
+    'While the cost would be high, I largely agree that higher education should be free.',
+    'This essay will examine the arguments for and against free higher education.',
+    'Free higher education has significant benefits, but it also has serious drawbacks.'], 1, [
+    'It introduces the debate, but we still do not know what the writer thinks.',
+    'It admits one problem and still answers “to what extent”: largely.',
+    'It announces the plan of the essay, not an opinion.',
+    'It sounds balanced, but it never says which side the writer supports.']],
   ['bo1', 'On the other hand, there are strong reasons for teaching cooking at school.', PEEL, 0],
   ['bo2', 'For instance, a pupil who learns to plan a weekly menu may make healthier choices as an adult.', PEEL, 2],
   ['bo3', 'For this reason, I believe that school lessons are the fairest option.', PEEL, 3],
@@ -406,11 +452,12 @@ const img = n => `<img src="/friendlistenings/${n}.webp" alt="" draggable="false
 const vars = s => `--c:${C[s.col][0]};--t:${C[s.col][1]}`;
 const optBtns = q => q.options.map((o, i) => {
   const v = S.pick[q.id], done = v !== undefined;
-  const cls = !done ? '' : i === q.correct ? ' ok' : i === v ? ' no' : '';
+  const cls = !done ? '' : i === q.correct ? ' ok' : i === v ? ' no' : ' rest';
   return `<button type="button" class="opt${cls}" data-pick="${q.id}:${i}"${done ? ' disabled' : ''}>${done && i === q.correct ? '✓ ' : done && i === v ? '✗ ' : ''}${esc(o)}</button>`;
 }).join('');
 const noteOf = q => (S.pick[q.id] !== undefined && q.note ? `<p class="fb${S.pick[q.id] === q.correct ? '' : ' bad'}">${q.note}</p>` : '');
 const fb = q => { const v = S.pick[q.id]; if (v === undefined) return ''; const ok = v === q.correct;
+  if (Array.isArray(q.note)) return `<p class="fb${ok ? '' : ' bad'}">${ok ? 'Correct.' : 'Not this one.'} ${q.note[v]}${ok ? '' : ` <span class="why">The best answer: ${q.note[q.correct]}</span>`}</p>`;
   return `<p class="fb${ok ? '' : ' bad'}">${ok ? 'Correct.' : `The answer is <b>${esc(q.options[q.correct])}</b>${/[.…]$/.test(q.options[q.correct]) ? '' : '.'}`}${q.note ? ' ' + q.note : ''}</p>`; };
 const qBlock = q => `<div class="q" role="group">${p(q.prompt, 'lead')}<div class="opts">${optBtns(q)}</div>${fb(q)}</div>`;
 const qLong = q => `<div class="q" role="group">${p(q.prompt, 'lead')}<div class="opts col">${optBtns(q)}</div>${fb(q)}</div>`;
