@@ -17,12 +17,13 @@
 'use client';
 
 import {
-  useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode,
+  useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode,
 } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Download, RotateCcw, X } from 'lucide-react';
 import FullscreenButton from '@/components/ui/FullscreenButton';
+import { FitSlide, useStage } from '@/components/lesson/LessonStage';
 import LanguageCard from '@/components/friendlistenings/LanguageCard';
 import LessonAudioBar from '@/components/friendlistenings/LessonAudioBar';
 import SpeakingFeedback from '@/components/friendlistenings/SpeakingFeedback';
@@ -85,28 +86,6 @@ function Logo({ size }: { size: number }) {
   );
 }
 
-/** Which layout fits, and how much to scale the frame. Null until measured. */
-function useStage() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [view, setView] = useState<{ layout: FLLayout; scale: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const { clientWidth: w, clientHeight: h } = el;
-      if (w === 0 || h === 0) return;
-      const layout: FLLayout = w >= STAGE.minWindow && h >= 480 ? 'stage' : 'phone';
-      const scale = Math.min(STAGE.maxScale, (w * STAGE.fill) / STAGE.width, (h * STAGE.fill) / STAGE.height);
-      setView(v => (v && v.layout === layout && Math.abs(v.scale - scale) < 0.002 ? v : { layout, scale }));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return { ref, view };
-}
-
 // ─── Deck ───────────────────────────────────────────────────
 
 interface Work {
@@ -127,7 +106,7 @@ interface DeckProps {
 }
 
 export default function LessonDeck(props: DeckProps) {
-  const { ref, view } = useStage();
+  const { ref, view } = useStage(STAGE);
   return (
     <div ref={ref} className="fl-deck h-full min-h-0 overflow-hidden text-[#2E2A33]"
       style={{ background: 'linear-gradient(135deg, #E8D8F5 0%, #FFFDF5 100%)' }}>
@@ -477,65 +456,6 @@ function isFilled(q: FLQuestion, a: FLAnswer | undefined): boolean {
     return q.kind === 'gap-fill' && Array.from({ length: blankCount(q) }, (_, i) => a.vals[i] ?? '').every(v => v.trim());
   }
   return a.picked !== null;
-}
-
-// ─── Fit ────────────────────────────────────────────────────
-
-const SHRINK = [1, 0.94, 0.88, 0.82, 0.78];
-const GROW = [1.24, 1.16, 1.08];
-/** Free height a grown slide keeps, so checking an answer doesn't resize it. */
-const GROW_RESERVE = 96;
-
-function FitSlide({ children, className, hidden = false, grow = false, fill = false }: {
-  children:  ReactNode;
-  className: string;
-  hidden?:   boolean;
-  /** Enlarge short slides so they don't float in an empty frame. */
-  grow?:     boolean;
-  /** The slide draws its own full-height layout. */
-  fill?:     boolean;
-}) {
-  const box = useRef<HTMLDivElement | null>(null);
-  const inner = useRef<HTMLDivElement | null>(null);
-  const ceiling = useRef<number | null>(null);
-
-  const fit = useCallback(() => {
-    const b = box.current, c = inner.current;
-    if (!b || !c || b.clientHeight === 0) return;
-    const tryZoom = (z: number) => {
-      c.style.setProperty('zoom', String(z));
-      return b.scrollHeight <= b.clientHeight + 1;
-    };
-    if (ceiling.current === null) {
-      ceiling.current = 1;
-      if (grow) {
-        const style = getComputedStyle(b);
-        const room = b.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - GROW_RESERVE;
-        c.style.setProperty('zoom', '1');
-        const natural = c.offsetHeight;
-        ceiling.current = GROW.find(z => natural * z <= room) ?? 1;
-      }
-    }
-    for (const z of [...GROW, ...SHRINK]) {
-      if (z <= ceiling.current && tryZoom(z)) return;
-    }
-  }, [grow]);
-
-  // After every render, so an explanation never shows at the wrong size first.
-  useLayoutEffect(fit);
-  // Rotation, late fonts and the student typing long text.
-  useEffect(() => {
-    const ro = new ResizeObserver(fit);
-    if (box.current) ro.observe(box.current);
-    if (inner.current) ro.observe(inner.current);
-    return () => ro.disconnect();
-  }, [fit]);
-
-  return (
-    <div ref={box} data-fit={hidden ? undefined : ''} className={`animate-ft-fade-in motion-reduce:animate-none flex-1 min-h-0 ${fill ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden'} flex flex-col ${className} ${hidden ? 'hidden' : ''}`}>
-      <div ref={inner} className={`w-full ${fill ? 'flex-1 min-h-0' : 'm-auto'}`}>{children}</div>
-    </div>
-  );
 }
 
 // ─── Slides ─────────────────────────────────────────────────

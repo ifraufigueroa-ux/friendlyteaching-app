@@ -9,8 +9,9 @@ export interface SlideExample { en: string; es?: string }
 
 export type QuickSlide =
   | { kind: 'cover'; summary: string }
-  | { kind: 'idea'; heading?: string; words: string[]; paragraphs: string[]; tip?: string }
-  | { kind: 'examples'; heading?: string; items: SlideExample[]; tip?: string }
+  | { kind: 'idea'; section: number; heading?: string; words: string[]; paragraphs: string[] }
+  | { kind: 'examples'; section: number; /** Index of the first example in its section. */ from: number; heading?: string; items: SlideExample[] }
+  | { kind: 'tip'; section: number; heading?: string; tip: string }
   | { kind: 'ready' };
 
 const MAX_EXAMPLES = 4;
@@ -49,9 +50,11 @@ function longest(...texts: (string | undefined)[]): number {
   return Math.max(...texts.map(t => t?.replace(/\*\*/g, '').length ?? 0));
 }
 
+/** Each tip gets its own slide: one thing at a time on screen, and room for
+ *  both languages. */
 export function buildQuickSlides(q: QuickLesson, es: boolean): QuickSlide[] {
   const slides: QuickSlide[] = [{ kind: 'cover', summary: (es && q.summaryEs) || q.summary }];
-  for (const s of q.sections) {
+  q.sections.forEach((s, section) => {
     const heading = (es && s.headingEs) || s.heading;
     const tip = (es && s.tipEs) || s.tip;
     const { words, rest } = splitWordList((es && s.bodyEs) || s.body);
@@ -60,14 +63,18 @@ export function buildQuickSlides(q: QuickLesson, es: boolean): QuickSlide[] {
       + examples.reduce((sum, ex, i) => sum + longest(ex, s.examplesEs?.[i]), 0);
     const pages = chunk(examples.map((ex, i) => toExample(ex, es ? s.examplesEs?.[i] : undefined)), chars);
     slides.push({
-      kind: 'idea', heading, words,
+      kind: 'idea', section, heading, words,
       paragraphs: rest.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
-      tip: pages.length === 0 ? tip : undefined,
     });
-    pages.forEach((items, i) => slides.push({
-      kind: 'examples', heading, items, tip: i === pages.length - 1 ? tip : undefined,
-    }));
-  }
+    let from = 0;
+    pages.forEach((items) => {
+      slides.push({
+        kind: 'examples', section, from, heading, items,
+      });
+      from += items.length;
+    });
+    if (tip) slides.push({ kind: 'tip', section, heading, tip });
+  });
   slides.push({ kind: 'ready' });
   return slides;
 }
