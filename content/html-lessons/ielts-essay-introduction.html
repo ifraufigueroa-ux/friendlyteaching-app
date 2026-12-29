@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Essay Writing · Introduction</title>
+<meta name="ft-saved-work" content="v1">
+<meta name="ft-layout" content="deck">
+<style>
+  :root {
+    --purple: #9B72B8; --deep: #4A2060; --line: #E8D8F5; --ink: #2E2A33; --mute: #6B6478; --paper: #FFFDF5;
+    --cyan: #7ED6E0; --cyan-t: #E6F6F9; --orange: #F4A261; --orange-t: #FDEBDD; --green: #7BC67E; --green-t: #EAF7EB;
+    --pink: #E87BAD; --pink-t: #FBE7F1; --yellow: #F2DF6B; --yellow-t: #FCF7D8; --lilac: #B794D1; --lilac-t: #F0E5FF;
+    --body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; --soft: Fredoka, 'Segoe UI', sans-serif; --display: Fraunces, Georgia, serif;
+    --wash: linear-gradient(120deg, #FBF3B4 0%, #FAD9E7 55%, #CFECF1 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: var(--body); color: var(--ink); background: linear-gradient(135deg, #E8D8F5 0%, #FFFDF5 100%); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  button, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+  main:focus { outline: none; }
+  h1, h2, .display { font-family: var(--display); font-weight: 800; font-variation-settings: 'SOFT' 100, 'opsz' 72; letter-spacing: -.01em; color: var(--deep); text-wrap: balance; }
+  .soft { font-family: var(--soft); font-weight: 400; }
+  ul { list-style: none; }
+
+  /* ── Frame: one fixed size on a computer, scaled as a piece ── */
+  #app { height: 100%; display: flex; flex-direction: column; }
+  .stage #app { align-items: center; justify-content: center; }
+  #frame { display: flex; flex-direction: column; min-height: 0; }
+  .stage #frame { width: 1160px; height: 744px; gap: 12px; flex-shrink: 0; }
+  .phone #frame { flex: 1; }
+  header { background: var(--wash); display: flex; align-items: center; flex-shrink: 0; }
+  .stage header { height: 74px; border-radius: 16px; padding: 0 20px; gap: 12px; box-shadow: 0 4px 18px rgba(74,32,96,.09); }
+  .phone header { padding: 6px 16px; gap: 10px; }
+  header img { width: 60px; height: 60px; object-fit: contain; } .phone header img { width: 42px; height: 42px; }
+  .head-text { flex: 1; min-width: 0; }
+  .head-text .display { font-size: 23px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .phone .head-text .display { font-size: 17px; }
+  .head-sub { font-size: 14px; font-weight: 500; color: #5E4A6B; } .phone .head-sub { font-size: 13px; }
+  #save { font-size: 14px; font-weight: 600; color: var(--deep); text-align: right; } .phone #save { font-size: 12.5px; max-width: 120px; line-height: 1.25; }
+  #save.warn { color: #8A2C0D; }
+
+  nav { flex-shrink: 0; display: flex; } .stage nav { gap: 6px; height: 36px; } .phone nav { gap: 3px; padding: 0 16px; }
+  .stage nav button { flex: 1 1 auto; padding: 0 6px; border-radius: 99px; border: 2px solid var(--line); background: #fff; font-size: 13.5px; font-weight: 700; color: var(--deep); white-space: nowrap; }
+  .stage nav button:hover { border-color: var(--purple); }
+  .stage nav button.past { border-color: var(--c); background: var(--t); } .stage nav button.now { border-color: var(--c); background: var(--c); }
+  .phone nav button { flex: 1; padding: 10px 0; background: none; border: 0; } .phone nav button i { display: block; height: 8px; border-radius: 9px; background: #fff; overflow: hidden; }
+  .phone nav button i b { display: block; height: 100%; border-radius: 9px; background: var(--c); }
+
+  #card { flex: 1; min-height: 0; display: flex; } .stage #card { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 34px rgba(74,32,96,.12); }
+  aside { width: 330px; flex-shrink: 0; padding: 18px 20px; overflow: hidden auto; display: flex; flex-direction: column; background: var(--t); border-right: 5px solid var(--c); }
+  aside > div { margin: auto 0; display: flex; flex-direction: column; }
+  aside img { width: 160px; height: 160px; object-fit: contain; align-self: center; } aside.mapped img { width: 118px; height: 118px; }
+  aside h1 { font-size: 26px; line-height: 1.15; margin-top: 10px; }
+  aside h1 span { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; margin-right: 8px; border-radius: 10px; font-size: 19px; background: var(--c); vertical-align: middle; }
+  aside p { margin-top: 10px; font-size: 18px; line-height: 1.42; text-wrap: pretty; }
+  main { flex: 1; min-width: 0; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; } .stage main { padding: 24px 36px; } .phone main { padding: 8px 16px; } .stage main.cover { padding: 0; }
+  main > div { width: 100%; margin: auto; } main.cover > div { height: 100%; }
+
+  /* The essay itself, drawn to scale: the paragraph of this step is filled in. */
+  .map { margin: 14px auto 0; width: 208px; background: #fff; border-radius: 6px; padding: 12px 14px; display: grid; gap: 7px; box-shadow: 0 3px 12px rgba(74,32,96,.13); }
+  .map i { font-style: normal; font-size: 13px; font-weight: 700; color: var(--mute); border-radius: 4px; display: flex; align-items: center; padding: 0 9px; background: repeating-linear-gradient(#fff 0 6px, #EDE7F2 6px 8px); }
+  .map i.on { background: var(--c); color: var(--deep); }
+  .map i span { background: #fff; padding: 0 5px; margin-left: -5px; } .map i.on span { background: none; }
+
+  footer { flex-shrink: 0; display: flex; align-items: center; } .stage footer { height: 48px; justify-content: space-between; gap: 16px; } .phone footer { background: #fff; border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); gap: 12px; }
+  .stage .side { flex: 1; display: flex; gap: 12px; } .stage .side.r { justify-content: flex-end; } .phone .side { display: contents; }
+  .btn { height: 48px; border-radius: 16px; border: 2px solid var(--purple); background: #fff; color: var(--deep); font-weight: 700; font-size: 17px; padding: 0 24px; white-space: nowrap; }
+  .btn.main { background: #87599F; border-color: #87599F; color: #fff; font-size: 19px; padding: 0 36px; } .btn.main.skip { background: #fff; color: var(--deep); border-color: #C8A8DC; }
+  .phone .btn.main { flex: 1; padding: 0 10px; } .phone .btn.back { width: 56px; padding: 0; }
+  .btn:active { transform: scale(.98); }
+  .dots { display: flex; gap: 8px; } .dots i { width: 10px; height: 10px; border-radius: 9px; background: #D9C6E8; } .dots i.p { background: var(--purple); } .dots i.n { background: var(--purple); width: 28px; }
+
+  /* ── Slide pieces ── */
+  .opener { display: flex; align-items: center; gap: 8px; border: 2px solid var(--c); background: var(--t); border-radius: 16px; padding: 8px 14px 8px 8px; margin-bottom: 14px; }
+  .opener img { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; } .opener h1 { font-size: 19px; line-height: 1.2; } .opener p { font-size: 15.5px; line-height: 1.32; margin-top: 2px; }
+  .gap { display: grid; gap: 14px; } .phone .gap { gap: 11px; }
+  .two { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; } .phone .two.wide { grid-template-columns: 1fr; } .phone .two { gap: 10px; }
+  .lead { font-size: 20px; line-height: 1.4; font-weight: 700; color: var(--deep); text-wrap: pretty; } .phone .lead { font-size: 18px; }
+  .txt { font-size: 17px; line-height: 1.55; text-wrap: pretty; } .phone .txt { font-size: 16px; line-height: 1.5; }
+  .small { font-size: 15.5px; line-height: 1.45; } .phone .small { font-size: 15px; line-height: 1.4; }
+  .big { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; color: var(--deep); } .phone .big { font-size: 30px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); } .phone .facts { grid-template-columns: 1fr 1fr; gap: 16px 0; }
+  .facts > div { padding: 2px 14px; border-left: 4px solid var(--yellow); }
+  .box { border-radius: 16px; padding: 14px 18px; background: var(--b, var(--paper)); border: 2px solid var(--e, var(--line)); } .phone .box { padding: 11px 14px; }
+  .box h2 { font-size: 21px; line-height: 1.2; margin-bottom: 4px; } .phone .box h2 { font-size: 18px; margin-bottom: 2px; }
+  .cy { --e: var(--cyan); --b: var(--cyan-t); } .or { --e: var(--orange); --b: var(--orange-t); } .gr { --e: var(--green); --b: var(--green-t); } .pk { --e: var(--pink); --b: var(--pink-t); } .ye { --e: var(--yellow); --b: var(--yellow-t); } .li { --e: var(--lilac); --b: var(--lilac-t); }
+  .task { border-left: 6px solid var(--purple); background: var(--lilac-t); border-radius: 6px 16px 16px 6px; padding: 14px 20px; font-size: 18px; line-height: 1.5; } .phone .task { padding: 10px 14px; font-size: 16px; line-height: 1.42; }
+  .avoid { border: 2px dashed #C2487D; border-radius: 16px; padding: 12px 18px; background: #fff; }
+  .avoid b { color: #9C2E5C; } .avoid li + li { margin-top: 6px; }
+  .rows > li { display: grid; grid-template-columns: 210px 1fr; gap: 2px 18px; padding: 11px 0; border-top: 2px solid var(--line); align-items: baseline; } .rows > li:first-child { border-top: 0; }
+  .rows b { font-size: 18px; color: var(--deep); } .rows q { quotes: none; font-weight: 600; }
+  .phone .rows > li { grid-template-columns: 1fr; padding: 9px 0; } .phone .rows b { font-size: 17px; }
+  .rows.tags > li { grid-template-columns: 150px 1fr; } .phone .rows.tags > li { grid-template-columns: 104px 1fr; gap: 10px; } .tags b { justify-self: start; background: var(--b); border-radius: 8px; padding: 3px 10px; } .phone .tags b { font-size: 15px; padding: 3px 8px; }
+  .page { background: #fff; border-radius: 8px; box-shadow: 0 3px 18px rgba(74,32,96,.16); padding: 20px 24px; display: grid; gap: 10px; } .phone .page { padding: 10px; gap: 7px; }
+  .page > div { border-left: 6px solid var(--e); background: var(--b); border-radius: 4px 10px 10px 4px; padding: 10px 16px; display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: baseline; } .phone .page > div { padding: 7px 12px; }
+  .page h2 { font-size: 20px; } .phone .page h2 { font-size: 17px; } .page p { grid-column: 1 / -1; } .page span { font-size: 15px; font-weight: 600; color: var(--deep); } .phone .page span { font-size: 13.5px; }
+  .formula { font-family: var(--soft); font-size: 23px; line-height: 1.6; color: var(--deep); } .phone .formula { font-size: 18.5px; line-height: 1.7; }
+  mark { color: inherit; background: var(--b); border-bottom: 3px solid var(--e); border-radius: 4px 4px 0 0; padding: 2px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .model { font-size: 19px; line-height: 1.85; } .phone .model { font-size: 16.5px; line-height: 1.72; } .model.tight { font-size: 17px; line-height: 1.6; }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15.5px; font-weight: 600; color: var(--deep); }
+  .times { display: flex; gap: 6px; } .times div { border-radius: 10px; background: var(--b); border-bottom: 5px solid var(--e); padding: 10px 12px; min-width: 104px; } .times div:nth-child(2) { flex: 1; } .phone .times div { min-width: 82px; padding: 8px 9px; }
+  .times b { display: block; font-size: 20px; color: var(--deep); } .phone .times b { font-size: 17px; }
+
+  .q + .q { margin-top: 26px; } .phone .q + .q { margin-top: 20px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 11px; } .opts.col { flex-direction: column; } .phone .opts { gap: 8px; }
+  .opt { min-height: 44px; border: 2px solid #CDB6E0; border-radius: 13px; background: #fff; padding: 8px 16px; font-size: 16.5px; line-height: 1.35; font-weight: 600; color: var(--deep); text-align: left; } .phone .opt { font-size: 15.5px; padding: 8px 12px; }
+  .opts.col .opt { font-weight: 500; color: var(--ink); }
+  .opt:hover:not(:disabled) { border-color: var(--purple); background: var(--lilac-t); } .opt:disabled { cursor: default; color: var(--mute); border-color: var(--line); }
+  .opt.ok, .opt.ok:disabled { border-color: #3E8E42; background: var(--green-t); color: #1E5C22; } .opt.no, .opt.no:disabled { border-color: #C2487D; background: var(--pink-t); color: #9C2E5C; }
+  .fb { margin-top: 8px; font-size: 16px; line-height: 1.4; font-weight: 500; color: #1E5C22; } .fb.bad { color: #9C2E5C; } .phone .fb { font-size: 15px; }
+  .srow { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: center; padding: 12px 0; border-top: 2px solid var(--line); } .srow:first-child { border-top: 0; }
+  .srow .opts { margin: 0; flex-wrap: nowrap; } .srow .fb { grid-column: 1 / -1; margin: 0; } .phone .srow { grid-template-columns: 1fr; gap: 9px; } .srow .opt { text-align: center; }
+  .srow.four { grid-template-columns: 1fr; gap: 9px; } .srow.four .opts { display: grid; grid-template-columns: repeat(4, 1fr); } .phone .srow.four .opts { grid-template-columns: 1fr 1fr; }
+  .again { margin-top: 14px; background: none; border: 0; color: #6B4585; font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; min-height: 40px; }
+  .check { height: 44px; border-radius: 13px; border: 2px solid var(--orange); background: #F9F0A8; color: var(--deep); font-weight: 700; padding: 0 24px; } .check:disabled { opacity: .5; cursor: default; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 48px; }
+  .line .fb, .line .again { margin: 0; }
+  .ord { width: 100%; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; text-align: left; border: 2px solid #CDB6E0; border-radius: 14px; background: #fff; padding: 11px 14px; font-size: 17px; line-height: 1.42; } .phone .ord { font-size: 15px; line-height: 1.35; padding: 6px 10px; gap: 10px; grid-template-columns: 32px 1fr; }
+  .ord i { font-style: normal; font-weight: 800; font-size: 18px; color: var(--deep); height: 36px; border-radius: 10px; border: 2px dashed #CDB6E0; display: flex; align-items: center; justify-content: center; } .ord.on i { background: var(--orange); border: 0; }
+  .ord.ok { border-color: #3E8E42; background: var(--green-t); } .ord.no { border-color: #C2487D; background: var(--pink-t); }
+  .fill { font-size: 19px; line-height: 2.35; } .phone .fill { font-size: 16px; line-height: 2.05; } .phone .fill select { height: 34px; }
+  .fill select { height: 40px; border: 2px solid var(--purple); border-radius: 10px; background: #fff; font-weight: 700; color: var(--deep); padding: 0 8px; max-width: 100%; } .fill select:disabled { opacity: 1; } .fill select.ok { border-color: #3E8E42; background: var(--green-t); color: #1E5C22; } .fill select.no { border-color: #C2487D; background: var(--pink-t); color: #9C2E5C; }
+  textarea { display: block; width: 100%; border: 2px solid #CDB6E0; border-radius: 14px; background: var(--paper); padding: 10px 14px; font-size: 17px; line-height: 1.5; resize: none; } .phone textarea { font-size: 16px; }
+  textarea:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--line); } textarea::placeholder { color: #76707F; }
+  label { font-weight: 700; color: var(--deep); font-size: 17px; } label textarea { margin-top: 6px; font-weight: 400; color: var(--ink); }
+  .lab { display: grid; grid-template-columns: 1fr 280px; gap: 20px; } .phone .lab { grid-template-columns: 1fr; gap: 10px; } .lab textarea { height: 250px; } .phone .lab textarea { height: 170px; }
+  .todo li { position: relative; padding: 5px 0 5px 32px; font-size: 15.5px; line-height: 1.35; } .phone .todo li { font-size: 14.5px; padding: 3px 0 3px 28px; }
+  .todo li::before { content: ''; position: absolute; left: 0; top: 5px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #A994BC; } .phone .todo li::before { top: 3px; width: 18px; height: 18px; }
+  .todo li.ok { color: #1E5C22; } .todo li.ok::before { content: '✓'; border-color: #3E8E42; background: #3E8E42; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .count { font-weight: 700; color: var(--deep); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .clock { font-size: 26px; font-weight: 800; color: var(--deep); font-variant-numeric: tabular-nums; } .clock.warn { color: #9C2E5C; }
+  .final { counter-reset: n; display: grid; gap: 0; } .final li { counter-increment: n; display: grid; grid-template-columns: 40px 1fr; padding: 10px 0; border-top: 2px solid var(--line); font-size: 18px; line-height: 1.4; } .final li:first-child { border: 0; } .final li::before { content: '✓'; font-weight: 800; color: #3E8E42; } .phone .final li { font-size: 16px; padding: 8px 0; grid-template-columns: 28px 1fr; }
+  .cover-in { height: 100%; display: flex; align-items: center; } .cover-in > div:first-child { flex: 1; padding: 0 40px 0 56px; } .cover-in h1 { font-size: 54px; line-height: 1.06; } .cover-in .soft { font-size: 25px; line-height: 1.35; margin-top: 14px; } .cover-in .soft + .soft { font-size: 18px; color: var(--mute); }
+  .cover-cat { width: 430px; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #FBF3B4, #FAD9E7 60%, #CFECF1); } .cover-cat img { width: 350px; height: 350px; object-fit: contain; }
+  .phone .cover-in { flex-direction: column-reverse; justify-content: center; text-align: center; } .phone .cover-in > div:first-child { flex: none; padding: 14px 0 0; } .phone .cover-in h1 { font-size: 33px; } .phone .cover-in .soft { font-size: 19px; margin-top: 10px; } .phone .cover-in .soft + .soft { font-size: 16px; } .phone .cover-cat { width: auto; height: auto; background: none; } .phone .cover-cat img { width: 200px; height: 200px; }
+  .end { display: flex; gap: 36px; align-items: center; } .end > img { width: 250px; height: 250px; object-fit: contain; } .phone .end { flex-direction: column; gap: 6px; text-align: center; } .phone .end > img { width: 84px; height: 84px; } .end > div { flex: 1; width: 100%; }
+  .end h1 { font-size: 36px; } .phone .end h1 { font-size: 26px; } .score li { display: flex; justify-content: space-between; padding: 7px 0; border-top: 2px solid var(--line); font-size: 17px; } .phone .score li { font-size: 15.5px; padding: 3px 0; } .score b { font-variant-numeric: tabular-nums; color: var(--deep); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wait { margin: auto; text-align: center; font-size: 17px; padding: 24px; display: grid; gap: 16px; justify-items: center; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<script>
+'use strict';
+// ═══ Content ═══════════════════════════════════════════════
+const TITLE = 'IELTS Essay Writing: Introduction';
+const PARTS = ['Introduction', 'Body A', 'Body B', 'Conclusion'];
+const MODEL_TASK = 'Some people believe that children should learn to cook at school, while others think that this is the responsibility of parents. <b>Discuss both views and give your own opinion.</b>';
+const PRACTICE_TASK = 'In many cities, cars are now banned from the city centre. Some people think this is a positive development. <b>To what extent do you agree or disagree?</b>';
+// Each paragraph is a list of sentences, so a slide can show what each one does.
+const MODEL = {
+  intro: ['Cooking is a basic life skill, yet many young people leave home without knowing how to prepare a simple meal.', 'While some argue that schools should teach children to cook, others believe that this is a job for parents.', 'In my view, schools are better placed to take on this role, although families should support it at home.'],
+  bodyA: ["On the one hand, those who see cooking as a family responsibility point out that parents know their children's tastes and routines.", 'Learning at home can also be more relaxed, as children can practise every day and ask questions without the pressure of a classroom.', 'For example, many people learn traditional family recipes simply by helping their parents in the kitchen.', 'Therefore, supporters of this view believe that schools should focus on academic subjects instead.'],
+  bodyB: ['On the other hand, there are strong reasons for teaching cooking at school.', 'Not all parents have the time or the knowledge to teach healthy cooking, so school lessons make sure that every child learns the same basic skills.', 'Moreover, cooking classes can teach children about nutrition and food waste, which are important issues for society as a whole.', 'For instance, a pupil who learns to plan a weekly menu may make healthier choices as an adult.', 'For this reason, I believe that school lessons are the fairest option.'],
+  concl: ['In conclusion, although parents can teach valuable family recipes, schools are in a better position to give all children the cooking skills they need.', 'Ideally, both should work together, so that what children learn in class can be practised at home.'],
+};
+const words = t => (t || '').trim().split(/\s+/).filter(Boolean).length;
+const para = k => MODEL[k].join(' ');
+const cut = k => para(k).split(' ').slice(0, 16).join(' ') + '…';
+const marked = (k, cls) => MODEL[k].map((s, i) => `<mark class="${cls[i]}">${s}</mark>`).join(' ');
+
+const TYPES = ['Opinion', 'Discuss both views', 'Advantages / disadvantages', 'Problem / solution', 'Two-part question'];
+const TOPIC = ['On topic', 'Off topic'], YES = ['Yes', 'No'];
+const PEEL = ['Point', 'Explain', 'Example', 'Link'];
+const CRIT = ['Task Response', 'Coherence & Cohesion', 'Lexical Resource', 'Grammar'];
+// [id, prompt, options, index of the answer, note]
+const Q = {}; [
+  ['ty1', 'Some people think that students should do unpaid work in their community. To what extent do you agree or disagree?', TYPES, 0],
+  ['ty2', 'Many people now shop online instead of in stores. Do the advantages of this trend outweigh the disadvantages?', TYPES, 2],
+  ['ty3', 'In many cities, traffic is getting worse. What are the main causes of this problem, and what can be done to solve it?', TYPES, 3],
+  ['ty4', 'Some people believe that sport at school is a waste of time, while others think it is essential. Discuss both views and give your own opinion.', TYPES, 1],
+  ['ty5', 'More and more young adults are living with their parents. Why is this happening? Is it a positive or a negative development?', TYPES, 4],
+  ['ty6', 'Some people think that zoos should be closed. Do you agree or disagree?', TYPES, 0, '“Do you agree or disagree?” is also an opinion essay.'],
+  ['to1', 'Fast food has become very popular around the world.', TOPIC, 1, 'It is about food, but not about who should teach cooking.'],
+  ['to2', 'Not all parents have the time to teach their children to cook.', TOPIC, 0],
+  ['to3', 'Cooking classes at school would give every child the same opportunity.', TOPIC, 0],
+  ['to4', 'Italian food is the most delicious in the world.', TOPIC, 1],
+  ['to5', 'Children often learn family recipes by helping at home.', TOPIC, 0, 'It supports the view that parents should teach.'],
+  ['st1', cut('bodyB'), PARTS, 2, 'It gives view 2 and the opinion.'],
+  ['st2', cut('intro'), PARTS, 0],
+  ['st3', cut('concl'), PARTS, 3],
+  ['st4', cut('bodyA'), PARTS, 1, 'It gives view 1.'],
+  ['in1', 'Which is the best paraphrase of “Cars are banned from the city centre”?', ['Cars are banned from the city centre.', 'Cars banned city centre is happening.', 'A growing number of cities have prohibited private vehicles in their downtown areas.'], 2],
+  ['in2', 'Which is the best paraphrase of “Some people think this is a positive development”?', ['Some believe that this change benefits urban residents.', 'Some people think this is a positive development.', 'This is positive development for some.'], 0],
+  ['in3', 'Which sentence gives a clear position?', ['There are many opinions about this topic.', 'I completely agree that removing cars makes city centres better places to live.', 'This essay will talk about cars.'], 1, 'Opinion essays need a clear position in the introduction.'],
+  ['bo1', 'On the other hand, there are strong reasons for teaching cooking at school.', PEEL, 0],
+  ['bo2', 'For instance, a pupil who learns to plan a weekly menu may make healthier choices as an adult.', PEEL, 2],
+  ['bo3', 'For this reason, I believe that school lessons are the fairest option.', PEEL, 3],
+  ['bo4', 'Not all parents have the time or the knowledge to teach healthy cooking, so school lessons make sure that every child learns the same basic skills.', PEEL, 1],
+  ['co1', 'In conclusion, I firmly believe that city centres are better places without cars.', YES, 0],
+  ['co2', 'For example, in my city the air quality improved by 20 per cent.', YES, 1, 'A new example belongs in a body paragraph.'],
+  ['co3', 'Another reason is that bicycles are cheaper than cars.', YES, 1, 'It is a new idea, so it never goes in the conclusion.'],
+  ['co4', 'Although some people may find it less convenient, the benefits for health and safety are greater.', YES, 0, 'It summarises both sides and restates the position.'],
+  ['cr1', "“You didn't give your opinion, but the question asked for it.”", CRIT, 0],
+  ['cr2', '“Your essay has only one long paragraph.”', CRIT, 1],
+  ['cr3', "“You use the word ‘important’ eight times.”", CRIT, 2, 'Repetition shows a limited vocabulary range.'],
+  ['cr4', '“Many sentences have mistakes with verb tenses and articles.”', CRIT, 3],
+  ['cr5', '“Spelling: enviroment, goverment, beleive.”', CRIT, 2, 'Spelling is part of Lexical Resource.'],
+  ['cr6', '“You only use simple sentences. Try relative clauses and conditionals.”', CRIT, 3],
+  ['cr7', "“Your ideas are good, but you don't explain them or give examples.”", CRIT, 0, 'Developing and supporting ideas is Task Response.'],
+  ['cr8', '“You start almost every sentence with ‘Also’.”', CRIT, 1],
+].forEach(([id, prompt, options, correct, note]) => { Q[id] = { id, prompt, options, correct, note }; });
+const ids = p => Object.keys(Q).filter(k => k.startsWith(p));
+
+const ORDER = [Q.bo1.prompt, Q.bo4.prompt, Q.bo2.prompt, Q.bo3.prompt], ORDER_SHOWN = [2, 0, 3, 1];
+const FILL = [
+  'Banning cars from city centres has several benefits.', ['However,', 'Firstly,', 'For instance,', 'In conclusion,', 1],
+  "the air becomes cleaner, which improves people's health.", ['Although,', 'As a result of,', 'Despite,', 'Moreover,', 3],
+  'streets become safer for pedestrians and cyclists.', ['For example,', 'However,', 'In conclusion,', 'Therefore,', 0],
+  'several European cities have seen fewer accidents after closing their centres to traffic.', ['As a result,', 'For instance,', 'However,', 'Moreover,', 2],
+  'some people argue that shops will lose customers.', ['Although,', 'As a result,', 'For example,', 'Such as,', 1],
+  'cities need good public transport to make this policy work.',
+];
+const GAPS = FILL.filter(Array.isArray);
+const CHECKS = [
+  ['Between 35 and 70 words', t => words(t) >= 35 && words(t) <= 70],
+  ['Paraphrased: it does not copy “banned from the city centre” or “a positive development”', t => words(t) > 0 && !/banned from the city centre|a positive development/i.test(t)],
+  ['Clear position: I agree, I disagree, I partly agree, In my view…', t => /\b(i (strongly |completely |totally |partly |largely )?(dis)?agree|in my (view|opinion)|i (firmly )?believe)\b/i.test(t)],
+  ['Every sentence starts with a capital letter and ends with a full stop', t => words(t) > 0 && /[.!?]\s*$/.test(t.trim()) && t.trim().split(/(?<=[.!?])\s+/).every(s => /^[A-Z]/.test(s))],
+];
+const NOTES = [
+  ['pos', 'My position', 'I agree. City centres are better without cars'],
+  ['i1', 'Idea 1 and example', 'Cleaner air, fewer health problems (a city you know)'],
+  ['i2', 'Idea 2 and example', 'Safer streets, so people walk and shops benefit'],
+  ['other', 'The other side (optional)', 'Difficult for elderly people, so good public transport'],
+];
+
+// ═══ Steps and slides ══════════════════════════════════════
+const C = { ye: ['#F2DF6B', '#FCF7D8'], li: ['#B794D1', '#F0E5FF'], cy: ['#7ED6E0', '#E6F6F9'], or: ['#F4A261', '#FDEBDD'], pk: ['#E87BAD', '#FBE7F1'] };
+const sl = (key, html, more) => Object.assign({ keys: [key], html }, more);
+const quiz = (list, view) => ({ keys: list, qs: list, html: () => list.map(id => view(Q[id])).join('') + againBtn(list) });
+const chunk = (a, n) => a.reduce((r, x, i) => (i % n ? r[r.length - 1].push(x) : r.push([x]), r), []);
+const task = (label, t) => `<div class="task"><b>${label}</b><br>${t}</div>`;
+const p = (t, c = 'txt') => `<p class="${c}">${t}</p>`;
+const box = (cls, h, t) => `<div class="box ${cls}"><h2>${h}</h2>${p(t, 'small')}</div>`;
+const gap = (...x) => `<div class="gap">${x.join('')}</div>`;
+const wide = (...x) => `<div class="two wide">${x.join('')}</div>`;
+
+const typeRows = [
+  ['Opinion', 'To what extent do you agree or disagree?', 'Give a clear position. Both body paragraphs support it.'],
+  ['Discuss both views', 'Discuss both views and give your own opinion.', 'Body A is view 1, Body B is view 2. Give your opinion too.'],
+  ['Advantages / disadvantages', 'Do the advantages outweigh the disadvantages?', 'Body A is advantages, Body B is disadvantages. Say which is stronger.'],
+  ['Problem / solution', 'What are the causes? What solutions can you suggest?', 'Body A is causes or problems, Body B is solutions.'],
+  ['Two-part question', 'Why is this happening? Is it a positive or negative development?', 'Answer each question in its own body paragraph.'],
+];
+const typeList = rows => `<ul class="rows">${rows.map(r => `<li><b>${r[0]}</b><div class="small"><q>${r[1]}</q><br>${r[2]}</div></li>`).join('')}</ul>`;
+const tagList = rows => `<ul class="rows tags">${rows.map(r => `<li><b class="${r[0]}">${r[1]}</b><div class="txt">${r[2]}</div></li>`).join('')}</ul>`;
+const modelPara = (k, i, cls) => `<div class="${cls}"><h2>${['Introduction', 'Body paragraph A', 'Body paragraph B', 'Conclusion'][i]}</h2><p class="txt">${para(k)}</p></div>`;
+const facts = () => `<div class="facts">${[['40', 'minutes, recommended'], ['250+', 'words, minimum'], ['2×', 'worth twice Task 1'], ['4', 'criteria, 25% each']].map(f => `<div><div class="big">${f[0]}</div><p class="small">${f[1]}</p></div>`).join('')}</div>`;
+const tasks = () => wide(box('cy', 'Task 1', '<b>About 20 min, 150+ words.</b> Academic: describe a graph, table, process or map. General Training: a letter.'), box('pk', 'Task 2', '<b>About 40 min, 250+ words.</b> An essay: respond to a point of view, an argument or a problem. The same for Academic and General Training.'));
+const target = () => `<div class="avoid">${p('<b>Fewer than 250 words means a penalty.</b> Write full sentences in paragraphs, with no bullet points. A good target is about 270–300 words. More words is not better if you lose time to check.')}</div>`;
+const practice = () => task('Practice task: opinion', PRACTICE_TASK);
+
+const STEPS = [
+  { label: 'Basics', col: 'ye', cat: 'start', title: 'What is Writing Task 2?', text: 'What it is, how it is marked and how much you need to write.',
+    slides: s => [
+      ...(s ? [sl('facts', () => gap(facts(), tasks(), target()))] : [sl('facts', () => gap(facts())), sl('tasks', () => gap(tasks(), target()))]),
+      sl('criteria', () => gap(p('The four marking criteria', 'lead'), wide(
+        box('cy', 'Task Response', 'Did you answer ALL parts of the question, with a clear position and developed ideas?'),
+        box('gr', 'Coherence &amp; Cohesion', 'Is it logically organised, with paragraphs and good linking words?'),
+        box('or', 'Lexical Resource', 'Range and accuracy of vocabulary, including spelling and paraphrase.'),
+        box('pk', 'Grammatical Range &amp; Accuracy', 'A mix of simple and complex sentences, with few errors.')))),
+    ] },
+  { label: 'Types', col: 'li', cat: 'read', title: 'The five main essay types', text: 'The last sentence of the task tells you what to do. Then decide: what type of essay is it?',
+    slides: s => [
+      ...(s ? [typeRows] : [typeRows.slice(0, 2), typeRows.slice(2)]).map((r, i) => sl('types' + i, () => typeList(r))),
+      ...chunk(ids('ty'), s ? 2 : 1).map(l => quiz(l, qBlock)),
+    ] },
+  { label: 'Question', col: 'ye', cat: 'detail', title: 'Analyse the question', text: 'Most low Task Response scores come from not answering the exact question.',
+    slides: s => {
+      const tags = () => tagList([['cy', 'Topic', 'The general subject: <i>cooking</i>'], ['or', 'Issue', 'The specific point: <i>should schools or parents teach children to cook?</i>'], ['pk', 'Instruction', 'What you must do: <i>discuss both views and give your opinion</i>']]);
+      const trap = () => `<div class="avoid">${p('<b>Common mistake:</b> writing about the topic in general (“Why cooking is healthy”) instead of the specific issue (school or parents).')}</div>`;
+      const t = () => task('IELTS Writing Task 2', MODEL_TASK);
+      const list = chunk(ids('to'), s ? 5 : 2).map(l => { const q = quiz(l, qRow); const h = q.html; q.html = () => p('Is each sentence on topic for the cooking question?', 'lead') + h(); return q; });
+      return [...(s ? [sl('analyse', () => gap(t(), tags(), trap()))] : [sl('analyse', tags), sl('trap', () => gap(t(), trap()))]), ...list];
+    } },
+  { label: 'Structure', col: 'li', cat: 'language', map: [0, 1, 2, 3], title: 'The four-paragraph structure', text: 'Simple, clear and accepted for every essay type.',
+    slides: s => [
+      sl('page', () => `<div class="page">${[['cy', 'Introduction', '2–3 sentences, 40–60 words', 'Paraphrase the task, then your position or outline'], ['or', 'Body paragraph A', '90–110 words', 'Main idea 1, explanation and example'], ['gr', 'Body paragraph B', '90–110 words', 'Main idea 2, explanation and example'], ['pk', 'Conclusion', '2 sentences, 30–50 words', 'Summary and your position again. No new ideas']].map(r => `<div class="${r[0]}"><h2>${r[1]}</h2><span>${r[2]}</span><p class="small">${r[3]}</p></div>`).join('')}</div>`),
+      ...chunk(ids('st'), s ? 2 : 1).map(l => { const q = quiz(l, qFour); const h = q.html; q.html = () => p('These paragraphs answer the cooking question. Which part of the essay is each one?', 'lead') + h(); return q; }),
+    ] },
+  { label: 'Plan', col: 'ye', cat: 'predict', title: 'Plan before you write', text: 'A five-minute plan saves time and keeps your essay on topic.',
+    slides: s => {
+      const times = () => `<div class="times">${[['ye', '5 min', 'Analyse and plan'], ['li', '30 min', 'Write'], ['cy', '5 min', 'Check']].map(t => `<div class="${t[0]}"><b>${t[1]}</b><span class="small">${t[2]}</span></div>`).join('')}</div>`;
+      const how = () => p('Write short notes, not full sentences. Choose <b>two</b> ideas you can explain well, not the most impressive ones.');
+      const notes = l => sl(l[0][0], () => gap(`<div id="timer" class="line"></div>`, `<div class="two wide">${l.map(n => `<label>${n[1]}<textarea rows="${s ? 4 : 3}" data-text="${n[0]}" placeholder="${n[2]}"></textarea></label>`).join('')}</div>`), { mount: drawTimer, keys: l.map(n => n[0]) });
+      return [...(s ? [sl('times', () => gap(times(), how(), practice()))] : [sl('times', () => gap(times(), how())), sl('ptask', practice)]), ...chunk(NOTES, s ? 4 : 2).map(notes)];
+    } },
+  { label: 'Introduction', col: 'cy', cat: 'write', map: [0], title: 'Writing the introduction', text: 'Paraphrase, then position. Short and direct.',
+    slides: s => {
+      const f = () => `<p class="formula"><mark class="ye">Paraphrase the task</mark> + <mark class="li">the other view</mark> + <mark class="pk">your position</mark></p>` + p("Never copy the question word for word. Examiners don't count copied words.");
+      const ways = () => tagList([['cy', 'Synonyms', 'banned → not allowed, prohibited'], ['or', 'Word form', 'a positive development → developing positively'], ['gr', 'Structure', 'cars are banned → many cities have banned cars'], ['pk', s ? 'More specific' : 'Specific', 'city centre → downtown areas']]);
+      return [...(s ? [sl('formula', () => gap(f(), p('Four ways to paraphrase', 'lead'), ways()))] : [sl('formula', () => gap(f())), sl('ways', () => p('Four ways to paraphrase', 'lead') + ways())]),
+        sl('imodel', () => gap(`<p class="model">${marked('intro', ['ye', 'li', 'pk'])}</p>`, `<div class="key"><mark class="ye">Background</mark><mark class="li">Both views</mark><mark class="pk">Position</mark></div>`)),
+        ...ids('in').map(i => quiz([i], qLong)),
+        ...(s ? [] : [sl('itask', () => gap(p('Your turn: write an introduction for this task', 'lead'), practice()))]),
+        sl('intro', () => gap(s ? practice() : '', `<div class="lab"><div><textarea data-text="intro" aria-label="Your introduction" placeholder="In recent years, …"></textarea></div><div><p class="count" id="wc"></p><ul class="todo" id="todo"></ul></div></div>`), { mount: drawLab })];
+    } },
+  { label: 'Body', col: 'or', cat: 'practice', map: [1, 2], title: 'Body paragraphs: PEEL', text: 'One main idea per paragraph, fully developed.',
+    slides: s => [
+      sl('peel', () => tagList([['ye', 'Point', 'The topic sentence: the main idea'], ['cy', 'Explain', 'Why? How? <i>This is because… This means that…</i>'], ['gr', 'Example', 'Specific and realistic. <i>For example, …</i>'], ['pk', 'Link', 'Back to the question. <i>Therefore, … For this reason, …</i>']])),
+      sl('bmodel', () => gap(p('Body A, sentence by sentence', 'lead'), `<p class="model">${marked('bodyA', ['ye', 'cy', 'gr', 'pk'])}</p>`, `<div class="key"><mark class="ye">Point</mark><mark class="cy">Explain</mark><mark class="gr">Example</mark><mark class="pk">Link</mark></div>`)),
+      ...chunk(ids('bo'), s ? 2 : 1).map(l => { const q = quiz(l, qFour); const h = q.html; q.html = () => p('Body B: what is the job of each sentence?', 'lead') + h(); return q; }),
+      sl('order', orderView, { open: () => !S.orderDone }),
+    ] },
+  { label: 'Conclusion', col: 'pk', cat: 'read', map: [3], title: 'Writing the conclusion', text: 'Short, clear and with no new ideas.',
+    slides: s => {
+      const f = () => `<p class="formula">In conclusion, + <mark class="or">summary of main ideas</mark> + <mark class="pk">your position again</mark></p>` + p('Your position must be the same as in the introduction.');
+      const m = () => p('Model conclusion', 'lead') + `<p class="model">${para('concl')}</p>`;
+      return [...(s ? [sl('cformula', () => gap(f(), m()))] : [sl('cformula', () => gap(f())), sl('cmodel', () => gap(m()))]),
+        ...chunk(ids('co'), s ? 4 : 2).map(l => { const q = quiz(l, qRow); const h = q.html; q.html = () => p('Does each sentence belong in a conclusion?', 'lead') + h(); return q; })];
+    } },
+  { label: 'Linkers', col: 'li', cat: 'language', title: 'Linking words', text: "They give you Coherence and Cohesion. Use a variety, but don't use one in every sentence.",
+    slides: s => {
+      const t = () => tagList([['gr', 'Add', 'Moreover, / Furthermore, / In addition,'], ['pk', 'Contrast', 'However, / On the other hand, / While / Although…'], ['or', 'Result', 'Therefore, / As a result, / For this reason,'], ['cy', 'Example', 'For example, / For instance, / such as'], ['ye', 'Conclude', 'In conclusion, / To sum up,']]);
+      const a = () => `<div class="avoid txt"><b>Avoid</b><ul><li>“Also” and “But” at the start of every sentence</li><li>“In conclusion” in the body</li><li>“Firstly, Secondly, Thirdly…” in every paragraph</li></ul></div>`;
+      return [...(s ? [sl('linkers', () => gap(t(), a()))] : [sl('linkers', t), sl('avoid', a)]), sl('fill', fillView, { open: () => !S.fillDone })];
+    } },
+  { label: 'Criteria', col: 'ye', cat: 'detail', title: 'The four criteria in practice', text: 'Can you tell which criterion each comment from a teacher is about?',
+    slides: s => [
+      sl('abbr', () => tagList([['cy', 'TR', 'Task Response'], ['gr', 'CC', 'Coherence &amp; Cohesion'], ['or', 'LR', 'Lexical Resource'], ['pk', 'GRA', 'Grammatical Range &amp; Accuracy']])),
+      ...chunk(ids('cr'), s ? 2 : 1).map(l => { const q = quiz(l, qFour); const h = q.html; q.html = () => p('Which criterion is the teacher talking about?', 'lead') + h(); return q; }),
+    ] },
+  { label: 'Model', col: 'li', cat: 'done', map: [0, 1, 2, 3], title: 'The full model and your checklist', text: 'Everything together, in one essay.',
+    slides: s => {
+      const t = () => task('Model task: discuss both views', MODEL_TASK), m = (k, i, c) => modelPara(k, i, c);
+      const total = Object.keys(MODEL).reduce((n, k) => n + words(para(k)), 0);
+      const pg = (...x) => `<div class="page">${x.join('')}</div>`;
+      return [...(s ? [sl('m0', () => gap(t(), pg(m('intro', 0, 'cy'), m('bodyA', 1, 'or')))), sl('m2', () => gap(pg(m('bodyB', 2, 'gr'), m('concl', 3, 'pk')), p(`The full essay has ${total} words.`, 'small')))]
+        : [sl('mt', t), sl('m0', () => pg(m('intro', 0, 'cy'))), sl('m1', () => pg(m('bodyA', 1, 'or'))), sl('m2', () => pg(m('bodyB', 2, 'gr'))), sl('m3', () => gap(pg(m('concl', 3, 'pk')), p(`The full essay has ${total} words.`, 'small')))]),
+        sl('final', () => p('Task 2 checklist', 'lead') + `<ul class="final">${['<b>Analyse</b> the topic, issue and instruction. Answer <b>every part</b>.', '<b>Plan</b> for 5 minutes: position, 2 ideas and examples.', '<b>4 paragraphs</b>: introduction, Body A, Body B, conclusion.', '<b>PEEL</b> in each body paragraph.', 'A <b>clear position</b>, the same from start to finish.', "<b>Paraphrase</b>. Don't copy the question.", 'At least <b>250 words</b>. Leave 5 minutes to check.'].map(x => `<li><span>${x}</span></li>`).join('')}</ul>`)];
+    } },
+];
+
+// ═══ State ═════════════════════════════════════════════════
+const EMBEDDED = window.parent !== window, ID = 'lesson', LOCAL_KEY = 'ft-ielts-essay-intro';
+const blank = () => ({ step: -1, key: 'cover', pick: {}, order: [], orderDone: false, fill: GAPS.map(() => -1), fillDone: false, text: {} });
+let S = blank(), createdAt = 0, updatedAt = 0;
+let mode = EMBEDDED ? null : 'local', userKey = '', failed = false;
+let slides = [], at = 0, stage = null, scale = 1;
+
+function parse(o) {
+  const s = blank(); if (!o || typeof o !== 'object') return s;
+  if (Number.isInteger(o.step) && o.step >= -1 && o.step <= STEPS.length) s.step = o.step;
+  if (typeof o.key === 'string') s.key = o.key;
+  Object.keys(Q).forEach(k => { const v = (o.pick || {})[k]; if (Number.isInteger(v) && Q[k].options[v] !== undefined) s.pick[k] = v; });
+  if (Array.isArray(o.order)) s.order = [...new Set(o.order.filter(i => ORDER[i] !== undefined))];
+  s.orderDone = o.orderDone === true && s.order.length === ORDER.length;
+  if (Array.isArray(o.fill)) s.fill = GAPS.map((g, i) => (Number.isInteger(o.fill[i]) && o.fill[i] >= 0 && o.fill[i] < 4 ? o.fill[i] : -1));
+  s.fillDone = o.fillDone === true && s.fill.every(v => v >= 0);
+  [...NOTES.map(n => n[0]), 'intro'].forEach(k => { const v = (o.text || {})[k]; if (typeof v === 'string') s.text[k] = v; });
+  return s;
+}
+const orderOk = () => S.orderDone && S.order.every((v, i) => v === i);
+const fillRight = () => (S.fillDone ? GAPS.filter((g, i) => S.fill[i] === g[4]).length : 0);
+function results() {
+  const r = (name, l, extra = 0, extraMax = 0) => [name, l.filter(k => S.pick[k] === Q[k].correct).length + extra, l.length + extraMax];
+  return [r('Essay types', ids('ty')), r('On topic or off topic', ids('to')), r('Parts of the essay', ids('st')), r('Introduction', ids('in')), r('Body paragraphs', ids('bo'), orderOk() ? 1 : 0, 1), r('Conclusion', ids('co')), r('Linking words', [], fillRight(), GAPS.length), r('Criteria', ids('cr'))];
+}
+
+// ═══ Saving ════════════════════════════════════════════════
+const tell = (type, data) => { if (EMBEDDED) window.parent.postMessage(Object.assign({ type: 'ft-work:' + type }, data), window.origin); };
+const readJson = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const writeJson = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); return true; } catch (e) { return false; } };
+const pendingKey = () => LOCAL_KEY + '-pending:' + userKey;
+let note = '', noteWarn = false;
+function status(t, warn) { note = t; noteWarn = !!warn; const el = document.getElementById('save'); if (el) { el.textContent = t; el.className = warn ? 'warn' : ''; } }
+function item() {
+  const r = results(), right = r.reduce((n, x) => n + x[1], 0), max = r.reduce((n, x) => n + x[2], 0), t = k => (S.text[k] || '').trim();
+  const plan = NOTES.filter(n => t(n[0])).map(n => n[1] + ': ' + t(n[0])).join('\n');
+  return { title: TITLE, subtitle: `${S.step >= STEPS.length ? 'Finished' : `Step ${Math.max(1, S.step + 1)} of ${STEPS.length}`}, ${right} of ${max} correct${t('intro') ? `, introduction of ${words(t('intro'))} words` : ''}`,
+    body: [t('intro') && 'Introduction\n' + t('intro'), plan && 'Plan\n' + plan].filter(Boolean).join('\n\n'), createdAt, updatedAt, state: S };
+}
+function save() {
+  updatedAt = Math.max(Date.now(), updatedAt + 1); createdAt = createdAt || updatedAt;
+  if (mode === 'local') status(writeJson(LOCAL_KEY, item()) ? 'Saved in this browser' : 'This browser is blocking storage', false);
+  if (mode !== 'account') return;
+  const i = JSON.parse(JSON.stringify(item()));
+  writeJson(pendingKey(), i); status('Saving…'); tell('save', { id: ID, item: i });
+}
+function take(i) { if (i && i.state) { S = parse(i.state); createdAt = +i.createdAt || 0; updatedAt = +i.updatedAt || 0; } }
+let loadTimer = null;
+function ask() { failed = false; draw(); tell('ready'); clearTimeout(loadTimer); loadTimer = setTimeout(() => { if (!mode) { failed = true; draw(); } }, 12000); }
+window.addEventListener('message', ev => {
+  if (!EMBEDDED || ev.source !== window.parent || ev.origin !== window.origin) return;
+  const m = ev.data || {};
+  if (!mode && m.type === 'ft-work:hello') tell('ready');
+  if (!mode && m.type === 'ft-work:load-error') { clearTimeout(loadTimer); failed = true; draw(); }
+  if (!mode && m.type === 'ft-work:load') {
+    clearTimeout(loadTimer); mode = m.mode === 'account' ? 'account' : 'preview'; userKey = m.userKey || '';
+    const kept = (m.items || {})[ID]; take(kept); status(mode === 'preview' ? 'Preview, not saved' : '');
+    const mine = mode === 'account' && readJson(pendingKey());
+    if (mine && (!kept || mine.updatedAt > kept.updatedAt)) { take(mine); resume(); draw(); save(); } else { resume(); draw(); }
+  }
+  if (m.type === 'ft-work:saved' && m.id === ID && m.updatedAt >= updatedAt) { writeJson(pendingKey(), null); status('Saved'); }
+  if (m.type === 'ft-work:save-error') status('Not saved online yet. Kept on this device', true);
+});
+
+// ═══ Drawing ═══════════════════════════════════════════════
+const esc = t => t.replace(/&(?!amp;)/g, '&amp;').replace(/"/g, '&quot;');
+const img = n => `<img src="/friendlistenings/${n}.webp" alt="" draggable="false">`;
+const vars = s => `--c:${C[s.col][0]};--t:${C[s.col][1]}`;
+const optBtns = q => q.options.map((o, i) => {
+  const v = S.pick[q.id], done = v !== undefined;
+  const cls = !done ? '' : i === q.correct ? ' ok' : i === v ? ' no' : '';
+  return `<button type="button" class="opt${cls}" data-pick="${q.id}:${i}"${done ? ' disabled' : ''}>${done && i === q.correct ? '✓ ' : done && i === v ? '✗ ' : ''}${esc(o)}</button>`;
+}).join('');
+const noteOf = q => (S.pick[q.id] !== undefined && q.note ? `<p class="fb${S.pick[q.id] === q.correct ? '' : ' bad'}">${q.note}</p>` : '');
+const fb = q => { const v = S.pick[q.id]; if (v === undefined) return ''; const ok = v === q.correct;
+  return `<p class="fb${ok ? '' : ' bad'}">${ok ? 'Correct.' : `The answer is <b>${esc(q.options[q.correct])}</b>${/[.…]$/.test(q.options[q.correct]) ? '' : '.'}`}${q.note ? ' ' + q.note : ''}</p>`; };
+const qBlock = q => `<div class="q" role="group">${p(q.prompt, 'lead')}<div class="opts">${optBtns(q)}</div>${fb(q)}</div>`;
+const qLong = q => `<div class="q" role="group">${p(q.prompt, 'lead')}<div class="opts col">${optBtns(q)}</div>${fb(q)}</div>`;
+const qRow = q => `<div class="srow" role="group">${p(q.prompt)}<div class="opts">${optBtns(q)}</div>${noteOf(q)}</div>`;
+const qFour = q => `<div class="srow four" role="group">${p(q.prompt)}<div class="opts">${optBtns(q)}</div>${noteOf(q)}</div>`;
+const againBtn = l => (l.every(k => S.pick[k] !== undefined) ? `<button type="button" class="again" data-do="again">Try again</button>` : '');
+
+function orderView() {
+  return gap(p('Put Body B in order. Tap the sentences from first to last.', 'lead'), ...ORDER_SHOWN.map(i => {
+    const pos = S.order.indexOf(i), cls = S.orderDone ? (pos === i ? ' ok' : ' no') : '';
+    return `<button type="button" class="ord${pos >= 0 ? ' on' : ''}${cls}" data-ord="${i}"${S.orderDone ? ' disabled' : ''}><i>${pos >= 0 ? pos + 1 : ''}</i><span>${ORDER[i]}</span></button>`;
+  }), `<div class="line">${S.orderDone ? `<p class="fb${orderOk() ? '' : ' bad'}">${orderOk() ? 'Excellent! That is the correct order.' : 'Not quite right yet.'}</p><button type="button" class="again" data-do="order-again">Try again</button>` : `<button type="button" class="check" data-do="order-check"${S.order.length < ORDER.length ? ' disabled' : ''}>Check</button>`}</div>`);
+}
+function fillView() {
+  let n = -1;
+  const body = FILL.map(x => { if (!Array.isArray(x)) return x; const i = ++n, v = S.fill[i];
+    return `<select data-fill="${i}" aria-label="Gap ${i + 1}"${S.fillDone ? ` disabled class="${v === x[4] ? 'ok' : 'no'}"` : ''}><option value="-1">choose</option>${x.slice(0, 4).map((o, j) => `<option value="${j}"${v === j ? ' selected' : ''}>${o}</option>`).join('')}</select>`; }).join(' ');
+  const ok = fillRight();
+  return gap(p('Choose the best linker for each gap', 'lead'), `<div class="fill">${body}</div>`, `<div class="line">${S.fillDone ? `<p class="fb${ok === GAPS.length ? '' : ' bad'}">${ok === GAPS.length ? 'Perfect! All the answers are correct.' : `${ok} of ${GAPS.length} correct. The answers are ${GAPS.map(g => `<b>${g[g[4]].replace(',', '')}</b>`).join(', ')}.`}</p><button type="button" class="again" data-do="fill-again">Try again</button>` : `<button type="button" class="check" data-do="fill-check"${S.fill.some(v => v < 0) ? ' disabled' : ''}>Check</button>`}</div>`);
+}
+function drawLab() {
+  const t = S.text.intro || '', n = words(t), ok = CHECKS.filter(c => c[1](t)).length;
+  document.getElementById('wc').textContent = `${n} ${n === 1 ? 'word' : 'words'}. ${ok === CHECKS.length ? 'Ready to show your teacher!' : `${ok} of ${CHECKS.length} done`}`;
+  document.getElementById('todo').innerHTML = CHECKS.map(c => `<li class="${c[1](t) ? 'ok' : ''}">${c[0]}</li>`).join('');
+}
+const timer = { left: 300, on: null };
+function drawTimer() {
+  const el = document.getElementById('timer'); if (!el) return;
+  const m = Math.floor(timer.left / 60), s = String(timer.left % 60).padStart(2, '0');
+  const clock = el.querySelector('.clock');
+  // While it runs only the digits change, so the buttons keep the focus.
+  if (clock && el.dataset.on === String(!!timer.on) && timer.left) { clock.textContent = `${m}:${s}`; clock.className = 'clock' + (timer.left <= 30 ? ' warn' : ''); return; }
+  el.dataset.on = String(!!timer.on);
+  el.innerHTML = `<span class="clock${timer.left <= 30 ? ' warn' : ''}">${m}:${s}</span>${timer.left ? `<button type="button" class="check" data-do="timer">${timer.on ? 'Pause' : timer.left === 300 ? 'Start 5 minutes' : 'Resume'}</button>` : '<b>Time is up!</b>'}<button type="button" class="again" data-do="timer-reset">Reset</button>`;
+}
+function stopTimer() { clearInterval(timer.on); timer.on = null; }
+
+const COVER = () => `<div class="cover-in"><div><h1>Introduction to IELTS Essay Writing</h1><p class="soft">Writing Task 2: what it is, how it is marked and how to build a good essay</p><p class="soft">Level B2+, ${STEPS.length} short steps</p></div><div class="cover-cat">${img('welcome')}</div></div>`;
+const END = () => { const r = results(); return `<div class="end">${img('done')}<div><h1>Great start!</h1><ul class="score" style="margin:12px 0">${r.map(x => `<li><span>${x[0]}</span><b>${x[1]} of ${x[2]}</b></li>`).join('')}</ul>${p('Next step: write a full essay with the guided Essay Builder.')}</div></div>`; };
+
+function build() {
+  slides = [{ step: -1, keys: ['cover'], html: COVER }];
+  STEPS.forEach((st, i) => st.slides(stage).forEach((x, n, a) => slides.push(Object.assign(x, { step: i, pos: n, of: a.length }))));
+  slides.push({ step: STEPS.length, keys: ['end'], html: END });
+}
+function resume() { const i = slides.findIndex(s => s.step === S.step && s.keys.includes(S.key)); at = i >= 0 ? i : Math.max(0, slides.findIndex(s => s.step === S.step)); }
+const isOpen = s => (s.qs ? s.qs.some(k => S.pick[k] === undefined) : s.open ? s.open() : false);
+
+function draw() {
+  document.body.className = stage ? 'stage' : 'phone';
+  const app = document.getElementById('app');
+  if (!mode) { app.innerHTML = `<div class="wait">${failed ? '<p>We could not load your lesson. Check your internet connection. Your saved work is safe.</p><button type="button" class="btn" data-do="retry">Try again</button>' : '<p>Loading your lesson…</p>'}</div>`; return; }
+  const s = slides[at], st = STEPS[s.step], cover = at === 0, end = at === slides.length - 1;
+  const focus = document.activeElement && document.activeElement.dataset ? Object.entries(document.activeElement.dataset)[0] : null;
+  const nav = STEPS.map((x, i) => { const now = i === s.step, past = i < s.step;
+    return stage ? `<button type="button" data-step="${i}" style="${vars(x)}" class="${now ? 'now' : past ? 'past' : ''}"${now ? ' aria-current="step"' : ''}>${past ? '✓' : i + 1} ${x.label}</button>`
+      : `<button type="button" data-step="${i}" style="${vars(x)}" aria-label="Step ${i + 1}: ${x.label}"${now ? ' aria-current="step"' : ''}><i><b style="width:${past ? 100 : now ? ((s.pos + 1) / s.of) * 100 : 0}%"></b></i></button>`; }).join('');
+  const map = st && st.map ? `<div class="map" aria-hidden="true">${PARTS.map((t, i) => `<i class="${st.map.includes(i) ? 'on' : ''}" style="height:${[32, 50, 50, 28][i]}px;--c:${['#7ED6E0', '#F4A261', '#7BC67E', '#E87BAD'][i]}"><span>${t}</span></i>`).join('')}</div>` : '';
+  const side = stage && st ? `<aside class="${map ? 'mapped' : ''}" style="${vars(st)}"><div>${img(st.cat)}<h1><span>${s.step + 1}</span>${st.title}</h1><p class="soft">${st.text}</p>${map}</div></aside>` : '';
+  const opener = !stage && st && s.pos === 0 ? `<div class="opener" style="${vars(st)}">${img(st.cat)}<div><h1>${st.title}</h1><p class="soft">${st.text}</p></div></div>` : '';
+  const skip = isOpen(s);
+  const right = end ? `<button type="button" class="btn" data-do="restart">${stage ? 'Do it again' : 'Again'}</button>${mode === 'account' ? '<button type="button" class="btn main" data-primary data-do="complete">Mark as complete</button>' : '<button type="button" class="btn main" data-primary data-do="first">Back to the start</button>'}`
+    : `<button type="button" class="btn main${skip ? ' skip' : ''}" data-primary data-do="next">${cover ? (S.key !== 'cover' || Object.keys(S.pick).length ? 'Continue' : 'Start') : skip ? 'Skip' : 'Next'}</button>`;
+  app.innerHTML = `<div id="frame"><header><img src="/friendlistenings/logo.webp" alt="FriendlyTeaching.cl"><div class="head-text"><p class="display">${stage || !st ? 'IELTS Essay Writing' : st.label}</p><p class="head-sub">${stage || !st ? (stage ? 'Introduction to Writing Task 2, B2+' : 'Level B2+') : `Step ${s.step + 1}, ${s.pos + 1} of ${s.of}`}</p></div><p id="save" role="status"></p></header>
+    <nav aria-label="Lesson steps">${nav}</nav><div id="card">${side}<main tabindex="-1" class="${cover ? 'cover' : ''}"><div>${opener}${s.html()}</div></main></div>
+    <footer><div class="side">${at > 0 ? `<button type="button" class="btn back" data-do="back" aria-label="Previous slide">${stage ? 'Back' : '←'}</button>` : ''}</div>${stage && st && s.of > 1 ? `<div class="dots" role="img" aria-label="Slide ${s.pos + 1} of ${s.of} in this step">${Array.from({ length: s.of }, (_, i) => `<i class="${i === s.pos ? 'n' : i < s.pos ? 'p' : ''}"></i>`).join('')}</div>` : ''}<div class="side r">${right}</div></footer></div>`;
+  if (stage) document.getElementById('frame').style.zoom = scale;
+  status(note, noteWarn);
+  app.querySelectorAll('[data-text]').forEach(t => { t.value = S.text[t.dataset.text] || ''; });
+  if (s.mount) s.mount();
+  if (focus) { const el = app.querySelector(`[data-${focus[0]}="${focus[1]}"]:not(:disabled)`) || app.querySelector('main'); el.focus({ preventScroll: true }); }
+  fitAll();
+}
+// Every slide fits: short ones grow a little, long ones shrink a little.
+let ceiling = {};
+function fit(outer, grow) {
+  if (!outer || !outer.clientHeight) return; const inner = outer.firstElementChild;
+  const ok = z => { inner.style.zoom = z; return outer.scrollHeight <= outer.clientHeight + 1; };
+  if (ceiling.at !== at) ceiling = { at };
+  if (grow && !ceiling.z) { const cs = getComputedStyle(outer); inner.style.zoom = 1; const h = inner.offsetHeight; ceiling.z = [1.24, 1.16, 1.08].find(z => h * z <= outer.clientHeight - parseFloat(cs.paddingTop) * 2 - 90) || 1; }
+  for (const z of [1.24, 1.16, 1.08, 1, .94, .88, .82, .78]) if (z <= (grow ? ceiling.z : 1) && ok(z)) return;
+}
+function fitAll() { fit(document.querySelector('aside')); const s = slides[at]; if (at) fit(document.querySelector('main'), stage && s.step < STEPS.length); }
+
+const say = h => { const el = document.getElementById('live'); el.innerHTML = h; };
+
+// ═══ Moving and answering ══════════════════════════════════
+function go(i) { at = Math.max(0, Math.min(slides.length - 1, i)); const s = slides[at]; if (at) { S.step = s.step; S.key = s.keys[0]; } draw(); const m = document.querySelector('main'); if (m) m.focus({ preventScroll: true }); if (at) save(); }
+const DO = {
+  next: () => (at === 0 && S.step >= 0 ? (resume(), go(at)) : go(at + 1)), back: () => go(at - 1), first: () => go(0), retry: ask,
+  complete: () => { save(); tell('complete'); },
+  restart: () => { const t = S.text; S = blank(); S.text = t; at = 0; draw(); save(); },
+  again: () => { slides[at].qs.forEach(k => delete S.pick[k]); draw(); save(); },
+  'order-check': () => { S.orderDone = true; draw(); say(orderOk() ? 'Correct order' : 'Not quite right yet'); save(); }, 'order-again': () => { S.order = []; S.orderDone = false; draw(); save(); },
+  'fill-check': () => { S.fillDone = true; draw(); say(`${fillRight()} of ${GAPS.length} correct`); save(); }, 'fill-again': () => { S.fill = GAPS.map(() => -1); S.fillDone = false; draw(); save(); },
+  timer: () => { if (timer.on) stopTimer(); else timer.on = setInterval(() => { timer.left = Math.max(0, timer.left - 1); if (!timer.left) stopTimer(); drawTimer(); }, 1000); drawTimer(); },
+  'timer-reset': () => { stopTimer(); timer.left = 300; const el = document.getElementById('timer'); el.innerHTML = ''; drawTimer(); },
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.do) DO[d.do]();
+  else if (d.step) go(slides.findIndex(s => s.step === +d.step));
+  else if (d.pick) { const [k, i] = d.pick.split(':'); S.pick[k] = +i; draw(); say(fb(Q[k])); save(); }
+  else if (d.ord) { const i = +d.ord; S.order = S.order.includes(i) ? S.order.filter(x => x !== i) : [...S.order, i]; draw(); save(); }
+});
+document.addEventListener('change', e => { const f = e.target.dataset.fill; if (f !== undefined) { S.fill[+f] = +e.target.value; draw(); save(); } });
+document.addEventListener('input', e => { const k = e.target.dataset.text; if (!k) return; S.text[k] = e.target.value; if (k === 'intro') { drawLab(); fitAll(); } save(); });
+document.addEventListener('keydown', e => {
+  if (!mode || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('textarea, select')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (at < slides.length - 1) { e.preventDefault(); DO.next(); } }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (at) { e.preventDefault(); go(at - 1); } }
+});
+let from = null;
+document.addEventListener('touchstart', e => { from = e.touches.length > 1 || e.target.closest('textarea, select') ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+document.addEventListener('touchend', e => { if (!from || !mode) return; const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1]; from = null;
+  if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 1.8) { if (x < 0 && at < slides.length - 1) DO.next(); if (x > 0 && at) go(at - 1); } }, { passive: true });
+
+function measure() {
+  const w = innerWidth, h = innerHeight; if (!w || !h) return;
+  // An open keyboard makes the window short: never change layout while typing.
+  const typing = document.activeElement && document.activeElement.tagName === 'TEXTAREA';
+  const next = typing && stage !== null ? stage : w >= 900 && h >= 480;
+  const z = Math.min(2, (w * .95) / 1160, (h * .95) / 744);
+  const changed = next !== stage; scale = z;
+  if (changed) { const first = stage === null, was = slides[at]; stage = next; build(); ceiling = {};
+    if (!first && was) { const i = slides.findIndex(s => s.step === was.step && s.keys.some(k => was.keys.includes(k))); at = i >= 0 ? i : Math.max(0, slides.findIndex(s => s.step === was.step)); }
+    draw(); return; }
+  const f = document.getElementById('frame'); if (f && stage) f.style.zoom = z;
+  if (f) { if (!typing) ceiling = {}; fitAll(); }
+}
+// The classroom already has the brand fonts: borrow them.
+function borrowFonts() {
+  if (!EMBEDDED) return;
+  try {
+    const doc = window.parent.document, root = window.parent.getComputedStyle(doc.documentElement); let css = '';
+    const names = { '--display': '--font-fraunces', '--soft': '--font-fredoka', '--body': '--font-jakarta' };
+    for (const [mine, theirs] of Object.entries(names)) { const v = root.getPropertyValue(theirs).trim(); if (v) document.documentElement.style.setProperty(mine, v + ', ' + (mine === '--display' ? 'Georgia, serif' : "'Segoe UI', sans-serif")); }
+    for (const sheet of doc.styleSheets) { let rules; try { rules = sheet.cssRules; } catch (e) { continue; }
+      for (const r of rules) if (r.type === 5 && /Fraunces|Fredoka|Jakarta/i.test(r.style.getPropertyValue('font-family'))) css += r.cssText.replace(/url\((["']?)([^"')]+)\1\)/g, (m, q, u) => `url("${new URL(u, sheet.href || doc.baseURI).href}")`); }
+    const el = document.createElement('style'); el.textContent = css; document.head.appendChild(el);
+  } catch (e) { /* the fallback fonts are fine */ }
+}
+borrowFonts();
+if (mode === 'local') take(readJson(LOCAL_KEY));
+measure();
+if (mode === 'local') { resume(); at = 0; draw(); } else ask();
+addEventListener('resize', measure);
+if (document.fonts) document.fonts.ready.then(() => { ceiling = {}; fitAll(); });
+document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { ceiling = {}; fitAll(); });
+</script>
+</body>
+</html>

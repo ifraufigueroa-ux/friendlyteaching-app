@@ -40,6 +40,7 @@ interface Props {
   isTeacher?: boolean;
   lessonId?: string;
   teacherId?: string;
+  onComplete?: () => void;
 }
 
 type AnyFormEl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -116,7 +117,7 @@ function rewriteFirebaseMediaSources(html: string, origin: string): string {
   });
 }
 
-export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId }: Props) {
+export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId, onComplete }: Props) {
   useEffect(() => {
     console.log('[HtmlContentSlide] build =', HTML_SLIDE_BUILD);
   }, []);
@@ -223,7 +224,7 @@ export default function HtmlContentSlide({ slide, isTeacher, lessonId, teacherId
     // The role can hydrate late; only a known teacher is a preview.
     return isTeacher || role === 'teacher' ? null : undefined;
   }, [isStudentView, isTeacher, role, studentId, lessonId, teacherId]);
-  useHtmlSavedWork({ enabled: ownsSavedWork, iframeRef, store: savedWorkStore, userKey: studentId });
+  useHtmlSavedWork({ enabled: ownsSavedWork, iframeRef, store: savedWorkStore, userKey: studentId, onComplete });
   const pendingRef   = useRef<Record<string, string>>({});
   const flushTimerRef = useRef<number | null>(null);
   const [savedAt, setSavedAt] = useState<number | null>(null);

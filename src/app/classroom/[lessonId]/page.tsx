@@ -6,6 +6,7 @@ import { useLesson } from '@/hooks/useLessons';
 import { useAuthStore } from '@/store/authStore';
 import { findOrCreateProgress, completeProgress, updateProgress } from '@/hooks/useProgress';
 import SlideViewer from '@/components/classroom/SlideViewer';
+import { isHtmlDeck } from '@/hooks/useHtmlSavedWork';
 import HtmlContentSlide from '@/components/classroom/slides/HtmlContentSlide';
 import type { SaveNowDetail } from '@/hooks/useHtmlSavedWork';
 import Link from 'next/link';
@@ -147,9 +148,11 @@ export default function ClassroomPage({ params }: PageProps) {
     );
   }
 
+  const isDeck = isHtmlDeck(lesson.slides?.[0]?.htmlContent);
+
   return (
     <div
-      className="h-screen flex flex-col"
+      className="h-dvh flex flex-col"
       style={{ background: 'var(--gradient-hero)' }}
     >
       {/* Compact top nav */}
@@ -175,6 +178,13 @@ export default function ClassroomPage({ params }: PageProps) {
           <span className="text-xs font-bold text-amber-700 bg-amber-200 px-3 py-1 rounded-full">
             Student preview
           </span>
+        ) : isDeck && role === 'student' ? (
+          <button
+            onClick={() => handleLessonComplete()}
+            className="px-3 py-1.5 rounded-xl bg-[#5A3D7A] hover:bg-[#3D1F6B] text-white text-xs font-bold transition-colors"
+          >
+            Mark as complete
+          </button>
         ) : (
           <p className="text-xs text-gray-400 font-medium">
             FriendlyTeaching.cl
@@ -196,8 +206,9 @@ export default function ClassroomPage({ params }: PageProps) {
             isTeacher={role === 'teacher' && !isPreview}
             lessonId={lesson.id}
             teacherId={lesson.teacherId}
+            onComplete={handleLessonComplete}
           />
-          {(role === 'student' || isPreview) && (
+          {(role === 'student' || isPreview) && !isDeck && (
             <div className="fixed bottom-6 right-6 z-20 inline-flex items-center gap-2">
               <button
                 onClick={handleSaveProgress}

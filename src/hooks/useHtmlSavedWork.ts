@@ -5,7 +5,7 @@
 // lesson opts out of that scan with <meta name="ft-saved-work"> and talks to
 // the classroom through postMessage instead:
 //
-//   lesson → host   ready | save {id, item} | remove {id}
+//   lesson → host   ready | save {id, item} | remove {id} | complete
 //   host → lesson   load {mode, userKey, items} | load-error | saved {id, updatedAt} | save-error {id}
 //
 // Items live in `htmlLessonResponses/{lessonId}_{studentId}.savedWork.{id}`,
@@ -13,7 +13,7 @@
 // rules (own document only) already cover them.
 'use client';
 
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import {
   deleteField, doc, getDoc, serverTimestamp, setDoc, updateDoc,
 } from 'firebase/firestore';
@@ -28,6 +28,12 @@ const MAX_ITEM_CHARS = 60_000;
 
 export function managesSavedWork(html: string): boolean {
   return /<meta\s+name=["']ft-saved-work["']/i.test(html);
+}
+
+/** Slide lessons use the whole screen and have their own Next button, so the
+ *  classroom must not float its buttons over them. */
+export function isHtmlDeck(html: string | undefined): boolean {
+  return !!html && /<meta\s+name=["']ft-layout["']\s+content=["']deck["']/i.test(html);
 }
 
 export interface SavedWorkStore {
@@ -91,8 +97,12 @@ export function useHtmlSavedWork(opts: {
   iframeRef: RefObject<HTMLIFrameElement | null>;
   store: SavedWorkStore | null | undefined;
   userKey: string;
+  /** The student pressed "Mark as complete" inside the lesson. */
+  onComplete?: () => void;
 }) {
   const { enabled, iframeRef, store, userKey } = opts;
+  const onComplete = useRef(opts.onComplete);
+  useEffect(() => { onComplete.current = opts.onComplete; });
 
   useEffect(() => {
     if (!enabled || store === undefined) return;
@@ -150,6 +160,13 @@ export function useHtmlSavedWork(opts: {
       if (!iframeRef.current || ev.source !== iframeRef.current.contentWindow) return;
       const msg = ev.data as { type?: unknown; id?: unknown; item?: unknown } | null;
       if (msg?.type === `${PREFIX}ready`) { load(); return; }
+      if (msg?.type === `${PREFIX}complete`) {
+        // Leaving the page must not outrun the last save.
+        if (readOnly) return;
+        flush();
+        Promise.all([...inFlight]).then((r) => { if (alive && r.every(Boolean)) onComplete.current?.(); });
+        return;
+      }
       if (readOnly || !store || !isId(msg?.id)) return;
       const id = msg.id;
       if (msg.type === `${PREFIX}save`) {

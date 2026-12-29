@@ -49,9 +49,9 @@ export default function EssayBench({ html }: { html: string }) {
 function Lesson({ html, viewer }: { html: string; viewer: Viewer }) {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const store = useMemo(() => (viewer === 'teacher' ? null : fakeStore(viewer)), [viewer]);
-  useHtmlSavedWork({ enabled: managesSavedWork(html), iframeRef, store, userKey: viewer });
+  useHtmlSavedWork({ enabled: managesSavedWork(html), iframeRef, store, userKey: viewer, onComplete: () => { document.title = 'Completed'; } });
   return (
-    <iframe ref={iframeRef} title="Essay Builder" srcDoc={html} className="flex-1 w-full border-0"
+    <iframe ref={iframeRef} title="HTML lesson" srcDoc={html} className="flex-1 w-full border-0"
       sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox" />
   );
 }
