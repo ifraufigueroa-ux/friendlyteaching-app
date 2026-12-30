@@ -10,6 +10,8 @@
 //
 // Scripts come from scripts/quick-narration. Writes the clips and voice.json
 // to public/practice-narration/<unit>/. "all" bakes every unit.
+// With --check it records nothing: it listens to each finished clip on its own
+// and prints the ones that do not say their sentence from first to last word.
 // Needs Google Chrome, used only to decode and measure the audio.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -321,6 +323,31 @@ async function bakeUnit(unit: string, levels: (b: Buffer) => Promise<number[]>):
   fs.writeFileSync(jsonPath, JSON.stringify({ cues, audio: Object.fromEntries(cues.map((c) => [c.id, audio[c.id]])) }));
   const secs = Object.values(audio).reduce((n, a) => n + a.dur, 0) / 1000;
   return `${unit}: ${cues.length} cues, ${chars} characters, ${secs.toFixed(0)} s${notes.length ? `  CHECK ${notes.join('; ')}` : ''}`;
+}
+
+async function checkUnit(unit: string): Promise<string[]> {
+  const { cues, audio } = JSON.parse(fs.readFileSync(path.join(root, 'public/practice-narration', unit, 'voice.json'), 'utf8')) as { cues: Cue[]; audio: Record<string, CueAudio> };
+  const out: string[] = [];
+  let next = 0;
+  await Promise.all([0, 1].map(async () => {
+    while (next < cues.length) {
+      const c = cues[next++];
+      const got = await heard(fs.readFileSync(path.join(root, 'public', audio[c.id].src)));
+      if (normal(got).join(' ') !== normal(text(c)).join(' ')) out.push(`${unit} ${c.id} | ${text(c)} | ${got}`);
+    }
+  }));
+  return out;
+}
+
+if (process.argv.includes('--check')) {
+  let next = 0;
+  await Promise.all(Array.from({ length: 5 }, async () => {
+    while (next < units.length) {
+      const u = units[next++];
+      try { const bad = await checkUnit(u); console.log([`${u}: ${bad.length} to review`, ...bad].join('\n')); } catch (e) { console.log(`${u}: FAILED ${(e as Error).message}`); }
+    }
+  }));
+  process.exit(0);
 }
 
 const decoder = await openDecoder();
