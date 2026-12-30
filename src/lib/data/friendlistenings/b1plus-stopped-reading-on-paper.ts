@@ -11,7 +11,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
   id:           'b1plus-stopped-reading-on-paper',
   title:        'Why we stopped reading on paper',
-  subtitle:     'A small-press editor on a 32% five-year drop',
+  subtitle:     "A small-press editor on why sales are falling",
   level:        'B1+',
   topic:        'Reading · publishing · attention',
   scenario:     'Felipe pushes Lina to explain the collapse in paper book sales without blaming the usual suspects. Lina refuses the "young people don\'t read" story and points at three things most publishers won\'t say out loud.',
@@ -46,25 +46,25 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📚',
-      slideIntro: "\"Young people don't read.\" Lina works in publishing and refuses that easy answer. She names three things nobody says.",
-      intro: 'Every industry in trouble has a comfortable explanation. Today Lina, who works inside publishing, refuses the easy one — "young people don\'t read" — and names three things she doesn\'t hear in the industry conversations. All three point back at the industry, not the reader.',
+      slideIntro: "People are buying far fewer paper books than five years ago. Felipe thinks he knows why, so he asks Lina, who works in publishing.",
+      intro: "People are buying far fewer paper books than five years ago. Felipe thinks he knows why, so he asks Lina, who works in publishing. She has seen the problem from the inside.",
       openQuestions: [
         { id: 'li1', prompt: 'When was the last time you finished a paper book? What did you like or dislike about reading it that way?' },
-        { id: 'li2', prompt: 'Is a book competing with "ALL of attention" — or just with other books?' },
-        { id: 'li3', prompt: 'Is it fair to say an industry in trouble is often blaming its customers for changes the industry itself made?' },
+        { id: 'li2', prompt: "What do you do now in the time when you used to read?" },
+        { id: 'li3', prompt: "Would you pay more for a paper book than for a digital one? Why?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'physical / paper book',       pos: 'phrase',   translation: 'Libro físico / en papel.',    example: 'Physical book sales are down thirty-two percent.', definition: 'a traditional printed book, not e-book or audiobook' },
-        { id: 'v3', word: 'the usual explanation',       pos: 'phrase',   translation: 'La explicación habitual.',    example: 'The usual explanation is "young people don\'t read anymore".', definition: 'the common first-reach answer' },
-        { id: 'v4', word: 'in real terms',               pos: 'phrase',   translation: 'En términos reales.',          example: 'More expensive, in real terms, than ever.',          definition: 'adjusted for inflation; comparing purchasing power' },
-        { id: 'v6', word: 'categorically different',     pos: 'phrase',   translation: 'Cualitativamente distinto.',  example: 'Something categorically different.',                  definition: 'B1+ analytical phrase: different in kind, not just degree' },
-        { id: 'v7', word: 'a format problem',            pos: 'phrase',   translation: 'Un problema de formato.',     example: 'That\'s not a value problem — it\'s a format problem.', definition: 'B1+ analytical framing: the issue is the shape, not the quality' },
-        { id: 'v8', word: 'to hold the line (on X)',     pos: 'phrase',   translation: 'Mantener la línea / no ceder en X.', example: 'If we\'d held the line on length.',             definition: 'to refuse to compromise on a specific standard' },
-        { id: 'v9', word: 'on the record',               pos: 'phrase',   translation: 'En público, para la grabación.', example: 'That\'s brave to say on the record.',              definition: 'B1+ journalism phrase: publicly, attributed to the speaker' },
-        { id: 'v10', word: 'by and large',               pos: 'phrase',   translation: 'En general.',                  example: 'By and large, publishing talks about readers as if they changed.', definition: 'B1+ hedged generalisation' },
+        { id: 'v1', word: 'physical / paper book',       pos: 'phrase',   translation: 'Libro físico / en papel.',    example: "I prefer a physical book to a screen.", definition: 'a traditional printed book, not e-book or audiobook' },
+        { id: 'v3', word: 'the usual explanation',       pos: 'phrase',   translation: 'La explicación habitual.',    example: "The usual explanation is bad luck.", definition: 'the common first-reach answer' },
+        { id: 'v4', word: 'in real terms',               pos: 'phrase',   translation: 'En términos reales.',          example: "Salaries fell in real terms.",          definition: 'adjusted for inflation; comparing purchasing power' },
+        { id: 'v6', word: 'categorically different',     pos: 'phrase',   translation: 'Cualitativamente distinto.',  example: "Cooking and baking are categorically different.",                  definition: 'B1+ analytical phrase: different in kind, not just degree' },
+        { id: 'v7', word: 'a format problem',            pos: 'phrase',   translation: 'Un problema de formato.',     example: "The video won't open. It's a format problem.", definition: 'B1+ analytical framing: the issue is the shape, not the quality' },
+        { id: 'v8', word: 'to hold the line (on X)',     pos: 'phrase',   translation: 'Mantener la línea / no ceder en X.', example: "The school held the line on homework.",             definition: 'to refuse to compromise on a specific standard' },
+        { id: 'v9', word: 'on the record',               pos: 'phrase',   translation: 'En público, para la grabación.', example: "Nobody wants to say it on the record.",              definition: 'B1+ journalism phrase: publicly, attributed to the speaker' },
+        { id: 'v10', word: 'by and large',               pos: 'phrase',   translation: 'En general.',                  example: "By and large, the trip was a success.", definition: 'B1+ hedged generalisation' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"In real terms" means…',
@@ -73,25 +73,25 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
             { id: 'b', text: 'with facts instead of stories' },
             { id: 'c', text: 'considering what money can buy' }
           ],
-          correct: 'c', explain: 'Lina compares hours of work: "nearly four hours" now and "ninety minutes" twenty years ago.' },
+          correct: 'c', explain: "It compares prices with what people earn, not only the number on the label." },
         { kind: 'mcq', id: 'vq2', prompt: '"Categorically different" means…',
           options: [
             { id: 'a', text: 'different in kind, not just degree' },
             { id: 'b', text: 'rare and expensive' },
             { id: 'c', text: 'belonging to the same category' }
           ],
-          correct: 'a', explain: 'Television and apps are not the same kind of rival: apps compete with "ALL of attention".' },
+          correct: 'a', explain: "It is not \"a bit different\": it belongs to another group." },
         { kind: 'mcq', id: 'vq3', prompt: 'To "hold the line" on something means to…',
           options: [
             { id: 'a', text: 'draw a line on the floor' },
             { id: 'b', text: 'wait for a long time' },
             { id: 'c', text: 'refuse to lower a standard' }
           ],
-          correct: 'c', explain: 'Lina wishes they had "held the line on length", which means refusing books that were too long.' },
+          correct: 'c', explain: "If you hold the line, you don't give in, even under pressure." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Felipe asks Lina why paper books aren't selling. Guess what she says.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Lina accept "young people don\'t read" as the explanation?',
           options: [
@@ -111,7 +111,7 @@ export const lessonB1PlusStoppedReadingOnPaper: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['The three uncomfortable items', 'Lina\'s "format problem" distinction', 'Her closing admission'],
+      listenFor: ["The reasons Lina gives", "The distinction she makes about readers", 'Her closing admission'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Lina\'s three uncomfortable items?',
           options: [

@@ -58,25 +58,25 @@ export const lessonC1NationsApologisedLate: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🙇',
-      slideIntro: "Some state apologies change the historical record. Others only close the file. Ingrid Lövgren names what separates them.",
-      intro: 'In the last twenty-five years, state apologies for historical harm have become a diplomatic genre of their own. Some of them have genuinely moved the historical record. Others have, in Ingrid Lövgren\'s phrase, "re-sealed the archive" — the ceremony ended, the files went quiet again. Today she names the three things that distinguish one kind from the other. Sources at the bottom of this card.',
+      slideIntro: "When a country says sorry decades later, does it change anything? Marcus puts the question to Ingrid, who has studied dozens of cases.",
+      intro: "When a country says sorry decades later, does it change anything? Marcus puts the question to Ingrid, who has studied dozens of cases. Her book covers sixty years of state apologies, and she has a way of telling the ones that matter from the ones that don't. Sources at the bottom of this card.",
       openQuestions: [
         { id: 'li1', prompt: 'Has your country ever offered — or received — a state apology? Did anything change afterwards?' },
-        { id: 'li2', prompt: 'Is sincerity assessable from outside, or is Ingrid right that only consequences are?' },
-        { id: 'li3', prompt: 'Ingrid closes with a hard test: a minister prepared to resign if the apology fails to produce reparative action. Is that a reasonable bar, or an impossible one?' },
+        { id: 'li2', prompt: "Can you tell from the outside whether an apology is sincere? How?" },
+        { id: 'li3', prompt: "What should a government do after it says sorry? Name one thing you would expect." },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'a reparative instrument',  pos: 'noun', translation: 'Un instrumento reparativo.', example: 'A financial or reparative instrument that cannot be quietly withdrawn.', definition: 'a formal mechanism (law, treaty, fund) that compensates for historical harm' },
-        { id: 'v2', word: 'archival release',          pos: 'noun', translation: 'Apertura de los archivos.', example: 'An archival release — the records go from classified to accessible.', definition: 'the formal declassification of government records' },
-        { id: 'v5', word: 'a reckoning (with)',        pos: 'noun', translation: 'Un ajuste de cuentas (con).', example: 'A reckoning with a national audience.', definition: 'a hard honest accounting for past actions' },
-        { id: 'v7', word: 'to draw blood',              pos: 'idiom', translation: 'Herir / causar un costo real.', example: 'The one that has drawn blood.', definition: 'to impose a real political or personal cost; figurative use' },
-        { id: 'v9', word: 'with some justification',    pos: 'phrase', translation: 'Con alguna razón / con razón parcial.', example: 'Criticised, with some justification, for routing through aid frameworks.', definition: 'C1 hedged concession — the criticism has merit but is not the whole story' },
-        { id: 'v10', word: 'a gesture addressed to',    pos: 'phrase', translation: 'Un gesto dirigido a.', example: 'A gesture addressed to an international audience, not a reckoning with a national one.', definition: 'C1 framing for performative actions aimed at the wrong audience' },
-        { id: 'v11', word: 'to ship with (something)',  pos: 'verb', translation: 'Enviar / incluir junto con (algo).', example: 'Whether those three things ship with it.', definition: 'C1 tech-adjacent usage — to be included at the point of delivery' },
-        { id: 'v12', word: 'to quietly absorb (something)', pos: 'phrase', translation: 'Absorber silenciosamente (algo).', example: 'An apology the archive quietly absorbs.', definition: 'C1 collocation — to neutralise something by incorporating it without visible change' },
+        { id: 'v1', word: 'a reparative instrument',  pos: 'noun', translation: 'Un instrumento reparativo.', example: "The fund was the treaty's main reparative instrument.", definition: 'a formal mechanism (law, treaty, fund) that compensates for historical harm' },
+        { id: 'v2', word: 'archival release',          pos: 'noun', translation: 'Apertura de los archivos.', example: "Historians are waiting for the archival release.", definition: 'the formal declassification of government records' },
+        { id: 'v5', word: 'a reckoning (with)',        pos: 'noun', translation: 'Un ajuste de cuentas (con).', example: "The film led to a reckoning with the past.", definition: 'a hard honest accounting for past actions' },
+        { id: 'v7', word: 'to draw blood',              pos: 'idiom', translation: 'Herir / causar un costo real.', example: "The article drew blood: the company lost its biggest client.", definition: 'to impose a real political or personal cost; figurative use' },
+        { id: 'v9', word: 'with some justification',    pos: 'phrase', translation: 'Con alguna razón / con razón parcial.', example: "She complained, with some justification, about the delay.", definition: 'C1 hedged concession — the criticism has merit but is not the whole story' },
+        { id: 'v10', word: 'a gesture addressed to',    pos: 'phrase', translation: 'Un gesto dirigido a.', example: "The visit was a gesture addressed to voters.", definition: 'C1 framing for performative actions aimed at the wrong audience' },
+        { id: 'v11', word: 'to ship with (something)',  pos: 'verb', translation: 'Enviar / incluir junto con (algo).', example: "The phone ships with a charger.", definition: 'C1 tech-adjacent usage — to be included at the point of delivery' },
+        { id: 'v12', word: 'to quietly absorb (something)', pos: 'phrase', translation: 'Absorber silenciosamente (algo).', example: "The bank quietly absorbed the loss.", definition: 'C1 collocation — to neutralise something by incorporating it without visible change' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "draw blood" in a political sense means to…',
@@ -85,14 +85,14 @@ export const lessonC1NationsApologisedLate: FLLesson = {
             { id: 'b', text: 'have a real cost for someone' },
             { id: 'c', text: 'take information from a survey' }
           ],
-          correct: 'b', explain: 'Ingrid uses it for the apology "that gets argued about, repeatedly, within the country that made it".' },
+          correct: 'b', explain: "If something draws blood, somebody really pays a price for it." },
         { kind: 'mcq', id: 'vq2', prompt: 'A "reckoning with X" is…',
           options: [
             { id: 'a', text: 'a hard honest accounting for X' },
             { id: 'b', text: 'a mathematical calculation' },
             { id: 'c', text: 'a diplomatic meeting' }
           ],
-          correct: 'a', explain: 'Ingrid contrasts it with "a gesture": a reckoning means facing what you did.' },
+          correct: 'a', explain: "A reckoning is more than a gesture: it means facing what you did." },
         { kind: 'mcq', id: 'vq3', prompt: 'If a critique comes "with some justification", it is…',
           options: [
             { id: 'a', text: 'completely right' },
@@ -110,7 +110,7 @@ export const lessonC1NationsApologisedLate: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Ingrid has compared dozens of state apologies. Guess what she looks for in one that works.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Ingrid\'s test for an effective state apology will probably rest on…',
           options: [

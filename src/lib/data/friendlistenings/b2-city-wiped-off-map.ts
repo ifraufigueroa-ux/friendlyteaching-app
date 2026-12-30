@@ -11,7 +11,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB2CityWipedOffMap: FLLesson = {
   id:           'b2-city-wiped-off-map',
   title:        'The city that was wiped off the map',
-  subtitle:     'A historian on Pripyat, Dresden and what disappearance means',
+  subtitle:     "A historian on what it means for a city to disappear",
   level:        'B2',
   topic:        'History · memory · ruined cities',
   scenario:     'Irina Voloshina spent a decade studying cities that were destroyed, abandoned or erased. Asked which teaches us most about disappearance, she doesn\'t pick the most famous one. She picks Pripyat — a city that was evacuated in three hours in 1986.',
@@ -49,25 +49,25 @@ export const lessonB2CityWipedOffMap: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🧱',
-      slideIntro: "A city can be destroyed, dismantled or simply abandoned. Irina Voloshina explains what Pripyat teaches us about cities.",
-      intro: 'A city can be destroyed by war, dismantled by hand, or simply abandoned. Today historian Irina Voloshina argues that the third kind — Pripyat, evacuated in three hours in 1986 — teaches the strangest and most important lesson about what a city actually is.',
+      slideIntro: "Irina has spent ten years studying cities that disappeared. Today she has to choose just one, and her choice isn't the famous one.",
+      intro: "Irina has spent ten years studying cities that disappeared. Today she has to choose just one, and her choice isn't the famous one. The host asks which city best shows what it means for a place to stop existing.",
       openQuestions: [
         { id: 'li1', prompt: 'When you think of a city that "stopped existing", what\'s the first image that comes to mind? Dresden? Chernobyl? A ghost town near you?' },
-        { id: 'li2', prompt: 'Irina says Pripyat\'s buildings are intact — but the city stopped existing. Do you agree that "a city" is more than its architecture?' },
+        { id: 'li2', prompt: "What makes a city a city?" },
         { id: 'li3', prompt: 'If every person left your city overnight and never came back, what would be the first thing to stop working?' },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'to be wiped off the map',        pos: 'phrase',  translation: 'Ser borrado/a del mapa.',       example: 'The city that was wiped off the map.',               definition: 'to cease to exist as a functioning place' },
+        { id: 'v1', word: 'to be wiped off the map',        pos: 'phrase',  translation: 'Ser borrado/a del mapa.',       example: "The village was wiped off the map by a storm.",               definition: 'to cease to exist as a functioning place' },
         { id: 'v2', word: 'to disappear',                    pos: 'verb',   translation: 'Desaparecer.',                   example: 'Cities that disappeared.',                            definition: 'to stop existing or being present' },
-        { id: 'v3', word: 'to be evacuated',                 pos: 'phrase', translation: 'Ser evacuado/a.',                example: 'The city was evacuated in three hours.',             definition: 'to be ordered to leave a place because of emergency' },
-        { id: 'v5', word: 'to be dismantled',                pos: 'phrase', translation: 'Ser desmantelado/a.',            example: 'Palmyra was dismantled.',                              definition: 'to be taken apart piece by piece' },
-        { id: 'v6', word: 'ongoing decisions',               pos: 'phrase', translation: 'Decisiones continuas.',          example: 'Millions of small ongoing decisions.',                definition: 'B2 phrase: choices that continue over time, not single events' },
-        { id: 'v7', word: 'infrastructure',                  pos: 'noun',   translation: 'Infraestructura.',               example: 'Infrastructure is just scaffolding.',                  definition: 'the basic physical systems that serve a place (roads, utilities, buildings)' },
-        { id: 'v8', word: 'scaffolding (metaphor)',          pos: 'noun',   translation: 'Andamiaje (metáfora).',          example: 'Infrastructure is just scaffolding.',                  definition: 'B2 metaphor: a support structure that doesn\'t count as the real thing' },
-        { id: 'v10', word: 'the distinction',                pos: 'noun',   translation: 'La distinción.',                 example: 'Pripyat teaches us the distinction.',                 definition: 'a meaningful difference between two concepts' },
+        { id: 'v3', word: 'to be evacuated',                 pos: 'phrase', translation: 'Ser evacuado/a.',                example: "The hotel was evacuated because of a fire.",             definition: 'to be ordered to leave a place because of emergency' },
+        { id: 'v5', word: 'to be dismantled',                pos: 'phrase', translation: 'Ser desmantelado/a.',            example: "The circus tent was dismantled overnight.",                              definition: 'to be taken apart piece by piece' },
+        { id: 'v6', word: 'ongoing decisions',               pos: 'phrase', translation: 'Decisiones continuas.',          example: "Raising a child means making ongoing decisions.",                definition: 'B2 phrase: choices that continue over time, not single events' },
+        { id: 'v7', word: 'infrastructure',                  pos: 'noun',   translation: 'Infraestructura.',               example: "The region needs better infrastructure: roads, water, power.",                  definition: 'the basic physical systems that serve a place (roads, utilities, buildings)' },
+        { id: 'v8', word: 'scaffolding (metaphor)',          pos: 'noun',   translation: 'Andamiaje (metáfora).',          example: "The plan is only scaffolding; the real work comes later.",                  definition: 'B2 metaphor: a support structure that doesn\'t count as the real thing' },
+        { id: 'v10', word: 'the distinction',                pos: 'noun',   translation: 'La distinción.',                 example: "The distinction between want and need is important.",                 definition: 'a meaningful difference between two concepts' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a city is "evacuated", its residents are…',
@@ -76,25 +76,25 @@ export const lessonB2CityWipedOffMap: FLLesson = {
             { id: 'b', text: 'arrested and taken to another city' },
             { id: 'c', text: 'given a prize for their work there' }
           ],
-          correct: 'a', explain: 'In Pripyat "buses arrived" and the city was empty in three hours.' },
+          correct: 'a', explain: "To evacuate = to move people out of a dangerous place." },
         { kind: 'mcq', id: 'vq2', prompt: '"Scaffolding" as Irina uses it is…',
           options: [
             { id: 'a', text: 'a metal structure around a building' },
             { id: 'b', text: 'a support that isn\'t the real thing' },
             { id: 'c', text: 'a type of staircase in old flats' }
           ],
-          correct: 'b', explain: 'Irina uses it as an image: buildings support a city, but the people are the city.' },
+          correct: 'b', explain: "Scaffolding helps you build something, but it isn't the building." },
         { kind: 'mcq', id: 'vq3', prompt: 'When Irina says "by any architectural measure", she means…',
           options: [
             { id: 'a', text: 'if you use one specific ruler' },
             { id: 'b', text: 'if you look only at the buildings' },
             { id: 'c', text: 'if an architect agrees with you' }
           ],
-          correct: 'b', explain: 'She contrasts it with "By any lived measure". The buildings exist, but the life does not.' },
+          correct: 'b', explain: "\"By any … measure\" says which test you are using." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Irina can only choose one lost city. Guess which one, and why.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Which city will Irina pick?',
           options: [
@@ -114,7 +114,7 @@ export const lessonB2CityWipedOffMap: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['Why Pripyat over Dresden/Palmyra', 'The "day after" argument', 'The infrastructure-is-scaffolding claim'],
+      listenFor: ["Which city Irina chooses, and why", 'The "day after" argument', "What she says a city really is"],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Why does Irina pick Pripyat?',
           options: [

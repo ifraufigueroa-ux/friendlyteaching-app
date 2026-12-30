@@ -53,25 +53,25 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🏫',
-      slideIntro: "Five years after the 2020 school closures, what survived? Dr Elena Ríos gives a narrower, more honest answer.",
-      intro: 'Five years after the 2020 school closures, the question "what survived?" is still being asked. The honest answer is narrower, less heroic, and more revealing than the transformation story. Today Dr Elena Ríos names the three practices that actually bedded down — and the one price signal the system is still not reckoning with.',
+      slideIntro: "Schools closed in 2020, and everyone said education would never be the same. Five years on, Omar asks Elena what actually changed.",
+      intro: "Schools closed in 2020, and everyone said education would never be the same. Five years on, Omar asks Elena what actually changed. She taught all through the closures and now researches education policy, so she has seen it from both sides.",
       openQuestions: [
         { id: 'li1', prompt: 'In schools you know (your own, your kids\', the one near you), what pandemic-era practice is still in use? What was quietly abandoned?' },
-        { id: 'li2', prompt: 'How much of a job gets done through "goodwill above contract"? When that goodwill is withdrawn, what does the employer owe?' },
+        { id: 'li2', prompt: "What do teachers do that nobody sees? How much time does it take?" },
         { id: 'li3', prompt: 'If a government minister had to pick ONE practice from the pandemic to protect in law, which should it be — and why?' },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'to bed down',          pos: 'phrasal-verb', translation: 'Consolidarse, asentarse.', example: 'Three practices have genuinely bedded down.', definition: 'to become a stable, durable part of a system' },
-        { id: 'v2', word: 'to tail off',          pos: 'phrasal-verb', translation: 'Desaparecer gradualmente.', example: 'Everything else has tailed off.', definition: 'to decline slowly to nothing' },
-        { id: 'v3', word: 'asynchronous content',  pos: 'noun', translation: 'Contenido asincrónico.', example: 'Asynchronous content as a default scaffold.', definition: 'content students access on their own time, not live' },
-        { id: 'v5', word: 'the goodwill cushion',  pos: 'noun', translation: 'El colchón de buena voluntad.', example: 'The system runs with less goodwill cushion than it did in 2019.', definition: 'the unpaid extra work people do out of loyalty, which absorbs system shortfalls' },
-        { id: 'v6', word: 'a hidden subsidy',       pos: 'noun', translation: 'Un subsidio oculto.', example: 'The unpaid cushion was always a hidden subsidy.', definition: 'an unrecognised transfer of value, usually from workers to the system' },
-        { id: 'v7', word: 'a long-overdue price signal', pos: 'phrase', translation: 'Una señal de precio largamente postergada.', example: 'Its removal is a long-overdue price signal.', definition: 'a market or social indicator that forces a correction that should have come earlier' },
-        { id: 'v9', word: 'comfortable framing',    pos: 'noun', translation: 'Un enfoque cómodo / una narrativa fácil.', example: 'Mostly comfortable framing on top of that uncomfortable number.', definition: 'a version of events written to avoid the harder implications' },
-        { id: 'v10', word: 'a pandemic casualty / a legacy', pos: 'noun', translation: 'Una víctima de la pandemia / un legado.', example: 'A pandemic casualty — or a legacy.', definition: 'two competing frames for what the pandemic left behind' },
+        { id: 'v1', word: 'to bed down',          pos: 'phrasal-verb', translation: 'Consolidarse, asentarse.', example: "The new rules took a year to bed down.", definition: 'to become a stable, durable part of a system' },
+        { id: 'v2', word: 'to tail off',          pos: 'phrasal-verb', translation: 'Desaparecer gradualmente.', example: "Sales tail off in January.", definition: 'to decline slowly to nothing' },
+        { id: 'v3', word: 'asynchronous content',  pos: 'noun', translation: 'Contenido asincrónico.', example: "An online forum is asynchronous content.", definition: 'content students access on their own time, not live' },
+        { id: 'v5', word: 'the goodwill cushion',  pos: 'noun', translation: 'El colchón de buena voluntad.', example: "After the pay cut, the goodwill cushion was gone.", definition: 'the unpaid extra work people do out of loyalty, which absorbs system shortfalls' },
+        { id: 'v6', word: 'a hidden subsidy',       pos: 'noun', translation: 'Un subsidio oculto.', example: "Free parking is a hidden subsidy for drivers.", definition: 'an unrecognised transfer of value, usually from workers to the system' },
+        { id: 'v7', word: 'a long-overdue price signal', pos: 'phrase', translation: 'Una señal de precio largamente postergada.', example: "The rise in water prices was a long-overdue price signal.", definition: 'a market or social indicator that forces a correction that should have come earlier' },
+        { id: 'v9', word: 'comfortable framing',    pos: 'noun', translation: 'Un enfoque cómodo / una narrativa fácil.', example: "\"We're restructuring\" is comfortable framing for job cuts.", definition: 'a version of events written to avoid the harder implications' },
+        { id: 'v10', word: 'a pandemic casualty / a legacy', pos: 'noun', translation: 'Una víctima de la pandemia / un legado.', example: "The local cinema was a pandemic casualty.", definition: 'two competing frames for what the pandemic left behind' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a practice "beds down", it…',
@@ -79,23 +79,23 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
 { id: 'b', text: 'is abandoned overnight' },
 { id: 'c', text: 'becomes a stable habit' }
           ],
-          correct: 'c', explain: 'Elena says three practices "have genuinely bedded down". The opposite is "tailed off".' },
+          correct: 'c', explain: "The opposite is \"tail off\": to disappear slowly." },
         { kind: 'mcq', id: 'vq2', prompt: '"The goodwill cushion" refers to…',
           options: [{ id: 'a', text: 'the unpaid work that keeps a system going' },
 { id: 'b', text: 'the extra pay for working at the weekend' },
 { id: 'c', text: 'the new furniture in the teachers\' room' }
           ],
-          correct: 'a', explain: 'Elena talks about "unpaid hours" and calls them "a hidden subsidy".' },
+          correct: 'a', explain: "A cushion makes things softer. Here, extra unpaid work hides the lack of time or money." },
         { kind: 'mcq', id: 'vq3', prompt: '"Comfortable framing" means…',
           options: [{ id: 'a', text: 'a nice frame around an old photo' },
 { id: 'b', text: 'a classroom with softer chairs' },
 { id: 'c', text: 'a story that avoids the hard part' }
           ],
-          correct: 'c', explain: 'Elena says it sits "on top of that uncomfortable number", so it hides the real problem.' },
+          correct: 'c', explain: "The framing is \"comfortable\" because nobody has to face the real problem." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Omar is going to ask Elena what is left of all those changes. Make your guesses first.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Elena\'s answer to "what survived" will be…',
           options: [
@@ -115,7 +115,7 @@ export const lessonB2PlusPandemicSchools: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['The three practices Elena names', 'The third, uncomfortable one', 'Her reframe of "loss" as "price signal"'],
+      listenFor: ['The three practices Elena names', 'The third, uncomfortable one', "How she answers Omar about the third one"],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Which THREE practices does Elena say actually survived?',
           options: [

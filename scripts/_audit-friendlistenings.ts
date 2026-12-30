@@ -8,6 +8,11 @@ import { buildLessonSlides } from '../src/lib/friendlistenings/lessonSlides';
 import { SLIDE_INTRO_MAX } from '../src/types/friendlistenings';
 import { blankCount, gradedQuestions, isAnswerCorrect, normaliseAnswer } from '../src/lib/friendlistenings/grading';
 
+// Teacher rule (2026-12-30): nothing shown before the audio may give away an
+// answer. These two lessons teach the concepts first on purpose.
+const CONCEPTS_FIRST = new Set(['b1-ogmp-intro-class-01', 'b1-ogmp-mitigation-class-02']);
+const flat = (s: string) => ` ${s.toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim()} `;
+
 const only = process.argv[2];
 const blockers: string[] = [];
 const warnings: string[] = [];
@@ -38,6 +43,29 @@ for (const lesson of FRIENDLISTENINGS_LESSONS) {
     for (const s of lesson.steps) {
       if (s.kind !== 'production') continue;
       for (const id of s.targetChunks ?? []) if (!step.chunks.some(c => c.id === id)) block(`production targets ${id}, which is not in step 6`);
+    }
+  }
+
+  if (!CONCEPTS_FIRST.has(lesson.id)) {
+    const before: [string, string][] = [['title', lesson.title], ['subtitle', lesson.subtitle ?? '']];
+    const script = flat((lesson.audio.script ?? []).map(l => l.text).join(' '));
+    for (const s of lesson.steps) {
+      if (s.kind === 'lead-in') before.push(['lead-in', [s.intro, s.slideIntro, ...s.openQuestions.flatMap(q => [q.prompt, q.hint])].join(' ')]);
+      if (s.kind === 'prediction') before.push(['prediction intro', [s.intro, s.slideIntro].join(' ')]);
+      if (s.kind !== 'vocab') continue;
+      for (const v of s.items) {
+        before.push([`word "${v.word}"`, [v.word, v.example, v.definition].join(' ')]);
+        if (flat(v.example).trim().split(' ').length >= 7 && script.includes(flat(v.example))) warn(`the example of "${v.word}" is a line of the audio`);
+      }
+      for (const q of s.quiz ?? []) if (q.kind === 'mcq') before.push([`quiz ${q.id}`, [q.prompt, ...q.options.map(o => o.text), q.explain].join(' ')]);
+    }
+    for (const q of questions) {
+      if (q.kind !== 'gap-fill' || !/^d/.test(q.id)) continue;
+      for (const a of q.answers) {
+        if (a.length < 5 && !/\d/.test(a)) continue;
+        const where = before.find(([, text]) => flat(text).includes(flat(a)));
+        if (where) warn(`spoiler: ${q.id} answer "${a}" is already in the ${where[0]}`);
+      }
     }
   }
 

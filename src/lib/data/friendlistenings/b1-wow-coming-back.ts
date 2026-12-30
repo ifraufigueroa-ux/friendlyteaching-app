@@ -34,7 +34,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1WowComingBack: FLLesson = {
   id:           'b1-wow-coming-back',
   title:        'Coming back to WoW',
-  subtitle:     'A veteran gamer tells a friend why 2026 is a good time',
+  subtitle:     "A beginner asks a friend about the game",
   level:        'B1',
   topic:        'Gaming · guilds · commitment · past simple · informal invitations',
   scenario:     'Nico wants to start (or come back to) World of Warcraft. He asks his friend Samir, who started playing in 2014, whether it\'s worth getting into in 2026, what it costs, how much time it takes, and whether it\'s easy to find friends.',
@@ -87,8 +87,8 @@ export const lessonB1WowComingBack: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Nico wants to try World of Warcraft but isn't sure. He asks Samir about the cost, the time and the people.",
-      intro:     'Nico wants to start playing World of Warcraft but he isn\'t sure. He asks his friend Samir — who started back in 2014 — the questions that always come up: is it worth it, how much does it cost, how much time does it take, and will I make friends? Before you listen, tell me more about YOUR history with the game.',
+      slideIntro: "Nico is thinking about starting World of Warcraft, but he has doubts. He asks his friend Samir, who knows the game well.",
+      intro:     "Nico is thinking about starting World of Warcraft, but he has doubts. He asks his friend Samir, who knows the game well. He wants to know about the cost, the time and the people. Before you listen, talk about your own history with the game.",
       hookEmoji: '🎮',
       openQuestions: [
         { id: 'li1', prompt: 'Who introduced you to WoW? Was it a friend, a family member, a streamer, or did you find it on your own?', hint: 'Try: "A friend introduced me to it when…" / "I found it on my own because…"' },
@@ -105,20 +105,20 @@ export const lessonB1WowComingBack: FLLesson = {
       slideIntro: "Eight chunks gamers use all the time. Most of them are everyday English outside the game too.",
       intro: 'Eight chunks you\'ll hear in any gamer conversation. Most of them work OUTSIDE the game too — "team up with", "log in", "kick out", "a couple of hours a week" are all everyday English.',
       items: [
-        { id: 'v1', word: 'to log in / to log off',    pos: 'phrasal-verb', translation: 'Entrar (iniciar sesión) / salir de una cuenta o del juego.',                                 example: 'We log in together every Thursday night.',                                  definition: 'to enter or leave an online account or game' },
-        { id: 'v2', word: 'a server',                  pos: 'noun',         translation: 'Un servidor — el computador que corre el juego y donde está tu personaje.',                   example: 'First, you pick a server.',                                                 definition: 'the computer that runs the game; you choose one when you start' },
-        { id: 'v3', word: 'a guild',                   pos: 'noun',         translation: 'Un clan o grupo de jugadores que juegan juntos de forma regular.',                             example: 'You join a guild — like a club of players.',                                definition: 'a group of players who play together regularly, almost like a club' },
-        { id: 'v4', word: 'to raid',                   pos: 'verb',         translation: 'Ir en grupo a un desafío grande del juego (usualmente contra un jefe).',                      example: 'We raid every Thursday.',                                                   definition: 'to go as a team into a big in-game challenge, usually against a boss' },
-        { id: 'v5', word: 'an expansion',              pos: 'noun',         translation: 'Un paquete nuevo de contenido que el juego lanza cada cierto tiempo.',                        example: 'The new expansion came out last month.',                                    definition: 'a big release of new game content, usually once a year or two' },
-        { id: 'v6', word: 'to grind',                  pos: 'verb',         translation: 'Jugar muchas horas repetitivas para subir de nivel o conseguir algo rápido.',                 example: 'If you grind, you can reach the top faster.',                               definition: 'to play many repetitive hours to level up fast or farm items' },
-        { id: 'v7', word: 'to team up (with)',         pos: 'phrasal-verb', translation: 'Juntarse con alguien para hacer algo en equipo.',                                             example: 'I can team up with you on your first raid.',                                 definition: 'to work together with someone on a task' },
-        { id: 'v8', word: 'a subscription',            pos: 'noun',         translation: 'Un pago mensual para usar un servicio.',                                                     example: 'It\'s a subscription — about fifteen dollars a month.',                      definition: 'a monthly (or yearly) payment to use a service' },
+        { id: 'v1', word: 'to log in / to log off',    pos: 'phrasal-verb', translation: 'Entrar (iniciar sesión) / salir de una cuenta o del juego.',                                 example: "I log in after dinner.",                                  definition: 'to enter or leave an online account or game' },
+        { id: 'v2', word: 'a server',                  pos: 'noun',         translation: 'Un servidor — el computador que corre el juego y donde está tu personaje.',                   example: "The server was full, so I couldn't log in.",                                                 definition: 'the computer that runs the game; you choose one when you start' },
+        { id: 'v3', word: 'a guild',                   pos: 'noun',         translation: 'Un clan o grupo de jugadores que juegan juntos de forma regular.',                             example: "My guild meets online every Friday.",                                definition: 'a group of players who play together regularly, almost like a club' },
+        { id: 'v4', word: 'to raid',                   pos: 'verb',         translation: 'Ir en grupo a un desafío grande del juego (usualmente contra un jefe).',                      example: "Twenty of us raided the castle.",                                                   definition: 'to go as a team into a big in-game challenge, usually against a boss' },
+        { id: 'v5', word: 'an expansion',              pos: 'noun',         translation: 'Un paquete nuevo de contenido que el juego lanza cada cierto tiempo.',                        example: "The expansion adds a new island.",                                    definition: 'a big release of new game content, usually once a year or two' },
+        { id: 'v6', word: 'to grind',                  pos: 'verb',         translation: 'Jugar muchas horas repetitivas para subir de nivel o conseguir algo rápido.',                 example: "I don't like games where you have to grind.",                               definition: 'to play many repetitive hours to level up fast or farm items' },
+        { id: 'v7', word: 'to team up (with)',         pos: 'phrasal-verb', translation: 'Juntarse con alguien para hacer algo en equipo.',                                             example: "Let's team up for the quiz.",                                 definition: 'to work together with someone on a task' },
+        { id: 'v8', word: 'a subscription',            pos: 'noun',         translation: 'Un pago mensual para usar un servicio.',                                                     example: "I cancelled my music subscription.",                      definition: 'a monthly (or yearly) payment to use a service' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: 'What is "a guild" in the conversation?',
+          prompt: "What is \"a guild\" in an online game?",
           options: [
             { id: 'a', text: 'a kind of weapon used by warriors in the game' },
             { id: 'b', text: 'a group of players who play together regularly' },
@@ -126,7 +126,7 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'd', text: 'the official game shop' },
           ],
           correct: 'b',
-          explain: 'Samir calls it "like a club of players" — a group you join to play together.',
+          explain: "It is a group you join to play together.",
         },
         {
           kind: 'mcq',
@@ -139,12 +139,12 @@ export const lessonB1WowComingBack: FLLesson = {
             { id: 'd', text: 'receive money for playing' },
           ],
           correct: 'a',
-          explain: 'Subscription = regular monthly payment to use the service. Samir says ~$15 a month for WoW.',
+          explain: "Subscription = regular monthly payment to use a service.",
         },
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: 'Samir says Nico can "team up with" him on raids. That means Samir and Nico will…',
+          prompt: "\"I can team up with you\" means that we will…",
           options: [
             { id: 'a', text: 'compete against each other to see who is better' },
             { id: 'b', text: 'play on different servers at the same time' },

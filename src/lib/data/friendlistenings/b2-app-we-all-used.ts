@@ -45,25 +45,25 @@ export const lessonB2AppWeAllUsed: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📱',
-      slideIntro: "Social apps rarely die in a scandal. They die quietly. Today Sofía Han shows Paul what that looks like in the data.",
-      intro: 'Social apps rarely die in a scandal. They die quietly. Today Sofía Han shows Paul what the slow death of an app actually looks like from inside its data — and why the warning was readable eighteen months before anyone noticed.',
+      slideIntro: "Everybody used the app. Three years later, almost everybody had left. Paul asks Sofía where they went.",
+      intro: "Everybody used the app. Three years later, almost everybody had left. Paul asks Sofía where they went. She spent four years studying the app's data, from the good days to the end.",
       openQuestions: [
         { id: 'li1', prompt: 'Is there a social app you used to open every day that you now barely use? What was the quiet reason you stopped?' },
-        { id: 'li2', prompt: 'Sofía says the real death signal is "people stop texting a friend, \'look at this\'". Why does the PRIVATE share matter more than the public post?' },
-        { id: 'li3', prompt: 'When a product team chases "time in app" as the main metric, what tends to go wrong?' },
+        { id: 'li2', prompt: "What makes you delete an app from your phone?" },
+        { id: 'li3', prompt: "How do apps try to keep you online for longer? Does it work on you?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'weekly users',                pos: 'phrase',   translation: 'Usuarios semanales.',           example: 'From 180 million weekly users to under 20 million.', definition: 'the number of unique people who use a product in a given week' },
-        { id: 'v2', word: 'a scandal',                    pos: 'noun',     translation: 'Un escándalo.',                 example: 'There was no scandal.',                               definition: 'a public moral crisis that damages reputation' },
-        { id: 'v3', word: 'to rhyme with',                 pos: 'phrase',  translation: 'Parecerse a / seguir un patrón similar a.', example: 'They rhyme with almost every social app that has died.', definition: 'B2 figurative: to follow the same pattern as' },
-        { id: 'v4', word: 'to rage-quit',                  pos: 'verb',   translation: 'Irse con rabia.',               example: 'They didn\'t rage-quit.',                               definition: 'to leave a product in anger, publicly' },
-        { id: 'v5', word: 'the long-tail audience',        pos: 'noun',   translation: 'La audiencia de larga cola.',   example: 'A long-tail audience still scrolling.',                 definition: 'the many light users of a product who collectively carry most activity' },
-        { id: 'v6', word: 'to optimise for (a metric)',    pos: 'verb',    translation: 'Optimizar para (una métrica).', example: 'Optimised for the metric that was easiest to move.',   definition: 'to redesign a product so one specific number goes up' },
-        { id: 'v8', word: 'share-to-DM ratio',             pos: 'noun',    translation: 'Relación compartir/mensaje directo.', example: 'The share-to-DM ratio had been falling.',          definition: 'the share of posts users send privately vs. interact with publicly — a social-liveness proxy' },
-        { id: 'v10', word: 'the social contract (of X)',   pos: 'phrase',  translation: 'El contrato social (de X).',    example: 'The social contract of the app has broken.',            definition: 'B2 analytical phrase: the implicit promise that makes users keep coming back' },
+        { id: 'v1', word: 'weekly users',                pos: 'phrase',   translation: 'Usuarios semanales.',           example: "The game has ten thousand weekly users.", definition: 'the number of unique people who use a product in a given week' },
+        { id: 'v2', word: 'a scandal',                    pos: 'noun',     translation: 'Un escándalo.',                 example: "The minister resigned after the scandal.",                               definition: 'a public moral crisis that damages reputation' },
+        { id: 'v3', word: 'to rhyme with',                 pos: 'phrase',  translation: 'Parecerse a / seguir un patrón similar a.', example: "This crisis rhymes with the last one.", definition: 'B2 figurative: to follow the same pattern as' },
+        { id: 'v4', word: 'to rage-quit',                  pos: 'verb',   translation: 'Irse con rabia.',               example: "He lost the game and rage-quit.",                               definition: 'to leave a product in anger, publicly' },
+        { id: 'v5', word: 'the long-tail audience',        pos: 'noun',   translation: 'La audiencia de larga cola.',   example: "Old films still have a long-tail audience.",                 definition: 'the many light users of a product who collectively carry most activity' },
+        { id: 'v6', word: 'to optimise for (a metric)',    pos: 'verb',    translation: 'Optimizar para (una métrica).', example: "The school optimised for exam results.",   definition: 'to redesign a product so one specific number goes up' },
+        { id: 'v8', word: "to surface",             pos: 'verb',    translation: "Salir a la luz / hacerse visible.", example: "The problem surfaced months later.",          definition: "to become visible or known after being hidden" },
+        { id: 'v10', word: 'the social contract (of X)',   pos: 'phrase',  translation: 'El contrato social (de X).',    example: "Free wifi is part of the social contract of a café.",            definition: 'B2 analytical phrase: the implicit promise that makes users keep coming back' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"To rage-quit" means to…',
@@ -72,25 +72,25 @@ export const lessonB2AppWeAllUsed: FLLesson = {
             { id: 'b', text: 'leave in loud anger' },
             { id: 'c', text: 'stay but complain' }
           ],
-          correct: 'b', explain: 'Sofía says the early users "didn\'t rage-quit. They just stopped posting." It is the opposite of leaving quietly.' },
+          correct: 'b', explain: "\"Rage\" is strong anger, and to quit is to leave." },
         { kind: 'mcq', id: 'vq2', prompt: 'To "optimise for" a metric means to…',
           options: [
             { id: 'a', text: 'change a product to raise that number' },
             { id: 'b', text: 'measure that number once every month' },
             { id: 'c', text: 'reduce that number as much as possible' }
           ],
-          correct: 'a', explain: 'The team optimised for time-in-app, so they changed the feed to make people stay longer.' },
+          correct: 'a', explain: "If you change everything for one number, other things can get worse." },
         { kind: 'mcq', id: 'vq3', prompt: '"The social contract of an app" is…',
           options: [
             { id: 'a', text: 'the privacy policy that users accept' },
             { id: 'b', text: 'the legal terms of using the service' },
             { id: 'c', text: 'the unwritten reason users come back' }
           ],
-          correct: 'c', explain: 'Sofía\'s example is the moment "when you text a friend and say \'look at this\'".' },
+          correct: 'c', explain: "Nobody signs a social contract, but everybody expects it to be kept." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Sofía has seen the numbers from the inside. Guess what happened to the app.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How did the app die?',
           options: [
@@ -110,7 +110,7 @@ export const lessonB2AppWeAllUsed: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['The three phases', 'The time-in-app trap', 'The share-to-DM warning'],
+      listenFor: ['The three phases', "The mistake the company made", "The warning sign in the data"],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Sofía\'s three phases?',
           options: [

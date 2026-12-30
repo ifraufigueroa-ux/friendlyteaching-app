@@ -66,13 +66,13 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "In big cities, neighbours can live side by side for years and only say \"hi\". This bothers Pato. Clara has a simple suggestion.",
-      intro:     'In a lot of big cities, people live next to each other for years without saying anything beyond "hi" in the elevator. Pato just noticed that about his own building — and it\'s been bothering him. His friend Clara has a simple suggestion.',
+      slideIntro: "Pato can't stop thinking about the woman across the hall. She has been his neighbour for years, and there's something he has never done.",
+      intro:     "Pato can't stop thinking about the woman across the hall. She has been his neighbour for years, and there's something he has never done. It sounds a bit strange, so he tells his friend Clara about it over coffee.",
       hookEmoji: '🚪',
       openQuestions: [
         { id: 'li1', prompt: 'Do you know the name of the person who lives next to you? Across the hall?' },
         { id: 'li2', prompt: 'Is it normal where you live to talk to your neighbours? What about where your parents grew up?' },
-        { id: 'li3', prompt: 'If you decided to introduce yourself to a neighbour after years of just nodding, what would you say?', hint: 'Keep it small — a dog, the weather, the broken elevator.' },
+        { id: 'li3', prompt: 'If you decided to introduce yourself to a neighbour after years of just nodding, what would you say?', hint: "Keep it small — the weather, the noise, the broken elevator." },
       ],
     },
 
@@ -81,14 +81,14 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
       title: 'Key vocabulary',
       intro: '8 words and phrases from the conversation.',
       items: [
-        { id: 'v1', word: 'to bump into (someone)',  pos: 'phrasal-verb', translation: 'Toparse con alguien (sin planearlo).',     example: 'When we bump into each other in the elevator.', definition: 'to meet someone by chance, not planned' },
-        { id: 'v2', word: 'to introduce yourself',   pos: 'phrase',       translation: 'Presentarse.',                              example: 'I\'ll introduce myself to her.',                definition: 'to tell your name to someone new' },
-        { id: 'v3', word: 'to knock (on a door)',    pos: 'verb',         translation: 'Tocar / golpear (una puerta).',             example: 'I\'ll knock on her door tomorrow.',             definition: 'to hit a door gently to call attention' },
-        { id: 'v4', word: 'weird',                   pos: 'adjective',    translation: 'Raro, extraño.',                            example: 'She\'ll think I\'m weird.',                     soundsLike: 'WEERD', definition: 'strange, not normal' },
-        { id: 'v5', word: 'to notice',               pos: 'verb',         translation: 'Darse cuenta, notar.',                      example: 'I just notice.',                                 definition: 'to see or hear something without trying' },
-        { id: 'v6', word: 'to spy (on someone)',     pos: 'verb',         translation: 'Espiar.',                                   example: 'I\'m not spying!',                               definition: 'to secretly watch what someone does' },
-        { id: 'v7', word: 'to be sick / unwell',     pos: 'phrase',       translation: 'Estar enfermo/a.',                          example: 'I know when she\'s sick.',                       definition: 'to not feel well' },
-        { id: 'v8', word: 'that\'s a good move',     pos: 'phrase',       translation: 'Esa es una buena jugada / idea.',           example: 'That\'s actually a good move.',                  definition: 'that\'s a smart thing to do' },
+        { id: 'v1', word: 'to bump into (someone)',  pos: 'phrasal-verb', translation: 'Toparse con alguien (sin planearlo).',     example: "I bumped into my teacher at the supermarket.", definition: 'to meet someone by chance, not planned' },
+        { id: 'v2', word: 'to introduce yourself',   pos: 'phrase',       translation: 'Presentarse.',                              example: "Let me introduce myself.",                definition: 'to tell your name to someone new' },
+        { id: 'v3', word: 'to knock (on a door)',    pos: 'verb',         translation: 'Tocar / golpear (una puerta).',             example: "Someone knocked on the door at midnight.",             definition: 'to hit a door gently to call attention' },
+        { id: 'v4', word: 'weird',                   pos: 'adjective',    translation: 'Raro, extraño.',                            example: "This soup tastes weird.",                     soundsLike: 'WEERD', definition: 'strange, not normal' },
+        { id: 'v5', word: 'to notice',               pos: 'verb',         translation: 'Darse cuenta, notar.',                      example: "Did you notice her new haircut?",                                 definition: 'to see or hear something without trying' },
+        { id: 'v6', word: 'to spy (on someone)',     pos: 'verb',         translation: 'Espiar.',                                   example: "He spies on his brother.",                               definition: 'to secretly watch what someone does' },
+        { id: 'v7', word: 'to be sick / unwell',     pos: 'phrase',       translation: 'Estar enfermo/a.',                          example: "She's unwell today, so she's at home.",                       definition: 'to not feel well' },
+        { id: 'v8', word: 'that\'s a good move',     pos: 'phrase',       translation: 'Esa es una buena jugada / idea.',           example: "You called her first? That's a good move.",                  definition: 'that\'s a smart thing to do' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you "bump into" someone, you…',
@@ -102,7 +102,7 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
 { id: 'b', text: 'happy' },
 { id: 'c', text: 'lonely' }
           ],
-          correct: 'a', explain: 'Pato is afraid the neighbour will think "Why now, after seven years?"' },
+          correct: 'a', explain: "\"Weird\" is an informal word for \"strange\"." },
         { kind: 'mcq', id: 'vq3', prompt: 'If I say "that\'s a good move", I mean…',
           options: [{ id: 'a', text: 'please leave now' },
 { id: 'b', text: 'that\'s a smart idea' },
@@ -115,7 +115,7 @@ export const lessonB1NeighbourNeverTalkTo: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'You know Pato has a problem about a neighbour. Before you listen, make a guess.',
+      intro: "Pato has something on his mind about his neighbour, and Clara is listening. Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What is Pato probably going to tell Clara?',
           options: [{ id: 'a', text: 'he has lived next to someone for years but never really talked to her' },

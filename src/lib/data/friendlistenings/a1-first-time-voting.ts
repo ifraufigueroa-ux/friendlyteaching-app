@@ -39,7 +39,8 @@ export const lessonA1FirstTimeVoting: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🗳',
-      intro: 'Lucía is eighteen. Last Sunday, for the first time in her life, she voted. She tells us a short story about that day.',
+      slideIntro: "Today Lucía votes for the first time. She goes into the school, and everything is new for her.",
+      intro: "Today Lucía votes for the first time. She goes into the school, and everything is new for her. She tells us what she sees and how she feels.",
       openQuestions: [
         { id: 'li1', prompt: 'In your country, how old are you when you can vote?' },
         { id: 'li2', prompt: 'Do you remember your first time doing something important? What was it?' },
@@ -50,14 +51,14 @@ export const lessonA1FirstTimeVoting: FLLesson = {
       kind: 'vocab', title: 'Key vocabulary',
       intro: '8 simple words from the story.',
       items: [
-        { id: 'v1', word: 'to vote',   pos: 'verb',      translation: 'Votar.',                              example: 'I voted last Sunday.',                 soundsLike: 'VOTE', definition: 'to say with a paper who you want to lead' },
-        { id: 'v2', word: 'first time', pos: 'phrase',    translation: 'Primera vez.',                       example: 'It was my first time.',                definition: 'the first moment you do something' },
-        { id: 'v3', word: 'a line',    pos: 'noun',      translation: 'Una fila.',                           example: 'There was a long line.',               definition: 'people standing one behind the other, waiting' },
-        { id: 'v4', word: 'nervous',   pos: 'adjective', translation: 'Nervioso/a.',                         example: 'I was nervous.',                       soundsLike: 'NUR-vus', definition: 'with a strange feeling before something important' },
-        { id: 'v5', word: 'alone',     pos: 'adjective', translation: 'Solo/a.',                             example: 'I was alone.',                          definition: 'without other people' },
-        { id: 'v6', word: 'to smile',  pos: 'verb',      translation: 'Sonreír.',                            example: 'She smiled.',                           definition: 'to make a happy face with your mouth' },
-        { id: 'v7', word: 'to cry',    pos: 'verb',      translation: 'Llorar.',                             example: 'My mom was crying.',                    definition: 'to make water come out of your eyes' },
-        { id: 'v8', word: 'a grandmother', pos: 'noun',  translation: 'Una abuela.',                         example: 'I thought about my grandmother.',       definition: 'the mother of your mother or father' },
+        { id: 'v1', word: 'to vote',   pos: 'verb',      translation: 'Votar.',                              example: "We vote for a new president.",                 soundsLike: 'VOTE', definition: 'to say with a paper who you want to lead' },
+        { id: 'v2', word: 'first time', pos: 'phrase',    translation: 'Primera vez.',                       example: "It is my first time on a plane.",                definition: 'the first moment you do something' },
+        { id: 'v3', word: 'a line',    pos: 'noun',      translation: 'Una fila.',                           example: "There is a line at the bank.",               definition: 'people standing one behind the other, waiting' },
+        { id: 'v4', word: 'nervous',   pos: 'adjective', translation: 'Nervioso/a.',                         example: "I am nervous before an exam.",                       soundsLike: 'NUR-vus', definition: 'with a strange feeling before something important' },
+        { id: 'v5', word: 'alone',     pos: 'adjective', translation: 'Solo/a.',                             example: "He lives alone.",                          definition: 'without other people' },
+        { id: 'v6', word: 'to smile',  pos: 'verb',      translation: 'Sonreír.',                            example: "The baby smiles.",                           definition: 'to make a happy face with your mouth' },
+        { id: 'v7', word: "young",    pos: 'adjective',      translation: "Joven.",                             example: "My teacher is young.",                    definition: "not old" },
+        { id: 'v8', word: "outside", pos: 'adverb',  translation: "Afuera.",                         example: "The dog is outside.",       definition: "not in the house or building" },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you are "nervous", you feel…',
@@ -71,7 +72,7 @@ export const lessonA1FirstTimeVoting: FLLesson = {
 { id: 'b', text: 'with one friend' },
 { id: 'c', text: 'without other people' }
           ],
-          correct: 'c', explain: 'In the box, Lucía says "Only me and the paper."' },
+          correct: 'c', explain: "Alone = only you, with no other people." },
         { kind: 'mcq', id: 'vq3', prompt: 'When you "vote", you…',
           options: [{ id: 'a', text: 'buy food and drinks' },
 { id: 'b', text: 'choose a leader' },
@@ -81,7 +82,7 @@ export const lessonA1FirstTimeVoting: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess before you listen.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Lucía is going to vote for the first time. How is her day? Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How does Lucía probably feel in the voting box?',
           options: [{ id: 'a', text: 'angry' },

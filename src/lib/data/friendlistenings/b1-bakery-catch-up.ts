@@ -37,7 +37,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1BakeryCatchUp: FLLesson = {
   id:           'b1-bakery-catch-up',
   title:        'Running into an old classmate',
-  subtitle:     'A bakery catch-up that bridges A2 → B1',
+  subtitle:     "Two people meet by chance at a bakery",
   level:        'B1',
   topic:        'Catching up · life changes · informal plans',
   scenario:     'Leo and Nora, two old classmates, bump into each other at a corner bakery and catch up on jobs, moves and a possible mini reunion.',
@@ -90,8 +90,8 @@ export const lessonB1BakeryCatchUp: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Think about the last time you ran into someone by chance. Today two old classmates, Leo and Nora, meet at a bakery.",
-      intro:     'Think about the last time you unexpectedly ran into someone you hadn\'t seen in a while. What did you talk about? Today you\'ll hear Leo and Nora — old classmates — bump into each other at a bakery and catch up in about two minutes.',
+      slideIntro: "Leo is at the bakery when he sees a face he knows. It's Nora, and they haven't seen each other for years.",
+      intro:     "Leo is at the bakery when he sees a face he knows. It's Nora, and they haven't seen each other for years. A lot has changed since then, and they only have a couple of minutes to talk.",
       hookEmoji: '🥐',
       openQuestions: [
         { id: 'li1', prompt: 'When did you last run into an old classmate or coworker by accident? How did it go?' },
@@ -107,13 +107,13 @@ export const lessonB1BakeryCatchUp: FLLesson = {
       intro: 'Eight bridge chunks that A2 students rarely own but B1 speakers use constantly. You\'ll hear each one in the conversation.',
       items: [
         { id: 'v1', word: 'to catch up (with someone)', pos: 'phrase',    translation: 'Ponerse al día con alguien que no veías hace tiempo.',           example: 'We should catch up soon — it\'s been months.',                     soundsLike: 'CATCH up',       definition: 'to meet and share news with someone you haven\'t seen for a while' },
-        { id: 'v2', word: 'to quit (a job)',            pos: 'verb',      translation: 'Renunciar a un trabajo.',                                        example: 'I quit the bank in March.',                                        definition: 'to leave a job because you decide to, not because you are fired' },
-        { id: 'v3', word: 'a startup',                  pos: 'noun',      translation: 'Una empresa nueva, normalmente pequeña y de tecnología.',        example: 'They offered me a role at a startup.',                             soundsLike: 'START-up',      definition: 'a new, small company — often in tech — that is still growing' },
-        { id: 'v4', word: 'to pick up (something)',     pos: 'phrase',    translation: 'Pasar a buscar algo.',                                           example: 'I\'m just picking up bread for my mum.',                            definition: 'to collect something quickly from a place' },
-        { id: 'v5', word: 'on the side',                pos: 'phrase',    translation: 'En paralelo, además de tu trabajo principal.',                   example: 'I\'ve started something on the side — online yoga classes.',       definition: 'in addition to your main job or activity' },
-        { id: 'v6', word: 'to be into (something)',     pos: 'phrase',    translation: 'Gustarte mucho algo / estar enganchado con algo.',               example: 'I didn\'t know you were into yoga.',                               definition: 'to be interested in and enjoy a hobby or topic' },
-        { id: 'v7', word: 'way (+ comparative)',        pos: 'adverb',    translation: 'Mucho + comparativo (intensificador informal).',                 example: 'Way more than the bank. / Way better. / Way longer.',              definition: 'a lot — used before more / better / bigger / longer, etc.' },
-        { id: 'v8', word: 'to be thinking of (+ -ing)', pos: 'phrase',    translation: 'Estar considerando hacer algo (plan tentativo).',                 example: 'I was thinking of a mini reunion next month.',                     definition: 'to be considering doing something — not a firm decision yet' },
+        { id: 'v2', word: 'to quit (a job)',            pos: 'verb',      translation: 'Renunciar a un trabajo.',                                        example: "She quit her job to travel.",                                        definition: 'to leave a job because you decide to, not because you are fired' },
+        { id: 'v3', word: 'a startup',                  pos: 'noun',      translation: 'Una empresa nueva, normalmente pequeña y de tecnología.',        example: "My sister works for a small startup.",                             soundsLike: 'START-up',      definition: 'a new, small company — often in tech — that is still growing' },
+        { id: 'v4', word: 'to pick up (something)',     pos: 'phrase',    translation: 'Pasar a buscar algo.',                                           example: "Can you pick up some milk on your way home?",                            definition: 'to collect something quickly from a place' },
+        { id: 'v5', word: 'on the side',                pos: 'phrase',    translation: 'En paralelo, además de tu trabajo principal.',                   example: "He's a nurse, and he sells cakes on the side.",       definition: 'in addition to your main job or activity' },
+        { id: 'v6', word: 'to be into (something)',     pos: 'phrase',    translation: 'Gustarte mucho algo / estar enganchado con algo.',               example: "I'm really into photography.",                               definition: 'to be interested in and enjoy a hobby or topic' },
+        { id: 'v7', word: 'way (+ comparative)',        pos: 'adverb',    translation: 'Mucho + comparativo (intensificador informal).',                 example: "This phone is way better than my old one.",              definition: 'a lot — used before more / better / bigger / longer, etc.' },
+        { id: 'v8', word: 'to be thinking of (+ -ing)', pos: 'phrase',    translation: 'Estar considerando hacer algo (plan tentativo).',                 example: "We're thinking of moving to a bigger flat.",                     definition: 'to be considering doing something — not a firm decision yet' },
       ],
       quiz: [
         {
@@ -143,7 +143,7 @@ export const lessonB1BakeryCatchUp: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: '"The hours are way longer" means the hours are…',
+          prompt: "\"The queue is way longer today\" means the queue is…",
           options: [
             { id: 'a', text: 'a little longer' },
             { id: 'b', text: 'the same' },
@@ -159,8 +159,7 @@ export const lessonB1BakeryCatchUp: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      slideIntro: "Two old classmates meet by chance at a bakery. Guess where the conversation goes.",
-      intro: 'You know the title — Leo and Nora are old classmates meeting by chance at a bakery. Before you press play, make a guess about where the conversation goes.',
+      intro: "Leo and Nora meet by chance at a bakery, after years. Guess where the conversation goes.",
       questions: [
         {
           kind: 'mcq',
@@ -210,18 +209,7 @@ export const lessonB1BakeryCatchUp: FLLesson = {
       ],
       allowTranscript: false,
       questions: [
-        {
-          kind: 'mcq',
-          id: 'g1',
-          prompt: 'How do Leo and Nora know each other?',
-          options: [
-            { id: 'a', text: 'they are family' },
-            { id: 'b', text: 'they were classmates in the past' },
-            { id: 'c', text: 'they are coworkers at the startup' },
-          ],
-          correct: 'b',
-          explain: 'They haven\'t seen each other in a while, Leo mentions "that bank" she used to know about, and they talk about "a mini reunion" with "a few of us" — consistent with old classmates.',
-        },
+        { kind: "mcq", id: "g1", prompt: "How does Leo feel about his new job?", options: [{ id: "a", text: "he is sorry that he left the bank"},{ id: "b", text: "he likes it more than his old one"},{ id: "c", text: "he thinks it is a bit boring"}], correct: "b", explain: "Leo says he likes it \"way more than the bank\", because the people are great and he is learning a lot."},
         {
           kind: 'mcq',
           id: 'g2',

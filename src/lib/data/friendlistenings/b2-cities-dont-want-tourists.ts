@@ -48,25 +48,25 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🏨',
-      slideIntro: "Why would a city ask for fewer tourists? Lara Ferretti says \"ungrateful\" is the wrong word for Barcelona, Lisbon and Kyoto.",
-      intro: 'A city that officially discourages its visitors is a strange sight. Today Lara Ferretti pushes back on the easy "ungrateful" label and names what Barcelona, Lisbon and Kyoto are actually doing when they say "fewer, please". The vocabulary is "carrying capacity" and "externality".',
+      slideIntro: "Barcelona, Lisbon and Kyoto have all asked tourists to stay away, and the press is annoyed. Matteo asks Lara what is going on.",
+      intro: "Barcelona, Lisbon and Kyoto have all asked tourists to stay away, and the press is annoyed. Matteo asks Lara what is going on. She is an economist who lives in Barcelona, and these cities depend on tourism for a good part of their income.",
       openQuestions: [
         { id: 'li1', prompt: 'Has over-tourism visibly changed a city or neighbourhood you know?' },
         { id: 'li2', prompt: 'Is it reasonable for a city to say "fewer visitors, please", or is that unfair to the people whose jobs depend on tourism?' },
-        { id: 'li3', prompt: 'Lara says "more visitors was treated as self-evidently good for forty years". Can you think of other things we treated as good without a threshold?' },
+        { id: 'li3', prompt: "If you lived in a tourist city, what would you love, and what would you hate?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'to discourage',             pos: 'verb',    translation: 'Desincentivar / desalentar.',   example: 'Barcelona has discouraged tourism this year.',        definition: 'to try to make people choose not to do something' },
-        { id: 'v3', word: 'carrying capacity',          pos: 'noun',    translation: 'Capacidad de carga.',           example: 'The current model has reached a carrying capacity.',  definition: 'the maximum sustainable level before damage starts' },
-        { id: 'v4', word: 'to outweigh the benefits',   pos: 'phrase',  translation: 'Superar los beneficios.',       example: 'The costs now outweigh the benefits at the margin.',    definition: 'to be larger than the benefits' },
-        { id: 'v5', word: 'unaffordable',               pos: 'adjective', translation: 'Inasequible.',                example: 'Unaffordable at local salaries.',                      definition: 'too expensive for most people to buy' },
-        { id: 'v6', word: 'an externality',             pos: 'noun',    translation: 'Una externalidad.',             example: 'A managed redistribution of the externality.',         definition: 'a cost (or benefit) borne by people who didn\'t choose it' },
-        { id: 'v7', word: 'self-evidently good',        pos: 'phrase',  translation: 'Evidentemente bueno (sin discusión).', example: 'More visitors was treated as self-evidently good.', definition: 'treated as obviously good without needing argument' },
-        { id: 'v8', word: 'a threshold',                pos: 'noun',    translation: 'Un umbral.',                    example: 'There is a specific threshold.',                       definition: 'the level at which something changes meaningfully' },
-        { id: 'v9', word: 'to buy (something) time',    pos: 'phrase',  translation: 'Ganar tiempo para (algo).',     example: 'It buys the central districts time to reset rents.',    definition: 'to create space for a slow process to happen' },
+        { id: 'v1', word: 'to discourage',             pos: 'verb',    translation: 'Desincentivar / desalentar.',   example: "The sign discourages people from parking here.",        definition: 'to try to make people choose not to do something' },
+        { id: 'v3', word: 'carrying capacity',          pos: 'noun',    translation: 'Capacidad de carga.',           example: "The lift has a carrying capacity of eight people.",  definition: 'the maximum sustainable level before damage starts' },
+        { id: 'v4', word: 'to outweigh the benefits',   pos: 'phrase',  translation: 'Superar los beneficios.',       example: "For me, the benefits outweigh the risks.",    definition: 'to be larger than the benefits' },
+        { id: 'v5', word: 'unaffordable',               pos: 'adjective', translation: 'Inasequible.',                example: "Flights are unaffordable in August.",                      definition: 'too expensive for most people to buy' },
+        { id: 'v6', word: 'an externality',             pos: 'noun',    translation: 'Una externalidad.',             example: "Noise from a factory is an externality.",         definition: 'a cost (or benefit) borne by people who didn\'t choose it' },
+        { id: 'v7', word: 'self-evidently good',        pos: 'phrase',  translation: 'Evidentemente bueno (sin discusión).', example: "It's self-evidently good to sleep eight hours.", definition: 'treated as obviously good without needing argument' },
+        { id: 'v8', word: 'a threshold',                pos: 'noun',    translation: 'Un umbral.',                    example: "If you earn more than the threshold, you pay more tax.",                       definition: 'the level at which something changes meaningfully' },
+        { id: 'v9', word: 'to buy (something) time',    pos: 'phrase',  translation: 'Ganar tiempo para (algo).',     example: "The loan bought the company time.",    definition: 'to create space for a slow process to happen' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Carrying capacity" means…',
@@ -75,25 +75,25 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
             { id: 'b', text: 'the number of tourists in one hotel' },
             { id: 'c', text: 'the weight that an elevator can hold' }
           ],
-          correct: 'a', explain: 'Lara says that past this point "the costs now outweigh the benefits".' },
+          correct: 'a', explain: "Past this point, one more person causes damage." },
         { kind: 'mcq', id: 'vq2', prompt: 'An "externality" in economics is…',
           options: [
             { id: 'a', text: 'a tax that is paid on imports' },
             { id: 'b', text: 'a cost that falls on other people' },
             { id: 'c', text: 'a product made in another country' }
           ],
-          correct: 'b', explain: 'Residents pay for tourism with higher rents, although they did not choose it.' },
+          correct: 'b', explain: "The people who pay the cost are not the ones who created it." },
         { kind: 'mcq', id: 'vq3', prompt: '"To buy X time" means to…',
           options: [
             { id: 'a', text: 'give X more time to do something slow' },
             { id: 'b', text: 'buy a clock or a timer for X' },
             { id: 'c', text: 'arrive earlier than X expected' }
           ],
-          correct: 'a', explain: 'Lara says it "buys the central districts time to reset rents and re-permit housing".' },
+          correct: 'a', explain: "You don't solve the problem yet, but you get more time to solve it." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Three cities that live from tourism want less of it. Guess how Lara explains it.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How will Lara respond to "ungrateful"?',
           options: [
@@ -113,7 +113,7 @@ export const lessonB2CitiesDontWantTourists: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['Lara\'s core reframe (carrying capacity)', 'Who bears the costs', 'The "serious city" closer'],
+      listenFor: ["How Lara explains the cities' message", 'Who bears the costs', "Her closing line"],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What does Lara say the cities are signalling?',
           options: [

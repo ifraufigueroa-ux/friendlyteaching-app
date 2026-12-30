@@ -48,25 +48,25 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📉',
-      slideIntro: "When prices rise, we look for one villain. Economist Mateo Linares says the headlines miss a third explanation.",
-      intro: 'When prices rise, the public conversation looks for one visible villain — usually the supermarket or the central bank. Today economist Mateo Linares refuses the binary and names a third mechanism the headlines almost never touch: concentrated-market pricing.',
+      slideIntro: "Prices are up for the third year in a row, and shoppers want someone to blame. Anna asks Mateo, an economist, who it should be.",
+      intro: "Prices are up for the third year in a row, and shoppers want someone to blame. Anna asks Mateo, an economist, who it should be. Is it the supermarket's fault, or the central bank's? She wants a clear answer.",
       openQuestions: [
         { id: 'li1', prompt: 'In your country, who does the public blame for inflation? Does that match what the data probably shows?' },
-        { id: 'li2', prompt: 'Is it reasonable for a company in a concentrated market to raise prices "because it can"? Or is that an abuse?' },
-        { id: 'li3', prompt: 'Mateo says "people march against faces, not structures". Why do we find invisible mechanisms so much harder to criticise?' },
+        { id: 'li2', prompt: "When a price goes up, what do you do: change shop, change brand, or buy less?" },
+        { id: 'li3', prompt: "Which price rise has affected you most this year?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'inflation',                     pos: 'noun',   translation: 'Inflación.',                    example: 'Who\'s to blame for inflation.',                        definition: 'the general rise in prices over time' },
-        { id: 'v2', word: 'a supply shock',                pos: 'noun',   translation: 'Un shock de oferta.',           example: 'A genuine supply shock — energy, shipping, grains.', definition: 'a sudden unexpected rise in production costs' },
-        { id: 'v3', word: 'monetary overhang',             pos: 'noun',   translation: 'Exceso monetario / resaca monetaria.', example: 'A monetary overhang from the pandemic response.', definition: 'leftover excess money in the system from past stimulus' },
-        { id: 'v5', word: 'concentrated market',           pos: 'noun',   translation: 'Mercado concentrado.',         example: 'Grocery retail is three or four companies.',          definition: 'a market dominated by very few firms' },
-        { id: 'v6', word: 'market power',                   pos: 'noun',  translation: 'Poder de mercado.',             example: 'Market power meeting opportunity.',                     definition: 'the ability of a firm to set prices above competitive levels' },
-        { id: 'v7', word: 'sellers\' inflation',            pos: 'noun',  translation: 'Inflación de los vendedores.',  example: 'That\'s the sellers\' inflation argument.',               definition: 'B2 economics theory: price rises driven by firms\' pricing power, not just costs' },
-        { id: 'v8', word: 'margin',                          pos: 'noun',  translation: 'Margen (de ganancia).',         example: 'Margin data in 2024 was unusually high.',              definition: 'the share of revenue that becomes profit' },
-        { id: 'v9', word: 'empirically supported',           pos: 'phrase', translation: 'Respaldado empíricamente.',     example: 'Is it empirically supported?',                          definition: 'confirmed by data, not just theory' },
+        { id: 'v1', word: 'inflation',                     pos: 'noun',   translation: 'Inflación.',                    example: "Inflation is higher than last year.",                        definition: 'the general rise in prices over time' },
+        { id: 'v2', word: 'a supply shock',                pos: 'noun',   translation: 'Un shock de oferta.',           example: "The storm caused a supply shock in coffee.", definition: 'a sudden unexpected rise in production costs' },
+        { id: 'v3', word: 'monetary overhang',             pos: 'noun',   translation: 'Exceso monetario / resaca monetaria.', example: "The central bank is worried about the monetary overhang.", definition: 'leftover excess money in the system from past stimulus' },
+        { id: 'v5', word: 'concentrated market',           pos: 'noun',   translation: 'Mercado concentrado.',         example: "Mobile phones are a concentrated market.",          definition: 'a market dominated by very few firms' },
+        { id: 'v6', word: 'market power',                   pos: 'noun',  translation: 'Poder de mercado.',             example: "A shop with no rivals has market power.",                     definition: 'the ability of a firm to set prices above competitive levels' },
+        { id: 'v7', word: 'sellers\' inflation',            pos: 'noun',  translation: 'Inflación de los vendedores.',  example: "Some economists talk about sellers' inflation.",               definition: 'B2 economics theory: price rises driven by firms\' pricing power, not just costs' },
+        { id: 'v8', word: 'margin',                          pos: 'noun',  translation: 'Margen (de ganancia).',         example: "The margin on bottled water is very high.",              definition: 'the share of revenue that becomes profit' },
+        { id: 'v9', word: 'empirically supported',           pos: 'phrase', translation: 'Respaldado empíricamente.',     example: "The theory is empirically supported.",                          definition: 'confirmed by data, not just theory' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Empirically supported" means…',
@@ -75,25 +75,25 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
             { id: 'b', text: 'confirmed by real data' },
             { id: 'c', text: 'approved by an expert' }
           ],
-          correct: 'b', explain: 'Mateo answers with "Margin data in 2024", which means evidence and not only theory.' },
+          correct: 'b', explain: "Empirical evidence comes from data, not only from theory." },
         { kind: 'mcq', id: 'vq2', prompt: 'A "concentrated market" is one in which…',
           options: [
             { id: 'a', text: 'many small firms compete' },
             { id: 'b', text: 'very few firms dominate' },
             { id: 'c', text: 'the government runs everything' }
           ],
-          correct: 'b', explain: 'Mateo gives an example: "Grocery retail is three or four companies in most of the country."' },
+          correct: 'b', explain: "With few firms, there is less competition." },
         { kind: 'mcq', id: 'vq3', prompt: '"To work off" a monetary overhang means to…',
           options: [
             { id: 'a', text: 'exercise until it goes away' },
             { id: 'b', text: 'ignore it completely' },
             { id: 'c', text: 'reduce it little by little' }
           ],
-          correct: 'c', explain: 'Mateo says "That one we\'re still working off", so it is not finished yet.' },
+          correct: 'c', explain: "You work off a debt, or a big meal: little by little, until it's gone." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Anna wants a name. Guess what Mateo gives her.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Mateo accept the "supermarket vs. central bank" binary?',
           options: [
@@ -113,7 +113,7 @@ export const lessonB2WhosToBlameInflation: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['The three mechanisms', 'The "sellers\' inflation" definition', 'Why the public conversation stops at two villains'],
+      listenFor: ['The three mechanisms', "The one that gets the least attention", 'Why the public conversation stops at two villains'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Mateo\'s three mechanisms?',
           options: [

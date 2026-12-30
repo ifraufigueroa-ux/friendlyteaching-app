@@ -84,13 +84,13 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Most of the job is drinks and seatbelts. Then every second counts. Two flight attendants debrief after an emergency landing.",
-      intro:     'Cabin crew spend most of their working lives on the small, safe things — a drink pass, a seatbelt check — and a tiny slice of it on the moments when every second counts. In today\'s audio two flight attendants debrief in a crew hotel, two hours after a mid-flight medical emergency forced an unscheduled landing.',
+      slideIntro: "Cabin crew train for emergencies, and today Nadia and Kai had a real one. Back at the crew hotel, they go over what happened.",
+      intro:     "Cabin crew train for emergencies, and today Nadia and Kai had a real one. Back at the crew hotel, they go over what happened. Passengers mostly see them serving drinks, but cabin crew are on board, first of all, to keep everyone safe. They train in evacuation, fire-fighting and first aid, and they follow strict protocols on every flight. Nadia has twelve years of experience; Kai has eight months.",
       hookEmoji: '✈️',
       openQuestions: [
         { id: 'li1', prompt: 'Think of a moment at work (or studying, flying, driving, parenting) when something went wrong and you had to act in seconds. What was the sequence — what did you do first, second, third?' },
         { id: 'li2', prompt: 'In your field, what is the one piece of training you now rely on without thinking about it? Give an example.' },
-        { id: 'li3', prompt: 'When a senior colleague debriefs a junior, what makes the debrief useful rather than crushing?', hint: 'Notice what Nadia does BEFORE she gives any critique.' },
+        { id: 'li3', prompt: 'When a senior colleague debriefs a junior, what makes the debrief useful rather than crushing?', hint: "Think about what you would need to hear first." },
       ],
     },
 
@@ -100,14 +100,14 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
       title: 'Key vocabulary',
       intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'unresponsive',           pos: 'adjective',    translation: 'Inconsciente / que no responde a estímulos — término clínico estándar en una llamada de emergencia.',                                              example: '"14A, unresponsive, not breathing normally."',                                   definition: 'not reacting to voice or touch — the standard clinical word for "not awake and not responding"' },
-        { id: 'v2', word: 'to come round',          pos: 'phrasal-verb', translation: 'Volver en sí / recuperar la conciencia tras un desmayo o paro.',                                                                                  example: '"He came round about four cycles later."',                                       definition: 'to regain consciousness after fainting or being unconscious' },
-        { id: 'v3', word: 'to take over',           pos: 'phrasal-verb', translation: 'Hacerse cargo / asumir el mando de una tarea en curso.',                                                                                           example: '"Dr. Reeves… took over the primary survey like she\'d done it a hundred times."', definition: 'to assume control of a task someone else had started' },
-        { id: 'v5', word: 'to kick in',             pos: 'phrasal-verb', translation: 'Activarse / empezar a surtir efecto. Se usa con medicamentos, entrenamiento, instinto, adrenalina.',                                               example: '"It kicks in before the thinking does."',                                        definition: 'to start to take effect, often suddenly and automatically' },
-        { id: 'v6', word: 'to page / to page for',  pos: 'verb',         translation: 'Llamar públicamente a alguien por un sistema de megafonía (PA). En aviación: "hacer un llamado" por el PA.',                                       example: '"Who made the call to page for medical assistance?"',                            definition: 'to call for someone over a loudspeaker or PA system' },
-        { id: 'v7', word: 'to divert',              pos: 'verb',         translation: 'Desviar el vuelo a un aeropuerto distinto del previsto (por emergencia, clima, técnica).',                                                         example: '"Had the captain not diverted when he did…"',                                    definition: '(aviation) to redirect a flight to an airport other than the planned destination' },
-        { id: 'v8', word: 'by any stretch',         pos: 'phrase',       translation: 'Por ningún lado / ni por aproximación. Frase hecha para enfatizar una valoración en absoluto; no literal, transferible fuera de aviación.',        example: '"You held it together up there. By any stretch of the word, you did."',          definition: 'under any reasonable interpretation — used to reinforce a positive or negative judgement' },
-        { id: 'v9', word: 'out of your depth',      pos: 'idiom',        translation: 'Superado / fuera de tu nivel — en una situación para la que no tienes las herramientas.',                                                           example: '"Not once did I feel you were out of your depth."',                              definition: 'in a situation that exceeds your skill or experience' },
+        { id: 'v1', word: 'unresponsive',           pos: 'adjective',    translation: 'Inconsciente / que no responde a estímulos — término clínico estándar en una llamada de emergencia.',                                              example: "The driver was unresponsive when help arrived.",                                   definition: 'not reacting to voice or touch — the standard clinical word for "not awake and not responding"' },
+        { id: 'v2', word: 'to come round',          pos: 'phrasal-verb', translation: 'Volver en sí / recuperar la conciencia tras un desmayo o paro.',                                                                                  example: "She fainted, but she came round after a few seconds.",                                       definition: 'to regain consciousness after fainting or being unconscious' },
+        { id: 'v3', word: 'to take over',           pos: 'phrasal-verb', translation: 'Hacerse cargo / asumir el mando de una tarea en curso.',                                                                                           example: "My sister took over the business last year.", definition: 'to assume control of a task someone else had started' },
+        { id: 'v5', word: 'to kick in',             pos: 'phrasal-verb', translation: 'Activarse / empezar a surtir efecto. Se usa con medicamentos, entrenamiento, instinto, adrenalina.',                                               example: "The painkiller kicked in after ten minutes.",                                        definition: 'to start to take effect, often suddenly and automatically' },
+        { id: 'v6', word: 'to page / to page for',  pos: 'verb',         translation: 'Llamar públicamente a alguien por un sistema de megafonía (PA). En aviación: "hacer un llamado" por el PA.',                                       example: "They paged for the owner of a blue car.",                            definition: 'to call for someone over a loudspeaker or PA system' },
+        { id: 'v7', word: 'to divert',              pos: 'verb',         translation: 'Desviar el vuelo a un aeropuerto distinto del previsto (por emergencia, clima, técnica).',                                                         example: "Our flight was diverted because of fog.",                                    definition: '(aviation) to redirect a flight to an airport other than the planned destination' },
+        { id: 'v8', word: "to second-guess",         pos: 'verb',       translation: "Dudar de una decisión después de tomarla / cuestionarse a uno mismo.",        example: "She second-guessed every answer after the exam.",          definition: "to keep doubting a decision or action after it has been made" },
+        { id: 'v9', word: 'out of your depth',      pos: 'idiom',        translation: 'Superado / fuera de tu nivel — en una situación para la que no tienes las herramientas.',                                                           example: "On my first day, I felt completely out of my depth.",                              definition: 'in a situation that exceeds your skill or experience' },
       ],
       quiz: [
         {
@@ -125,7 +125,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"He came round about four cycles later." Here, "came round" means…',
+          prompt: "\"He fainted, but he came round after a few seconds.\" Here, \"came round\" means…",
           options: [
             { id: 'a', text: 'he regained consciousness.' },
             { id: 'b', text: 'he walked around the cabin.' },
@@ -137,14 +137,14 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: 'Which sentence uses "by any stretch" correctly?',
+          prompt: "If you \"second-guess\" a decision, you…",
           options: [
-            { id: 'a', text: 'The flight from Denver was by any stretch three hours long.' },
-            { id: 'b', text: 'By any stretch, could you please pass me the salt?' },
-            { id: 'c', text: 'He is, by any stretch, one of our most reliable engineers.' }
+            { id: 'a', text: "make it faster the second time." },
+            { id: 'b', text: "ask two people to make it for you." },
+            { id: 'c', text: "keep doubting it after you have made it." }
           ],
           correct: 'c',
-          explain: '"By any stretch" intensifies an evaluation. It does not mean "approximately" and it does not fit polite requests or neutral measurements.',
+          explain: "To second-guess = to go back over a decision and wonder if it was wrong. You can second-guess yourself or somebody else.",
         },
         {
           kind: 'mcq',
@@ -257,13 +257,7 @@ export const lessonB2PlusCabinCrewMedicalEmergency: FLLesson = {
       intro:            'Now listen again, pausing where you need to. The transcript is available on this pass.',
       allowTranscript:  true,
       questions: [
-        {
-          kind:     'gap-fill',
-          id:       'd1',
-          sentence: 'Kai gives three pieces of information on the interphone: the seat ("___"), that the passenger is unresponsive, and that he is not breathing normally.',
-          answers:  ['14A'],
-          alts:     [['fourteen A', 'fourteen a']],
-        },
+        { kind: "gap-fill", id: "d1", sentence: "By the ___ announcement, a doctor was already on her feet.", answers: ["second"], alts: [["2nd"]]},
         {
           kind: 'mcq',
           id: 'd2',

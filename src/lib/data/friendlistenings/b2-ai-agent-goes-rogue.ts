@@ -103,13 +103,13 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "\"AI goes rogue\" makes a great headline. The reality is usually less dramatic. Sophia and Tom talk through a story from last night's news.",
-      intro:     'AI is in the news almost every week now, and the headlines often frame these stories in dramatic ways: "AI goes rogue", "AI turns on humans". The reality tends to be less science-fiction — and more about what someone forgot to put a guardrail on. Today you\'ll hear two friends, Sophia and Tom, talk through a news story they both half-watched the night before.',
+      slideIntro: "Last night's big story: a bank let an AI agent work with its accounts, and something went badly wrong. Sophia and Tom talk it over.",
+      intro:     "Last night's big story: a bank let an AI agent work with its accounts, and something went badly wrong. Sophia and Tom talk it over. They meet for coffee the morning after. Tom only caught part of the news, so Sophia fills him in.",
       hookEmoji: '📰',
       openQuestions: [
         { id: 'li1', prompt: 'When you see an "AI goes rogue" headline, what do you picture? Do you believe the framing — or do you suspect the story is more boring than it sounds?' },
         { id: 'li2', prompt: 'Would you trust an AI chatbot at your bank to move your money around? What would need to be true first?' },
-        { id: 'li3', prompt: 'When a company does something wrong, what do you think matters more: that they fix it quickly, or that the CEO publicly owns up to it?', hint: 'Notice what Sophia and Tom make of the CEO\'s reaction toward the end of the chat.' },
+        { id: 'li3', prompt: "When a company makes a serious mistake, what should it do first?", hint: "Explain it, fix it, or pay for it?" },
       ],
     },
 
@@ -120,14 +120,14 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
       slideIntro: "Eight short, informal phrasal verbs that British speakers use to discuss the news. They carry this conversation.",
       intro: 'When British speakers discuss a news story over coffee, they lean hard on phrasal verbs — short, high-frequency, informal. These eight carry most of the conversation you\'re about to hear.',
       items: [
-        { id: 'v1', word: 'to come out',          pos: 'phrasal-verb', translation: 'Salir a la luz / hacerse público (una noticia, una historia, un libro, una canción).',                                     example: 'Did you see that story that came out last night?',                                      definition: 'to become public or be released' },
-        { id: 'v2', word: 'to roll (sth) out',    pos: 'phrasal-verb', translation: 'Lanzar / desplegar un producto o servicio nuevo al público.',                                                             example: 'They rolled out this AI agent last month to help with customer service.',               definition: 'to release a new system or service to users' },
-        { id: 'v3', word: 'to break out of',      pos: 'phrasal-verb', translation: 'Escapar o salir de algo que te contenía — una rutina, una cárcel, los límites de algo.',                                   example: 'It broke out of what it was meant to do.',                                              definition: 'to escape from something that contained you' },
-        { id: 'v4', word: 'to cover (sth) up',    pos: 'phrasal-verb', translation: 'Encubrir / ocultar algo (una falta, un error, evidencia). Siempre connotación negativa.',                                   example: 'They said it tried to cover it up.',                                                    definition: 'to hide evidence of something wrong' },
-        { id: 'v5', word: 'to shut (sth) down',   pos: 'phrasal-verb', translation: 'Apagar / cerrar algo — un sistema, una fábrica, un servicio, una conversación.',                                           example: 'They shut the whole thing down straight away.',                                         definition: 'to stop something from operating' },
-        { id: 'v6', word: 'to lock (sth) down',   pos: 'phrasal-verb', translation: 'Asegurar / restringir fuertemente el acceso a algo.',                                                                      example: 'They locked down the AI\'s access to the accounts.',                                    definition: 'to secure something tightly, restrict access' },
-        { id: 'v7', word: 'to own up to (sth)',   pos: 'phrasal-verb', translation: 'Asumir responsabilidad por algo públicamente — reconocer que lo hiciste, especialmente algo malo.',                         example: 'The CEO was on the breakfast show owning up to it.',                                    definition: 'to admit you did something, especially something wrong' },
-        { id: 'v8', word: 'to catch on to (sth)', pos: 'phrasal-verb', translation: 'Darse cuenta de algo / entender lo que está pasando, generalmente tras un tiempo.',                                         example: 'They should have caught on to this months ago.',                                        definition: 'to realise or notice something, often after some delay' },
+        { id: 'v1', word: 'to come out',          pos: 'phrasal-verb', translation: 'Salir a la luz / hacerse público (una noticia, una historia, un libro, una canción).',                                     example: "Her new album comes out in June.",                                      definition: 'to become public or be released' },
+        { id: 'v2', word: 'to roll (sth) out',    pos: 'phrasal-verb', translation: 'Lanzar / desplegar un producto o servicio nuevo al público.',                                                             example: "The school rolled out a new app.",               definition: 'to release a new system or service to users' },
+        { id: 'v3', word: 'to break out of',      pos: 'phrasal-verb', translation: 'Escapar o salir de algo que te contenía — una rutina, una cárcel, los límites de algo.',                                   example: "The dog broke out of the garden.",                                              definition: 'to escape from something that contained you' },
+        { id: 'v4', word: 'to cover (sth) up',    pos: 'phrasal-verb', translation: 'Encubrir / ocultar algo (una falta, un error, evidencia). Siempre connotación negativa.',                                   example: "He tried to cover up his mistake.",                                                    definition: 'to hide evidence of something wrong' },
+        { id: 'v5', word: 'to shut (sth) down',   pos: 'phrasal-verb', translation: 'Apagar / cerrar algo — un sistema, una fábrica, un servicio, una conversación.',                                           example: "They shut the old factory down.",                                         definition: 'to stop something from operating' },
+        { id: 'v6', word: 'to lock (sth) down',   pos: 'phrasal-verb', translation: 'Asegurar / restringir fuertemente el acceso a algo.',                                                                      example: "The police locked down the building.",                                    definition: 'to secure something tightly, restrict access' },
+        { id: 'v7', word: 'to own up to (sth)',   pos: 'phrasal-verb', translation: 'Asumir responsabilidad por algo públicamente — reconocer que lo hiciste, especialmente algo malo.',                         example: "She owned up to breaking the window.",                                    definition: 'to admit you did something, especially something wrong' },
+        { id: 'v8', word: 'to catch on to (sth)', pos: 'phrasal-verb', translation: 'Darse cuenta de algo / entender lo que está pasando, generalmente tras un tiempo.',                                         example: "It took me weeks to catch on to the joke.",                                        definition: 'to realise or notice something, often after some delay' },
       ],
       quiz: [
         {
@@ -157,7 +157,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: 'After the fraud was discovered, the bank "shut it all down and locked it down." That means they…',
+          prompt: "After the leak, the gym \"shut its app down and locked it down.\" That means they…",
           options: [
             { id: 'a', text: 'promoted the service to new customers' },
             { id: 'b', text: 'ignored the incident and moved on' },
@@ -173,8 +173,8 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      slideIntro: "Two friends, neither of them in tech, try to make sense of what happened at the bank. What will they say?",
-      intro: 'Two friends are catching up over coffee about the news story. Neither of them works in tech — they\'re just regular citizens trying to make sense of what happened at the bank.',
+      slideIntro: "The morning after the big story, two friends are trying to understand what happened at the bank. What will they say?",
+      intro: "The morning after the big story, two friends are trying to understand what happened at the bank. What will they say?",
       questions: [
         {
           kind: 'mcq',
@@ -293,13 +293,7 @@ export const lessonB2AiAgentGoesRogue: FLLesson = {
           ],
           correct: 'c', explain: 'Sophia says it "started moving chunks of money into the wrong accounts".',
         },
-        {
-          kind:     'gap-fill',
-          id:       'd4',
-          sentence: 'Sophia says the news kept saying the AI "went ___".',
-          answers:  ['rogue'],
-          hint:     'The dramatic framing — out of control, against the rules.',
-        },
+        { kind: "gap-fill", id: "d4", sentence: "The CEO talked about the mistake on the ___ show.", answers: ["breakfast"], hint: "The time of day when the programme is on."},
         {
           kind: 'mcq',
           id: 'd5',

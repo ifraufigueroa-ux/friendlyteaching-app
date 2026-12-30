@@ -73,8 +73,8 @@ export const lessonB1FirstWeekNewJob: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "The first week at a new job is strange: new people, new rules, a weird coffee machine. Today Leila tells Oscar about hers.",
-      intro:     'The first week at a new job is strange — you don\'t know the people, the coffee machine is weird, and you worry about stupid details. Today you\'ll listen to Leila tell her friend Oscar how her first week went.',
+      slideIntro: "Leila has just finished her first week at a new job. She meets her friend Oscar for coffee, and he wants to hear all about it.",
+      intro:     "Leila has just finished her first week at a new job. She meets her friend Oscar for coffee, and he wants to hear all about it. Her manager, her team, the office: a lot can happen in five days.",
       hookEmoji: '💼',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever started a new job or a new school? How was the first week?' },
@@ -90,14 +90,14 @@ export const lessonB1FirstWeekNewJob: FLLesson = {
       slideIntro: "Eight workplace words and phrases from the conversation. You will meet them all the time in real jobs.",
       intro: 'These 8 items come up in the conversation. They\'re the kind of workplace vocabulary B1 speakers meet all the time at real jobs — worth owning.',
       items: [
-        { id: 'v1', word: 'to switch jobs',        pos: 'phrase',    translation: 'Cambiar de trabajo.',                                                   example: 'I think I made the right call switching jobs.', soundsLike: 'SWITCH jobs',   definition: 'to change from one job to another' },
-        { id: 'v2', word: 'hands-on',              pos: 'adjective', translation: 'Involucrado/a, muy presente (manager o rol).',                           example: 'She\'s really hands-on.',                      definition: 'closely involved in the work, not distant' },
-        { id: 'v3', word: 'to micromanage',        pos: 'verb',      translation: 'Microgestionar — controlar cada detalle del trabajo de otro/a.',         example: 'Not in a micromanaging way.',                  definition: 'to control every small detail of someone\'s work' },
-        { id: 'v4', word: 'open-plan',             pos: 'adjective', translation: 'De planta abierta (una oficina sin paredes internas).',                  example: 'The office is open-plan.',                     definition: 'with few or no internal walls' },
-        { id: 'v5', word: 'the commute',           pos: 'noun',      translation: 'El trayecto diario al trabajo.',                                         example: 'And the commute?',                             soundsLike: 'kuh-MYOOT',     definition: 'the daily journey from home to work' },
-        { id: 'v6', word: 'packed',                pos: 'adjective', translation: 'Lleno hasta el tope.',                                                   example: 'The bus was packed.',                          definition: 'very full of people' },
-        { id: 'v7', word: 'to figure (sth) out',   pos: 'phrase',    translation: 'Darse cuenta de algo / resolver algo.',                                  example: 'I\'d figured out I could cycle.',              definition: 'to understand or solve something' },
-        { id: 'v8', word: 'chill',                 pos: 'adjective', translation: 'Relajado, tranquilo (informal).',                                            example: 'He was really chill about it.',                definition: 'relaxed, easy-going (informal)' },
+        { id: 'v1', word: 'to switch jobs',        pos: 'phrase',    translation: 'Cambiar de trabajo.',                                                   example: "She switched jobs twice last year.", soundsLike: 'SWITCH jobs',   definition: 'to change from one job to another' },
+        { id: 'v2', word: 'hands-on',              pos: 'adjective', translation: 'Involucrado/a, muy presente (manager o rol).',                           example: "Our coach is very hands-on.",                      definition: 'closely involved in the work, not distant' },
+        { id: 'v3', word: 'to micromanage',        pos: 'verb',      translation: 'Microgestionar — controlar cada detalle del trabajo de otro/a.',         example: "My old boss micromanaged everyone.",                  definition: 'to control every small detail of someone\'s work' },
+        { id: 'v4', word: 'open-plan',             pos: 'adjective', translation: 'De planta abierta (una oficina sin paredes internas).',                  example: "Many modern offices are open-plan.",                     definition: 'with few or no internal walls' },
+        { id: 'v5', word: 'the commute',           pos: 'noun',      translation: 'El trayecto diario al trabajo.',                                         example: "My commute takes an hour.",                             soundsLike: 'kuh-MYOOT',     definition: 'the daily journey from home to work' },
+        { id: 'v6', word: 'packed',                pos: 'adjective', translation: 'Lleno hasta el tope.',                                                   example: "The stadium was packed.",                          definition: 'very full of people' },
+        { id: 'v7', word: 'to figure (sth) out',   pos: 'phrase',    translation: 'Darse cuenta de algo / resolver algo.',                                  example: "I finally figured out how to use the printer.",              definition: 'to understand or solve something' },
+        { id: 'v8', word: "to belong",                 pos: 'verb', translation: "Pertenecer / sentirse parte de un grupo.",                                            example: "After a year in this city, I feel I belong here.",                definition: "to feel that you are part of a place or group" },
       ],
       quiz: [
         {

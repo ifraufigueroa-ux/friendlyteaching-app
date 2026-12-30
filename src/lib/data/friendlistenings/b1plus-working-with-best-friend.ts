@@ -45,25 +45,25 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🤝',
-      slideIntro: "Elena ran a cafe with her best friend for twelve months. Today she tells Rocío what she would do differently.",
-      intro: 'Mixing friendship and work is one of the most common quiet ways people lose each other. Today Elena tells Rocío what twelve months of running a cafe with her best friend taught her — and the three things she would do differently now.',
+      slideIntro: "Elena opened a cafe with Nati, her best friend from school. These days, nobody sees the two of them together any more.",
+      intro: "Elena opened a cafe with Nati, her best friend from school. These days, nobody sees the two of them together any more. Rocío has noticed, and she decides to ask Elena what happened.",
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever worked with a close friend or family member? How did it go?' },
         { id: 'li2', prompt: 'Is it a good rule to separate work from friendship? Or does it miss what friendship is for?' },
-        { id: 'li3', prompt: 'Elena says: "plan how you want to end it before you begin." Does that sound wise or cold to you?' },
+        { id: 'li3', prompt: "What makes a good business partner? Is it the same as a good friend?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'to sign a lease',               pos: 'phrase'       ,  translation: 'Firmar un contrato de alquiler.', example: 'We signed the lease on the energy of the idea.', definition: 'to commit to renting a space' },
-        { id: 'v2', word: 'to burn out',                   pos: 'phrasal-verb', translation: 'Agotarse / quemarse.',            example: 'What happens if one of us burns out?',           definition: 'to become exhausted from sustained pressure' },
-        { id: 'v3', word: 'a procedure',                   pos: 'noun',         translation: 'Un procedimiento.',               example: 'The small daily disagreements that don\'t have a procedure.', definition: 'an agreed way of handling a type of situation' },
-        { id: 'v5', word: 'in writing',                    pos: 'phrase',       translation: 'Por escrito.',                    example: 'If we had agreed in writing in month one.',      definition: 'written down, usually in a contract or document' },
-        { id: 'v6', word: 'staffing',                      pos: 'noun',         translation: 'Dotación de personal.',          example: 'Who decides staffing?',                          definition: 'decisions about who to hire or assign to work' },
-        { id: 'v8', word: 'by and large',                  pos: 'phrase',       translation: 'En general.',                     example: 'By and large, it isn\'t money.',                 definition: 'B1+ hedged generalisation' },
-        { id: 'v9', word: 'ego',                           pos: 'noun',         translation: 'El ego.',                         example: 'Because of money or ego.',                       definition: 'the part of you that cares about being right or important' },
-        { id: 'v10', word: 'to end it before you begin',   pos: 'phrase',       translation: 'Planear el final antes de empezar.', example: 'Plan how you want to end it before you begin.', definition: 'to decide the exit terms of a project at the start, not at the end' },
+        { id: 'v1', word: 'to sign a lease',               pos: 'phrase'       ,  translation: 'Firmar un contrato de alquiler.', example: "We signed the lease on a new flat.", definition: 'to commit to renting a space' },
+        { id: 'v2', word: 'to burn out',                   pos: 'phrasal-verb', translation: 'Agotarse / quemarse.',            example: "He burned out after two years in that job.",           definition: 'to become exhausted from sustained pressure' },
+        { id: 'v3', word: 'a procedure',                   pos: 'noun',         translation: 'Un procedimiento.',               example: "There's a procedure for fire alarms.", definition: 'an agreed way of handling a type of situation' },
+        { id: 'v5', word: 'in writing',                    pos: 'phrase',       translation: 'Por escrito.',                    example: "Can I have that in writing?",      definition: 'written down, usually in a contract or document' },
+        { id: 'v6', word: 'staffing',                      pos: 'noun',         translation: 'Dotación de personal.',          example: "The hospital has a staffing problem.",                          definition: 'decisions about who to hire or assign to work' },
+        { id: 'v8', word: 'by and large',                  pos: 'phrase',       translation: 'En general.',                     example: "By and large, the neighbours are friendly.",                 definition: 'B1+ hedged generalisation' },
+        { id: 'v9', word: 'ego',                           pos: 'noun',         translation: 'El ego.',                         example: "His ego is bigger than his talent.",                       definition: 'the part of you that cares about being right or important' },
+        { id: 'v10', word: "distant",   pos: 'adjective',       translation: "Distante / poco cercano.", example: "We were close at school, but now we're distant.", definition: "not close or friendly any more" },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "burn out" means to…',
@@ -72,14 +72,14 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
             { id: 'b', text: 'become exhausted by pressure' },
             { id: 'c', text: 'lose interest in your friends' }
           ],
-          correct: 'b', explain: 'Elena asks what happens "if one of us burns out" and can\'t work any more.' },
+          correct: 'b', explain: "To burn out = to have no energy left after a long time under pressure." },
         { kind: 'mcq', id: 'vq2', prompt: '"By and large" at the start of a sentence signals…',
           options: [
             { id: 'a', text: 'an exact claim with no exceptions' },
             { id: 'b', text: 'a complete change of topic' },
             { id: 'c', text: 'a general idea with exceptions' }
           ],
-          correct: 'c', explain: 'It means "in most cases". Elena says "By and large, it isn\'t money", so sometimes it is.' },
+          correct: 'c', explain: "It means \"in most cases\", so there can be exceptions." },
         { kind: 'mcq', id: 'vq3', prompt: 'If something is "in writing", it is…',
           options: [
             { id: 'a', text: 'imagined' },
@@ -90,7 +90,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Rocío has just asked about Nati. Guess what Elena tells her.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What will Elena say killed the friendship?',
           options: [
@@ -110,7 +110,7 @@ export const lessonB1PlusWorkingWithBestFriend: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['What Elena says killed the friendship', 'Nati\'s "simpler than it is" line', 'The three things Elena would do differently'],
+      listenFor: ['What Elena says killed the friendship', "What Nati used to say", 'The three things Elena would do differently'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Elena\'s main reframe is that the problem wasn\'t…',
           options: [

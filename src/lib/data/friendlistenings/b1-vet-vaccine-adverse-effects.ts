@@ -76,13 +76,13 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Vaccines protect cats and dogs, but a few animals have side-effects. Today two vets talk about what has happened this year.",
-      intro:     'Vaccines protect cats and dogs from serious illness, but a small number of animals have side-effects after the shot. Most are mild — a short fever, a sore leg, some swelling at the injection site. Today you\'ll hear two vets talk about what has happened at their clinic this year.',
+      slideIntro: "Dr. Lena has just finished a report on how cats and dogs reacted to their vaccines this year. Dr. Omar has a few questions.",
+      intro:     "Dr. Lena has just finished a report on how cats and dogs reacted to their vaccines this year. Dr. Omar has a few questions. Some vaccines cause more reactions than others, and Omar wants to know how this year compares.",
       hookEmoji: '🐾',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever vaccinated a pet (yours or a patient)? If you have, when was it, and did the animal have any reaction?' },
         { id: 'li2', prompt: 'When a pet has a side-effect after a vaccine, who should the owner call first — the vet or the pharmacy?' },
-        { id: 'li3', prompt: 'If a vaccine causes a reaction in 7 out of 100 animals, is that high, low, or normal? Why?', hint: 'It depends on how serious the reaction is — not just the number.' },
+        { id: 'li3', prompt: "If a vaccine causes a reaction in 5 out of 100 animals, is that high, low, or normal? Why?", hint: 'It depends on how serious the reaction is — not just the number.' },
       ],
     },
 
@@ -92,20 +92,20 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
       title: 'Key chunks',
       intro: 'Eight chunks for talking about vaccines and side-effects at the clinic.',
       items: [
-        { id: 'v1', word: 'a vaccine',                    pos: 'noun',      translation: 'Una vacuna — la preparación que se da para prevenir una enfermedad.',                                   example: 'FVRCP is a vaccine for cats.',                             definition: 'a medical preparation that protects against a disease' },
-        { id: 'v2', word: 'a side-effect / adverse effect', pos: 'noun',    translation: 'Un efecto secundario — una reacción no deseada después de un medicamento o vacuna.',                    example: 'Most side-effects are mild.',                              definition: 'an unwanted reaction to a medicine or vaccine' },
-        { id: 'v3', word: 'the injection site',           pos: 'noun',      translation: 'El lugar donde se puso la inyección (típicamente en la piel).',                                         example: 'A little swelling at the injection site.',                 definition: 'the place on the body where a shot was given' },
-        { id: 'v4', word: 'mild (vs serious)',            pos: 'adjective', translation: 'Suave / leve. Lo opuesto de "serious" (grave).',                                                        example: 'Most reactions have been mild.',             definition: 'light, not severe' },
-        { id: 'v5', word: 'swelling',                     pos: 'noun',      translation: 'Hinchazón — cuando una parte del cuerpo se pone más grande por una reacción.',                          example: 'A little swelling is common after a shot.',                        definition: 'a part of the body becoming larger because of a reaction' },
-        { id: 'v6', word: 'an allergic reaction',         pos: 'noun',      translation: 'Una reacción alérgica — el sistema inmune responde más fuerte de lo normal.',                            example: 'In March, a dog had an allergic reaction.',                  definition: 'when the immune system reacts strongly to something' },
-        { id: 'v7', word: 'a core vaccine (vs non-core)', pos: 'noun',      translation: 'Una vacuna "core" es la que se da a TODOS los animales. Una "non-core" solo a algunos (según riesgo).', example: 'FeLV is a non-core vaccine — only for cats that go outside.', definition: 'a vaccine every animal should have (core), vs. one only for some animals' },
-        { id: 'v8', word: 'a sarcoma',                    pos: 'noun',      translation: 'Un sarcoma — un tipo de tumor. En gatos puede aparecer raramente en el sitio de inyección.',              example: 'Have you seen any sarcomas this year?',                     definition: 'a type of tumour; a rare risk at feline injection sites' },
+        { id: 'v1', word: 'a vaccine',                    pos: 'noun',      translation: 'Una vacuna — la preparación que se da para prevenir una enfermedad.',                                   example: "The flu vaccine is free here.",                             definition: 'a medical preparation that protects against a disease' },
+        { id: 'v2', word: 'a side-effect / adverse effect', pos: 'noun',    translation: 'Un efecto secundario — una reacción no deseada después de un medicamento o vacuna.',                    example: "Headaches are a side-effect of this medicine.",                              definition: 'an unwanted reaction to a medicine or vaccine' },
+        { id: 'v3', word: 'the injection site',           pos: 'noun',      translation: 'El lugar donde se puso la inyección (típicamente en la piel).',                                         example: "The injection site may feel sore.",                 definition: 'the place on the body where a shot was given' },
+        { id: 'v4', word: 'mild (vs serious)',            pos: 'adjective', translation: 'Suave / leve. Lo opuesto de "serious" (grave).',                                                        example: "She had a mild cold.",             definition: 'light, not severe' },
+        { id: 'v5', word: 'swelling',                     pos: 'noun',      translation: 'Hinchazón — cuando una parte del cuerpo se pone más grande por una reacción.',                          example: "There is some swelling around his knee.",                        definition: 'a part of the body becoming larger because of a reaction' },
+        { id: 'v6', word: 'an allergic reaction',         pos: 'noun',      translation: 'Una reacción alérgica — el sistema inmune responde más fuerte de lo normal.',                            example: "Peanuts can cause an allergic reaction.",                  definition: 'when the immune system reacts strongly to something' },
+        { id: 'v7', word: 'a core vaccine (vs non-core)', pos: 'noun',      translation: 'Una vacuna "core" es la que se da a TODOS los animales. Una "non-core" solo a algunos (según riesgo).', example: "A core vaccine is for every animal; a non-core vaccine isn't.", definition: 'a vaccine every animal should have (core), vs. one only for some animals' },
+        { id: 'v8', word: 'a sarcoma',                    pos: 'noun',      translation: 'Un sarcoma — un tipo de tumor. En gatos puede aparecer raramente en el sitio de inyección.',              example: "A sarcoma is a type of cancer.",                     definition: 'a type of tumour; a rare risk at feline injection sites' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"Most reactions have been mild" means the side-effects were usually…',
+          prompt: "If a reaction is \"mild\", it is usually…",
           options: [
             { id: 'a', text: 'light — not severe' },
             { id: 'b', text: 'long-lasting — many months' },
@@ -118,11 +118,11 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"FeLV is a non-core vaccine" means it is given to…',
+          prompt: "A \"non-core\" vaccine is given to…",
           options: [
             { id: 'a', text: 'only kittens under six months old' },
             { id: 'b', text: 'only dogs, and never to cats' },
-            { id: 'c', text: 'only cats at risk, like outdoor cats' },
+            { id: 'c', text: "only the animals that really need it" },
             { id: 'd', text: 'every cat, with no exceptions' }
           ],
           correct: 'c',
@@ -148,7 +148,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Lena has a new report. Guess how the conversation will go.',
+      intro: "Lena has the numbers for this year, and Omar wants to hear them. Guess what she has found.",
       questions: [
         {
           kind: 'mcq',
@@ -197,7 +197,7 @@ export const lessonB1VetVaccineAdverseEffects: FLLesson = {
       listenFor: [
         'Which vaccine has the highest reaction rate',
         'Which vaccine has the lowest',
-        'What happened to the one serious case',
+        "If there were any serious cases",
       ],
       allowTranscript: false,
       questions: [

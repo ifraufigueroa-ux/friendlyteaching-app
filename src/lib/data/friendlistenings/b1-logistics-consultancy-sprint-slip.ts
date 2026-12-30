@@ -78,13 +78,13 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Consultants often have to give clients bad news. Today a project is behind, but the consultant has a way to hit the February target.",
-      intro:     'In logistics consulting, half the job is delivering difficult updates to a client without losing them. Today you\'ll hear a consultant tell his client the distribution-network project is behind — and offer a way to still hit her February target.',
+      slideIntro: "Clara calls her consultant, Rohan, and asks for the honest version: is the network project on time? The answer isn't easy to give.",
+      intro:     "Clara calls her consultant, Rohan, and asks for the honest version: is the network project on time? The answer isn't easy to give. Rohan's team is redesigning her company's distribution network, and she has a cost target to hit in February.",
       hookEmoji: '🚚',
       openQuestions: [
         { id: 'li1', prompt: 'In a supply-chain project, which problem scares you the most: dirty data, late delivery, or carrier reliability? Why?' },
         { id: 'li2', prompt: 'Have you ever had to tell a client or a boss a project was behind? How did you prepare the conversation?' },
-        { id: 'li3', prompt: 'Which is better: shipping a smaller phase-one on time, or shipping the full project a few weeks late?', hint: 'The answer usually depends on who the stakeholder reports to.' },
+        { id: 'li3', prompt: "When a project is late, what should a consultant talk about first: the problem, the reason or the solution?", hint: "There isn't one right answer. Think about who is listening." },
       ],
     },
 
@@ -96,23 +96,23 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
       intro: 'These 8 chunks are the ones any B1 consultant needs in a real client sync. They\'re generic enough to reuse across industries — but you\'ll hear them all here.',
       items: [
         { id: 'v1', word: 'to jump on (a call)',        pos: 'phrasal-verb', translation: 'Sumarse / meterse a una llamada o reunión, especialmente con poca anticipación.', example: 'Thanks for jumping on.',                                           definition: 'to join a call or meeting quickly' },
-        { id: 'v2', word: 'to be behind',               pos: 'phrase',       translation: 'Estar atrasado/a (respecto al plan, cronograma).',                                   example: 'We\'re two sprints behind.',                                       definition: 'to be late / not on schedule' },
-        { id: 'v3', word: 'to turn out to be + adjective', pos: 'phrasal-verb', translation: 'Resultar ser + adjetivo. Para revelar algo que no se esperaba.',                     example: 'The master data turned out to be dirtier than we estimated.',       definition: 'to end up being, often unexpectedly' },
-        { id: 'v4', word: 'to scale back',               pos: 'phrasal-verb', translation: 'Reducir el alcance / tamaño de algo.',                                               example: 'We scale back for phase one.',                                     definition: 'to reduce the size or scope' },
-        { id: 'v5', word: 'phase two (/ one / three)',   pos: 'noun',         translation: 'Fase dos — segunda etapa de un proyecto después del lanzamiento inicial.',          example: 'Move everything else to phase two in Q2.',                         definition: 'a later stage of a project' },
-        { id: 'v6', word: 'to push back on (sth)',       pos: 'phrasal-verb', translation: 'Oponerse / resistirse a algo.',                                                      example: 'Warehouse ops is going to push back on running two networks.',       definition: 'to resist or disagree with a decision' },
-        { id: 'v7', word: 'a schedule slip',              pos: 'noun',        translation: 'Un atraso en el cronograma. Suave; menos alarmante que "a delay".',                   example: '…a stronger story than any schedule slip.',                        definition: 'a delay against the planned timeline' },
-        { id: 'v8', word: 'to walk (sth) to (sb)',        pos: 'phrase',      translation: 'Llevar algo en persona / presentarlo cara a cara a alguien (típicamente arriba).',    example: 'I\'ll walk it to my CEO Monday morning.',                           definition: 'to personally present something to someone' },
+        { id: 'v2', word: 'to be behind',               pos: 'phrase',       translation: 'Estar atrasado/a (respecto al plan, cronograma).',                                   example: "The builders are three weeks behind.",                                       definition: 'to be late / not on schedule' },
+        { id: 'v3', word: 'to turn out to be + adjective', pos: 'phrasal-verb', translation: 'Resultar ser + adjetivo. Para revelar algo que no se esperaba.',                     example: "The exam turned out to be easier than I expected.",       definition: 'to end up being, often unexpectedly' },
+        { id: 'v4', word: 'to scale back',               pos: 'phrasal-verb', translation: 'Reducir el alcance / tamaño de algo.',                                               example: "We had to scale back the party.",                                     definition: 'to reduce the size or scope' },
+        { id: 'v5', word: 'phase two (/ one / three)',   pos: 'noun',         translation: 'Fase dos — segunda etapa de un proyecto después del lanzamiento inicial.',          example: "The new library will open in phase two.",                         definition: 'a later stage of a project' },
+        { id: 'v6', word: 'to push back on (sth)',       pos: 'phrasal-verb', translation: 'Oponerse / resistirse a algo.',                                                      example: "The teachers pushed back on the new timetable.",       definition: 'to resist or disagree with a decision' },
+        { id: 'v7', word: 'a schedule slip',              pos: 'noun',        translation: 'Un atraso en el cronograma. Suave; menos alarmante que "a delay".',                   example: "One supplier caused a schedule slip.",                        definition: 'a delay against the planned timeline' },
+        { id: 'v8', word: 'to walk (sth) to (sb)',        pos: 'phrase',      translation: 'Llevar algo en persona / presentarlo cara a cara a alguien (típicamente arriba).',    example: "I'll walk the contract to the lawyer myself.",                           definition: 'to personally present something to someone' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"We\'re two sprints behind" means the team is…',
+          prompt: "\"We're three weeks behind\" means the team is…",
           options: [
-            { id: 'a', text: 'two weeks ahead of schedule' },
-            { id: 'b', text: 'two sprints without work' },
-            { id: 'c', text: 'two sprints late on the plan' },
+            { id: 'a', text: "three weeks ahead of schedule" },
+            { id: 'b', text: "three weeks without work" },
+            { id: 'c', text: "three weeks late on the plan" },
           ],
           correct: 'c',
           explain: '"Behind" in project speak = late relative to the plan. Its opposite is "ahead".',
@@ -120,7 +120,7 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"We scaled back the phase one launch" means you…',
+          prompt: "\"We scaled back the wedding\" means you…",
           options: [
             { id: 'a', text: 'made it smaller' },
             { id: 'b', text: 'made it bigger' },
@@ -132,9 +132,9 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: 'Warehouse ops "pushed back on" the two-network plan. They were…',
+          prompt: "The teachers \"pushed back on\" the new timetable. They were…",
           options: [
-            { id: 'a', text: 'preparing the racks for it' },
+            { id: 'a', text: "asking for more time to prepare it" },
             { id: 'b', text: 'resisting the idea' },
             { id: 'c', text: 'approving it quickly' },
           ],
@@ -148,7 +148,7 @@ export const lessonB1LogisticsConsultancySprintSlip: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Rohan is about to tell Clara the network redesign is behind. Guess how the conversation goes.',
+      intro: "Clara has asked for the honest version. Guess how the conversation goes.",
       questions: [
         {
           kind: 'mcq',

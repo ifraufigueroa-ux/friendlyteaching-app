@@ -79,13 +79,13 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "18 tonnes of salmon, and a plane that closes in a few hours. A duty manager in Santiago decides what flies and what waits.",
-      intro:     'Air cargo lives or dies by the uplift window — the few hours before a freighter closes its ramp. In this listening, a duty manager at Santiago airport cargo has to decide what makes the flight and what gets rolled, without breaking the cold chain on 18 tonnes of salmon.',
+      slideIntro: "Tonight's cargo plane to Miami is waiting for a load of fresh salmon, and the trucks are late. Marcela, at the airport, calls Omar.",
+      intro:     "Tonight's cargo plane to Miami is waiting for a load of fresh salmon, and the trucks are late. Marcela, at the airport, calls Omar. Marcela is the duty manager at Santiago airport cargo; Omar works for the airline. The fish has to stay cold, and the plane won't wait for long.",
       hookEmoji: '✈️',
       openQuestions: [
         { id: 'li1', prompt: 'What do you think is the hardest part of running cargo at an airport: the time pressure, the paperwork, or the cold chain? Why?' },
         { id: 'li2', prompt: 'Have you ever had to decide what to ship first when you couldn\'t ship everything? What did you prioritise?' },
-        { id: 'li3', prompt: 'If a truck is late and you can only put part of the shipment on the plane, is it better to force everything or split it? What depends on?', hint: 'Think about perishables vs. non-perishables.' },
+        { id: 'li3', prompt: "Which products can't wait when there is a delay? Who pays if they arrive in bad condition?", hint: "Think about food, flowers and medicine." },
       ],
     },
 
@@ -96,20 +96,20 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
       slideIntro: "Eight chunks you hear every day in air cargo. The patterns behind them work in any job.",
       intro: 'Eight chunks you hear every day on an air cargo station. They\'re specific enough to sound like you work in this industry — but the patterns (modals, first conditional, phrasal verbs) transfer anywhere.',
       items: [
-        { id: 'v1', word: 'the uplift window',          pos: 'noun',         translation: 'La ventana de tiempo para cargar un vuelo antes del cut-off.',                              example: 'We\'re still making the uplift window.',                            definition: 'the time window to load a flight before the ramp closes' },
-        { id: 'v2', word: 'to roll (cargo / a pallet)', pos: 'verb',         translation: 'Mover una carga al siguiente vuelo porque no alcanza el actual. No se pierde, se "rolea".', example: 'We\'d roll the other two pallets to Thursday.',                     definition: 'to move cargo to the next flight when it misses this one' },
-        { id: 'v3', word: 'a reefer (truck / container)', pos: 'noun',       translation: 'Un camión o contenedor refrigerado. "Reefer" es industry slang por "refrigerated".',          example: 'The reefers from Puerto Montt are ninety minutes behind.',          definition: 'a refrigerated truck or container' },
-        { id: 'v4', word: 'build-up',                    pos: 'noun',        translation: 'La construcción / palletizado de la carga sobre un ULD (unit load device) antes de subir al avión.', example: 'My build-up team can\'t turn that around in time.',                   definition: 'the palletising of cargo onto a ULD before loading' },
-        { id: 'v5', word: 'the cold chain',              pos: 'noun',        translation: 'La cadena de frío — temperatura controlada de principio a fin para productos perecederos.',  example: 'We protect the cold chain by rolling the extra pallets.',            definition: 'the continuous temperature-controlled chain for perishables' },
-        { id: 'v6', word: 'to break out of (sth)',       pos: 'phrasal-verb',translation: 'Romper / salirse de algo (una cadena, un plan). En cold chain = incidente de temperatura.',  example: '…rather than break out of cold chain on all eighteen tonnes.',       definition: 'to fall out of a controlled state (temperature, plan, process)' },
-        { id: 'v7', word: 'an AWB (air waybill)',        pos: 'noun',        translation: 'El documento base del envío aéreo. Un AWB puede partirse (split) si son varios destinos / partes.', example: 'They\'re on their own single AWB, so we can split it cleanly.',    definition: 'the key shipping document that travels with air cargo' },
-        { id: 'v8', word: 'ramp cut-off',                pos: 'noun',        translation: 'La hora límite en la que la carga tiene que estar en pista para que suba al vuelo.',          example: '…before the ramp cut-off.',                                           definition: 'the deadline for cargo to be on the ramp before loading closes' },
+        { id: 'v1', word: 'the uplift window',          pos: 'noun',         translation: 'La ventana de tiempo para cargar un vuelo antes del cut-off.',                              example: "The uplift window closes at midnight.",                            definition: 'the time window to load a flight before the ramp closes' },
+        { id: 'v2', word: 'to roll (cargo / a pallet)', pos: 'verb',         translation: 'Mover una carga al siguiente vuelo porque no alcanza el actual. No se pierde, se "rolea".', example: "The airline rolled our boxes to the next flight.",                     definition: 'to move cargo to the next flight when it misses this one' },
+        { id: 'v3', word: 'a reefer (truck / container)', pos: 'noun',       translation: 'Un camión o contenedor refrigerado. "Reefer" es industry slang por "refrigerated".',          example: "A reefer keeps fruit cold on the road.",          definition: 'a refrigerated truck or container' },
+        { id: 'v4', word: 'build-up',                    pos: 'noun',        translation: 'La construcción / palletizado de la carga sobre un ULD (unit load device) antes de subir al avión.', example: "Build-up takes about three hours.",                   definition: 'the palletising of cargo onto a ULD before loading' },
+        { id: 'v5', word: 'the cold chain',              pos: 'noun',        translation: 'La cadena de frío — temperatura controlada de principio a fin para productos perecederos.',  example: "Vaccines travel in a cold chain.",            definition: 'the continuous temperature-controlled chain for perishables' },
+        { id: 'v6', word: 'to break out of (sth)',       pos: 'phrasal-verb',translation: 'Romper / salirse de algo (una cadena, un plan). En cold chain = incidente de temperatura.',  example: "The medicine can't break out of its temperature range.",       definition: 'to fall out of a controlled state (temperature, plan, process)' },
+        { id: 'v7', word: 'an AWB (air waybill)',        pos: 'noun',        translation: 'El documento base del envío aéreo. Un AWB puede partirse (split) si son varios destinos / partes.', example: "Every shipment travels with an AWB.",    definition: 'the key shipping document that travels with air cargo' },
+        { id: 'v8', word: 'ramp cut-off',                pos: 'noun',        translation: 'La hora límite en la que la carga tiene que estar en pista para que suba al vuelo.',          example: "The boxes arrived ten minutes after the ramp cut-off.",                                           definition: 'the deadline for cargo to be on the ramp before loading closes' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"We rolled the pallet to Thursday" means the pallet…',
+          prompt: "\"The airline rolled the pallet\" means the pallet…",
           options: [
             { id: 'a', text: 'was damaged and thrown away' },
 
@@ -155,7 +155,7 @@ export const lessonB1PlusAirplaneCargoHotSalmon: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Marcela has a tight uplift window and trucks that are 90 minutes late. Predict how the conversation goes.',
+      intro: "Marcela has a plane to load and trucks that aren't there yet. Predict how the conversation goes.",
       questions: [
         {
           kind: 'mcq',

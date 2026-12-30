@@ -92,8 +92,8 @@ export const lessonB2PlusThreeBreaches: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Three real breaches made the news. Someone looks back and asks one simple question: how did the attackers get in?",
-      intro:     'You have already heard three security stories told from inside a team. This time, someone looks back at three real breaches that made the news and asks a simple question: how did the attackers get in?',
+      slideIntro: "Three huge companies were hacked, and it made the news. Tessa asks Joel, who helps companies recover, how the attackers got in.",
+      intro:     "Three huge companies were hacked, and it made the news. Tessa asks Joel, who helps companies recover, how the attackers got in. The companies are Equifax, Maersk and Marks & Spencer. She expects a story about brilliant hackers.",
       hookEmoji: '🔓',
       openQuestions: [
         { id: 'li1', prompt: 'Which real data breach do you remember best? What do you think went wrong?' },
@@ -107,14 +107,14 @@ export const lessonB2PlusThreeBreaches: FLLesson = {
       title: 'Key vocabulary',
       intro: 'Eight expressions from the interview. You already know the technical words, so this list is about telling the story.',
       items: [
-        { id: 'v1', word: 'to slip through the net',  pos: 'idiom',        translation: 'Pasar inadvertido, escaparse de un control.', example: 'One system slipped through the net.', definition: 'to be missed by a system that should have caught it' },
-        { id: 'v2', word: 'to go blind',              pos: 'phrase',       translation: 'Quedarse ciego; aquí, dejar de detectar.', example: 'The tool had gone blind.', definition: 'to lose the ability to see; here, to stop detecting anything' },
-        { id: 'v3', word: 'to spot',                  pos: 'verb',         translation: 'Detectar, darse cuenta de algo.', example: 'They spotted the attackers.', definition: 'to notice someone or something, especially when it is not easy' },
-        { id: 'v4', word: 'to get caught up in (sth)', pos: 'phrasal-verb', translation: 'Verse envuelto en algo sin quererlo.', example: 'Maersk got caught up in it.', definition: 'to become involved in something you did not choose' },
-        { id: 'v5', word: 'to wipe (sth) out',        pos: 'phrasal-verb', translation: 'Destruir o borrar por completo.', example: 'Every copy had been wiped out.', definition: 'to destroy something completely' },
-        { id: 'v6', word: 'to talk your way in',      pos: 'idiom',        translation: 'Lograr entrar a punta de labia.', example: 'They talked their way in through an outside supplier.', definition: 'to get access by persuading or deceiving someone' },
-        { id: 'v7', word: 'to look after (sth)',      pos: 'phrasal-verb', translation: 'Encargarse de algo, cuidarlo.', example: 'Somebody has to look after the dull jobs.', definition: 'to be responsible for something and keep it in good condition' },
-        { id: 'v8', word: 'to get back on your feet', pos: 'idiom',        translation: 'Recuperarse, volver a ponerse en pie.', example: 'How fast could you get back on your feet?', definition: 'to return to normal after a difficult time' },
+        { id: 'v1', word: 'to slip through the net',  pos: 'idiom',        translation: 'Pasar inadvertido, escaparse de un control.', example: "One mistake slipped through the net.", definition: 'to be missed by a system that should have caught it' },
+        { id: 'v2', word: 'to go blind',              pos: 'phrase',       translation: 'Quedarse ciego; aquí, dejar de detectar.', example: "At midnight, all the cameras went blind.", definition: 'to lose the ability to see; here, to stop detecting anything' },
+        { id: 'v3', word: 'to spot',                  pos: 'verb',         translation: 'Detectar, darse cuenta de algo.', example: "I spotted my teacher on the beach.", definition: 'to notice someone or something, especially when it is not easy' },
+        { id: 'v4', word: 'to get caught up in (sth)', pos: 'phrasal-verb', translation: 'Verse envuelto en algo sin quererlo.', example: "We got caught up in the traffic after the match.", definition: 'to become involved in something you did not choose' },
+        { id: 'v5', word: 'to wipe (sth) out',        pos: 'phrasal-verb', translation: 'Destruir o borrar por completo.', example: "The flood wiped out the harvest.", definition: 'to destroy something completely' },
+        { id: 'v6', word: 'to talk your way in',      pos: 'idiom',        translation: 'Lograr entrar a punta de labia.', example: "He talked his way into the concert.", definition: 'to get access by persuading or deceiving someone' },
+        { id: 'v7', word: 'to look after (sth)',      pos: 'phrasal-verb', translation: 'Encargarse de algo, cuidarlo.', example: "Who looks after your dog when you travel?", definition: 'to be responsible for something and keep it in good condition' },
+        { id: 'v8', word: 'to get back on your feet', pos: 'idiom',        translation: 'Recuperarse, volver a ponerse en pie.', example: "It took her a year to get back on her feet.", definition: 'to return to normal after a difficult time' },
       ],
       quiz: [
         {

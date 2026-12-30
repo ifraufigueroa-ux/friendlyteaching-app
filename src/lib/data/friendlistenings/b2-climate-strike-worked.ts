@@ -15,7 +15,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB2ClimateStrikeWorked: FLLesson = {
   id:           'b2-climate-strike-worked',
   title:        'Why the climate strike worked where others failed',
-  subtitle:     'A social-movements sociologist on strategy, not slogans',
+  subtitle:     "A sociologist on why some movements win",
   level:        'B2',
   topic:        'Social movements · strategy · climate politics',
   scenario:     'Dr Noor Haddad studies why some social movements translate attention into policy and others don\'t. Asked by Ivan Ruiz about the 2026 climate strike that forced a cabinet reshuffle in three European governments, she refuses the moral framing and points at five specific moves the organisers made that most earlier strikes missed.',
@@ -54,25 +54,25 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌡',
-      slideIntro: "Movements don't win just because they are morally louder. Noor Haddad explains the choices behind the 2026 climate strike.",
-      intro: 'Social movements that succeed don\'t usually do so because they were morally louder than earlier ones — they do it because they made strategic choices the earlier ones didn\'t. Today, sociologist Noor Haddad explains exactly which strategic choices the 2026 climate strike made, and refuses the moral framing on the way in. Sources below.',
+      slideIntro: "Years of climate marches changed very little. Then came a strike that shook three governments. Ivan asks Noor what was different.",
+      intro: "Years of climate marches changed very little. Then came a strike that shook three governments. Ivan asks Noor what was different. She is a sociologist who studies why some movements win and others don't. Sources below.",
       openQuestions: [
-        { id: 'li1', prompt: 'When a protest movement in your country succeeded or failed, could you name the STRATEGIC reason why — or do you tend to say "the public wasn\'t ready"?' },
-        { id: 'li2', prompt: 'Is there a moral problem with treating activism as strategy? Why do we flinch from that framing?' },
-        { id: 'li3', prompt: 'Which of Noor\'s five moves — holding fire, measurable demand, business counter-case, inside defection, sunset clause — do you think is easiest to replicate in another context?' },
+        { id: 'li1', prompt: "Think of a protest movement in your country. Did it succeed or fail? Why?" },
+        { id: 'li2', prompt: "What makes you take a protest seriously?" },
+        { id: 'li3', prompt: "If you had to plan a protest, what would you ask for, and how long would it last?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'to fizzle out',           pos: 'phrasal-verb', translation: 'Apagarse, perder fuerza.', example: 'The earlier mobilisations fizzled out.', definition: 'to lose energy gradually and come to nothing' },
-        { id: 'v2', word: 'to hold (one\'s) fire',   pos: 'idiom', translation: 'Contener el fuego / esperar antes de actuar.', example: 'They held their fire for eleven months.', definition: 'to delay a decisive action deliberately, for tactical reasons' },
-        { id: 'v3', word: 'a measurable demand',     pos: 'noun', translation: 'Una demanda medible.', example: 'A measurable, revocable demand.', definition: 'a request specific enough that you can check whether it was met' },
-        { id: 'v5', word: 'to hollow out',           pos: 'phrasal-verb', translation: 'Vaciar de contenido.', example: 'They hollowed out the business case against them.', definition: 'to empty something of its substance while leaving the shell' },
-        { id: 'v7', word: 'a sunset clause',         pos: 'noun', translation: 'Una cláusula de caducidad.', example: 'They set a sunset clause on the action.', definition: 'a built-in end date after which something stops automatically' },
-        { id: 'v8', word: 'the base rate',           pos: 'noun', translation: 'La tasa base.', example: 'The base rate changes.', definition: 'the typical level of something across many cases — a statistical baseline' },
-        { id: 'v9', word: 'to resist the frame (of)', pos: 'phrase', translation: 'Rebatir el marco (de).', example: 'Let me resist the frame of your question.', definition: 'to refuse to answer inside the assumptions of a question' },
-        { id: 'v10', word: 'strategically poorer, not morally weaker', pos: 'phrase', translation: 'Más pobres en estrategia, no más débiles moralmente.', example: 'The earlier movements were strategically poorer, not morally weaker.', definition: 'a B2 reframing move that separates tactics from ethics' },
+        { id: 'v1', word: 'to fizzle out',           pos: 'phrasal-verb', translation: 'Apagarse, perder fuerza.', example: "The party fizzled out before midnight.", definition: 'to lose energy gradually and come to nothing' },
+        { id: 'v2', word: 'to hold (one\'s) fire',   pos: 'idiom', translation: 'Contener el fuego / esperar antes de actuar.', example: "The journalist held her fire until she had proof.", definition: 'to delay a decisive action deliberately, for tactical reasons' },
+        { id: 'v3', word: 'a measurable demand',     pos: 'noun', translation: 'Una demanda medible.', example: "\"Free buses by May\" is a measurable demand.", definition: 'a request specific enough that you can check whether it was met' },
+        { id: 'v5', word: 'to hollow out',           pos: 'phrasal-verb', translation: 'Vaciar de contenido.', example: "Online shopping hollowed out the town centre.", definition: 'to empty something of its substance while leaving the shell' },
+        { id: 'v7', word: 'a sunset clause',         pos: 'noun', translation: 'Una cláusula de caducidad.', example: "The law has a sunset clause: it ends in 2030.", definition: 'a built-in end date after which something stops automatically' },
+        { id: 'v8', word: 'the base rate',           pos: 'noun', translation: 'La tasa base.', example: "For new restaurants, the base rate of success is low.", definition: 'the typical level of something across many cases — a statistical baseline' },
+        { id: 'v9', word: 'to resist the frame (of)', pos: 'phrase', translation: 'Rebatir el marco (de).', example: "I'd resist the frame of that debate.", definition: 'to refuse to answer inside the assumptions of a question' },
+        { id: 'v10', word: "a coalition", pos: 'noun', translation: "Una coalición / alianza de grupos distintos.", example: "Three small parties formed a coalition.", definition: "different groups that agree to work together for one goal" },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a movement "fizzles out", it…',
@@ -80,23 +80,23 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
 { id: 'b', text: 'becomes very powerful' },
 { id: 'c', text: 'slowly loses energy' }
           ],
-          correct: 'c', explain: 'The host describes it: marches, headlines, hashtags, "and then nothing".' },
+          correct: 'c', explain: "\"Fizzle out\" is what a firework does when it dies slowly, without a bang." },
         { kind: 'mcq', id: 'vq2', prompt: 'A "sunset clause" is…',
           options: [{ id: 'a', text: 'a decoration in the text of a law' },
 { id: 'b', text: 'a rule about working after dark' },
 { id: 'c', text: 'a fixed date when something ends' }
           ],
-          correct: 'c', explain: 'The organisers said the action "would end anyway" after seven days.' },
+          correct: 'c', explain: "The end date is decided in advance, so nobody has to vote to stop it." },
         { kind: 'mcq', id: 'vq3', prompt: '"To hold one\'s fire" means…',
           options: [{ id: 'a', text: 'to attack as soon as possible' },
 { id: 'b', text: 'to wait on purpose before acting' },
 { id: 'c', text: 'to protect something from a fire' }
           ],
-          correct: 'b', explain: 'The organisers "refused to announce dates for eleven months" while they built the coalition.' },
+          correct: 'b', explain: "The image is a soldier who has a target but waits for the right moment." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Ivan wants to know why this strike worked. Guess how Noor explains it.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Noor\'s opening move will be to…',
           options: [
@@ -116,7 +116,7 @@ export const lessonB2ClimateStrikeWorked: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['Noor\'s refusal of the moral frame', 'The 5 specific strategic moves she names', 'Her reply to the "won\'t scale" objection'],
+      listenFor: ["How Noor answers Ivan's first question", 'The 5 specific strategic moves she names', 'Her reply to the "won\'t scale" objection'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Noor\'s overall reframe is that earlier climate strikes were…',
           options: [

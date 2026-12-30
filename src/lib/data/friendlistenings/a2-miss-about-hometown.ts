@@ -9,7 +9,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA2MissAboutHometown: FLLesson = {
   id:           'a2-miss-about-hometown',
   title:        'What I miss about my hometown',
-  subtitle:     'A woman in Madrid lists three small things',
+  subtitle:     "A woman in Madrid talks about home",
   level:        'A2',
   topic:        'Home · identity · small things',
   scenario:     'Fer moved to Madrid five years ago. She misses her hometown, but not the beach or the food that tourists expect — three very specific small things.',
@@ -37,25 +37,25 @@ export const lessonA2MissAboutHometown: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌆',
-      slideIntro: "People who move away often miss small, surprising things. Today Fer tells us three things she misses about her town.",
-      intro: 'When people move away from their hometown, they miss things. But the real things they miss are usually small and surprising — not what a tourist would expect. Today Fer tells us three small things she misses about her coastal town.',
+      slideIntro: "Fer moved from a small town on the coast to Madrid. People always ask her, \"What do you miss?\" Today she answers.",
+      intro: "Fer moved from a small town on the coast to Madrid. People always ask her, \"What do you miss?\" Today she answers. She tells us about the town she left.",
       openQuestions: [
         { id: 'li1', prompt: 'Do you live in the same town where you were born? If not, what do you miss?' },
-        { id: 'li2', prompt: 'Think of one SMALL thing you miss (a sound, a smell, a time of day). Describe it.' },
-        { id: 'li3', prompt: 'Why do we miss small things more than big things?' },
+        { id: 'li2', prompt: "Think of a place from your childhood. What do you remember first?" },
+        { id: 'li3', prompt: "Is it easy or difficult to move to a big city? Why?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: '8 A2 items.',
       items: [
-        { id: 'v1', word: 'a hometown',      pos: 'noun',         translation: 'Ciudad natal.',             example: 'My hometown is small.',                         definition: 'the town where you were born or grew up' },
-        { id: 'v2', word: 'the coast',       pos: 'noun',         translation: 'La costa (del mar).',       example: 'On the coast, in the south.',                    definition: 'the land next to the ocean' },
-        { id: 'v3', word: 'to miss (someone/something)', pos: 'verb', translation: 'Extrañar.',             example: 'What I miss about my hometown.',                 definition: 'to feel sad because something is not with you anymore' },
-        { id: 'v4', word: 'a neighbour',     pos: 'noun',         translation: 'Un vecino/a.',              example: 'The sound of my neighbours in the morning.',     definition: 'a person who lives next to or near you' },
-        { id: 'v5', word: 'a bakery',        pos: 'noun',         translation: 'Una panadería.',            example: 'The bakery smell on Sunday.',                    definition: 'a shop that sells bread' },
-        { id: 'v6', word: 'a smell',         pos: 'noun',         translation: 'Un olor.',                  example: 'The bakery smell.',                              definition: 'what your nose feels' },
-        { id: 'v7', word: 'the quiet',       pos: 'noun',         translation: 'El silencio.',              example: 'I miss the quiet.',                              definition: 'the absence of sound' },
-        { id: 'v8', word: 'the ocean',       pos: 'noun',         translation: 'El océano.',                example: 'You could hear the ocean.',                       definition: 'the big sea' },
+        { id: 'v1', word: 'a hometown',      pos: 'noun',         translation: 'Ciudad natal.',             example: "My hometown has one cinema.",                         definition: 'the town where you were born or grew up' },
+        { id: 'v2', word: 'the coast',       pos: 'noun',         translation: 'La costa (del mar).',       example: "We drove along the coast.",                    definition: "the part of a country where the land ends and the beaches begin" },
+        { id: 'v3', word: 'to miss (someone/something)', pos: 'verb', translation: 'Extrañar.',             example: "I miss my brother.",                 definition: 'to feel sad because something is not with you anymore' },
+        { id: 'v4', word: 'a neighbour',     pos: 'noun',         translation: 'Un vecino/a.',              example: "My neighbour has two cats.",     definition: 'a person who lives next to or near you' },
+        { id: 'v5', word: "a building",        pos: 'noun',         translation: "Un edificio.",            example: "My building has six floors.",                    definition: "a place with walls and a roof, like a school or a block of flats" },
+        { id: 'v6', word: 'a smell',         pos: 'noun',         translation: 'Un olor.',                  example: "I love the smell of coffee.",                              definition: 'what your nose feels' },
+        { id: 'v7', word: 'the quiet',       pos: 'noun',         translation: 'El silencio.',              example: "I love the quiet of the mountains.",                              definition: 'the absence of sound' },
+        { id: 'v8', word: "midnight",       pos: 'noun',         translation: "La medianoche.",                example: "The last bus leaves at midnight.",                       definition: "twelve o'clock at night" },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"The quiet" is…',
@@ -64,25 +64,25 @@ export const lessonA2MissAboutHometown: FLLesson = {
             { id: 'b', text: 'no noise' },
             { id: 'c', text: 'lots of noise' }
           ],
-          correct: 'b', explain: 'At midnight in her town "you could hear the ocean", because there was no other sound.' },
-        { kind: 'mcq', id: 'vq2', prompt: 'A "bakery" sells…',
+          correct: 'b', explain: "\"The quiet\" is a noun here: a time or place with no noise." },
+        { kind: 'mcq', id: 'vq2', prompt: "\"Midnight\" is…",
           options: [
-            { id: 'a', text: 'phones' },
-            { id: 'b', text: 'flowers' },
-            { id: 'c', text: 'bread' }
+            { id: 'a', text: "time for lunch" },
+            { id: 'b', text: "five in the afternoon" },
+            { id: 'c', text: "the middle of the night" }
           ],
-          correct: 'c', explain: 'She remembers "the bakery smell on Sunday" and says she can buy bread every day in Madrid.' },
+          correct: 'c', explain: "Midnight is twelve o'clock at night. The opposite is midday." },
         { kind: 'mcq', id: 'vq3', prompt: '"To miss" something means…',
           options: [
             { id: 'a', text: 'remember to buy it again' },
             { id: 'b', text: 'feel sad without it' },
             { id: 'c', text: 'throw it in the bin' }
           ],
-          correct: 'b', explain: 'She lives in Madrid now and feels sad because these things are far away.' },
+          correct: 'b', explain: "You miss people, places and things that are far away." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Fer is going to tell us what she misses about her town. Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Fer say she misses the beach and the food?',
           options: [
@@ -102,7 +102,7 @@ export const lessonA2MissAboutHometown: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'One listen.',
-      listenFor: ['Her three small things', 'What people expect her to say', 'What she can still hear when she closes her eyes'],
+      listenFor: ["The things she misses", 'What people expect her to say', 'What she can still hear when she closes her eyes'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are her three things?',
           options: [

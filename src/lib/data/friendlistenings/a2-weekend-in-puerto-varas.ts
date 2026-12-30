@@ -92,13 +92,13 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Think about your last weekend away, even just one night. Today Clara tells Mateo about her weekend in Puerto Varas.",
-      intro:     'Think about the last time you went somewhere for the weekend — even just one night. Today you will hear Clara tell her friend Mateo about her weekend in Puerto Varas, in the south of Chile.',
+      slideIntro: "Clara is back from a weekend in Puerto Varas, in the south of Chile. Her friend Mateo wants to know everything.",
+      intro:     "Clara is back from a weekend in Puerto Varas, in the south of Chile. Her friend Mateo wants to know everything. He asks about the place, the food and the weather.",
       hookEmoji: '🏞️',
       openQuestions: [
         { id: 'li1', prompt: 'When a friend comes back from a trip, what is the first question you ask them?' },
         { id: 'li2', prompt: 'What is more important for you on a weekend trip — the place, the food, or the people with you?' },
-        { id: 'li3', prompt: 'Have you ever had a rainy day on a trip? What did you do?', hint: 'A café? A museum? Just stayed in the hotel?' },
+        { id: 'li3', prompt: "Have you ever had a problem on a trip? What happened?", hint: "The hotel? The bus? Your bags?" },
       ],
     },
 
@@ -109,13 +109,13 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
       intro: 'Eight travel chunks you will hear in the conversation.',
       items: [
         { id: 'v1', word: 'to go away (for the weekend)', pos: 'phrase',    translation: 'Irse (de viaje corto, un fin de semana).',               example: 'Did you go away for the weekend?',               definition: 'to travel somewhere, usually for a short break' },
-        { id: 'v2', word: 'to stay (at / until)',         pos: 'verb',      translation: 'Quedarse (en un lugar / hasta).',                        example: 'We stayed until Sunday evening.',                 definition: 'to remain somewhere for a period of time' },
+        { id: 'v2', word: 'to stay (at / until)',         pos: 'verb',      translation: 'Quedarse (en un lugar / hasta).',                        example: "We stayed at my aunt's house until Friday.",                 definition: 'to remain somewhere for a period of time' },
         { id: 'v3', word: 'touristy',                     pos: 'adjective', translation: 'Muy turístico (con muchos turistas).',                   example: 'Is it very touristy?',                             soundsLike: 'TOOR-is-tee',    definition: 'full of tourists; popular with visitors' },
-        { id: 'v4', word: 'to be worth it',               pos: 'phrase',    translation: 'Valer la pena.',                                         example: 'A bit more expensive — but it was worth it.',      definition: 'to be good enough to justify the money or time' },
-        { id: 'v5', word: 'to take a boat / bus / train', pos: 'phrase',    translation: 'Tomar un barco / bus / tren.',                            example: 'We took a boat on the lake.',                     definition: 'to use a boat, bus or train to travel somewhere' },
-        { id: 'v6', word: 'to go hiking',                 pos: 'phrase',    translation: 'Hacer trekking / caminata.',                             example: 'We wanted to go hiking, but it started raining.', definition: 'to walk a long distance in nature' },
-        { id: 'v7', word: 'a view',                       pos: 'noun',      translation: 'Una vista (del paisaje).',                               example: 'A café with a view.',                             soundsLike: 'VYOO',           definition: 'what you can see from a window or a place' },
-        { id: 'v8', word: "Have you ever been to…?",      pos: 'phrase',    translation: '¿Has estado alguna vez en…?',                            example: '"Have you been there before?" — "Once."',          definition: 'a classic way to ask about life experience of a place' },
+        { id: 'v4', word: 'to be worth it',               pos: 'phrase',    translation: 'Valer la pena.',                                         example: "The ticket was expensive, but it was worth it.",      definition: 'to be good enough to justify the money or time' },
+        { id: 'v5', word: 'to take a boat / bus / train', pos: 'phrase',    translation: 'Tomar un barco / bus / tren.',                            example: "We took a train to the coast.",                     definition: 'to use a boat, bus or train to travel somewhere' },
+        { id: 'v6', word: 'to go hiking',                 pos: 'phrase',    translation: 'Hacer trekking / caminata.',                             example: "I go hiking every summer.", definition: 'to walk a long distance in nature' },
+        { id: 'v7', word: 'a view',                       pos: 'noun',      translation: 'Una vista (del paisaje).',                               example: "My room has a view of the park.",                             soundsLike: 'VYOO',           definition: 'what you can see from a window or a place' },
+        { id: 'v8', word: "Have you ever been to…?",      pos: 'phrase',    translation: '¿Has estado alguna vez en…?',                            example: "Have you ever been to Brazil?",          definition: 'a classic way to ask about life experience of a place' },
       ],
       quiz: [
         {
@@ -206,7 +206,7 @@ export const lessonA2WeekendInPuertoVaras: FLLesson = {
       intro:     'Press play and listen ONCE. Don\'t worry about details — just get the big picture.',
       listenFor: [
         'Did Clara enjoy the weekend?',
-        'Was the weather good the whole time?',
+        "What was the weather like?",
         'Does Mateo want to visit Puerto Varas now?',
       ],
       allowTranscript: false,

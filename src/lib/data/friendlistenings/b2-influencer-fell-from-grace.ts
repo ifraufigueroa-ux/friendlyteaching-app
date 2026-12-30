@@ -49,25 +49,25 @@ export const lessonB2InfluencerFell: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '⬇️',
-      slideIntro: "We call it \"cancellation\". Dr. Aysha Patel says the word mixes three different things, and hides the real question.",
-      intro: 'Every few weeks, a public figure loses their sponsors in forty-eight hours. We call it "cancellation". Today Dr. Aysha Patel argues the word collapses three different things into one, and that the real question — can someone come back? — is the one nobody is designing for.',
+      slideIntro: "An old video comes back, and almost overnight an influencer loses every sponsor. Is that justice? The host asks Dr. Patel.",
+      intro: "An old video comes back, and almost overnight an influencer loses every sponsor. Is that justice? The host asks Dr. Patel. The press has used every possible word for it: cancellation, justice, mob rule. The host wants to know which one is right.",
       openQuestions: [
         { id: 'li1', prompt: 'When a public figure loses sponsors suddenly, is the right word "justice", "cancellation", or something more specific?' },
-        { id: 'li2', prompt: 'Aysha says re-entry has "no process — just time". Should there be a process? What would it look like?' },
-        { id: 'li3', prompt: 'Is losing a sponsor the same thing as losing an audience? Why do we keep treating them as the same event?' },
+        { id: 'li2', prompt: "Have you ever stopped following someone because of something they did?" },
+        { id: 'li3', prompt: "Why do brands pay influencers? What are they really buying?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'a cancellation (= public exit)',  pos: 'noun',   translation: 'Una cancelación (expulsión pública).', example: 'The press called it a cancellation.',               definition: 'B2 media term for a rapid public loss of audience and sponsors' },
-        { id: 'v2', word: 'a social sanction',                pos: 'noun',   translation: 'Una sanción social.',           example: 'The social sanction — public criticism, lost audience.', definition: 'informal community-level punishment via criticism and distance' },
-        { id: 'v3', word: 'a commercial cut-off',             pos: 'noun',   translation: 'Un corte comercial.',           example: 'The commercial cut-off — sponsors leaving within hours.', definition: 'formal loss of contracts and revenue' },
-        { id: 'v4', word: 'brand-safety',                     pos: 'noun',   translation: 'Seguridad de marca.',           example: 'Driven by brand-safety contracts.',                   definition: 'the industry-wide practice of distancing brands from controversial figures' },
-        { id: 'v6', word: 'proportionate / calibrated to X',  pos: 'phrase', translation: 'Proporcional / calibrado a X.', example: 'Calibrated to proportionality.',                       definition: 'B2 critical phrase: matching the response to the severity' },
-        { id: 'v7', word: 'a trending timeline',              pos: 'noun',   translation: 'Un timeline en tendencia.',     example: 'Fear of being named on a trending timeline.',         definition: 'a social platform feed that currently has mass public attention' },
-        { id: 'v9', word: 'no process — just time',           pos: 'phrase', translation: 'No hay proceso — solo tiempo.', example: 'There is no process. There is just time.',             definition: 'B2 rhetorical framing: the absence of a designed mechanism' },
-        { id: 'v10', word: 'in clear language',               pos: 'phrase', translation: 'En lenguaje claro.',            example: 'I\'d rather that argument happen now, in clear language.', definition: 'B2 register move: calmly, before an emotional moment' },
+        { id: 'v1', word: 'a cancellation (= public exit)',  pos: 'noun',   translation: 'Una cancelación (expulsión pública).', example: "The cancellation of his show surprised nobody.",               definition: 'B2 media term for being rejected in public, almost overnight' },
+        { id: 'v2', word: 'a social sanction',                pos: 'noun',   translation: 'Una sanción social.',           example: "Silence can be a strong social sanction.", definition: 'informal community-level punishment via criticism and distance' },
+        { id: 'v3', word: 'a commercial cut-off',             pos: 'noun',   translation: 'Un corte comercial.',           example: "After the commercial cut-off, the team had no money.", definition: 'formal loss of contracts and revenue' },
+        { id: 'v4', word: 'brand-safety',                     pos: 'noun',   translation: 'Seguridad de marca.',           example: "The ad was removed for brand-safety reasons.",                   definition: 'the industry-wide practice of distancing brands from controversial figures' },
+        { id: 'v6', word: 'proportionate / calibrated to X',  pos: 'phrase', translation: 'Proporcional / calibrado a X.', example: "The fine was proportionate to the damage.",                       definition: 'B2 critical phrase: matching the response to the severity' },
+        { id: 'v7', word: 'a trending timeline',              pos: 'noun',   translation: 'Un timeline en tendencia.',     example: "Her name appeared on a trending timeline.",         definition: 'a social platform feed that currently has mass public attention' },
+        { id: 'v9', word: 'no process — just time',           pos: 'phrase', translation: 'No hay proceso — solo tiempo.', example: "How do you get your money back? There's no process — just time.",             definition: 'B2 rhetorical framing: the absence of a designed mechanism' },
+        { id: 'v10', word: 'in clear language',               pos: 'phrase', translation: 'En lenguaje claro.',            example: "Explain the rules in clear language, please.", definition: 'B2 register move: calmly, before an emotional moment' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Brand safety" refers to…',
@@ -76,25 +76,25 @@ export const lessonB2InfluencerFell: FLLesson = {
             { id: 'b', text: 'keeping brands away from scandals' },
             { id: 'c', text: 'protecting the logo of a company' }
           ],
-          correct: 'b', explain: 'Aysha says sponsors leave within hours because of "brand-safety contracts".' },
+          correct: 'b', explain: "Brands don't want their name next to a scandal." },
         { kind: 'mcq', id: 'vq2', prompt: '"Calibrated to proportionality" means…',
           options: [
             { id: 'a', text: 'as serious as what happened' },
             { id: 'b', text: 'checked by a team of lawyers' },
             { id: 'c', text: 'measured in exact numbers' }
           ],
-          correct: 'a', explain: 'Aysha says the social sanction "looked roughly proportionate to the behaviour the video showed".' },
+          correct: 'a', explain: "Proportionate = not too much and not too little." },
         { kind: 'mcq', id: 'vq3', prompt: '"No process — just time" means there is…',
           options: [
             { id: 'a', text: 'no plan, so it depends on who remembers' },
             { id: 'b', text: 'no consequence for the person at all' },
             { id: 'c', text: 'a legal process that takes a long time' }
           ],
-          correct: 'a', explain: 'Aysha says there is only time, "and the memory of whoever happens to be watching eighteen months later".' },
+          correct: 'a', explain: "Without a process, nobody knows the steps or how long it takes." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "The host wants one word for what happened. Guess how Dr. Patel answers.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Aysha accept "cancellation" as the right word?',
           options: [
@@ -114,7 +114,7 @@ export const lessonB2InfluencerFell: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['The three different things', 'The proportionality distinction', 'The re-entry gap'],
+      listenFor: ['The three different things', 'The proportionality distinction', "What nobody has planned for"],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What are Aysha\'s three things?',
           options: [

@@ -71,8 +71,8 @@ export const lessonA2TheNewNeighbor: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Do you know your neighbors? Do you say hi in the hallway? Today Camila and Bruno meet for the first time.",
-      intro:     'Think about your neighbors for a moment. Do you know them? Do you say hi in the hallway? Today you will listen to Camila and Bruno, two neighbors meeting for the first time.',
+      slideIntro: "It's moving day. Camila has boxes everywhere, and in the hallway she meets Bruno, who lives next door in 4A.",
+      intro:     "It's moving day. Camila has boxes everywhere, and in the hallway she meets Bruno, who lives next door in 4A. They have never met before. Listen to their first conversation.",
       hookEmoji: '🏠',
       openQuestions: [
         { id: 'li1', prompt: 'Who are your neighbors? Are they friendly?' },
@@ -89,12 +89,12 @@ export const lessonA2TheNewNeighbor: FLLesson = {
       items: [
         { id: 'v1', word: 'neighbor',             pos: 'noun',      translation: 'Vecino/a — persona que vive cerca de ti.',                    example: 'You must be the new neighbor.',             soundsLike: 'NAY-ber',       definition: 'a person who lives next to or near you' },
         { id: 'v2', word: 'to move in',           pos: 'phrase',    translation: 'Mudarse (a una casa o departamento nuevo).',                    example: 'I just moved in.',                           soundsLike: 'MOOV in',       definition: 'to start living in a new home' },
-        { id: 'v3', word: 'to work from home',    pos: 'phrase',    translation: 'Trabajar desde casa.',                                          example: 'I work from home on Mondays.',               definition: 'to do your job from your house' },
-        { id: 'v4', word: 'graphic designer',     pos: 'noun',      translation: 'Diseñador/a gráfico/a.',                                        example: 'I\'m a graphic designer.',                   definition: 'a person who creates visual design' },
-        { id: 'v5', word: 'to leave (for work)',  pos: 'verb',      translation: 'Salir (de casa, para ir a algún lugar).',                       example: 'I leave at seven every morning.',            definition: 'to go away from a place' },
-        { id: 'v6', word: 'to finish',            pos: 'verb',      translation: 'Terminar.',                                                     example: 'I finish at three.',                         definition: 'to end, to stop doing something' },
-        { id: 'v7', word: 'friendly',             pos: 'adjective', translation: 'Simpático/a, amable.',                                          example: 'The neighbors are friendly.',                soundsLike: 'FREND-lee',     definition: 'kind and nice to other people' },
-        { id: 'v8', word: 'quiet',                pos: 'adjective', translation: 'Tranquilo, con poco ruido.',                                    example: 'The building is very quiet.',                soundsLike: 'KWY-et',        definition: 'with little or no noise' },
+        { id: 'v3', word: 'to work from home',    pos: 'phrase',    translation: 'Trabajar desde casa.',                                          example: "I work from home on Fridays.",               definition: 'to do your job from your house' },
+        { id: 'v4', word: "to unpack",     pos: 'verb',      translation: "Desempacar / sacar las cosas de las cajas.",                                        example: "I need to unpack my suitcase.",                   definition: "to take things out of boxes or bags" },
+        { id: 'v5', word: 'to leave (for work)',  pos: 'verb',      translation: 'Salir (de casa, para ir a algún lugar).',                       example: "What time do you leave for work?",            definition: 'to go away from a place' },
+        { id: 'v6', word: 'to finish',            pos: 'verb',      translation: 'Terminar.',                                                     example: "I finish work at six.",                         definition: 'to end, to stop doing something' },
+        { id: 'v7', word: 'friendly',             pos: 'adjective', translation: 'Simpático/a, amable.',                                          example: "My new boss is very friendly.",                soundsLike: 'FREND-lee',     definition: 'kind and nice to other people' },
+        { id: 'v8', word: 'quiet',                pos: 'adjective', translation: 'Tranquilo, con poco ruido.',                                    example: "The library is always quiet.",                soundsLike: 'KWY-et',        definition: 'with little or no noise' },
       ],
       quiz: [
         {
@@ -124,7 +124,7 @@ export const lessonA2TheNewNeighbor: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: '"The building is quiet" means that…',
+          prompt: "\"The library is quiet\" means that…",
           options: [
             { id: 'a', text: 'there is a lot of noise' },
             { id: 'b', text: 'there is very little noise' },

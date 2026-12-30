@@ -9,7 +9,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA2GreatGrandmotherTeacher: FLLesson = {
   id:           'a2-great-grandmother-teacher',
   title:        'My great-grandmother was a teacher',
-  subtitle:     'A woman remembers her great-grandmother\'s rural school in 1952',
+  subtitle:     "A woman remembers her great-grandmother's country school",
   level:        'A2',
   topic:        'Family history · education · past vs present',
   scenario:     'Mariana found an old black-and-white photo of her great-grandmother\'s classroom in 1952. She tells us what she learned about that school and about her great-grandmother.',
@@ -39,8 +39,8 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '👵',
-      slideIntro: "Schools were very different in the past. Today Mariana tells us about Rosa, her great-grandmother, a country teacher in 1952.",
-      intro: 'A lot of families have a story about a grandmother or a grandfather who taught in a very different school. Today, Mariana tells us about her great-grandmother Rosa — a country teacher in 1952.',
+      slideIntro: "Mariana found an old black and white photo. The woman in the classroom is Rosa, her great-grandmother.",
+      intro: "Mariana found an old black and white photo. The woman in the classroom is Rosa, her great-grandmother. Rosa was a teacher in a small country school. Mariana tells us what a normal day was like there.",
       openQuestions: [
         { id: 'li1', prompt: 'Did your grandparents go to school? For how many years?' },
         { id: 'li2', prompt: 'What is different between school now and school 70 years ago?' },
@@ -50,14 +50,14 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight words and phrases from the story. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'a classroom',     pos: 'noun', translation: 'Un aula.', example: 'A classroom with twenty-eight kids.', definition: 'the room where a teacher teaches' },
-        { id: 'v2', word: 'a country school',pos: 'noun', translation: 'Una escuela rural.', example: 'A teacher in a small country school.', definition: 'a school in the countryside, not in a city' },
-        { id: 'v3', word: 'to start (a job)', pos: 'verb', translation: 'Empezar (un trabajo).', example: 'She started when she was nineteen.', definition: 'to do the first day of something' },
-        { id: 'v4', word: 'snow', pos: 'noun', translation: 'Nieve.', example: 'Snow on the road.', definition: 'small white pieces of ice that fall from the sky' },
-        { id: 'v5', word: 'a board / chalk', pos: 'noun', translation: 'Un pizarrón / tiza.', example: 'Only one board, chalk, and books.', definition: 'the big black / green surface a teacher writes on' },
-        { id: 'v6', word: 'to share',        pos: 'verb', translation: 'Compartir.', example: 'The kids shared the books.', definition: 'to use something together' },
-        { id: 'v7', word: 'to get angry',    pos: 'phrase', translation: 'Enojarse.', example: 'She never got angry.', definition: 'to become not calm, in a bad way' },
-        { id: 'v8', word: 'a projector',     pos: 'noun', translation: 'Un proyector.', example: 'I teach with a projector.', definition: 'a machine that puts an image on the wall' },
+        { id: 'v1', word: 'a classroom',     pos: 'noun', translation: 'Un aula.', example: "Our classroom is on the second floor.", definition: 'the room where a teacher teaches' },
+        { id: 'v2', word: 'a country school',pos: 'noun', translation: 'Una escuela rural.', example: "I went to a country school.", definition: 'a school in the countryside, not in a city' },
+        { id: 'v3', word: 'to start (a job)', pos: 'verb', translation: 'Empezar (un trabajo).', example: "I started my new job in May.", definition: 'to do the first day of something' },
+        { id: 'v4', word: 'snow', pos: 'noun', translation: 'Nieve.', example: "There is snow on the mountain.", definition: 'small white pieces of ice that fall from the sky' },
+        { id: 'v5', word: 'a board / chalk', pos: 'noun', translation: 'Un pizarrón / tiza.', example: "The teacher writes on the board.", definition: 'the big black / green surface a teacher writes on' },
+        { id: 'v6', word: 'to share',        pos: 'verb', translation: 'Compartir.', example: "I share a room with my brother.", definition: 'to use something together' },
+        { id: 'v7', word: 'to get angry',    pos: 'phrase', translation: 'Enojarse.', example: "My dad got angry about the noise.", definition: 'to become not calm, in a bad way' },
+        { id: 'v8', word: 'a projector',     pos: 'noun', translation: 'Un proyector.', example: "The projector in this room is new.", definition: 'a machine that puts an image on the wall' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "country school" is in…',
@@ -71,17 +71,17 @@ export const lessonA2GreatGrandmotherTeacher: FLLesson = {
 { id: 'b', text: 'have one book each' },
 { id: 'c', text: 'use one book together' }
           ],
-          correct: 'c', explain: 'There were not many books, so "The kids shared the books."' },
+          correct: 'c', explain: "To share = to use something together with another person." },
         { kind: 'mcq', id: 'vq3', prompt: 'If someone "got angry", they…',
           options: [{ id: 'a', text: 'felt calm and happy' },
 { id: 'b', text: 'felt bad and not calm' },
 { id: 'c', text: 'started to laugh a lot' }
           ],
-          correct: 'b', explain: '"Got" shows a change: first calm, then angry. Rosa "never got angry".' },
+          correct: 'b', explain: "\"Got\" shows a change: first calm, then angry." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Mariana is going to tell us about Rosa's school. What was it like? Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How many kids were probably in Rosa\'s classroom?',
           options: [{ id: 'a', text: '5' },

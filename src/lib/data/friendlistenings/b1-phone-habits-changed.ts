@@ -48,25 +48,25 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📱',
-      slideIntro: "Many of us try to use our phone less, and fail. Today Diego tells Mariana about the three small rules that worked for him.",
-      intro: 'A lot of us have tried to use our phone less, and failed. Today Diego tells Mariana what actually worked for him — not an app, not a retreat, but three small rules his girlfriend held him to. The interesting part is what he found when he stopped.',
+      slideIntro: "Mariana and Diego are having lunch, and he hasn't touched his phone once. Six months ago that was impossible. What happened?",
+      intro: "Mariana and Diego are having lunch, and he hasn't touched his phone once. Six months ago that was impossible. What happened? He used to look at it all the time, so she wants to know his secret.",
       openQuestions: [
         { id: 'li1', prompt: 'How often do you check your phone? Have you ever tried to use it less?' },
         { id: 'li2', prompt: 'Have you ever "given up" something small for a few weeks? What did you learn?' },
-        { id: 'li3', prompt: 'Diego says his head is "quieter" now. Does that sound good or empty to you?' },
+        { id: 'li3', prompt: "When you have ten free minutes, what do you do?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'to check (one\'s phone)',     pos: 'verb',         translation: 'Revisar (el celular).',       example: 'I used to check it every five minutes.',       definition: 'to look at something quickly for new information' },
-        { id: 'v2', word: 'a rule',                      pos: 'noun',         translation: 'Una regla.',                  example: 'She suggested three small rules.',              definition: 'something you must or must not do' },
-        { id: 'v3', word: 'dramatic',                    pos: 'adjective',    translation: 'Dramático/a, exagerado/a.',   example: 'Nothing dramatic.',                              definition: 'big and emotional; very serious or showy' },
+        { id: 'v1', word: 'to check (one\'s phone)',     pos: 'verb',         translation: 'Revisar (el celular).',       example: "She checks her phone during meetings.",       definition: 'to look at something quickly for new information' },
+        { id: 'v2', word: 'a rule',                      pos: 'noun',         translation: 'Una regla.',                  example: "My parents had one rule: no shoes in the house.",              definition: 'something you must or must not do' },
+        { id: 'v3', word: 'dramatic',                    pos: 'adjective',    translation: 'Dramático/a, exagerado/a.',   example: "The film has a dramatic ending.",                              definition: 'big and emotional; very serious or showy' },
         { id: 'v5', word: 'weird',                       pos: 'adjective',    translation: 'Raro/a, extraño/a.',          example: 'Then it got weird.',                              definition: 'strange, not normal' },
-        { id: 'v6', word: 'to avoid (something)',        pos: 'verb',         translation: 'Evitar (algo).',              example: 'I\'d been using the phone to avoid my own boredom.', definition: 'to stay away from something' },
-        { id: 'v7', word: 'boredom',                     pos: 'noun',         translation: 'Aburrimiento.',               example: 'To avoid my own boredom.',                       definition: 'the feeling of having nothing interesting to do' },
-        { id: 'v8', word: 'loud / quiet (a head)',       pos: 'phrase',       translation: 'Ruidosa / tranquila (la cabeza).', example: 'My head used to be loud. Now it\'s quieter.',     definition: 'metaphor for a busy mind full of thoughts' },
-        { id: 'v9', word: 'to go back (to a habit)',     pos: 'phrasal-verb', translation: 'Volver (a un hábito).',       example: 'If I go back to the old habit…',                 definition: 'to return to a previous behaviour' },
+        { id: 'v6', word: 'to avoid (something)',        pos: 'verb',         translation: 'Evitar (algo).',              example: "I avoid the centre at rush hour.", definition: 'to stay away from something' },
+        { id: 'v7', word: 'boredom',                     pos: 'noun',         translation: 'Aburrimiento.',               example: "He draws to fight boredom.",                       definition: 'the feeling of having nothing interesting to do' },
+        { id: 'v8', word: 'loud / quiet (a head)',       pos: 'phrase',       translation: 'Ruidosa / tranquila (la cabeza).', example: "My head is loud before an exam.",     definition: 'metaphor for a busy mind full of thoughts' },
+        { id: 'v9', word: 'to go back (to a habit)',     pos: 'phrasal-verb', translation: 'Volver (a un hábito).',       example: "I don't want to go back to eating fast food.",                 definition: 'to return to a previous behaviour' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If something is "dramatic", it is…',
@@ -75,19 +75,19 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'b', text: 'big and emotional' },
             { id: 'c', text: 'always boring' }
           ],
-          correct: 'b', explain: 'Diego says the rules were "Nothing dramatic": small, with no big emotions.' },
+          correct: 'b', explain: "Something dramatic is big and full of emotion. The opposite is \"small\" or \"calm\"." },
         { kind: 'mcq', id: 'vq2', prompt: 'If you "avoid" something, you…',
           options: [
             { id: 'a', text: 'stay away from it' },
             { id: 'b', text: 'buy it quickly' },
             { id: 'c', text: 'walk toward it' }
           ],
-          correct: 'a', explain: 'Diego used the phone "to avoid my own boredom", so he did not have to feel it.' },
-        { kind: 'mcq', id: 'vq3', prompt: 'When Diego says "my head used to be loud", he means…',
+          correct: 'a', explain: "To avoid = to try not to meet, do or feel something." },
+        { kind: 'mcq', id: 'vq3', prompt: "When someone says \"my head is loud\", they mean…",
           options: [
-            { id: 'a', text: 'he played loud music all day' },
-            { id: 'b', text: 'he screamed at people a lot' },
-            { id: 'c', text: 'he had too many thoughts' }
+            { id: 'a', text: "they are playing loud music" },
+            { id: 'b', text: "they are screaming at people" },
+            { id: 'c', text: "they have too many thoughts" }
           ],
           correct: 'c', explain: 'B1 metaphor for a busy mind.' },
         { kind: 'mcq', id: 'vq4', prompt: 'To "go back to" a habit means to…',
@@ -96,11 +96,11 @@ export const lessonB1PhoneHabitsChanged: FLLesson = {
             { id: 'b', text: 'remember when you started it' },
             { id: 'c', text: 'walk backwards' }
           ],
-          correct: 'a', explain: 'Diego is afraid of this: "If I go back to the old habit, I\'ll lose that again."' },
+          correct: 'a', explain: "\"Go back to\" a habit = start it again after you stopped." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Diego has changed how he uses his phone. Guess how he did it.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What are Diego\'s three rules probably?',
           options: [

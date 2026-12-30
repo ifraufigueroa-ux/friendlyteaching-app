@@ -76,13 +76,13 @@ export const lessonB1AgileStandupFix: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "When standups turn into status reports, nobody says what's really stuck. Mateo tells Emma how he fixed that on his team.",
-      intro:     'Standups are the agile coach\'s daily thermometer. When they go well, the team knows where it is. When they drift into status reports, nobody raises what\'s really stuck. Today you\'ll listen to Mateo tell his colleague Emma how he fixed exactly that on his team.',
+      slideIntro: "Monday morning, coffee time. Emma asks Mateo about his team's daily meeting, because last week it was a disaster.",
+      intro:     "Monday morning, coffee time. Emma asks Mateo about his team's daily meeting, because last week it was a disaster. Both of them are agile coaches, so they know how a short daily standup should work. Mateo has tried something new.",
       hookEmoji: '🧭',
       openQuestions: [
         { id: 'li1', prompt: 'How long are your team\'s daily standups? Are they useful, or do they drift?' },
         { id: 'li2', prompt: 'When was the last time you changed something in a ceremony you facilitate? What did you try?' },
-        { id: 'li3', prompt: 'If a dev keeps giving a status update instead of a blocker, what would you do as a coach?', hint: 'Think about the shape of your questions, not the person.' },
+        { id: 'li3', prompt: "If one person talks for too long in every meeting, what would you do as a coach?", hint: 'Think about the shape of your questions, not the person.' },
       ],
     },
 
@@ -92,14 +92,14 @@ export const lessonB1AgileStandupFix: FLLesson = {
       title: 'Key vocabulary',
       intro: 'Eight items you\'ll hear in the conversation. They\'re the chunks an agile coach uses every day — worth owning cleanly in English.',
       items: [
-        { id: 'v1', word: 'a blocker',             pos: 'noun',      translation: 'Un bloqueador — algo que impide avanzar en una tarea.',                 example: 'Nobody was raising a real blocker.',                         definition: 'something that is stopping your work from moving forward' },
-        { id: 'v2', word: 'the standup',           pos: 'noun',      translation: 'La reunión diaria corta del equipo (daily standup).',                  example: 'How\'s the team? Still those long standups?',                soundsLike: 'STAND-up',   definition: 'a short daily team meeting, usually 10-15 minutes' },
-        { id: 'v3', word: 'to run long',           pos: 'phrase',    translation: 'Extenderse más allá del tiempo previsto.',                              example: 'Last Monday we ran forty minutes.',                           definition: 'to go past the planned time of a meeting' },
-        { id: 'v4', word: 'a sprint',              pos: 'noun',      translation: 'Un sprint — un bloque fijo de trabajo (1-4 semanas).',                  example: 'One more sprint to be sure.',                                 definition: 'a fixed block of work, usually one to four weeks' },
-        { id: 'v5', word: 'to push back',          pos: 'phrasal-verb', translation: 'Oponerse o resistir (de forma educada) a una propuesta.',             example: 'Did anyone push back?',                                       definition: 'to resist or disagree with a proposal, often politely' },
-        { id: 'v6', word: 'to roll (sth) out',     pos: 'phrasal-verb', translation: 'Desplegar o introducir algo a un grupo más amplio.',                 example: 'Will you roll it out to the other team?',                     definition: 'to deploy or introduce something to a wider group' },
-        { id: 'v7', word: 'to take (sth) offline', pos: 'phrase',    translation: 'Dejar un tema fuera de la reunión para seguirlo aparte (1-a-1).',       example: 'We took the rest offline.',                                   definition: 'to continue a discussion outside the meeting, 1-to-1' },
-        { id: 'v8', word: 'rushed',                pos: 'adjective', translation: 'Apresurado — con la sensación de no haber tenido tiempo.',              example: 'One of the devs said it felt rushed.',                        definition: 'hurried, with the feeling there wasn\'t enough time' },
+        { id: 'v1', word: 'a blocker',             pos: 'noun',      translation: 'Un bloqueador — algo que impide avanzar en una tarea.',                 example: "We can't start without the design. That's a blocker.",                         definition: 'something that is stopping your work from moving forward' },
+        { id: 'v2', word: 'the standup',           pos: 'noun',      translation: 'La reunión diaria corta del equipo (daily standup).',                  example: "Our standup is at nine every morning.",                soundsLike: 'STAND-up',   definition: 'a short daily team meeting, usually 10-15 minutes' },
+        { id: 'v3', word: 'to run long',           pos: 'phrase',    translation: 'Extenderse más allá del tiempo previsto.',                              example: "Friday's meeting ran long again.",                           definition: 'to go past the planned time of a meeting' },
+        { id: 'v4', word: 'a sprint',              pos: 'noun',      translation: 'Un sprint — un bloque fijo de trabajo (1-4 semanas).',                  example: "We planned six tasks for this sprint.",                                 definition: 'a fixed block of work, usually one to four weeks' },
+        { id: 'v5', word: 'to push back',          pos: 'phrasal-verb', translation: 'Oponerse o resistir (de forma educada) a una propuesta.',             example: "The team pushed back on the new deadline.",                                       definition: 'to resist or disagree with a proposal, often politely' },
+        { id: 'v6', word: 'to roll (sth) out',     pos: 'phrasal-verb', translation: 'Desplegar o introducir algo a un grupo más amplio.',                 example: "They will roll the new app out next month.",                     definition: 'to deploy or introduce something to a wider group' },
+        { id: 'v7', word: 'to take (sth) offline', pos: 'phrase',    translation: 'Dejar un tema fuera de la reunión para seguirlo aparte (1-a-1).',       example: "Let's take that question offline.",                                   definition: 'to continue a discussion outside the meeting, 1-to-1' },
+        { id: 'v8', word: "awful",                pos: 'adjective', translation: "Horrible / pésimo.",              example: "The weather was awful all week.",                        definition: "very bad" },
       ],
       quiz: [
         {
@@ -145,8 +145,7 @@ export const lessonB1AgileStandupFix: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      slideIntro: "Mateo's team has standups that run too long. Guess how he fixed it before you press play.",
-      intro: 'Mateo is an agile coach on a team whose standups keep running long. He\'s about to tell Emma how he fixed it. Make some guesses before pressing play.',
+      intro: "Mateo has just changed his team's daily standup. Guess what was wrong and what he did.",
       questions: [
         {
           kind: 'mcq',

@@ -16,7 +16,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1WhichGymShouldIJoin: FLLesson = {
   id:           'b1-which-gym-should-i-join',
   title:        'Which gym should I join?',
-  subtitle:     'Two friends comparing three gyms',
+  subtitle:     "Two friends compare the options",
   level:        'B1',
   topic:        'Comparing options · daily life',
   scenario:     'Zoe visited three gyms over the weekend and walks Sam through the pros and cons of each.',
@@ -66,8 +66,8 @@ export const lessonB1WhichGymShouldIJoin: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Think about the last time you chose between two or three similar places. Today a friend does exactly that, out loud.",
-      intro:     'Think about the last time you had to choose between two or three similar places — a gym, a café, an apartment, a school. You probably compared them in your head: closer, cheaper, nicer, better. Today you\'ll hear a friend do exactly that out loud.',
+      slideIntro: "Zoe spent the weekend visiting gyms, and now she's more confused than before. She goes through the options with Sam.",
+      intro:     "Zoe spent the weekend visiting gyms, and now she's more confused than before. She goes through the options with Sam. She compares the price, the size, the distance and the people.",
       hookEmoji: '🏋️',
       openQuestions: [
         { id: 'li1', prompt: 'Do you go to the gym — or do any regular exercise? How often?' },
@@ -83,14 +83,14 @@ export const lessonB1WhichGymShouldIJoin: FLLesson = {
       slideIntro: "Learn these 8 words before you listen. People use them all the time to compare places and services.",
       intro: 'Before you listen, learn these 8 words. They come up naturally in the conversation and are very common when people compare services or places.',
       items: [
-        { id: 'v1', word: 'membership',        pos: 'noun',         translation: 'La suscripción mensual o anual que pagas para pertenecer a un gimnasio, club, etc.',    example: 'Membership is twenty-eight dollars a month.',    soundsLike: 'MEM-ber-ship',  definition: 'the fee you pay to be part of a club or gym' },
-        { id: 'v2', word: 'equipment',         pos: 'noun',         translation: 'Las máquinas y aparatos (en un gimnasio, una oficina, etc.). Siempre singular en inglés.', example: 'They have newer equipment.',                     soundsLike: 'ee-KWIP-ment',  definition: 'the machines and tools you need to do something' },
-        { id: 'v3', word: 'crowded',           pos: 'adjective',    translation: 'Lleno de gente.',                                                                        example: 'It was way too crowded.',                        soundsLike: 'CROW-ded',      definition: 'full of people' },
-        { id: 'v4', word: 'staff',             pos: 'noun',         translation: 'El personal, el equipo de trabajadores. Siempre singular aunque se refiera a varias personas.', example: 'The staff is much friendlier.',             soundsLike: 'STAF',          definition: 'the people who work at a place' },
+        { id: 'v1', word: 'membership',        pos: 'noun',         translation: 'La suscripción mensual o anual que pagas para pertenecer a un gimnasio, club, etc.',    example: "A year's membership is cheaper than twelve separate months.",    soundsLike: 'MEM-ber-ship',  definition: 'the fee you pay to be part of a club or gym' },
+        { id: 'v2', word: 'equipment',         pos: 'noun',         translation: 'Las máquinas y aparatos (en un gimnasio, una oficina, etc.). Siempre singular en inglés.', example: "The equipment in this lab is old.",                     soundsLike: 'ee-KWIP-ment',  definition: 'the machines and tools you need to do something' },
+        { id: 'v3', word: 'crowded',           pos: 'adjective',    translation: 'Lleno de gente.',                                                                        example: "The beach is crowded in summer.",                        soundsLike: 'CROW-ded',      definition: 'full of people' },
+        { id: 'v4', word: 'staff',             pos: 'noun',         translation: 'El personal, el equipo de trabajadores. Siempre singular aunque se refiera a varias personas.', example: "The hotel staff speak three languages.",             soundsLike: 'STAF',          definition: 'the people who work at a place' },
         { id: 'v5', word: 'to work out',       pos: 'phrasal-verb', translation: 'Entrenar, hacer ejercicio físico (normalmente en un gimnasio).',                          example: 'I like to work out in the morning.',             definition: 'to exercise, usually at a gym' },
-        { id: 'v6', word: 'convenient',        pos: 'adjective',    translation: 'Cómodo, práctico — fácil de acceder o que te queda bien.',                                example: 'Pulse is very convenient — just five minutes away.', soundsLike: 'con-VEE-nyent', definition: 'easy to reach or useful for your situation' },
-        { id: 'v7', word: 'worth it',          pos: 'phrase',       translation: 'Que vale la pena — el precio o el esfuerzo se justifica.',                                example: 'I don\'t think it\'s worth it.',                 definition: 'good enough to justify the price or effort' },
-        { id: 'v8', word: 'value for money',   pos: 'phrase',       translation: 'Relación precio-calidad. Lo que recibes por lo que pagas.',                               example: 'It\'s the best value for money.',                definition: 'what you get compared to what you pay' },
+        { id: 'v6', word: 'convenient',        pos: 'adjective',    translation: 'Cómodo, práctico — fácil de acceder o que te queda bien.',                                example: "Shopping online is very convenient.", soundsLike: 'con-VEE-nyent', definition: 'easy to reach or useful for your situation' },
+        { id: 'v7', word: 'worth it',          pos: 'phrase',       translation: 'Que vale la pena — el precio o el esfuerzo se justifica.',                                example: "The trip was long, but it was worth it.",                 definition: 'good enough to justify the price or effort' },
+        { id: 'v8', word: 'value for money',   pos: 'phrase',       translation: 'Relación precio-calidad. Lo que recibes por lo que pagas.',                               example: "Two courses for ten dollars is good value for money.",                definition: 'what you get compared to what you pay' },
       ],
       quiz: [
         {
@@ -136,7 +136,7 @@ export const lessonB1WhichGymShouldIJoin: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Don\'t press play yet. You know Zoe visited three gyms. Based on how most people shop around, take a guess.',
+      intro: "Zoe has visited several gyms and can't decide. Guess what she tells Sam about them.",
       questions: [
         {
           kind: 'mcq',

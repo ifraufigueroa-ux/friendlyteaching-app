@@ -46,25 +46,25 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌍',
-      slideIntro: "Study-abroad stories are usually trips and photos. Today Pablo tells Agus the honest version, with the two hard months.",
-      intro: 'Study-abroad stories usually come in postcard form: trips, photos, friends. The real thing often has a quieter and harder middle chapter. Today Pablo gives Agus the honest version of his five-year-old Lisbon semester — including the two months he nearly came home.',
+      slideIntro: "Agus is about to apply for an exchange in Lisbon. Pablo did it five years ago, so she asks him what it was really like.",
+      intro: "Agus is about to apply for an exchange in Lisbon. Pablo did it five years ago, so she asks him what it was really like. She has seen the photos on the website. Now she wants to know if it was worth it.",
       openQuestions: [
-        { id: 'li1', prompt: 'Have you ever lived in another country or city for more than a month? Did it have a hard middle chapter?' },
-        { id: 'li2', prompt: 'Pablo says "I stopped being outside something". What does that mean to you?' },
-        { id: 'li3', prompt: 'If a friend is considering a study-abroad programme, is it kinder to tell them the postcard version or the honest version?' },
+        { id: 'li1', prompt: "Have you ever lived in another country or city for more than a month? How did it go?" },
+        { id: 'li2', prompt: "What would be the most difficult part of studying abroad for you?" },
+        { id: 'li3', prompt: "Who do you ask for advice before a big decision?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'an exchange (programme)',   pos: 'noun',         translation: 'Un intercambio (programa de estudios).', example: 'I\'m about to apply for the Lisbon exchange.', definition: 'a program where you study abroad for a semester or a year' },
+        { id: 'v1', word: 'an exchange (programme)',   pos: 'noun',         translation: 'Un intercambio (programa de estudios).', example: "She spent a year in Japan on an exchange programme.", definition: 'a program where you study abroad for a semester or a year' },
         { id: 'v2', word: 'to be worth it',             pos: 'phrase',      translation: 'Valer la pena.',                     example: 'Was it worth it?',                               definition: 'to be a good decision given the cost' },
-        { id: 'v3', word: 'a postcard (= idealised image)', pos: 'noun',   translation: 'Una postal (imagen idealizada).',     example: 'The first six weeks were a postcard.',           definition: 'B1+ metaphor for a beautiful, simplified version of something' },
-        { id: 'v4', word: 'to half-speak (a language)', pos: 'verb',        translation: 'Hablar a medias (un idioma).',       example: 'Classes in a language I half-spoke.',             definition: 'to understand and speak partially, not fluently' },
-        { id: 'v6', word: 'loneliness',                 pos: 'noun',        translation: 'Soledad (como sensación dolorosa).', example: 'The loneliness was real.',                        definition: 'the painful feeling of being alone' },
-        { id: 'v7', word: 'a coward',                   pos: 'noun',        translation: 'Un/a cobarde.',                      example: 'Nobody would have called me a coward.',           definition: 'a person without courage to face something difficult' },
-        { id: 'v9', word: 'mind you',                   pos: 'phrase',      translation: 'Eso sí / dicho esto.',               example: 'Mind you, that\'s probably the real thing.',      definition: 'B1+ qualifier that adds an important "but" without changing direction' },
-        { id: 'v10', word: 'quiet (as a period of life)', pos: 'adjective',  translation: 'Tranquilo (como etapa de la vida).', example: 'The last two months were quiet.',                 definition: 'B1+ metaphor: calm, without drama, neither bad nor exciting' },
+        { id: 'v3', word: 'a postcard (= idealised image)', pos: 'noun',   translation: 'Una postal (imagen idealizada).',     example: "Their holiday looked like a postcard.",           definition: 'B1+ metaphor for a beautiful, simplified version of something' },
+        { id: 'v4', word: 'to half-speak (a language)', pos: 'verb',        translation: 'Hablar a medias (un idioma).',       example: "I half-speak Italian: I understand it, but I can't write it.",             definition: 'to understand and speak partially, not fluently' },
+        { id: 'v6', word: 'loneliness',                 pos: 'noun',        translation: 'Soledad (como sensación dolorosa).', example: "Loneliness is common in big cities.",                        definition: 'the painful feeling of being alone' },
+        { id: 'v7', word: 'a coward',                   pos: 'noun',        translation: 'Un/a cobarde.',                      example: "He's not a coward; he's careful.",           definition: 'a person without courage to face something difficult' },
+        { id: 'v9', word: 'mind you',                   pos: 'phrase',      translation: 'Eso sí / dicho esto.',               example: "It's a nice flat. Mind you, it's expensive.",      definition: 'B1+ qualifier that adds an important "but" without changing direction' },
+        { id: 'v10', word: 'quiet (as a period of life)', pos: 'adjective',  translation: 'Tranquilo (como etapa de la vida).', example: "January is a quiet month for the shop.",                 definition: 'B1+ metaphor: calm, without drama, neither bad nor exciting' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Mind you" is used to…',
@@ -73,25 +73,25 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
             { id: 'b', text: 'add a point that limits the last one' },
             { id: 'c', text: 'close the conversation politely' }
           ],
-          correct: 'b', explain: 'Pablo first says the last months were quiet, and then adds "that\'s probably the real thing".' },
+          correct: 'b', explain: "\"Mind you\" comes after an idea and limits it, a little like \"but\"." },
         { kind: 'mcq', id: 'vq2', prompt: 'If someone "half-speaks" a language, they…',
           options: [
             { id: 'a', text: 'can speak it only in part' },
             { id: 'b', text: 'can write it but not speak it' },
             { id: 'c', text: 'can speak it like a local' }
           ],
-          correct: 'a', explain: 'Pablo took "Classes in a language I half-spoke", so he understood only some of it.' },
-        { kind: 'mcq', id: 'vq3', prompt: 'When Pablo says he was "outside every conversation", he means…',
+          correct: 'a', explain: "Half-speak = understand and say some things, but not everything." },
+        { kind: 'mcq', id: 'vq3', prompt: "If you feel \"outside a conversation\", you are…",
           options: [
-            { id: 'a', text: 'he refused to talk to the other students' },
-            { id: 'b', text: 'he was standing outdoors most of the time' },
-            { id: 'c', text: 'he was present but did not feel included' }
+            { id: 'a', text: "not willing to talk to the others" },
+            { id: 'b', text: "standing outdoors most of the time" },
+            { id: 'c', text: "present, but you don't feel included" }
           ],
-          correct: 'c', explain: 'His Portuguese was slow to improve, so he could not really take part.' },
+          correct: 'c', explain: "You can be in the room and still not take part, for example when the language is new to you." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Agus has questions about Pablo's semester in Lisbon. Guess what he tells her.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Which version of Lisbon will Pablo give Agus?',
           options: [
@@ -111,7 +111,7 @@ export const lessonB1PlusSemesterAbroad: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['The postcard chapter', 'The hard middle', 'What finally changed'],
+      listenFor: ["How it started", "What happened in the middle", "What changed at the end"],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What happened in October (his hard middle)?',
           options: [

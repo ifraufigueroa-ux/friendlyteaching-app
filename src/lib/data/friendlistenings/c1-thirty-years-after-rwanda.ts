@@ -55,25 +55,25 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🕊',
-      slideIntro: "Rwanda's reconciliation is widely discussed and rarely analysed. Francine Umutesi separates three outcomes and names a trade-off.",
-      intro: 'The Rwandan reconciliation model is one of the most discussed cases in comparative post-conflict politics. It is also, in the policy world, the most under-analysed. Today, Francine Umutesi separates the three distinct outcomes that are usually bundled together, and names the trade-off most delegations quietly refuse to see. Sources at the bottom of this card.',
+      slideIntro: "Thirty years after the genocide, officials from many countries go to Rwanda to learn. David asks Francine what they should take home.",
+      intro: "Thirty years after the genocide, officials from many countries go to Rwanda to learn. David asks Francine what they should take home. She has worked on reconciliation there for two decades, and she is wary of simple answers. Sources at the bottom of this card.",
       openQuestions: [
         { id: 'li1', prompt: 'What do you already associate with "Rwanda" and "reconciliation"? How much of that is fact, and how much is narrative that circulates in policy slideshows?' },
-        { id: 'li2', prompt: 'Is political closure defensible AFTER a genocide? For how long? Who should decide when it can be re-opened?' },
-        { id: 'li3', prompt: 'If the private language and the public language of a reconciliation don\'t match, which one is "the truth"?' },
+        { id: 'li2', prompt: "After a conflict, should a country limit some political debate? For how long?" },
+        { id: 'li3', prompt: "Can a country decide how its people talk about the past? Should it?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
         { id: 'v1', word: 'reconciliation (model)',     pos: 'noun', translation: 'Un modelo de reconciliación.', example: 'The Rwandan reconciliation model.', definition: 'a national framework for rebuilding social and political life after mass violence' },
-        { id: 'v2', word: 'to disaggregate (a composite)', pos: 'verb', translation: 'Desagregar (un compuesto).', example: 'You have to disaggregate it.', definition: 'to separate a bundled whole into its distinct component parts' },
-        { id: 'v3', word: 'the Gacaca courts',           pos: 'noun', translation: 'Los tribunales Gacaca (justicia comunitaria).', example: 'The Gacaca courts processed over a million cases.', definition: 'the community-based tribunals Rwanda used to process genocide cases' },
-        { id: 'v4', word: 'political space',             pos: 'noun', translation: 'Espacio político.', example: 'The political space in which disagreement is possible has narrowed severely.', definition: 'the practical range of opinions and parties that can function without being suppressed' },
-        { id: 'v7', word: 'under-examined',               pos: 'adjective', translation: 'Poco examinado/a.', example: 'What\'s under-examined is whether the closure that was defensible in 2004 is still defensible in 2024.', definition: 'C1 academic register — "not sufficiently investigated"' },
-        { id: 'v8', word: 'public / private lexicon',     pos: 'noun', translation: 'Léxico público / privado.', example: 'The private lexicon has not fully caught up with the public one.', definition: 'C1 sociolinguistic framing — the words used in public spaces vs. the words used at home' },
-        { id: 'v10', word: 'doctrinal purity',            pos: 'noun', translation: 'Pureza doctrinal.', example: 'I would lift the courage to prioritise scale over doctrinal purity.', definition: 'strict adherence to a legal or ideological framework at the cost of practical reach' },
-        { id: 'v11', word: 'indefinitely postponed',      pos: 'phrase', translation: 'Postergado indefinidamente.', example: 'The assumption that political closure can be indefinitely postponed.', definition: 'C1 phrase — delayed without a specified end point' },
+        { id: 'v2', word: 'to disaggregate (a composite)', pos: 'verb', translation: 'Desagregar (un compuesto).', example: "Let's disaggregate the average: city by city.", definition: 'to separate a bundled whole into its distinct component parts' },
+        { id: 'v3', word: 'the Gacaca courts',           pos: 'noun', translation: 'Los tribunales Gacaca (justicia comunitaria).', example: "The Gacaca courts met outdoors, in front of the community.", definition: 'the community-based tribunals Rwanda used to process genocide cases' },
+        { id: 'v4', word: 'political space',             pos: 'noun', translation: 'Espacio político.', example: "New parties need political space.", definition: 'the practical range of opinions and parties that can function without being suppressed' },
+        { id: 'v7', word: 'under-examined',               pos: 'adjective', translation: 'Poco examinado/a.', example: "The side-effects are still under-examined.", definition: 'C1 academic register — "not sufficiently investigated"' },
+        { id: 'v8', word: 'public / private lexicon',     pos: 'noun', translation: 'Léxico público / privado.', example: "Every family has a private lexicon.", definition: 'C1 sociolinguistic framing — the words used in public spaces vs. the words used at home' },
+        { id: 'v10', word: 'doctrinal purity',            pos: 'noun', translation: 'Pureza doctrinal.', example: "In an emergency, doctrinal purity doesn't help.", definition: 'strict adherence to a legal or ideological framework at the cost of practical reach' },
+        { id: 'v11', word: 'indefinitely postponed',      pos: 'phrase', translation: 'Postergado indefinidamente.', example: "The match was indefinitely postponed.", definition: 'C1 phrase — delayed without a specified end point' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "disaggregate a composite" is to…',
@@ -82,14 +82,14 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
             { id: 'b', text: 'combine many parts into a whole' },
             { id: 'c', text: 'ignore the parts of the whole' }
           ],
-          correct: 'a', explain: 'Francine says three outcomes "are usually collapsed into one", so she separates them.' },
+          correct: 'a', explain: "A composite is several things together. To disaggregate is to look at each one separately." },
         { kind: 'mcq', id: 'vq2', prompt: '"Political space" refers to…',
           options: [
             { id: 'a', text: 'the distance between two parties on a map' },
             { id: 'b', text: 'the freedom to disagree and to organise' },
             { id: 'c', text: 'the building where the government meets' }
           ],
-          correct: 'b', explain: 'Francine describes it as the space "in which disagreement with the governing framework is possible".' },
+          correct: 'b', explain: "It is about how much disagreement a system allows in practice." },
         { kind: 'mcq', id: 'vq3', prompt: '"Under-examined" means…',
           options: [
             { id: 'a', text: 'sufficiently investigated' },
@@ -103,11 +103,11 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
             { id: 'b', text: 'delayed with no end date' },
             { id: 'c', text: 'delayed by two weeks' }
           ],
-          correct: 'b', explain: '"Indefinitely" means without a limit. Francine says political closure cannot last like that.' },
+          correct: 'b', explain: "\"Indefinitely\" means without a limit, so nobody knows when it will happen." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "David wants to know if the Rwandan model works. Guess how Francine answers.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Francine will argue that the Rwandan model has produced…',
           options: [
@@ -127,7 +127,7 @@ export const lessonC1ThirtyYearsAfterRwanda: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['The three distinct outcomes', 'The trade-off Francine refuses to hide', 'Her final advice to a country at the start of transition'],
+      listenFor: ['The three distinct outcomes', "The trade-off Francine points out", 'Her final advice to a country at the start of transition'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Which THREE outcomes does Francine disaggregate?',
           options: [

@@ -10,7 +10,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA1RiverCameBack: FLLesson = {
   id:           'a1-river-came-back',
   title:        'The day the river came back',
-  subtitle:     'A rural neighbour talks about the water returning',
+  subtitle:     "Pedro tells us about a special morning",
   level:        'A1',
   topic:        'Nature · community · climate',
   scenario:     'Don Pedro lives in a small town in the Andes. The river was dry for three years. One morning in September, he hears a sound he had forgotten.',
@@ -40,8 +40,8 @@ export const lessonA1RiverCameBack: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌊',
-      slideIntro: "Pedro lives in a small town in the mountains. For three years, the river near his house is dry. Then, one morning…",
-      intro: 'Pedro lives in a small town in the mountains. For three years, the river next to his house is dry. Today, he tells us about one special morning.',
+      slideIntro: "Pedro lives next to a river with no water. One morning, he hears a sound.",
+      intro: "Pedro lives next to a river with no water. One morning, he hears a sound. He tells us about that special day.",
       openQuestions: [
         { id: 'li1', prompt: 'Is there a river, a lake or the sea near your house?' },
         { id: 'li2', prompt: 'What is a sound from nature that makes you feel happy?' },
@@ -52,14 +52,14 @@ export const lessonA1RiverCameBack: FLLesson = {
       kind: 'vocab', title: 'Key vocabulary',
       intro: '8 very simple words. You will hear all of them.',
       items: [
-        { id: 'v1', word: 'a river',   pos: 'noun', translation: 'Un río.',            example: 'There is a river next to my house.', soundsLike: 'RI-ver', definition: 'a long line of water that flows across land' },
-        { id: 'v2', word: 'a mountain',pos: 'noun', translation: 'Una montaña.',       example: 'I live in the mountains.',           definition: 'a very high area of land' },
-        { id: 'v3', word: 'dry',       pos: 'adjective', translation: 'Seco/a.',       example: 'The river is dry.',                   soundsLike: 'DRYE', definition: 'without water' },
-        { id: 'v4', word: 'a stone',   pos: 'noun', translation: 'Una piedra.',       example: 'Only stones. Only dust.',             definition: 'a small hard piece of rock' },
-        { id: 'v5', word: 'to hear',   pos: 'verb', translation: 'Oír, escuchar.',    example: 'I hear a sound.',                      definition: 'to receive sound with your ears' },
-        { id: 'v6', word: 'the wind',  pos: 'noun', translation: 'El viento.',        example: 'It is not the wind.',                  definition: 'air that moves outside' },
-        { id: 'v7', word: 'back',      pos: 'adverb', translation: 'De vuelta.',      example: 'The river is back.',                   definition: 'returned to a place where it was before' },
-        { id: 'v8', word: 'happy',     pos: 'adjective', translation: 'Feliz, contento/a.', example: 'I am happy. The river is happy too.', definition: 'feeling good' },
+        { id: 'v1', word: 'a river',   pos: 'noun', translation: 'Un río.',            example: "There is a river in my city.", soundsLike: 'RI-ver', definition: 'a long line of water that flows across land' },
+        { id: 'v2', word: 'a mountain',pos: 'noun', translation: 'Una montaña.',       example: "The mountain is very high.",           definition: 'a very high area of land' },
+        { id: 'v3', word: 'dry',       pos: 'adjective', translation: 'Seco/a.',       example: "My hands are dry.",                   soundsLike: 'DRYE', definition: 'without water' },
+        { id: 'v4', word: 'a stone',   pos: 'noun', translation: 'Una piedra.',       example: "There is a stone in my shoe.",             definition: 'a small hard piece of rock' },
+        { id: 'v5', word: 'to hear',   pos: 'verb', translation: 'Oír, escuchar.',    example: "I hear music.",                      definition: 'to receive sound with your ears' },
+        { id: 'v6', word: 'the wind',  pos: 'noun', translation: 'El viento.',        example: "The wind is strong today.",                  definition: 'air that moves outside' },
+        { id: 'v7', word: 'back',      pos: 'adverb', translation: 'De vuelta.',      example: "My sister is back from school.",                   definition: 'returned to a place where it was before' },
+        { id: 'v8', word: 'happy',     pos: 'adjective', translation: 'Feliz, contento/a.', example: "The children are happy.", definition: 'feeling good' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Dry" is the opposite of…',
@@ -74,17 +74,17 @@ export const lessonA1RiverCameBack: FLLesson = {
 { id: 'c', text: 'a car' }
           ],
           correct: 'a', explain: 'A river = water that flows.' },
-        { kind: 'mcq', id: 'vq3', prompt: '"The river is back" means…',
-          options: [{ id: 'a', text: 'the river is new' },
-{ id: 'b', text: 'the river is behind the house' },
-{ id: 'c', text: 'the river returned' }
+        { kind: 'mcq', id: 'vq3', prompt: "\"My sister is back\" means…",
+          options: [{ id: 'a', text: "my sister is new" },
+{ id: 'b', text: "my sister is behind the house" },
+{ id: 'c', text: "my sister returned" }
           ],
-          correct: 'c', explain: '"Back" means here again. First there is no water, then there is water.' },
+          correct: 'c', explain: "\"Back\" means here again. First she is not here, then she is here." },
       ],
     },
     {
       kind: 'prediction', title: 'What will you hear?',
-      intro: 'You know Pedro lives near a dry river. Guess.',
+      intro: "Pedro lives next to a dry river. One morning, he hears something. Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What is the special sound?',
           options: [{ id: 'a', text: 'the wind' },

@@ -58,8 +58,8 @@ export const lessonB2PlusCashlessSociety: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '💳',
-      slideIntro: "Over 97% of payments in Sweden are already digital. It's convenient, but who gets left out? A researcher is pushed to answer.",
-      intro: 'Sweden is on a legislated path to a near-cashless economy by 2030. Over 97% of transactions are already digital. The surface story is convenience. The quieter story is who the transition quietly excludes — and whether a critical minority can be sacrificed for the efficiency of the majority. Today you\'ll hear a researcher pushed on radio about exactly that. Peer-reviewed sources at the bottom of this card.',
+      slideIntro: "In Sweden, almost nobody pays in cash any more. On a radio show, Hugo asks Mia, a researcher, why she thinks that's a problem.",
+      intro: "In Sweden, almost nobody pays in cash any more. On a radio show, Hugo asks Mia, a researcher, why she thinks that's a problem. Most of his listeners find it convenient, so she has to make her case. Peer-reviewed sources at the bottom of this card.",
       openQuestions: [
         { id: 'li1', prompt: 'In your own context, who still relies on cash — and what would change for them if it disappeared tomorrow?' },
         { id: 'li2', prompt: 'If a system excludes a small minority but benefits a large majority, what\'s the threshold at which the exclusion becomes a reason to slow down the transition?' },
@@ -70,19 +70,19 @@ export const lessonB2PlusCashlessSociety: FLLesson = {
       kind: 'vocab', title: 'Key vocabulary',
       intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'infrastructure-neutral', pos: 'adjective', translation: 'Neutral en términos de infraestructura — una decisión presentada como "solo" tecnológica.', example: 'Treating the removal of cash as infrastructure-neutral hides its distributional effects.', definition: 'presented as a purely technical/logistical change with no social consequences' },
-        { id: 'v2', word: 'a distributional effect', pos: 'noun', translation: 'Un efecto distributivo — cómo se reparten los costos/beneficios entre grupos.', example: 'The strongest argument is distributional, not privacy-based.', definition: 'an effect that falls differently on different groups within a population' },
-        { id: 'v4', word: 'to leave a trail', pos: 'phrase', translation: 'Dejar rastro — registro verificable de una transacción o acción.', example: 'Cash is the only payment that doesn\'t leave a trail.', definition: 'to produce a record that can later be inspected' },
-        { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente) un framing.', example: 'I\'d push back on the word "edge".', definition: 'to politely challenge a claim or framing' },
-        { id: 'v7', word: 'granted', pos: 'phrase', translation: 'Concedido — concesión educada antes de pivotear.', example: 'Granted, those are real groups. But…', definition: 'C1 concession opener; pairs with a pivot' },
-        { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que.', example: 'Programmes narrow the gap insofar as users can be found.', definition: 'subordinator marking the scope within which a claim holds' },
-        { id: 'v9', word: 'the risk calculus', pos: 'noun', translation: 'El cálculo de riesgo — forma en que se ponderan costos probables.', example: 'Removing cash changes the risk calculus for undocumented workers.', definition: 'the weighting of likely costs and benefits a person uses to decide what\'s safe' },
-        { id: 'v10', word: 'frictionless', pos: 'adjective', translation: 'Sin fricción — sin barreras ni costos de transacción.', example: 'Enforcement becomes frictionless when every transaction is traced.', definition: 'achievable with effectively zero cost or resistance' },
+        { id: 'v1', word: 'infrastructure-neutral', pos: 'adjective', translation: 'Neutral en términos de infraestructura — una decisión presentada como "solo" tecnológica.', example: "A new road is never infrastructure-neutral: it changes where people live.", definition: 'presented as a purely technical/logistical change with no social consequences' },
+        { id: 'v2', word: 'a distributional effect', pos: 'noun', translation: 'Un efecto distributivo — cómo se reparten los costos/beneficios entre grupos.', example: "A new tax always has a distributional effect.", definition: 'an effect that falls differently on different groups within a population' },
+        { id: 'v4', word: 'to leave a trail', pos: 'phrase', translation: 'Dejar rastro — registro verificable de una transacción o acción.', example: "Every online search leaves a trail.", definition: 'to produce a record that can later be inspected' },
+        { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente) un framing.', example: "I'd push back on that statistic.", definition: 'to politely challenge a claim or framing' },
+        { id: 'v7', word: 'granted', pos: 'phrase', translation: 'Concedido — concesión educada antes de pivotear.', example: "Granted, it's faster, but is it better?", definition: 'C1 concession opener; pairs with a pivot' },
+        { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que.', example: "Insofar as the app is free, anyone can try it.", definition: 'subordinator marking the scope within which a claim holds' },
+        { id: 'v9', word: 'the risk calculus', pos: 'noun', translation: 'El cálculo de riesgo — forma en que se ponderan costos probables.', example: "Insurance changes the risk calculus for drivers.", definition: 'the weighting of likely costs and benefits a person uses to decide what\'s safe' },
+        { id: 'v10', word: 'frictionless', pos: 'adjective', translation: 'Sin fricción — sin barreras ni costos de transacción.', example: "Contactless payment feels frictionless.", definition: 'achievable with effectively zero cost or resistance' },
       ],
       quiz: [
-        { kind: 'mcq', id: 'vq1', prompt: 'When Mia says "cash leaves no trail", she means it…', options: [{ id: 'a', text: 'produces no verifiable record of the transaction' }, { id: 'b', text: 'physically falls out of the user\'s pocket' }, { id: 'c', text: 'carries contagious germs' }], correct: 'a', explain: 'Here a trail is a record that lets someone follow what you did. Digital payments leave one, cash does not.' },
+        { kind: 'mcq', id: 'vq1', prompt: "If a payment \"leaves no trail\", it…", options: [{ id: 'a', text: 'produces no verifiable record of the transaction' }, { id: 'b', text: 'physically falls out of the user\'s pocket' }, { id: 'c', text: 'carries contagious germs' }], correct: 'a', explain: 'Here a trail is a record that lets someone follow what you did. Digital payments leave one, cash does not.' },
         { kind: 'mcq', id: 'vq2', prompt: '"A distributional effect" is one that…', options: [{ id: 'a', text: 'affects a company\'s shipping logistics' }, { id: 'b', text: 'falls differently on different groups in a population' }, { id: 'c', text: 'is evenly distributed and therefore ignorable' }], correct: 'b', explain: '"Distributional" is about who gains and who loses, not only about the average.' },
-        { kind: 'mcq', id: 'vq3', prompt: 'If a programme "narrows a gap but doesn\'t close it", that means…', options: [{ id: 'a', text: 'the gap is smaller but still there' }, { id: 'b', text: 'the gap has disappeared completely' }, { id: 'c', text: 'the programme has failed completely' }], correct: 'a', explain: '"Narrow" means make smaller and "close" means remove. Only the first one happened.' },
+        { kind: 'mcq', id: 'vq3', prompt: "If a law \"narrows the pay gap but doesn't close it\", that means…", options: [{ id: 'a', text: 'the gap is smaller but still there' }, { id: 'b', text: 'the gap has disappeared completely' }, { id: 'c', text: 'the programme has failed completely' }], correct: 'a', explain: '"Narrow" means make smaller and "close" means remove. Only the first one happened.' },
       ],
     },
     {
@@ -97,7 +97,7 @@ export const lessonB2PlusCashlessSociety: FLLesson = {
     {
       kind: 'gist', title: 'Listen for the gist',
       intro: 'One pass, no transcript.',
-      listenFor: ['The three groups Mia names as excluded', 'What she pushes back on in the word "edge"', 'What the strongest argument is, in her view'],
+      listenFor: ['The three groups Mia names as excluded', "How she answers when Hugo questions her", 'What the strongest argument is, in her view'],
       allowTranscript: false,
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'The three groups Mia names are…', options: [{ id: 'a', text: 'children, university students and pensioners' }, { id: 'b', text: 'older people, migrants and abuse victims' }, { id: 'c', text: 'farmers, foreign tourists and immigrants' }], correct: 'b', explain: 'She names the elderly, migrants without bank access and victims of "coercive financial control".' },

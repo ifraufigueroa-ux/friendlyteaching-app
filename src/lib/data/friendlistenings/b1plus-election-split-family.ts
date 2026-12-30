@@ -45,25 +45,25 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🗳',
-      slideIntro: "Two people who love each other voted for opposite candidates. Today Clara and Martín try to talk about it well.",
-      intro: 'When two people you love vote for candidates that feel opposite, the conversation after an election is one of the hardest conversations in family life. Today Clara and Martín try to have it well. Nobody raises their voice. That makes it harder, not easier.',
+      slideIntro: "It's the morning after the election. Clara and her brother Martín voted for opposite sides, and their mum is in the next room.",
+      intro: "It's the morning after the election. Clara and her brother Martín voted for opposite sides, and their mum is in the next room. Clara doesn't want to fight. She wants to understand.",
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever had a serious political disagreement with someone in your family? How did it end?' },
-        { id: 'li2', prompt: 'When your reason to vote is "a promise to someone you love", is that a weaker or a stronger reason than a policy argument?' },
-        { id: 'li3', prompt: 'Clara says: "we keep showing up. The election is one day. We\'re here for all the others." Does that sound wise, or is it avoiding the real conflict?' },
+        { id: 'li2', prompt: "What matters most to you when you vote: the economy, your family, or your values?" },
+        { id: 'li3', prompt: "After a big disagreement, how do you show someone you still care?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'to vote for / to vote against', pos: 'phrase'       , translation: 'Votar a favor / en contra.',   example: 'I voted the way I did.',                      definition: 'to choose a candidate (for) or reject one (against)' },
-        { id: 'v2', word: 'to shrink',                    pos: 'verb',         translation: 'Encogerse / contraerse.',      example: 'The factory has been shrinking for ten years.', definition: 'to become smaller in size or number' },
-        { id: 'v3', word: 'a program (policy)',           pos: 'noun',         translation: 'Un programa (político).',      example: 'The numbers in her program.',                 definition: 'a political party\'s plan of government' },
-        { id: 'v4', word: 'to be hostile to',             pos: 'phrase',       translation: 'Ser hostil hacia.',            example: 'Hostile to her existence for four years.',     definition: 'to actively oppose or attack a group of people' },
-        { id: 'v5', word: 'to trump (something)',         pos: 'verb',         translation: 'Prevalecer sobre / imponerse a.', example: 'That trumped the factory argument.',       definition: 'to be more important than another consideration' },
-        { id: 'v8', word: 'to weigh (something) differently', pos: 'verb',    translation: 'Sopesar / valorar distinto.',  example: 'Something real that I just weighed differently.', definition: 'to give a factor more or less importance than another person does' },
-        { id: 'v9', word: 'to keep showing up',           pos: 'phrase',      translation: 'Seguir estando presentes.',    example: 'We keep showing up.',                          definition: 'to continue being present for someone, especially through hard times' },
-        { id: 'v10', word: 'mind you',                    pos: 'phrase',      translation: 'Eso sí / dicho esto.',          example: 'Mind you — I voted the way I did because…',   definition: 'B1+ mid-paragraph qualifier, adds important "but"' },
+        { id: 'v1', word: 'to vote for / to vote against', pos: 'phrase'       , translation: 'Votar a favor / en contra.',   example: "I voted for the new park.",                      definition: 'to choose a candidate (for) or reject one (against)' },
+        { id: 'v2', word: 'to shrink',                    pos: 'verb',         translation: 'Encogerse / contraerse.',      example: "My jumper shrank in the wash.", definition: 'to become smaller in size or number' },
+        { id: 'v3', word: 'a program (policy)',           pos: 'noun',         translation: 'Un programa (político).',      example: "The party published its program in May.",                 definition: 'a political party\'s plan of government' },
+        { id: 'v4', word: 'to be hostile to',             pos: 'phrase',       translation: 'Ser hostil hacia.',            example: "The dog is hostile to strangers.",     definition: 'to actively oppose or attack a group of people' },
+        { id: 'v5', word: 'to trump (something)',         pos: 'verb',         translation: 'Prevalecer sobre / imponerse a.', example: "Safety trumps speed.",       definition: 'to be more important than another consideration' },
+        { id: 'v8', word: 'to weigh (something) differently', pos: 'verb',    translation: 'Sopesar / valorar distinto.',  example: "We read the same facts, but we weigh them differently.", definition: 'to give a factor more or less importance than another person does' },
+        { id: 'v9', word: 'to keep showing up',           pos: 'phrase',      translation: 'Seguir estando presentes.',    example: "If you want to learn, keep showing up.",                          definition: 'to continue being present for someone, especially through hard times' },
+        { id: 'v10', word: 'mind you',                    pos: 'phrase',      translation: 'Eso sí / dicho esto.',          example: "It's a good car. Mind you, it's old.",   definition: 'B1+ mid-paragraph qualifier, adds important "but"' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If X "trumps" Y, X is…',
@@ -72,25 +72,25 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
             { id: 'b', text: 'less important than Y' },
             { id: 'c', text: 'more important than Y' }
           ],
-          correct: 'c', explain: 'Clara says her promise to her cousin "trumped the factory argument", so it decided her vote.' },
+          correct: 'c', explain: "In card games, a trump card beats all the others." },
         { kind: 'mcq', id: 'vq2', prompt: 'A policy program is…',
           options: [
             { id: 'a', text: 'the plan a party has for government' },
             { id: 'b', text: 'a show about politics on television' },
             { id: 'c', text: 'a type of software for elections' }
           ],
-          correct: 'a', explain: 'Martín talks about "the numbers in her program", which means the candidate\'s plans.' },
+          correct: 'a', explain: "The program is the list of things a party promises to do." },
         { kind: 'mcq', id: 'vq3', prompt: '"To weigh something differently" means to…',
           options: [
             { id: 'a', text: 'agree completely with another person' },
             { id: 'b', text: 'use a different scale in the kitchen' },
             { id: 'c', text: 'think it matters more or less than others do' }
           ],
-          correct: 'c', explain: 'Clara says "You\'re saying something real that I just weighed differently."' },
+          correct: 'c', explain: "Two people can agree on the facts and still decide differently." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Clara asks Martín why he voted the way he did. Guess how the conversation goes.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Will Clara and Martín fight?',
           options: [
@@ -110,7 +110,7 @@ export const lessonB1PlusElectionSplitFamily: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['Martín\'s reason (factory / policy numbers)', 'Clara\'s reason (her cousin Lu / promise)', 'How they close the conversation'],
+      listenFor: ["Martín's reason", "Clara's reason", 'How they close the conversation'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Why does Martín say he voted the way he did?',
           options: [

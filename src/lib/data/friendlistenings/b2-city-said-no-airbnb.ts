@@ -54,25 +54,25 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🏨',
-      slideIntro: "In 2026 Barcelona moved to end short-term tourist rentals. A one-off, or the start of a pattern? Mateo asks Alma Serra.",
-      intro: 'Barcelona announced in 2026 that it was effectively eliminating short-term tourist rentals across central districts. The decision is divisive. Today, journalist Mateo pushes urban geographer Alma Serra to say whether this is a one-off, a populist move, or the start of a broader pattern. Sources at the bottom of this card.',
+      slideIntro: "Barcelona wants tourist flats out of the city centre. Mateo, a journalist, asks Alma who really wins, and whether other cities will follow.",
+      intro: "Barcelona wants tourist flats out of the city centre. Mateo, a journalist, asks Alma who really wins, and whether other cities will follow. She studies cities for a living, and she has looked at the data behind the decision. Sources at the bottom of this card.",
       openQuestions: [
         { id: 'li1', prompt: 'In your own city, has short-term rental activity (Airbnb and similar) changed who lives in central neighbourhoods? If yes, how can you tell?' },
         { id: 'li2', prompt: 'Is it the role of a city government to limit what a private owner can do with their own apartment? Where would you draw the line?' },
-        { id: 'li3', prompt: 'If a policy is popular AND evidence-based, how do you weigh it against the small-landlord story that always surfaces in opposition?' },
+        { id: 'li3', prompt: "When the public loves a policy, how can you tell if it really works?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'housing-first policy', pos: 'noun', translation: 'Política orientada a la vivienda como prioridad.', example: 'The first serious housing-first policy in a decade.', definition: 'a policy that treats residents\' access to housing as the top priority above other interests' },
-        { id: 'v2', word: 'a scapegoat',          pos: 'noun', translation: 'Un chivo expiatorio.', example: 'Tourists are an easy scapegoat.', definition: 'a group blamed for a problem to avoid blaming a more complicated cause' },
-        { id: 'v4', word: 'displacement',         pos: 'noun', translation: 'Desplazamiento.', example: 'Whether that displacement equals the harm being prevented.', definition: 'the forced or pressured movement of people or activity from one place to another' },
-        { id: 'v5', word: 'inner ring (of a city)',pos: 'noun', translation: 'Primera corona (de barrios de una ciudad).', example: 'The inner ring still has slack.', definition: 'the belt of neighbourhoods around the historic centre' },
-        { id: 'v6', word: 'to push back on (something)', pos: 'phrase', translation: 'Rebatir / cuestionar algo.', example: 'Doesn\'t this just push the problem to the suburbs?', definition: 'to question a claim rather than accept it' },
-        { id: 'v7', word: 'granted / admittedly', pos: 'phrase', translation: 'Reconozco que… / Es cierto que…', example: 'Granted, the measure is popular because tourists are an easy scapegoat.', definition: 'concession markers before you pivot' },
-        { id: 'v8', word: 'by our reading / by and large', pos: 'phrase', translation: 'A nuestro juicio / en términos generales.', example: 'By our reading, it doesn\'t.', definition: 'B2 hedged attribution of a claim to the speaker\'s own analysis' },
-        { id: 'v10', word: 'to redistribute (a cost)', pos: 'verb', translation: 'Redistribuir (un costo).', example: 'The cost is being redistributed to a tier of neighbourhoods that can absorb some of it.', definition: 'to move a burden from one group to another, usually one more able to carry it' },
+        { id: 'v1', word: 'housing-first policy', pos: 'noun', translation: 'Política orientada a la vivienda como prioridad.', example: "The council promised a housing-first policy.", definition: 'a policy that treats residents\' access to housing as the top priority above other interests' },
+        { id: 'v2', word: 'a scapegoat',          pos: 'noun', translation: 'Un chivo expiatorio.', example: "They made the new manager a scapegoat.", definition: 'a group blamed for a problem to avoid blaming a more complicated cause' },
+        { id: 'v4', word: 'displacement',         pos: 'noun', translation: 'Desplazamiento.', example: "The dam caused the displacement of three villages.", definition: 'the forced or pressured movement of people or activity from one place to another' },
+        { id: 'v5', word: 'inner ring (of a city)',pos: 'noun', translation: 'Primera corona (de barrios de una ciudad).', example: "Flats cost more inside the inner ring.", definition: 'the belt of neighbourhoods around the historic centre' },
+        { id: 'v6', word: 'to push back on (something)', pos: 'phrase', translation: 'Rebatir / cuestionar algo.', example: "I'd push back on that idea.", definition: 'to question a claim rather than accept it' },
+        { id: 'v7', word: 'granted / admittedly', pos: 'phrase', translation: 'Reconozco que… / Es cierto que…', example: "Admittedly, the data is old, but it's all we have.", definition: 'concession markers before you pivot' },
+        { id: 'v8', word: 'by our reading / by and large', pos: 'phrase', translation: 'A nuestro juicio / en términos generales.', example: "By our reading, the contract ends in June.", definition: 'B2 hedged attribution of a claim to the speaker\'s own analysis' },
+        { id: 'v10', word: 'to redistribute (a cost)', pos: 'verb', translation: 'Redistribuir (un costo).', example: "The new tax redistributes the cost.", definition: 'to move a burden from one group to another, usually one more able to carry it' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "scapegoat" is…',
@@ -80,13 +80,13 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
 { id: 'b', text: 'someone who sells flats to tourists' },
 { id: 'c', text: 'someone who works for the government' }
           ],
-          correct: 'a', explain: 'Alma says tourists are "an easy scapegoat": it is simpler to blame them than the housing market.' },
+          correct: 'a', explain: "It is simpler to blame a scapegoat than to look at the real, more complicated cause." },
         { kind: 'mcq', id: 'vq2', prompt: '"Granted" at the start of a sentence signals…',
           options: [{ id: 'a', text: 'complete agreement with it' },
 { id: 'b', text: 'accepting a point before a "but"' },
 { id: 'c', text: 'a complete change of topic' }
           ],
-          correct: 'b', explain: 'Alma says "Granted, the measure is popular…" and then "But the data…".' },
+          correct: 'b', explain: "First you accept the point (\"Granted…\"), and then you give your own (\"but…\")." },
         { kind: 'mcq', id: 'vq3', prompt: '"By our reading" is a phrase used to…',
           options: [
             { id: 'a', text: 'quote a book that everyone should read' },
@@ -100,11 +100,11 @@ export const lessonB2CitySaidNoAirbnb: FLLesson = {
             { id: 'b', text: 'makes the cost disappear at once' },
             { id: 'c', text: 'moves the cost to someone else' }
           ],
-          correct: 'c', explain: 'Alma says the cost moves "to a tier of neighbourhoods that can absorb some of it".' },
+          correct: 'c', explain: "To redistribute a cost = to move it from one group to another. The cost doesn't disappear." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Mateo is going to question Alma about Barcelona's decision. Guess what she thinks of it.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Alma will probably argue that the Barcelona measure is…',
           options: [

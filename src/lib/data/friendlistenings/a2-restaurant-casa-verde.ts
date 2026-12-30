@@ -32,7 +32,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA2RestaurantCasaVerde: FLLesson = {
   id:           'a2-restaurant-casa-verde',
   title:        'Dinner at Casa Verde',
-  subtitle:     'Two friends order, share and split the bill',
+  subtitle:     "Two friends have dinner at a new restaurant",
   level:        'A2',
   topic:        'Restaurants · ordering · sharing the bill',
   scenario:     'Olivia and Theo meet for dinner at Casa Verde. They decide what to share, order drinks, comment on the food and split the bill politely.',
@@ -89,8 +89,8 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Think about the last time you ate out with a friend. Today Olivia and Theo are hungry, and they need to order.",
-      intro:     'Think about the last time you went out to eat with a friend. Today you will hear Olivia and Theo at a restaurant called Casa Verde. They are hungry and they need to decide what to order.',
+      slideIntro: "Olivia and Theo are at Casa Verde for dinner. They're hungry, the menu is long, and they have to choose.",
+      intro:     "Olivia and Theo are at Casa Verde for dinner. They're hungry, the menu is long, and they have to choose. Listen to their evening, from the menu to the bill.",
       hookEmoji: '🍽️',
       openQuestions: [
         { id: 'li1', prompt: 'When you go to a new restaurant, do you prefer to try one big dish or share many small things?' },
@@ -106,13 +106,13 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
       intro: 'Eight everyday chunks for eating out. You will hear each one in the conversation.',
       items: [
         { id: 'v1', word: 'to be starving',      pos: 'phrase',    translation: 'Tener muchísima hambre (informal).',                    example: 'I\'m starving — I didn\'t have lunch.',                       soundsLike: 'STAR-ving',       definition: 'to be very hungry' },
-        { id: 'v2', word: 'a starter',           pos: 'noun',      translation: 'Una entrada (plato antes del principal).',              example: 'The goat cheese salad is a nice starter.',                     definition: 'a small dish you eat before the main course' },
-        { id: 'v3', word: 'to share (a plate)',  pos: 'verb',      translation: 'Compartir (un plato).',                                 example: 'Do you want to share the paella?',                             definition: 'to eat one dish between two or more people' },
+        { id: 'v2', word: 'a starter',           pos: 'noun',      translation: 'Una entrada (plato antes del principal).',              example: "We had soup as a starter.",                     definition: 'a small dish you eat before the main course' },
+        { id: 'v3', word: 'to share (a plate)',  pos: 'verb',      translation: 'Compartir (un plato).',                                 example: "Do you want to share a dessert?",                             definition: 'to eat one dish between two or more people' },
         { id: 'v4', word: 'spicy',               pos: 'adjective', translation: 'Picante.',                                              example: 'I can\'t eat anything very spicy.',                            soundsLike: 'SPY-see',         definition: 'with a strong hot flavor, like chili' },
         { id: 'v5', word: 'to order',            pos: 'verb',      translation: 'Hacer el pedido (en un restaurante).',                   example: 'Could we order, please?',                                      definition: 'to ask the waiter to bring food or drink' },
-        { id: 'v6', word: "I'll have…",          pos: 'phrase',    translation: 'Yo voy a pedir… (al mozo).',                            example: 'I\'ll have a small glass of red wine.',                        definition: 'a fixed way to say what you want to order' },
-        { id: 'v7', word: 'to split the bill',   pos: 'phrase',    translation: 'Dividir la cuenta.',                                    example: 'Let\'s split the bill — it\'s easier.',                        definition: 'to pay half each at a restaurant' },
-        { id: 'v8', word: 'a tip',               pos: 'noun',      translation: 'Una propina (para el mozo).',                            example: 'Plus a small tip — the waiter was really nice.',               soundsLike: 'TIP',             definition: 'extra money you give to someone who served you' },
+        { id: 'v6', word: "I'll have…",          pos: 'phrase',    translation: 'Yo voy a pedir… (al mozo).',                            example: "I'll have the chicken, please.",                        definition: 'a fixed way to say what you want to order' },
+        { id: 'v7', word: 'to split the bill',   pos: 'phrase',    translation: 'Dividir la cuenta.',                                    example: "In my family, we never split the bill.",                        definition: 'to pay half each at a restaurant' },
+        { id: 'v8', word: 'a tip',               pos: 'noun',      translation: 'Una propina (para el mozo).',                            example: "In my country, we leave a ten percent tip.",               soundsLike: 'TIP',             definition: 'extra money you give to someone who served you' },
       ],
       quiz: [
         {
@@ -133,7 +133,7 @@ export const lessonA2RestaurantCasaVerde: FLLesson = {
           prompt: 'Which sentence orders politely in a restaurant?',
           options: [
             { id: 'a', text: 'You give me a glass of wine now.' },
-            { id: 'b', text: 'I\'ll have a glass of wine, please.' },
+            { id: 'b', text: "I'll have the soup, please." },
             { id: 'c', text: 'I want wine, bring me a glass.' },
           ],
           correct: 'b',

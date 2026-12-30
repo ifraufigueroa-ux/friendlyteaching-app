@@ -125,8 +125,8 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Data centres are growing fast, often next to small towns. Tonight a council member and a neighbour talk before a public meeting.",
-      intro:     'Data centres are the quiet heart of the internet — the places where your messages, your videos, your AI tools actually live. In the last two years they have grown fast, and more of them are being built next to small towns. Tonight you will hear a council member and a neighbour, two hours before a public meeting. Before we hit play, a quick warm-up — just react from your own life. There are no wrong answers here.',
+      slideIntro: "Tonight the whole valley will meet to talk about the new data centre. Two hours before, Laura and Marco compare notes in the kitchen.",
+      intro:     "Tonight the whole valley will meet to talk about the new data centre. Two hours before, Laura and Marco compare notes in the kitchen. Data centres are the buildings where our messages, videos and AI tools live. Laura is on the town council; Marco is a retired teacher who has been talking to the neighbours.",
       hookEmoji: '🏛️',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever lived near something big — a highway, a factory, a mall — that changed the street? What changed?', hint: 'Noise, traffic, prices, a view. A short story works.' },
@@ -144,24 +144,24 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
       intro: 'Eight chunks for tonight — five of them phrasal verbs — that carry most of the weight when neighbours talk about a big new company that has just arrived. Notice: every phrasal verb here uses a REGULAR past form, so the present perfect feels friendly ("has talked to", "has asked about").',
       items: [
         { id: 'v1', word: 'to speak up',                pos: 'phrasal-verb', translation: 'Decir lo que piensas, especialmente en una reunión o cuando hay silencio y hace falta una voz. Es regular: speak → speaked? No — "spoke" es el pasado. Acá lo usamos en IMPERATIVO ("speak up!") para evitar la trampa.', example: '"Someone has to speak up at the meeting tonight."',                                                              definition: 'to say what you think, especially when others are silent' },
-        { id: 'v2', word: 'to ask about',               pos: 'phrasal-verb', translation: 'Pedir información sobre algo — preguntar por los detalles. Es regular: asked → asked.',                                                                                                                                      example: '"Have they asked about our water supply? Not once."',                                                          definition: 'to request information about something' },
-        { id: 'v3', word: 'to wait for',                pos: 'phrasal-verb', translation: 'Esperar a alguien o algo. Es regular: waited → waited. Muy usado con presente perfecto cuando la espera lleva tiempo.',                                                                                                       example: '"People have waited long enough for an honest answer."',                                                       definition: 'to stay where you are until a person or event arrives' },
-        { id: 'v4', word: 'to look into (something)',   pos: 'phrasal-verb', translation: 'Investigar algo con atención — mirar los datos, preguntar, chequear si es cierto. Es regular: looked → looked.',                                                                                                              example: '"The council has to look into what is happening with our water."',                                              definition: 'to investigate something carefully' },
-        { id: 'v5', word: 'to call out',                pos: 'phrasal-verb', translation: 'Señalar públicamente algo que está mal — nombrarlo en voz alta. Es regular: called → called.',                                                                                                                                example: '"The neighbours have called out the silence from the company."',                                                definition: 'to publicly name something that is wrong' },
-        { id: 'v6', word: 'the water table',            pos: 'noun',         translation: 'El nivel del agua subterránea — lo que marca si el pozo del vecino tiene agua o no.',                                                                                                                                         example: '"Our water table has dropped more than last year."',                                                            definition: 'the level of water underground, which feeds wells and springs' },
-        { id: 'v7', word: 'transparency',               pos: 'noun',         translation: 'Que algo se explique abiertamente, sin esconder nada. Opuesto de "silencio" o "letra chica".',                                                                                                                                example: '"The neighbours are asking for transparency, not for the company to leave."',                                  definition: 'openness — explaining honestly what is being done and why' },
-        { id: 'v8', word: 'to renegotiate',             pos: 'verb',         translation: 'Volver a negociar un acuerdo que ya existía porque las condiciones cambiaron. Regular: renegotiated.',                                                                                                                       example: '"Jobs, you can renegotiate. A valley\'s water takes decades."',                                                 definition: 'to agree new terms for a deal that was already in place' },
+        { id: 'v2', word: 'to ask about',               pos: 'phrasal-verb', translation: 'Pedir información sobre algo — preguntar por los detalles. Es regular: asked → asked.',                                                                                                                                      example: "Nobody asked about the price.",                                                          definition: 'to request information about something' },
+        { id: 'v3', word: 'to wait for',                pos: 'phrasal-verb', translation: 'Esperar a alguien o algo. Es regular: waited → waited. Muy usado con presente perfecto cuando la espera lleva tiempo.',                                                                                                       example: "We have waited for the bus for an hour.",                                                       definition: 'to stay where you are until a person or event arrives' },
+        { id: 'v4', word: 'to look into (something)',   pos: 'phrasal-verb', translation: 'Investigar algo con atención — mirar los datos, preguntar, chequear si es cierto. Es regular: looked → looked.',                                                                                                              example: "The police are looking into the accident.",                                              definition: 'to investigate something carefully' },
+        { id: 'v5', word: 'to call out',                pos: 'phrasal-verb', translation: 'Señalar públicamente algo que está mal — nombrarlo en voz alta. Es regular: called → called.',                                                                                                                                example: "She called out her boss for being unfair.",                                                definition: 'to publicly name something that is wrong' },
+        { id: 'v6', word: 'the water table',            pos: 'noun',         translation: 'El nivel del agua subterránea — lo que marca si el pozo del vecino tiene agua o no.',                                                                                                                                         example: "The water table is lower in summer.",                                                            definition: 'the level of water underground, which feeds wells and springs' },
+        { id: 'v7', word: 'transparency',               pos: 'noun',         translation: 'Que algo se explique abiertamente, sin esconder nada. Opuesto de "silencio" o "letra chica".',                                                                                                                                example: "Voters want more transparency from the government.",                                  definition: 'openness — explaining honestly what is being done and why' },
+        { id: 'v8', word: 'to renegotiate',             pos: 'verb',         translation: 'Volver a negociar un acuerdo que ya existía porque las condiciones cambiaron. Regular: renegotiated.',                                                                                                                       example: "We need to renegotiate the rent.",                                                 definition: 'to agree new terms for a deal that was already in place' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"They have changed their well pump twice." This means the García family…',
+          prompt: "\"They have repaired their car three times.\" This means the family…",
           options: [
-            { id: 'a', text: 'changed the pump twice, and it still matters now' },
-            { id: 'b', text: 'plan to change the pump twice next year' },
-            { id: 'c', text: 'changed the pump twice, many years ago' },
-            { id: 'd', text: 'change the pump twice every single year' },
+            { id: 'a', text: "repaired the car, and it still matters now" },
+            { id: 'b', text: "plans to repair the car next year" },
+            { id: 'c', text: "repaired the car many years ago, and it's finished" },
+            { id: 'd', text: "repairs the car every single year" },
           ],
           correct: 'a',
           explain: 'Present perfect ("have changed") = past action, result still in the room now.',
@@ -182,7 +182,7 @@ export const lessonB1DatacenterTownMeeting: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: '"Transparency" here means the community wants the company to…',
+          prompt: "People ask a company for \"transparency\". They want it to…",
           options: [
             { id: 'a', text: 'hire local workers for every available job' },
             { id: 'b', text: 'explain openly what it does and plans to do' },

@@ -45,25 +45,25 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📻',
-      slideIntro: "What was daily life like the year you were born? Today Camila asks her uncle Jorge about May 1998.",
-      intro: 'Everyone has a "year they were born" that they know almost nothing about. Today Camila asks her uncle Jorge what the normal, daily world looked like in May 1998. His answer is not about famous events — it\'s about how the FUTURE felt to people then.',
+      slideIntro: "Camila's birthday is next week. In her uncle Jorge's kitchen, she asks him what life was like the month she was born.",
+      intro: "Camila's birthday is next week. In her uncle Jorge's kitchen, she asks him what life was like the month she was born. It was May 1998. She doesn't want the famous events, only normal, daily life.",
       openQuestions: [
         { id: 'li1', prompt: 'What year were you born? Do you know anything about what daily life was like that year?' },
         { id: 'li2', prompt: 'Have you ever asked a parent or grandparent what the world was like when they were your age?' },
-        { id: 'li3', prompt: 'Jorge says "the future used to be a friend". Do you think the future feels like a friend or a question to your generation?' },
+        { id: 'li3', prompt: "How do you feel about the future? Do your parents feel the same?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v2', word: 'a library',                       pos: 'noun',         translation: 'Una biblioteca.',            example: 'You went to the library or you asked your uncle.', definition: 'a public building full of books' },
-        { id: 'v3', word: 'a parking lot',                   pos: 'noun',         translation: 'Un estacionamiento.',        example: 'That empty parking lot near the stadium.', definition: 'an open flat area for leaving cars' },
-        { id: 'v4', word: 'to trust (someone)',              pos: 'verb',         translation: 'Confiar en alguien.',         example: 'She didn\'t trust your grandfather.',     definition: 'to believe someone is safe or reliable' },
-        { id: 'v5', word: 'to assume',                       pos: 'verb',         translation: 'Suponer, dar por hecho.',    example: 'We just assumed the future would be okay.', definition: 'to think something is true without checking' },
-        { id: 'v7', word: 'strange',                         pos: 'adjective',    translation: 'Extraño/a.',                  example: 'That\'s a strange thing to miss.',       definition: 'unusual, not what you would expect' },
-        { id: 'v8', word: 'a generation',                    pos: 'noun',         translation: 'Una generación.',            example: 'Your generation gets to decide that.',    definition: 'all the people born around the same time' },
-        { id: 'v9', word: 'a job (= responsibility)',        pos: 'noun',         translation: 'Una tarea / responsabilidad.', example: 'That\'s a harder job than mine was.',   definition: 'here: a responsibility, something someone must do' },
-        { id: 'v10', word: 'the biggest difference',         pos: 'phrase',       translation: 'La mayor diferencia.',        example: 'That\'s the biggest difference between your year and mine.', definition: 'comparative B1 — superlative + "difference between X and Y"' },
+        { id: 'v2', word: 'a library',                       pos: 'noun',         translation: 'Una biblioteca.',            example: "I study at the library.", definition: 'a public building full of books' },
+        { id: 'v3', word: 'a parking lot',                   pos: 'noun',         translation: 'Un estacionamiento.',        example: "The parking lot is full.", definition: 'an open flat area for leaving cars' },
+        { id: 'v4', word: 'to trust (someone)',              pos: 'verb',         translation: 'Confiar en alguien.',         example: "I trust my sister.",     definition: 'to believe someone is safe or reliable' },
+        { id: 'v5', word: 'to assume',                       pos: 'verb',         translation: 'Suponer, dar por hecho.',    example: "I assumed the shop was open.", definition: 'to think something is true without checking' },
+        { id: 'v7', word: 'strange',                         pos: 'adjective',    translation: 'Extraño/a.',                  example: "That's a strange place for a sofa.",       definition: 'unusual, not what you would expect' },
+        { id: 'v8', word: 'a generation',                    pos: 'noun',         translation: 'Una generación.',            example: "My generation grew up with phones.",    definition: 'all the people born around the same time' },
+        { id: 'v9', word: 'a job (= responsibility)',        pos: 'noun',         translation: 'Una tarea / responsabilidad.', example: "It's your job to lock the door.",   definition: 'here: a responsibility, something someone must do' },
+        { id: 'v10', word: 'the biggest difference',         pos: 'phrase',       translation: 'La mayor diferencia.',        example: "The biggest difference is the price.", definition: 'comparative B1 — superlative + "difference between X and Y"' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'To "assume" something is to…',
@@ -72,7 +72,7 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
             { id: 'b', text: 'say that it is not true' },
             { id: 'c', text: 'check it very carefully' }
           ],
-          correct: 'a', explain: 'Jorge says "We just — assumed the future would be okay." Nobody asked questions about it.' },
+          correct: 'a', explain: "When you assume, you don't ask and you don't check." },
         { kind: 'mcq', id: 'vq2', prompt: 'If you "trust" someone, you believe they are…',
           options: [
             { id: 'a', text: 'taller' },
@@ -90,7 +90,7 @@ export const lessonB1WhatWasHappeningWhenIWasBorn: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Jorge is trying to remember May 1998. Guess what he tells Camila.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Which THREE things will Jorge probably talk about?',
           options: [

@@ -71,8 +71,8 @@ export const lessonB2OffTheBeatenPath: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Picture yourself travelling solo. Today you'll hear an interview with Luna, just back from four months in Southeast Asia.",
-      intro:     'Take a second and picture travelling solo. It doesn\'t matter if you never have — just thinking about it brings images, wishes, maybe some fears. Today you\'ll listen to an interview with Luna, a traveller who just got back from four months in Southeast Asia.',
+      slideIntro: "Luna landed two days ago after four months alone in Southeast Asia. Marco has her on his travel podcast, and he wants the real story.",
+      intro:     "Luna landed two days ago after four months alone in Southeast Asia. Marco has her on his travel podcast, and he wants the real story. He asks about the best moments, but also about the difficult ones.",
       hookEmoji: '🎒',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever travelled solo? Where to? If not, what\'s stopped you?' },
@@ -88,14 +88,14 @@ export const lessonB2OffTheBeatenPath: FLLesson = {
       slideIntro: "Eight expressions Luna uses. They are your key to understanding her at natural speed.",
       intro: 'Before you listen, look at these 8 expressions Luna uses. They\'re chunks native speakers drop all the time — your key to understanding at natural speed.',
       items: [
-        { id: 'v1', word: 'jet-lagged',         pos: 'adjective', translation: 'Tired and out of sync after a long flight across time zones.',       example: 'I\'m jet-lagged but on cloud nine.',           soundsLike: 'JET-lagd',       definition: 'suffering from jet lag' },
-        { id: 'v2', word: 'on cloud nine',      pos: 'idiom',     translation: 'Super happy — like you\'re floating.',                               example: 'On cloud nine after landing home.',             definition: 'extremely happy' },
-        { id: 'v3', word: 'end up —ing',        pos: 'phrase',    translation: 'To finish doing something you didn\'t originally plan.',             example: 'I ended up adding another stop.',               soundsLike: 'end UP',          definition: 'to reach a state or result you didn\'t plan' },
-        { id: 'v4', word: 'blow (sb\'s) mind',  pos: 'idiom',     translation: 'To completely amaze someone.',                                       example: 'That village blew me away.',                    definition: 'to impress or amaze someone' },
+        { id: 'v1', word: 'jet-lagged',         pos: 'adjective', translation: 'Tired and out of sync after a long flight across time zones.',       example: "I was so jet-lagged that I fell asleep at lunch.",           soundsLike: 'JET-lagd',       definition: 'suffering from jet lag' },
+        { id: 'v2', word: 'on cloud nine',      pos: 'idiom',     translation: 'Super happy — like you\'re floating.',                               example: "She's been on cloud nine since the wedding.",             definition: 'extremely happy' },
+        { id: 'v3', word: 'end up —ing',        pos: 'phrase',    translation: 'To finish doing something you didn\'t originally plan.',             example: "We ended up staying until midnight.",               soundsLike: 'end UP',          definition: 'to reach a state or result you didn\'t plan' },
+        { id: 'v4', word: 'blow (sb\'s) mind',  pos: 'idiom',     translation: 'To completely amaze someone.',                                       example: "The last scene of the film blew my mind.",                    definition: 'to impress or amaze someone' },
         { id: 'v5', word: 'off the beaten path',pos: 'idiom',     translation: 'Away from the usual tourist routes.',                                example: 'A place that\'s really off the beaten path.',   definition: 'unusual, not visited by many tourists' },
-        { id: 'v6', word: 'to splurge',         pos: 'verb',      translation: 'To spend more than you normally would, as a treat.',                 example: 'Every couple of weeks I\'d splurge.',           definition: 'to spend more than you usually do' },
-        { id: 'v7', word: 'to crash',           pos: 'verb',      translation: 'Informal: to sleep, usually because you\'re exhausted.',             example: 'I\'d crash at hostel dorms.',                   definition: 'to sleep in a casual, exhausted way' },
-        { id: 'v8', word: 'to hit a wall',      pos: 'idiom',     translation: 'To suddenly run out of energy, physically or emotionally.',          example: 'Around month three I hit a wall.',              definition: 'to reach a point of exhaustion' },
+        { id: 'v6', word: 'to splurge',         pos: 'verb',      translation: 'To spend more than you normally would, as a treat.',                 example: "We splurged on a really nice hotel.",           definition: 'to spend more than you usually do' },
+        { id: 'v7', word: 'to crash',           pos: 'verb',      translation: 'Informal: to sleep, usually because you\'re exhausted.',             example: "Can I crash at your place tonight?",                   definition: 'to sleep in a casual, exhausted way' },
+        { id: 'v8', word: 'to hit a wall',      pos: 'idiom',     translation: 'To suddenly run out of energy, physically or emotionally.',          example: "Halfway through the marathon, I hit a wall.",              definition: 'to reach a point of exhaustion' },
       ],
       quiz: [
         {

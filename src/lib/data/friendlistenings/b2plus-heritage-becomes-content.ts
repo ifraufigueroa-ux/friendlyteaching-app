@@ -65,13 +65,13 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Have content creators changed heritage tourism into something different? Marcus pushes Ines Caravaggio to defend her view.",
-      intro:     'The question Ines Caravaggio sits with isn\'t "is tourism bad?" — it\'s whether the shift from visitors to content creators has changed heritage tourism into something categorically different. On a Sunday-morning programme, host Marcus pushes her to defend that distinction against the standard "every generation complains about the one after it" rebuttal. Sources at the bottom of this card.',
+      slideIntro: "Ines used to take tourists to communities in the Andes, until she quit. On his Sunday show, Marcus asks her what content creators changed.",
+      intro:     "Ines used to take tourists to communities in the Andes, until she quit. On his Sunday show, Marcus asks her what content creators changed. She is now a travel ethicist with a strong opinion, and he doesn't let her off easily. Sources at the bottom of this card.",
       hookEmoji: '📸',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever watched a travel video on social media and felt unsure about whether the creator should be there? What specifically felt off?' },
         { id: 'li2', prompt: 'Is there a moral difference between a tourist taking a photo and a content creator filming the same scene for a vertical video? Where would you draw the line?' },
-        { id: 'li3', prompt: 'If visibility brings attention to a community but almost never brings funding, is the attention net-positive or net-negative?', hint: 'Ines will side with one view, but the answer is not obvious.' },
+        { id: 'li3', prompt: "Would you like your town to go viral? What would change?", hint: "Think about shops, prices and daily life." },
       ],
     },
 
@@ -80,14 +80,14 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
       title: 'Key vocabulary',
       intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'heritage',                 pos: 'noun',   translation: 'Patrimonio (cultural, histórico, natural).',          example: 'Heritage tourism has crossed a line.',             definition: 'historical or cultural things inherited from the past that a group values' },
-        { id: 'v2', word: 'extraction',               pos: 'noun',   translation: 'Extracción — llevarse valor sin dejar compensación.',  example: 'Content extraction rather than exchange.',          definition: 'taking value from a place or group without giving anything back in proportion' },
-        { id: 'v3', word: 'footfall',                 pos: 'noun',   translation: 'Flujo de visitantes (literal: pisadas).',             example: 'Attention produces footfall, not funding.',         definition: 'the volume of people physically visiting a place' },
-        { id: 'v6', word: 'to push back on (the framing)', pos: 'phrase', translation: 'Rebatir / objetar (la forma en que se plantea).',  example: 'I\'d push back on the framing.',                      definition: 'to reject the way a question is posed before answering it' },
-        { id: 'v7', word: 'insofar as',               pos: 'phrase', translation: 'En la medida en que.',                                 example: 'Insofar as a traveller stayed three days, we were in one kind of relationship.', definition: 'to the degree that; sets a precise scope for a claim' },
-        { id: 'v8', word: 'to the extent that',       pos: 'phrase', translation: 'En la medida en que.',                                 example: 'To the extent that attention has translated into resources, I\'d concede the point.', definition: 'bounded concession — concedes only within a specific scope' },
-        { id: 'v9', word: 'admittedly',               pos: 'phrase', translation: 'Es cierto que… / Reconozco que…',                       example: 'Admittedly the previous model had its own harms.', definition: 'concession marker before pivoting' },
-        { id: 'v10', word: 'a difference of degree vs. of kind', pos: 'phrase', translation: 'Una diferencia de grado vs. de naturaleza.', example: 'It isn\'t a difference of degree, it\'s a difference of kind.', definition: 'arguing that something is not just "more of the same" but qualitatively different' },
+        { id: 'v1', word: 'heritage',                 pos: 'noun',   translation: 'Patrimonio (cultural, histórico, natural).',          example: "The old bridge is part of our heritage.",             definition: 'historical or cultural things inherited from the past that a group values' },
+        { id: 'v2', word: 'extraction',               pos: 'noun',   translation: 'Extracción — llevarse valor sin dejar compensación.',  example: "The extraction of oil changed the region.",          definition: 'taking value from a place or group without giving anything back in proportion' },
+        { id: 'v3', word: 'footfall',                 pos: 'noun',   translation: 'Flujo de visitantes (literal: pisadas).',             example: "Footfall in the shopping centre is down.",         definition: 'the volume of people physically visiting a place' },
+        { id: 'v6', word: 'to push back on (the framing)', pos: 'phrase', translation: 'Rebatir / objetar (la forma en que se plantea).',  example: "The minister pushed back on the framing of the question.",                      definition: 'to reject the way a question is posed before answering it' },
+        { id: 'v7', word: 'insofar as',               pos: 'phrase', translation: 'En la medida en que.',                                 example: "Insofar as it's legal, we can do it.", definition: 'to the degree that; sets a precise scope for a claim' },
+        { id: 'v8', word: 'to the extent that',       pos: 'phrase', translation: 'En la medida en que.',                                 example: "To the extent that we can help, we will.", definition: 'bounded concession — concedes only within a specific scope' },
+        { id: 'v9', word: 'admittedly',               pos: 'phrase', translation: 'Es cierto que… / Reconozco que…',                       example: "Admittedly, the food was good.", definition: 'concession marker before pivoting' },
+        { id: 'v10', word: 'a difference of degree vs. of kind', pos: 'phrase', translation: 'Una diferencia de grado vs. de naturaleza.', example: "Warm and hot: that's a difference of degree, not of kind.", definition: 'arguing that something is not just "more of the same" but qualitatively different' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Insofar as" is used to…',
@@ -147,7 +147,7 @@ export const lessonB2PlusHeritageBecomesContent: FLLesson = {
       kind:  'gist',
       title: 'Listen for the big picture',
       intro: 'First listen. Focus on Ines\'s main distinction and her closing question.',
-      listenFor: ['How Ines reframes Marcus\'s opening question', 'The distinction between exchange and extraction', 'Her closing instruction to anyone going anyway'],
+      listenFor: ['How Ines reframes Marcus\'s opening question', "The distinction she draws between two kinds of visit", 'Her closing instruction to anyone going anyway'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Ines\'s core distinction is between…',
           options: [

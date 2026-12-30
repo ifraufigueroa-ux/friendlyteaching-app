@@ -48,8 +48,8 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🧱',
-      slideIntro: "History becomes a neat story; the people who lived it remember a messier one. Helga crossed the Berlin Wall on 9 November 1989.",
-      intro: 'Big historical moments — the fall of a wall, the end of a war, the first vote after a dictatorship — get told, inside a generation, as neat stories. The people who actually lived them often remember something messier. Today, Helga, who crossed the Berlin Wall on the night of 9 November 1989, tells Valeria what the grand story leaves out.',
+      slideIntro: "Helga was there the night the Berlin Wall opened. In her kitchen, Valeria asks her if it was really the way the books tell it.",
+      intro: "Helga was there the night the Berlin Wall opened. In her kitchen, Valeria asks her if it was really the way the books tell it. Valeria is reading a book about 9 November 1989, and Helga crossed the border that same night.",
       openQuestions: [
         { id: 'li1', prompt: 'Is there a big historical event in your country that your grandparents lived through? Have you asked them what it was really like?' },
         { id: 'li2', prompt: 'Why do you think "big stories" simplify complicated events? Who gains from the simpler version?' },
@@ -59,14 +59,14 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'an anniversary',  pos: 'noun', translation: 'Un aniversario.', example: 'It\'s a big anniversary this month.', definition: 'the date each year when an event is remembered' },
-        { id: 'v2', word: 'a rumour',        pos: 'noun', translation: 'Un rumor.', example: 'We had heard a rumour on the radio.', definition: 'information shared between people that may or may not be true' },
-        { id: 'v3', word: 'a checkpoint',    pos: 'noun', translation: 'Un puesto de control.', example: 'At the checkpoint, nothing happened.', definition: 'a place where documents are checked, often at a border' },
-        { id: 'v4', word: 'to turn around',  pos: 'phrasal-verb', translation: 'Darse vuelta, volverse.', example: 'I walked three blocks. I turned around.', definition: 'to change the direction you were walking in' },
-        { id: 'v5', word: 'to figure out',   pos: 'phrasal-verb', translation: 'Resolver, descifrar.', example: 'My friends were still trying to figure out which doctor to see.', definition: 'to find the answer through thought' },
-        { id: 'v6', word: 'the following (day/week)', pos: 'phrase', translation: 'El día / la semana siguiente.', example: 'I didn\'t drink champagne until the following Saturday.', definition: 'the one that comes after' },
-        { id: 'v8', word: 'in fact',         pos: 'phrase', translation: 'De hecho.', example: 'In fact, half of them lost their jobs within two years.', definition: 'adds a stronger, often surprising, piece of evidence' },
-        { id: 'v10', word: 'to match (something)', pos: 'verb', translation: 'Coincidir con (algo).', example: 'The rest of life slowly moved to match it.', definition: 'to become the same as; to fit' },
+        { id: 'v1', word: 'an anniversary',  pos: 'noun', translation: 'Un aniversario.', example: "Today is my parents' anniversary.", definition: 'the date each year when an event is remembered' },
+        { id: 'v2', word: 'a rumour',        pos: 'noun', translation: 'Un rumor.', example: "There's a rumour that the school will close.", definition: 'information shared between people that may or may not be true' },
+        { id: 'v3', word: 'a checkpoint',    pos: 'noun', translation: 'Un puesto de control.', example: "The soldiers stopped every car at the checkpoint.", definition: 'a place where documents are checked, often at a border' },
+        { id: 'v4', word: 'to turn around',  pos: 'phrasal-verb', translation: 'Darse vuelta, volverse.', example: "I turned around and saw my old boss.", definition: 'to change the direction you were walking in' },
+        { id: 'v5', word: 'to figure out',   pos: 'phrasal-verb', translation: 'Resolver, descifrar.', example: "I can't figure out this map.", definition: 'to find the answer through thought' },
+        { id: 'v6', word: 'the following (day/week)', pos: 'phrase', translation: 'El día / la semana siguiente.', example: "We met again the following week.", definition: 'the one that comes after' },
+        { id: 'v8', word: 'in fact',         pos: 'phrase', translation: 'De hecho.', example: "He isn't rich. In fact, he has three jobs.", definition: 'adds a stronger, often surprising, piece of evidence' },
+        { id: 'v10', word: 'to match (something)', pos: 'verb', translation: 'Coincidir con (algo).', example: "The curtains match the sofa.", definition: 'to become the same as; to fit' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'A "rumour" is…',
@@ -74,13 +74,13 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
 { id: 'b', text: 'an official announcement' },
 { id: 'c', text: 'news that may not be true' }
           ],
-          correct: 'c', explain: 'Helga heard it before anyone knew the truth: "nobody really knew if the guards would let us through".' },
+          correct: 'c', explain: "A rumour passes from person to person before anyone knows if it is true." },
         { kind: 'mcq', id: 'vq2', prompt: '"In fact" at the start of a sentence signals…',
           options: [{ id: 'a', text: 'a complete change of topic' },
 { id: 'b', text: 'stronger evidence for the point' },
 { id: 'c', text: 'a joke about what was said' }
           ],
-          correct: 'b', explain: 'Helga says "In fact, half of them lost their jobs" to support her idea that life was hard afterwards.' },
+          correct: 'b', explain: "\"In fact\" adds a stronger piece of evidence for the idea before it." },
         { kind: 'mcq', id: 'vq3', prompt: 'If you "figure out" a problem, you…',
           options: [{ id: 'a', text: 'draw a picture of it' },
 { id: 'b', text: 'find the answer to it' },
@@ -90,7 +90,7 @@ export const lessonB1PlusThirtyYearsWall: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Valeria knows the story from a book. Helga lived it. Guess how the two versions are different.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Helga\'s version of the night will probably be…',
           options: [

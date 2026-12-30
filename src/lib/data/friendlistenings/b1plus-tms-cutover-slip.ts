@@ -32,7 +32,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1PlusTmsCutoverSlip: FLLesson = {
   id:           'b1plus-tms-cutover-slip',
   title:        'Half a TMS',
-  subtitle:     'A transport management system cutover goes partial',
+  subtitle:     "A logistics software launch hits a problem",
   level:        'B1+',
   topic:        'Transport Management System · partial go-live · carrier EDI feeds',
   scenario:     'Rohan tells Clara that two of her top-five carriers never upgraded to the new EDI 214 feed, so the TMS visibility layer is empty three weeks from go-live. He proposes a partial cutover: ship the three savings modules on time, move visibility to Q2.',
@@ -81,13 +81,13 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "A TMS is the software that manages every shipment. Today a consultant tells his client that part of the launch will be late.",
-      intro:     'A Transport Management System (TMS) is the software a logistics team uses to buy, tender, track and audit every shipment. Today you\'ll hear a consultant tell his client that the visibility part of the launch won\'t make it on time — and propose a way to go live anyway.',
+      slideIntro: "Three weeks before a big software launch, Clara opens the dashboard and it's almost empty. She calls Rohan for an explanation.",
+      intro:     "Three weeks before a big software launch, Clara opens the dashboard and it's almost empty. She calls Rohan for an explanation. The software is a TMS, the system a logistics team uses to manage and track every shipment. Rohan is the consultant in charge of the launch.",
       hookEmoji: '🧭',
       openQuestions: [
         { id: 'li1', prompt: 'In your industry, what\'s the biggest gap between "the tool works in the demo" and "the tool works in production"?' },
-        { id: 'li2', prompt: 'Have you ever launched a system where only part of the features were ready on day one? How did you explain it to users?' },
-        { id: 'li3', prompt: 'Which is worse: a late launch with every feature, or an on-time launch with core features only?', hint: 'Usually depends on what the CFO measures you against.' },
+        { id: 'li2', prompt: "Have you ever used a system that didn't work on day one? What happened?" },
+        { id: 'li3', prompt: "When a big launch has a problem, who should hear about it first, and how?", hint: "Think about the client, the team and the users." },
       ],
     },
 
@@ -97,25 +97,25 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
       title: 'Key chunks',
       intro: 'Eight chunks that any B1+ speaker working on a SaaS rollout — TMS, WMS, ERP, you name it — will hear and need to use.',
       items: [
-        { id: 'v1', word: 'go-live / to go live',     pos: 'phrase',       translation: 'El día en que un sistema entra en producción. También verbo: salir en vivo, pasar a producción.', example: 'Go-live is scheduled for the first Monday of Q1.',               definition: 'the day a system first runs in production' },
-        { id: 'v2', word: 'cutover',                   pos: 'noun',        translation: 'El cambio planificado del sistema viejo al nuevo en una fecha específica.',                        example: 'Cutover on the three savings modules in Q1.',                     definition: 'the planned switch from an old system to a new one' },
-        { id: 'v3', word: 'an EDI feed',               pos: 'noun',        translation: 'Un flujo de datos automatizado entre dos sistemas (típico con carriers y proveedores).',           example: 'The EDI feeds had been stable from day one.',                     definition: 'an automated data feed between two business systems' },
-        { id: 'v4', word: 'a workaround',              pos: 'noun',        translation: 'Un arreglo temporal mientras se resuelve la causa real.',                                           example: 'The legacy status file is the workaround for now.',                definition: 'a temporary fix while the real issue is being solved' },
-        { id: 'v5', word: 'to roll (sth) out',         pos: 'phrasal-verb',translation: 'Lanzar algo por etapas, de a poco (por región, por módulo, por usuario).',                        example: 'We roll out visibility in Q2.',                                   definition: 'to launch something in a planned, phased way' },
-        { id: 'v6', word: 'to tie in (to sth)',        pos: 'phrasal-verb',translation: 'Conectarse / integrarse con otro sistema (datos, flujo de trabajo).',                              example: 'Those three modules are tying in cleanly to the TMS.',             definition: 'to connect or integrate with another system' },
-        { id: 'v7', word: 'a fallback',                pos: 'noun',        translation: 'Un plan B que entra en juego si el primario falla o no está listo.',                                example: 'Keep your current tracking portal as a fallback.',                 definition: 'a backup plan if the primary option doesn\'t work' },
-        { id: 'v8', word: 'a hard dependency (on sth)',pos: 'noun',        translation: 'Algo que SÍ o SÍ tiene que pasar primero. Sin margen.',                                             example: 'We\'ve got a hard dependency on two of them.',                     definition: 'something that absolutely has to happen first — no flex' },
+        { id: 'v1', word: 'go-live / to go live',     pos: 'phrase',       translation: 'El día en que un sistema entra en producción. También verbo: salir en vivo, pasar a producción.', example: "Go-live is on Monday, so the team is working all weekend.",               definition: 'the day a system first runs in production' },
+        { id: 'v2', word: 'cutover',                   pos: 'noun',        translation: 'El cambio planificado del sistema viejo al nuevo en una fecha específica.',                        example: "The bank closed its website during the cutover.",                     definition: 'the planned switch from an old system to a new one' },
+        { id: 'v3', word: 'an EDI feed',               pos: 'noun',        translation: 'Un flujo de datos automatizado entre dos sistemas (típico con carriers y proveedores).',           example: "An EDI feed sends order data from one company to another.",                     definition: 'an automated data feed between two business systems' },
+        { id: 'v4', word: 'a workaround',              pos: 'noun',        translation: 'Un arreglo temporal mientras se resuelve la causa real.',                                           example: "Restarting the laptop is only a workaround.",                definition: 'a temporary fix while the real issue is being solved' },
+        { id: 'v5', word: 'to roll (sth) out',         pos: 'phrasal-verb',translation: 'Lanzar algo por etapas, de a poco (por región, por módulo, por usuario).',                        example: "The bank will roll out the new cards in May.",                                   definition: 'to launch something in a planned, phased way' },
+        { id: 'v6', word: 'to tie in (to sth)',        pos: 'phrasal-verb',translation: 'Conectarse / integrarse con otro sistema (datos, flujo de trabajo).',                              example: "The calendar ties in to my email.",             definition: 'to connect or integrate with another system' },
+        { id: 'v7', word: 'a fallback',                pos: 'noun',        translation: 'Un plan B que entra en juego si el primario falla o no está listo.',                                example: "Take a paper map as a fallback.",                 definition: 'a backup plan if the primary option doesn\'t work' },
+        { id: 'v8', word: 'a hard dependency (on sth)',pos: 'noun',        translation: 'Algo que SÍ o SÍ tiene que pasar primero. Sin margen.',                                             example: "The launch has a hard dependency on the payment system.",                     definition: 'something that absolutely has to happen first — no flex' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"Those three modules are tying in cleanly to the TMS" means the modules are…',
+          prompt: "\"The calendar is tying in cleanly to my email\" means the calendar is…",
           options: [
-            { id: 'a', text: 'crashing the TMS every day' },
-            { id: 'b', text: 'connecting to the TMS well' },
-            { id: 'c', text: 'being removed from the TMS' },
-            { id: 'd', text: 'blocking each other\'s work' },
+            { id: 'a', text: "crashing the email every day" },
+            { id: 'b', text: "connecting to the email well" },
+            { id: 'c', text: "being removed from the email" },
+            { id: 'd', text: "blocking other people's work" },
           ],
           correct: 'b',
           explain: '"Tie in (to) X" = connect / integrate with X. "Cleanly" says the integration is going well.',
@@ -123,12 +123,12 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"The legacy status file is the workaround for now" means it\'s…',
+          prompt: "\"The paper form is the workaround for now\" means it's…",
           options: [
-            { id: 'a', text: 'a temporary fix while the real feed is being built' },
+            { id: 'a', text: "a temporary fix while the real system is being built" },
             { id: 'b', text: 'the new, final solution' },
             { id: 'c', text: 'a cancelled feature' },
-            { id: 'd', text: 'the carrier\'s preferred format going forward' },
+            { id: 'd', text: "the format everyone prefers going forward" },
           ],
           correct: 'a',
           explain: '"A workaround" = a temporary fix. Compare "a fix" (permanent) vs. "a workaround" (bridging).',
@@ -136,12 +136,12 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: '"We\'ve got a hard dependency on two of them" means the project…',
+          prompt: "\"We've got a hard dependency on two suppliers\" means the project…",
           options: [
-            { id: 'a', text: 'can skip those two carriers if needed' },
+            { id: 'a', text: "can skip those two suppliers if needed" },
             { id: 'b', text: 'is slightly easier because of those two' },
             { id: 'c', text: 'cannot move forward until those two deliver' },
-            { id: 'd', text: 'can swap those two carriers at any time' },
+            { id: 'd', text: "can swap those two suppliers at any time" },
           ],
           correct: 'c',
           explain: 'A "hard" dependency is non-negotiable — the other thing has to happen first.',
@@ -153,7 +153,7 @@ export const lessonB1PlusTmsCutoverSlip: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Rohan is three weeks from go-live and the visibility dashboards are empty. Guess how the conversation goes.',
+      intro: "Clara wants an explanation, and the launch is three weeks away. Guess how the conversation goes.",
       questions: [
         {
           kind: 'mcq',

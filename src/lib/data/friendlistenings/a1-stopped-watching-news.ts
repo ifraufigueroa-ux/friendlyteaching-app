@@ -39,25 +39,25 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📺',
-      slideIntro: "Carla's family stopped watching the news for one month. All the news. Today she tells us what happened.",
-      intro: 'Today, Carla tells us about a small experiment in her family. For one month, they stopped watching the news. All the news. She tells us what happened.',
+      slideIntro: "No TV news. No phone news. No radio news. Carla and her family try something new at home.",
+      intro: "No TV news. No phone news. No radio news. Carla and her family try something new at home. Carla tells us what was easy and what was not.",
       openQuestions: [
         { id: 'li1', prompt: 'Do you watch the news every day? Where — on TV, on the phone, or on the radio?' },
         { id: 'li2', prompt: 'Is the news in your country happy or sad, in general?' },
-        { id: 'li3', prompt: 'Can you stop watching the news for one month? What is the hard part for you?' },
+        { id: 'li3', prompt: "Can you stop watching the news? What is the hard part for you?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: '8 simple words.',
       items: [
-        { id: 'v1', word: 'the news',  pos: 'noun', translation: 'Las noticias.', example: 'We stopped watching the news.', definition: 'information about what happens in the world' },
-        { id: 'v2', word: 'to stop (doing)', pos: 'verb', translation: 'Parar / dejar de (hacer algo).', example: 'We stopped watching.', definition: 'to not do something anymore' },
-        { id: 'v3', word: 'different', pos: 'adjective', translation: 'Diferente.', example: 'We did something different.', soundsLike: 'DIFF-rent', definition: 'not the same' },
-        { id: 'v4', word: 'sure',      pos: 'adjective', translation: 'Seguro/a (de algo).', example: 'My husband was not sure.', definition: 'with no doubt' },
-        { id: 'v5', word: 'something big', pos: 'phrase', translation: 'Algo grande / importante.', example: 'What if something big happens?', definition: 'an important event' },
-        { id: 'v6', word: 'hard',      pos: 'adjective', translation: 'Difícil.', example: 'The first week was hard.', definition: 'not easy' },
-        { id: 'v7', word: 'silence',   pos: 'noun', translation: 'Silencio.', example: 'The silence was good for us.', soundsLike: 'SY-lence', definition: 'no sound' },
-        { id: 'v8', word: 'only one hour', pos: 'phrase', translation: 'Solo una hora.', example: 'Only one hour. Only one time a day.', definition: 'not more — just one hour' },
+        { id: 'v1', word: 'the news',  pos: 'noun', translation: 'Las noticias.', example: "My father reads the news.", definition: 'information about what happens in the world' },
+        { id: 'v2', word: 'to stop (doing)', pos: 'verb', translation: 'Parar / dejar de (hacer algo).', example: "Please stop talking.", definition: 'to not do something anymore' },
+        { id: 'v3', word: 'different', pos: 'adjective', translation: 'Diferente.', example: "My new school is different.", soundsLike: 'DIFF-rent', definition: 'not the same' },
+        { id: 'v4', word: 'sure',      pos: 'adjective', translation: 'Seguro/a (de algo).', example: "Are you sure?", definition: 'with no doubt' },
+        { id: 'v5', word: 'something big', pos: 'phrase', translation: 'Algo grande / importante.', example: "A wedding is something big.", definition: 'an important event' },
+        { id: 'v6', word: 'hard',      pos: 'adjective', translation: 'Difícil.', example: "This exercise is hard.", definition: 'not easy' },
+        { id: 'v7', word: "nervous",   pos: 'adjective', translation: "Nervioso/a.", example: "I am nervous before an exam.", soundsLike: 'SY-lence', definition: "not calm" },
+        { id: 'v8', word: 'only one hour', pos: 'phrase', translation: 'Solo una hora.', example: "I have only one hour for lunch.", definition: 'not more — just one hour' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"To stop watching" means…',
@@ -80,11 +80,11 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
             { id: 'b', text: 'are very tired' },
             { id: 'c', text: 'think "maybe"' }
           ],
-          correct: 'c', explain: 'Her husband is not sure. He asks "What if something big happens?"' },
+          correct: 'c', explain: "If you are not sure, you don't say \"yes\" and you don't say \"no\"." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Carla's family stopped watching the news. What happened? Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How does the first week probably feel for Carla?',
           options: [
@@ -141,13 +141,7 @@ export const lessonA1StoppedWatchingNews: FLLesson = {
           correct: 'T', explain: 'Verbatim from the story.' },
         { kind: 'gap-fill', id: 'd4', sentence: 'The ___ was good for us.',
           answers: ['silence'], hint: 'When there is no sound.' },
-        { kind: 'mcq', id: 'd5', prompt: 'What was the first week like?',
-          options: [
-            { id: 'a', text: 'hard for Carla' },
-            { id: 'b', text: 'boring for Carla' },
-            { id: 'c', text: 'easy for Carla' }
-          ],
-          correct: 'a', explain: '"The first week was hard. I was nervous. My hand wanted the phone."' },
+        { kind: "mcq", id: "d5", prompt: "If something big happens, who will call Carla?", options: [{ id: "a", text: "her mom"},{ id: "b", text: "her teacher"},{ id: "c", text: "her doctor"}], correct: "a", explain: "Carla says \"Our friends will tell us. Our mom will call.\""},
         { kind: 'true-false', id: 'd6', prompt: 'In the second week, they talked more and cooked more.',
           correct: 'T', explain: '"We talked more. We cooked more."' },
       ],

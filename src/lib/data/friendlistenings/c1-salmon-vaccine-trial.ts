@@ -86,8 +86,8 @@ export const lessonC1SalmonVaccineTrial: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "SRS is the most expensive disease in salmon farming. Two immunologists review a vaccine trial and plan their next pitch.",
-      intro:     'In salmon aquaculture, Piscirickettsia salmonis (SRS) is the most expensive disease on the planet. Today you\'ll hear two immunologists review preliminary results from a joint vaccine trial — and decide how to pitch the next phase to their grant committee.',
+      slideIntro: "The results of a salmon vaccine trial are in, and they aren't what Valentina and Henrik had promised. What do they tell the committee?",
+      intro:     "The results of a salmon vaccine trial are in, and they aren't what Valentina and Henrik had promised. What do they tell the committee? The vaccine targets SRS, one of the costliest diseases in salmon farming. Valentina is in Puerto Montt and Henrik in Tromsø, and their grant committee is waiting for the next proposal.",
       hookEmoji: '🐟',
       openQuestions: [
         { id: 'li1', prompt: 'In your own research or reading, what makes a vaccine candidate "promising" vs. "ready for the field"? What kind of data do you need?' },
@@ -102,14 +102,14 @@ export const lessonC1SalmonVaccineTrial: FLLesson = {
       title: 'Key chunks',
       intro: 'These 8 terms + chunks are a mix of fish-vaccine vocabulary and the general science-career language you need to run a project in English.',
       items: [
-        { id: 'v1', word: 'humoral response (/ arm)',      pos: 'noun',   translation: 'Respuesta humoral — rama del sistema inmune mediada por anticuerpos.',                                       example: 'The humoral response looks beautiful.',                                 soundsLike: 'HYOO-mor-al',    definition: 'antibody-mediated immune response' },
-        { id: 'v2', word: 'cellular response (/ arm)',      pos: 'noun',  translation: 'Respuesta celular — mediada por células T (CD4/CD8) en lugar de anticuerpos.',                                example: '…when the cellular response is still peaking.',                         definition: 'T-cell–mediated immune response' },
-        { id: 'v3', word: 'RPS (relative percent survival)', pos: 'noun', translation: 'Supervivencia relativa — métrica estándar de eficacia en ensayos de vacuna en peces.',                         example: 'The RPS numbers aren\'t where we wanted them.',                          soundsLike: 'ar-pee-ESS',     definition: 'standard efficacy metric in fish vaccine trials' },
-        { id: 'v4', word: 'antibody titer (/ titre)',        pos: 'noun', translation: 'Título de anticuerpos — concentración medible en suero.',                                                      example: 'The antibody titers at week six are clearly above the threshold.',      soundsLike: 'TIE-ter',        definition: 'concentration of antibodies in serum' },
-        { id: 'v5', word: 'intracellular',                    pos: 'adjective', translation: 'Intracelular — se aloja o replica dentro de una célula huésped (típico de Piscirickettsia).',           example: 'Piscirickettsia is intracellular.',                                      definition: 'living or replicating inside host cells' },
-        { id: 'v6', word: 'adjuvant',                          pos: 'noun', translation: 'Adyuvante — sustancia que potencia la respuesta inmune a una vacuna.',                                        example: 'The follow-up isn\'t more adjuvant.',                                    soundsLike: 'AJ-uh-vant',     definition: 'a substance that enhances vaccine response' },
-        { id: 'v7', word: 'challenge window',                  pos: 'noun', translation: 'Ventana de desafío — intervalo entre vacunación y exposición al patógeno en un ensayo.',                      example: '…rethinking the challenge window.',                                      definition: 'time between vaccination and pathogen exposure in a trial' },
-        { id: 'v8', word: 'durability (of the response)',      pos: 'noun', translation: 'Durabilidad — cuánto se mantiene la protección inmune en el tiempo.',                                         example: '…a parallel arm looking at durability out to twelve weeks.',             soundsLike: 'dur-a-BIL-i-tee', definition: 'how long an immune response remains effective' },
+        { id: 'v1', word: 'humoral response (/ arm)',      pos: 'noun',   translation: 'Respuesta humoral — rama del sistema inmune mediada por anticuerpos.',                                       example: "The humoral response relies on antibodies.",                                 soundsLike: 'HYOO-mor-al',    definition: 'antibody-mediated immune response' },
+        { id: 'v2', word: 'cellular response (/ arm)',      pos: 'noun',  translation: 'Respuesta celular — mediada por células T (CD4/CD8) en lugar de anticuerpos.',                                example: "The cellular response depends on T cells.",                         definition: 'T-cell–mediated immune response' },
+        { id: 'v3', word: 'RPS (relative percent survival)', pos: 'noun', translation: 'Supervivencia relativa — métrica estándar de eficacia en ensayos de vacuna en peces.',                         example: "The older vaccine had an RPS of eighty percent.",                          soundsLike: 'ar-pee-ESS',     definition: 'standard efficacy metric in fish vaccine trials' },
+        { id: 'v4', word: 'antibody titer (/ titre)',        pos: 'noun', translation: 'Título de anticuerpos — concentración medible en suero.',                                                      example: "The lab measures antibody titers every month.",      soundsLike: 'TIE-ter',        definition: 'concentration of antibodies in serum' },
+        { id: 'v5', word: 'intracellular',                    pos: 'adjective', translation: 'Intracelular — se aloja o replica dentro de una célula huésped (típico de Piscirickettsia).',           example: "Viruses are intracellular.",                                      definition: 'living or replicating inside host cells' },
+        { id: 'v6', word: 'adjuvant',                          pos: 'noun', translation: 'Adyuvante — sustancia que potencia la respuesta inmune a una vacuna.',                                        example: "An adjuvant makes a vaccine stronger.",                                    soundsLike: 'AJ-uh-vant',     definition: 'a substance that enhances vaccine response' },
+        { id: 'v7', word: 'challenge window',                  pos: 'noun', translation: 'Ventana de desafío — intervalo entre vacunación y exposición al patógeno en un ensayo.',                      example: "The challenge window opens a month after the vaccine.",                                      definition: 'time between vaccination and pathogen exposure in a trial' },
+        { id: 'v8', word: 'durability (of the response)',      pos: 'noun', translation: 'Durabilidad — cuánto se mantiene la protección inmune en el tiempo.',                                         example: "A booster can improve the durability of the response.",             soundsLike: 'dur-a-BIL-i-tee', definition: 'how long an immune response remains effective' },
       ],
       quiz: [
         {
@@ -134,7 +134,7 @@ export const lessonC1SalmonVaccineTrial: FLLesson = {
             { id: 'c', text: 'lives only on the skin of the host' },
           ],
           correct: 'a',
-          explain: 'Intracellular pathogens hide from antibodies by replicating inside host cells. That\'s why the cellular arm often matters more than antibody titers.',
+          explain: "\"Intra-\" means inside. An intracellular pathogen lives and multiplies inside the cells of its host.",
         },
         {
           kind: 'mcq',
@@ -155,8 +155,8 @@ export const lessonC1SalmonVaccineTrial: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      slideIntro: "Antibodies look strong, but protection was 40%, not the 65% they promised. Guess how they handle it.",
-      intro: 'Two scientists are looking at a trial where antibody responses are strong but the field-challenge RPS came in at 40% instead of the 65% they promised the grant committee. Guess how they handle it.',
+      slideIntro: "The results are in, and they aren't what the two scientists had promised. Guess how they handle it.",
+      intro: "The results are in, and they aren't what the two scientists had promised. Guess how they handle it.",
       questions: [
         {
           kind: 'mcq',

@@ -81,13 +81,13 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Winning a case and giving the client what they need aren't always the same. Marcus helps Harper see that before a mediation.",
-      intro:     'In law, winning the case and getting the client what they actually need aren\'t always the same thing. Today you\'ll hear a senior partner, Marcus, push a sharp associate, Harper, to see that difference before she walks into a mediation.',
+      slideIntro: "In half an hour, Marcus meets a client who is preparing for mediation. Harper, who knows the case best, has to brief him fast.",
+      intro:     "In half an hour, Marcus meets a client who is preparing for mediation. Harper, who knows the case best, has to brief him fast. Harper is a sharp associate and is sure the case is strong. Marcus, a senior partner, has some questions.",
       hookEmoji: '⚖️',
       openQuestions: [
-        { id: 'li1', prompt: 'Think of a tough negotiation or settlement you\'ve been part of (your own client\'s, or one you\'ve read about). What did your client say they wanted — and what did they actually want?' },
-        { id: 'li2', prompt: 'When you brief a senior lawyer or a client, do you lead with the legal analysis or with the strategy? Why?' },
-        { id: 'li3', prompt: 'Have you ever had a case where the strongest legal argument wasn\'t the best outcome to push for? What did you end up doing?', hint: 'This is exactly the tension Marcus is forcing Harper to see.' },
+        { id: 'li1', prompt: "Think of a tough negotiation you've been part of, or read about. What made it difficult?" },
+        { id: 'li2', prompt: "When you brief someone senior, what do you prepare first? How long do you talk?" },
+        { id: 'li3', prompt: "Have you ever changed your plan just before an important meeting? What made you change it?", hint: "It can be a work meeting, an exam or an interview." },
       ],
     },
 
@@ -97,14 +97,14 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
       title: 'Key vocabulary',
       intro: 'Eight B2 chunks — half legal register, half the negotiation / advice language a senior lawyer uses when they\'re not in court.',
       items: [
-        { id: 'v1', word: 'breach of contract',            pos: 'phrase',      translation: 'Incumplimiento de contrato.',                                                                 example: 'Our case for breach is solid.',                                            definition: 'the act of breaking the terms of a contract' },
-        { id: 'v2', word: 'quantum',                       pos: 'noun',        translation: 'Cuantía / monto de los daños (término legal, viene del latín).',                              example: 'The problem is quantum.',                                                   soundsLike: 'KWON-tum',       definition: 'in law, the amount of damages claimed or awarded' },
-        { id: 'v3', word: 'the email trail',               pos: 'phrase',      translation: 'El rastro / la cadena de correos que prueba algo.',                                            example: 'We\'ve got the email trail showing they knew what they were signing.',      definition: 'the sequence of emails that documents who said what, and when' },
-        { id: 'v4', word: 'between the lines',             pos: 'idiom',       translation: 'Entre líneas — lo que alguien da a entender sin decirlo.',                                     example: 'What she said — between the lines — was that they want exclusivity.',       definition: 'the implied meaning, not the literal words' },
-        { id: 'v5', word: 'specific performance',          pos: 'phrase',      translation: 'Cumplimiento específico — remedio en el que el juez ordena hacer lo pactado, no indemnizar.',  example: 'We\'re in a stronger position on damages than on specific performance.',    definition: 'a court order forcing a party to do what they promised in a contract' },
-        { id: 'v6', word: 'to flinch',                     pos: 'verb',        translation: 'Ceder, encogerse, reaccionar sin querer (en negociación: dar señales de debilidad).',           example: 'Put it on the table and see who flinches.',                                 soundsLike: 'FLINCH',         definition: 'to react visibly to pressure — in a negotiation, to show you don\'t want to walk away' },
-        { id: 'v7', word: 'airtight',                      pos: 'adjective',   translation: 'Hermético / impecable — un argumento o cláusula sin fisuras.',                                 example: 'They don\'t care that the clause is airtight.',                             definition: 'so well-constructed that it cannot be challenged' },
-        { id: 'v8', word: 'to walk away (from a deal)',    pos: 'phrasal-verb',translation: 'Retirarse, abandonar una negociación o trato.',                                                example: 'They\'ll pay to walk away.',                                                definition: 'to end involvement in a deal, usually by choice' },
+        { id: 'v1', word: 'breach of contract',            pos: 'phrase',      translation: 'Incumplimiento de contrato.',                                                                 example: "Leaving the project early was a breach of contract.",                                            definition: 'the act of breaking the terms of a contract' },
+        { id: 'v2', word: 'quantum',                       pos: 'noun',        translation: 'Cuantía / monto de los daños (término legal, viene del latín).',                              example: "They agree on who is responsible. Now they're discussing quantum.",                                                   soundsLike: 'KWON-tum',       definition: 'in law, the amount of damages claimed or awarded' },
+        { id: 'v3', word: 'the email trail',               pos: 'phrase',      translation: 'El rastro / la cadena de correos que prueba algo.',                                            example: "The email trail shows who approved the payment.",      definition: 'the sequence of emails that documents who said what, and when' },
+        { id: 'v4', word: 'between the lines',             pos: 'idiom',       translation: 'Entre líneas — lo que alguien da a entender sin decirlo.',                                     example: "He said he was fine, but between the lines he sounded angry.",       definition: 'the implied meaning, not the literal words' },
+        { id: 'v5', word: 'specific performance',          pos: 'phrase',      translation: 'Cumplimiento específico — remedio en el que el juez ordena hacer lo pactado, no indemnizar.',  example: "The buyer asked for specific performance: the house, not the money.",    definition: 'a court order forcing a party to do what they promised in a contract' },
+        { id: 'v6', word: 'to flinch',                     pos: 'verb',        translation: 'Ceder, encogerse, reaccionar sin querer (en negociación: dar señales de debilidad).',           example: "She named a high price and didn't flinch.",                                 soundsLike: 'FLINCH',         definition: 'to react visibly to pressure — in a negotiation, to show you don\'t want to walk away' },
+        { id: 'v7', word: 'airtight',                      pos: 'adjective',   translation: 'Hermético / impecable — un argumento o cláusula sin fisuras.',                                 example: "His alibi is airtight.",                             definition: 'so well-constructed that it cannot be challenged' },
+        { id: 'v8', word: 'to walk away (from a deal)',    pos: 'phrasal-verb',translation: 'Retirarse, abandonar una negociación o trato.',                                                example: "If the price goes up, we'll walk away.",                                                definition: 'to end involvement in a deal, usually by choice' },
       ],
       quiz: [
         {
@@ -117,12 +117,12 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
             { id: 'c', text: 'the amount of damages being claimed' },
           ],
           correct: 'c',
-          explain: 'In legal English, "quantum" is the amount side of a damages claim. Separate from liability ("did they breach?") which Harper says is settled.',
+          explain: "In legal English, \"quantum\" is the amount side of a damages claim. It is separate from liability (\"did they breach?\").",
         },
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"Put it on the table and see who flinches" in a negotiation means…',
+          prompt: "\"Name your price and see who flinches\" in a negotiation means…",
           options: [
             { id: 'a', text: 'wait and see which side shows weakness first' },
             { id: 'b', text: 'physically place a document on a desk' },
@@ -141,7 +141,7 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
             { id: 'c', text: 'is written in very technical language' },
           ],
           correct: 'a',
-          explain: 'Airtight = no gaps, no weak drafting a counterparty can exploit. Marcus\'s point: the clause being airtight doesn\'t mean the mediation strategy should be built around it.',
+          explain: "Airtight = no gaps, no weak drafting that the other side can use.",
         },
       ],
     },
@@ -150,7 +150,7 @@ export const lessonB2LawFirmMediationBriefing: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Harper has a strong legal case. Marcus is a veteran. The mediation is in a few hours.',
+      intro: "The client arrives in thirty minutes. Harper feels ready, and Marcus isn't so sure. Guess how the briefing goes.",
       questions: [
         {
           kind: 'mcq',

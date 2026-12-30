@@ -67,13 +67,13 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "AI hasn't replaced coders, but it has changed what \"senior\" means. Isabel Marín, a CTO, defends that view against Marcus.",
-      intro:     'In roughly three years, AI coding tools have moved from novelty to default workflow for the majority of professional developers. The headline debate — "will AI replace coders?" — has quietly been overtaken by a stranger, less tidy one: AI hasn\'t replaced coders, but it has reshuffled what "senior" means, who gets paid a premium, and which tier of the profession is quietly carrying the cost of the adjustment. Today Isabel Marín, CTO of a Santiago fintech, is pushed by weekend host Marcus to defend that reshuffling against the easy "every generation says the sky is falling" rebuttal. Sources at the bottom of this card.',
+      slideIntro: "Isabel has been an engineer for fifteen years, and she says \"senior\" no longer means what it did. Marcus asks her to prove it.",
+      intro:     "Isabel has been an engineer for fifteen years, and she says \"senior\" no longer means what it did. Marcus asks her to prove it. She is the CTO of a fintech in Santiago, where her developers work with AI tools every day. He suspects every generation says the same thing. Sources at the bottom of this card.",
       hookEmoji: '💻',
       openQuestions: [
         { id: 'li1', prompt: 'In your own field (or one you know well), has AI tooling redistributed expertise inside the profession — not destroyed jobs, but moved which part of the job is the one you get paid for? Describe the shift.' },
-        { id: 'li2', prompt: 'Is there a meaningful distinction between being FAST at producing output and being GOOD at critiquing output? Where did you land that distinction before AI was in the room?' },
-        { id: 'li3', prompt: 'When a tool quietly makes one tier of a profession redundant without touching the tier above or below it, is the right response to retrain that tier, slow the tool, or accept the hollowing out?', hint: 'All three are defensible. The C1 move is to name the trade-offs each one imposes.' },
+        { id: 'li2', prompt: "What makes someone \"senior\" in your field: speed, knowledge, judgement, or something else?" },
+        { id: 'li3', prompt: "When a tool changes a profession, who should pay for the retraining: the worker, the company or the state?", hint: "All three are defensible. Name the trade-offs each one brings." },
       ],
     },
 
@@ -83,14 +83,14 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       title: 'Key vocabulary',
       intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'reallocation (vs collapse)', pos: 'noun',   translation: 'Reasignación (vs. colapso).',                          example: 'The case isn\'t about collapse. It\'s about reallocation.',    definition: 'the redistribution of resources, roles or value — NOT their destruction' },
-        { id: 'v5', word: 'the writing on the wall',     pos: 'idiom',  translation: 'La señal de que algo va a pasar (indicio claro).',       example: 'The writing on the wall is clearest for the people who built their identity around typing fast.', definition: 'a clear sign that a difficult change is coming — Biblical idiom' },
-        { id: 'v6', word: 'to earn (your) stripes',      pos: 'idiom',  translation: 'Ganarse los galones (demostrar tu nivel con esfuerzo).', example: 'The fluency that earned you your stripes.',                     definition: 'to prove your competence through hard, visible work' },
-        { id: 'v7', word: 'arguably',                    pos: 'adverb', translation: 'Podría decirse que.',                                    example: 'Arguably a defensible one.',                                     definition: 'C1 hedge — signals "I believe this, but the point is contestable"' },
-        { id: 'v8', word: 'by and large',                pos: 'phrase', translation: 'En general, por lo general.',                            example: 'By and large, the fluency that earned you your stripes has been commodified.', definition: 'overall; mostly; with exceptions acknowledged' },
-        { id: 'v9', word: 'insofar as',                  pos: 'phrase', translation: 'En la medida en que.',                                    example: 'Insofar as a senior engineer split their time evenly between writing and reviewing…', definition: 'scope subordinator — true to this degree, not beyond' },
-        { id: 'v10', word: 'to pivot (an argument)',    pos: 'verb',   translation: 'Pivotear (un argumento) — reorientarlo sin concederlo.',  example: 'She pivoted without apologising.',                              definition: 'to redirect an argument so the conversation moves without you giving ground' },
-        { id: 'v12', word: 'to internalise (a framing)',pos: 'verb',   translation: 'Interiorizar (un enfoque).',                              example: 'Not until you internalise that framing will your taste start transferring.', definition: 'to make an external idea part of how you instinctively think' },
+        { id: 'v1', word: 'reallocation (vs collapse)', pos: 'noun',   translation: 'Reasignación (vs. colapso).',                          example: "The council voted for a reallocation of the budget.",    definition: 'the redistribution of resources, roles or value — NOT their destruction' },
+        { id: 'v5', word: 'the writing on the wall',     pos: 'idiom',  translation: 'La señal de que algo va a pasar (indicio claro).',       example: "When the shop next door closed, we saw the writing on the wall.", definition: 'a clear sign that a difficult change is coming — Biblical idiom' },
+        { id: 'v6', word: 'to earn (your) stripes',      pos: 'idiom',  translation: 'Ganarse los galones (demostrar tu nivel con esfuerzo).', example: "She earned her stripes in a busy hospital.",                     definition: 'to prove your competence through hard, visible work' },
+        { id: 'v7', word: 'arguably',                    pos: 'adverb', translation: 'Podría decirse que.',                                    example: "It's arguably his best film.",                                     definition: 'C1 hedge — signals "I believe this, but the point is contestable"' },
+        { id: 'v8', word: 'by and large',                pos: 'phrase', translation: 'En general, por lo general.',                            example: "By and large, the plan worked.", definition: 'overall; mostly; with exceptions acknowledged' },
+        { id: 'v9', word: 'insofar as',                  pos: 'phrase', translation: 'En la medida en que.',                                    example: "Insofar as we can, we buy local food.", definition: 'scope subordinator — true to this degree, not beyond' },
+        { id: 'v10', word: 'to pivot (an argument)',    pos: 'verb',   translation: 'Pivotear (un argumento) — reorientarlo sin concederlo.',  example: "He pivoted from price to quality.",                              definition: 'to redirect an argument so the conversation moves without you giving ground' },
+        { id: 'v12', word: 'to internalise (a framing)',pos: 'verb',   translation: 'Interiorizar (un enfoque).',                              example: "It takes years to internalise a second language.", definition: 'to make an external idea part of how you instinctively think' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a skill has been "commodified", it is now…',
@@ -155,7 +155,7 @@ export const lessonC1DevelopersAdaptingToAi: FLLesson = {
       listenFor: [
         'How she reframes Marcus\'s opening question',
         'Which tier of the profession she says is most hurt',
-        'Her closing one-line advice to the mid-level engineer',
+        "Her closing one-line advice",
       ],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What is Isabel\'s core distinction between the senior engineer of 2022 and the senior engineer of 2026?',

@@ -55,25 +55,25 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🚸',
-      slideIntro: "The 1951 Refugee Convention is under pressure. Leila Nasrallah separates what the law expanded from what politics selected.",
-      intro: 'The 1951 Refugee Convention wrote a category that has been under pressure for seventy years and under acute pressure for the last decade. Today Leila Nasrallah separates what has legally expanded from what has politically selected, and names the gap that still has no instrument. Sources below.',
+      slideIntro: "The law defined \"refugee\" in 1951, and the world has changed since. Paloma asks Leila who the word protects now, and who it leaves out.",
+      intro: "The law defined \"refugee\" in 1951, and the world has changed since. Paloma asks Leila who the word protects now, and who it leaves out. Leila teaches migration law and has advised the UN refugee agency. They go through several recent cases, one by one. Sources below.",
       openQuestions: [
         { id: 'li1', prompt: 'In your country, which displaced populations have been recognised as "refugees" in the last five years? Which have been refused?' },
-        { id: 'li2', prompt: 'If a category is legally the same but politically applied differently to different nationalities, is it the same category? Or has the word changed?' },
+        { id: 'li2', prompt: "Who should decide who counts as a refugee: judges, politicians or the UN?" },
         { id: 'li3', prompt: 'Should there be a parallel international instrument for climate displacement, or does creating one weaken the 1951 Convention?' },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions that carry the argument. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'the 1951 Convention',       pos: 'noun', translation: 'La Convención de 1951 (sobre el Estatuto de los Refugiados).', example: 'The 1951 Convention still requires a well-founded fear of persecution.', definition: 'the founding international treaty that defines refugee status' },
-        { id: 'v2', word: 'persecution',               pos: 'noun', translation: 'Persecución.', example: 'A well-founded fear of persecution.', definition: 'systematic hostile treatment targeting an individual or group' },
-        { id: 'v3', word: 'doctrinal expansion',        pos: 'noun', translation: 'Expansión doctrinal.', example: 'Rarely have we seen a doctrinal expansion.', definition: 'a formal broadening of legal interpretation' },
-        { id: 'v4', word: 'selective reading',          pos: 'noun', translation: 'Lectura selectiva.', example: 'What we\'ve seen is a selective reading, and the selection is political.', definition: 'applying a legal category unevenly across similar cases' },
-        { id: 'v5', word: 'politically contingent',     pos: 'phrase', translation: 'Políticamente contingente.', example: 'The Directive was always politically contingent, not legally contingent.', definition: 'dependent on political conditions, not legal ones' },
-        { id: 'v6', word: 'legible (to a coalition)',   pos: 'adjective', translation: 'Legible (para una coalición).', example: 'How legible the harm is to the receiving country\'s political coalition.', definition: 'C1 metaphorical use — understandable and acceptable to a specific political audience' },
-        { id: 'v9', word: 'a parallel instrument',      pos: 'noun', translation: 'Un instrumento paralelo.', example: 'There is no parallel instrument for climate displacement sixty years later.', definition: 'a separate legal mechanism for a case not covered by the original' },
-        { id: 'v12', word: 'paradoxically',             pos: 'adverb', translation: 'Paradójicamente.', example: 'Paradoxically, that is not what the Convention protects against.', definition: 'C1 hedge — signalling an unexpected consequence' },
+        { id: 'v1', word: 'the 1951 Convention',       pos: 'noun', translation: 'La Convención de 1951 (sobre el Estatuto de los Refugiados).', example: "The 1951 Convention was written after the Second World War.", definition: 'the founding international treaty that defines refugee status' },
+        { id: 'v2', word: 'persecution',               pos: 'noun', translation: 'Persecución.', example: "They left the country to escape persecution.", definition: 'systematic hostile treatment targeting an individual or group' },
+        { id: 'v3', word: 'doctrinal expansion',        pos: 'noun', translation: 'Expansión doctrinal.', example: "The ruling was a doctrinal expansion of the right to privacy.", definition: 'a formal broadening of legal interpretation' },
+        { id: 'v4', word: 'selective reading',          pos: 'noun', translation: 'Lectura selectiva.', example: "That's a selective reading of the contract.", definition: 'applying a legal category unevenly across similar cases' },
+        { id: 'v5', word: 'politically contingent',     pos: 'phrase', translation: 'Políticamente contingente.', example: "The funding is politically contingent.", definition: 'dependent on political conditions, not legal ones' },
+        { id: 'v6', word: 'legible (to a coalition)',   pos: 'adjective', translation: 'Legible (para una coalición).', example: "The problem has to be legible to voters.", definition: 'C1 metaphorical use — understandable and acceptable to a specific political audience' },
+        { id: 'v9', word: 'a parallel instrument',      pos: 'noun', translation: 'Un instrumento paralelo.', example: "The two countries signed a parallel instrument on fishing.", definition: 'a separate legal mechanism for a case not covered by the original' },
+        { id: 'v12', word: 'paradoxically',             pos: 'adverb', translation: 'Paradójicamente.', example: "Paradoxically, the safer car had more accidents.", definition: 'C1 hedge — signalling an unexpected consequence' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Politically contingent" means…',
@@ -82,7 +82,7 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
             { id: 'b', text: 'based only on legal rules' },
             { id: 'c', text: 'dependent on political will' }
           ],
-          correct: 'c', explain: 'Leila contrasts it with "legally contingent": the law was there, but "The political will had never been."' },
+          correct: 'c', explain: "Compare \"legally contingent\": it depends on what the law says." },
         { kind: 'mcq', id: 'vq2', prompt: 'When Leila says a harm is "legible to a political coalition", she means it…',
           options: [
             { id: 'a', text: 'is printed in large and clear letters' },
@@ -96,18 +96,18 @@ export const lessonC1WhoGetsToCallRefugee: FLLesson = {
             { id: 'b', text: 'applies it carefully and always equally' },
             { id: 'c', text: 'ignores what the text says completely' }
           ],
-          correct: 'a', explain: 'Leila says "what we\'ve seen is a selective reading, and the selection is political".' },
+          correct: 'a', explain: "The rule stays the same, but it isn't used for everybody." },
         { kind: 'mcq', id: 'vq4', prompt: '"Paradoxically" signals that…',
           options: [
             { id: 'a', text: 'what comes next is surprising but true' },
             { id: 'b', text: 'what comes next is exactly as expected' },
             { id: 'c', text: 'the speaker is not sure of what comes next' }
           ],
-          correct: 'a', explain: 'You would expect the Convention to protect people who are displaced, but this case is outside it.' },
+          correct: 'a', explain: "Paradoxically = the opposite of what you would logically expect." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Paloma is going to press Leila on what has really changed since 1951. Guess where she stands.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Leila will argue that most "expansion" of the refugee category since 2015 is actually…',
           options: [

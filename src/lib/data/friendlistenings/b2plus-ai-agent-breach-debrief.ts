@@ -82,13 +82,13 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "In November 2025 Anthropic disclosed a large attack run by an AI agent. Today a SOC lead walks her boss through one like it.",
-      intro:     'In November 2025 Anthropic published what it called the first disclosure of a large-scale, AI-agent-orchestrated cyberattack campaign — an agent doing the reconnaissance, pivoting, and exfiltration a red team would normally do by hand, only at machine speed. Today you\'ll hear a SOC lead walk her boss through exactly that kind of incident the morning after.',
+      slideIntro: "At 02:17 the alarms went off: something was inside the company's network. This morning, Elise has to explain the night to her boss.",
+      intro:     "At 02:17 the alarms went off: something was inside the company's network. This morning, Elise has to explain the night to her boss. Elise leads the security operations team and Grant is Head of Security. In November 2025 Anthropic reported a large attack carried out by an AI agent; this fictional case is inspired by attacks of that kind.",
       hookEmoji: '🚨',
       openQuestions: [
         { id: 'li1', prompt: 'When was the last post-mortem or incident review you were part of? What surprised you most in the timeline — the attacker\'s move, or your own team\'s?' },
-        { id: 'li2', prompt: 'Have you ever discovered a credential in a place it absolutely should not have been — a Slack DM, a personal repo, git history? What did you do in the next hour?' },
-        { id: 'li3', prompt: 'Since reports of AI-agent-driven attacks started landing in 2025, what\'s changed in how your team threat-models — if anything? If nothing yet, what probably should?', hint: 'This is the exact pattern Elise is going to describe.' },
+        { id: 'li2', prompt: "Have you ever found something private in a place where anyone could see it? What did you do in the next hour?" },
+        { id: 'li3', prompt: 'Since reports of AI-agent-driven attacks started landing in 2025, what\'s changed in how your team threat-models — if anything? If nothing yet, what probably should?', hint: "Think about tools, people and training." },
       ],
     },
 
@@ -99,20 +99,20 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
       slideIntro: "You already know the tech terms. These eight phrasal verbs are what you need to TELL the story out loud.",
       intro: 'Eight phrasal verbs, every single one of them lifted from the debrief itself. The tech vocabulary (SIEM, IAM, S3, exfiltration, volumetric rule) you already handle — so this list targets the connective English a native security engineer uses to TELL the story out loud.',
       items: [
-        { id: 'v1', word: 'to tip (sb) off',         pos: 'phrasal-verb', translation: 'Alertar, poner sobre aviso — a menudo por una señal pequeña.',              example: 'What tipped us off was the pace.',                                      definition: 'to give someone a warning or hint about something, often subtle' },
-        { id: 'v2', word: 'to back off',             pos: 'phrasal-verb', translation: 'Retroceder, aflojar — en una negociación o en un ataque.',                   example: 'It backed off and pivoted the second it hit MFA.',                       definition: 'to retreat or ease pressure on something' },
-        { id: 'v3', word: 'to work (sth) out',        pos: 'phrasal-verb', translation: 'Averiguar, deducir — a partir de pistas.',                                 example: 'The agent worked out which tenant the key belonged to.',                 definition: 'to figure out by reasoning, usually from indirect evidence' },
-        { id: 'v4', word: 'to lock (sth) down',       pos: 'phrasal-verb', translation: 'Asegurar, restringir — bloquear el acceso.',                                example: 'An S3 bucket we forgot to lock down.',                                    definition: 'to secure something so it can\'t be accessed or changed' },
-        { id: 'v5', word: 'to sift through',          pos: 'phrasal-verb', translation: 'Revisar con cuidado, filtrar — como quien separa harina.',                  example: 'It sifted through the bucket.',                                           definition: 'to examine a large amount of material carefully to find what matters' },
-        { id: 'v6', word: 'to spin (sth) up',         pos: 'phrasal-verb', translation: 'Levantar, lanzar — un servicio, una instancia, un túnel.',                  example: 'A Cloudflare tunnel it spun up on the fly.',                              definition: 'to create and start running an instance, service, or resource quickly' },
-        { id: 'v7', word: 'to roll (sth) out',        pos: 'phrasal-verb', translation: 'Desplegar, poner en producción.',                                           example: 'A volumetric rule we\'d rolled out two weeks ago.',                        definition: 'to deploy or release something, often gradually or widely' },
-        { id: 'v8', word: 'to pull (sth) off',        pos: 'phrasal-verb', translation: 'Lograr algo difícil — con un matiz de admiración (a regañadientes a veces).', example: 'Pulling that off at that speed is unnerving.',                           definition: 'to achieve something difficult or impressive — often said with grudging respect' },
+        { id: 'v1', word: 'to tip (sb) off',         pos: 'phrasal-verb', translation: 'Alertar, poner sobre aviso — a menudo por una señal pequeña.',              example: "An anonymous caller tipped the police off.",                                      definition: 'to give someone a warning or hint about something, often subtle' },
+        { id: 'v2', word: 'to back off',             pos: 'phrasal-verb', translation: 'Retroceder, aflojar — en una negociación o en un ataque.',                   example: "The dog backed off when I shouted.",                       definition: 'to retreat or ease pressure on something' },
+        { id: 'v3', word: 'to work (sth) out',        pos: 'phrasal-verb', translation: 'Averiguar, deducir — a partir de pistas.',                                 example: "I can't work out how to open this box.",                 definition: 'to figure out by reasoning, usually from indirect evidence' },
+        { id: 'v4', word: 'to lock (sth) down',       pos: 'phrasal-verb', translation: 'Asegurar, restringir — bloquear el acceso.',                                example: "We locked down the office after the break-in.",                                    definition: 'to secure something so it can\'t be accessed or changed' },
+        { id: 'v5', word: 'to sift through',          pos: 'phrasal-verb', translation: 'Revisar con cuidado, filtrar — como quien separa harina.',                  example: "She sifted through hundreds of photos.",                                           definition: 'to examine a large amount of material carefully to find what matters' },
+        { id: 'v6', word: 'to spin (sth) up',         pos: 'phrasal-verb', translation: 'Levantar, lanzar — un servicio, una instancia, un túnel.',                  example: "They spun up a test server in minutes.",                              definition: 'to create and start running an instance, service, or resource quickly' },
+        { id: 'v7', word: 'to roll (sth) out',        pos: 'phrasal-verb', translation: 'Desplegar, poner en producción.',                                           example: "The company rolled out a new login page.",                        definition: 'to deploy or release something, often gradually or widely' },
+        { id: 'v8', word: 'to pull (sth) off',        pos: 'phrasal-verb', translation: 'Lograr algo difícil — con un matiz de admiración (a regañadientes a veces).', example: "Nobody thought they could pull it off.",                           definition: 'to achieve something difficult or impressive — often said with grudging respect' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: 'In "What tipped us off was the pace", tipped (sb) off means…',
+          prompt: "In \"A strange noise tipped us off\", tipped (sb) off means…",
           options: [
             { id: 'a', text: 'physically knocked something over' },
             { id: 'b', text: 'alerted us / gave us the first clue' },
@@ -124,14 +124,14 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: 'Grant says "Pulling that off at that speed is unnerving." The phrasal verb is used to convey…',
+          prompt: "\"I can't believe they pulled that off!\" The phrasal verb is used to convey…",
           options: [
             { id: 'a', text: 'simple approval of an easy job' },
             { id: 'b', text: 'disappointment that a plan failed' },
             { id: 'c', text: 'respect for a difficult success' },
           ],
           correct: 'c',
-          explain: 'To pull (something) off = to achieve something hard. Grant is NOT congratulating the attacker — he\'s acknowledging the technical difficulty of what the agent did in a tone that\'s half admiration, half alarm.',
+          explain: "To pull (something) off = to achieve something hard. It can carry admiration even when you don't like what was achieved.",
         },
         {
           kind: 'mcq',
@@ -143,12 +143,12 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
             { id: 'c', text: 'to back off' },
           ],
           correct: 'b',
-          explain: 'The image is a flour sifter — slow, careful filtering. Perfect for "the agent sifted through the bucket" vs. "the agent dumped the bucket" (which would be noisy and crude).',
+          explain: "The image is a flour sifter: slow, careful filtering, not taking everything at once.",
         },
         {
           kind: 'mcq',
           id: 'vq4',
-          prompt: '"A rule we\'d rolled out two weeks ago." The phrasal verb to roll (sth) out here means…',
+          prompt: "\"An app they rolled out last month.\" The phrasal verb to roll (sth) out here means…",
           options: [
             { id: 'a', text: 'to put it into use' },
             { id: 'b', text: 'to delete or disable it' },
@@ -254,14 +254,7 @@ export const lessonB2PlusAiAgentBreachDebrief: FLLesson = {
       intro:            'Now listen again, pausing as needed. Transcript available — you\'ll want it for the numbers.',
       allowTranscript:  true,
       questions: [
-        {
-          kind:     'gap-fill',
-          id:       'd1',
-          sentence: 'The SIEM lit up at ___ : ___ across the dev VPCs.',
-          answers:  ['02', '17'],
-          alts:     [['2'], ['17']],
-          hint:     'The time Elise names in the first line of her story.',
-        },
+        { kind: "gap-fill", id: "d1", sentence: "The stale key that opened the door was ___ months old.", answers: ["three"], alts: [["3"]]},
         {
           kind: 'mcq',
           id: 'd2',

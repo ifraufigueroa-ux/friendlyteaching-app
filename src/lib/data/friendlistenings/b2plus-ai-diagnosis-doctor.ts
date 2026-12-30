@@ -53,8 +53,8 @@ export const lessonB2PlusAIDiagnosisDoctor: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🩺',
-      slideIntro: "Medical AI now beats doctors at some tasks. But who is responsible when it gets one wrong? An emergency doctor explains.",
-      intro: 'Medical AI now outperforms clinicians at specific tasks in controlled studies. In the ward, the story is messier — the model flags something the doctor has ruled out; the model misses something the doctor caught; and when a patient is harmed, both the law and the hospital look at the human who was holding the pen. Today you\'ll hear an emergency-medicine physician walk through where responsibility actually lands. Peer-reviewed sources at the bottom of this card.',
+      slideIntro: "A hospital's AI says one thing and the doctor thinks another. Tom, a journalist, asks Dr Hassan what happens next on her ward.",
+      intro: "A hospital's AI says one thing and the doctor thinks another. Tom, a journalist, asks Dr Hassan what happens next on her ward. She works in emergency medicine and chairs her hospital's AI oversight committee, so the question of who is responsible lands on her desk. Peer-reviewed sources at the bottom of this card.",
       openQuestions: [
         { id: 'li1', prompt: 'If a diagnostic AI with 95% accuracy disagrees with your doctor, whose judgement do you trust — and what information would change your answer?' },
         { id: 'li2', prompt: 'Is there a principled difference between a doctor over-relying on an AI tool and a pilot over-relying on autopilot? If yes, what?' },
@@ -65,19 +65,19 @@ export const lessonB2PlusAIDiagnosisDoctor: FLLesson = {
       kind: 'vocab', title: 'Key vocabulary',
       intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'calibrated trust', pos: 'noun', translation: 'Confianza calibrada — nivel de confianza ajustado a la evidencia específica.', example: 'What we need is calibrated trust, not blanket trust or blanket distrust.', definition: 'trust that is tuned to the specific evidence for a specific claim, not a general stance' },
-        { id: 'v2', word: 'automation bias', pos: 'noun', translation: 'Sesgo de automatización — tendencia a deferir a un sistema automatizado incluso cuando se equivoca.', example: 'Over-reliance and knee-jerk distrust are both forms of automation bias.', definition: 'the systematic tendency to over-defer (or over-reject) automated recommendations relative to their actual accuracy' },
-        { id: 'v4', word: 'miscalibrated', pos: 'adjective', translation: 'Mal calibrado — cuyo nivel de confianza no corresponde a su precisión real.', example: 'Clinicians over-rely on these tools even when they\'re demonstrably miscalibrated.', definition: 'producing confidence levels that don\'t match actual accuracy — often overconfident' },
-        { id: 'v5', word: 'clinician-in-the-loop', pos: 'noun', translation: 'Clínico en el circuito — modelo donde el profesional supervisa y puede intervenir, pero no aprueba cada decisión.', example: 'FDA guidance talks about "clinician-in-the-loop" rather than "clinician-approves-every-call".', definition: 'a regulatory/design pattern where a human professional supervises an automated system without needing to approve every action' },
-        { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente).', example: 'I\'d push back on that framing.', definition: 'to politely challenge a claim or premise' },
-        { id: 'v7', word: 'granted', pos: 'phrase', translation: 'Concedido — concesión educada.', example: 'Granted. But Wong et al. suggests clinicians over-rely.', definition: 'C1 concession opener' },
-        { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que.', example: 'Insofar as the clinician has time, calibrated trust is achievable.', definition: 'subordinator marking the scope within which a claim holds' },
-        { id: 'v10', word: 'a pretence', pos: 'noun', translation: 'Una ficción, una apariencia que no refleja la realidad.', example: '"Clinician-approves-every-call" is a pretence when the ED is full.', definition: 'a stated claim or process that doesn\'t match what actually happens in practice' },
+        { id: 'v1', word: 'calibrated trust', pos: 'noun', translation: 'Confianza calibrada — nivel de confianza ajustado a la evidencia específica.', example: "Drivers need calibrated trust in their navigation apps.", definition: 'trust that is tuned to the specific evidence for a specific claim, not a general stance' },
+        { id: 'v2', word: 'automation bias', pos: 'noun', translation: 'Sesgo de automatización — tendencia a deferir a un sistema automatizado incluso cuando se equivoca.', example: "Automation bias can make a pilot miss an obvious error.", definition: 'the systematic tendency to over-defer (or over-reject) automated recommendations relative to their actual accuracy' },
+        { id: 'v4', word: 'miscalibrated', pos: 'adjective', translation: 'Mal calibrado — cuyo nivel de confianza no corresponde a su precisión real.', example: "The scale is miscalibrated: it always adds a kilo.", definition: 'producing confidence levels that don\'t match actual accuracy — often overconfident' },
+        { id: 'v5', word: 'clinician-in-the-loop', pos: 'noun', translation: 'Clínico en el circuito — modelo donde el profesional supervisa y puede intervenir, pero no aprueba cada decisión.', example: "With a clinician-in-the-loop, a person can always step in.", definition: 'a regulatory/design pattern where a human professional supervises an automated system without needing to approve every action' },
+        { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente).', example: "I'd push back on the idea that newer is always better.", definition: 'to politely challenge a claim or premise' },
+        { id: 'v7', word: 'granted', pos: 'phrase', translation: 'Concedido — concesión educada.', example: "Granted, the tool is fast, but is it right?", definition: 'C1 concession opener' },
+        { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que.', example: "Insofar as the data is good, the model helps.", definition: 'subordinator marking the scope within which a claim holds' },
+        { id: 'v10', word: 'a pretence', pos: 'noun', translation: 'Una ficción, una apariencia que no refleja la realidad.', example: "The interview was a pretence. They had already chosen someone.", definition: 'a stated claim or process that doesn\'t match what actually happens in practice' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'When a model is "miscalibrated", it is…', options: [{ id: 'a', text: 'broken and returning random results' }, { id: 'b', text: 'more or less confident than it should be' }, { id: 'c', text: 'using training data from many years ago' }], correct: 'b', explain: 'Calibration compares confidence with accuracy. A model that is "90% sure" should be right 90% of the time.' },
-        { kind: 'mcq', id: 'vq2', prompt: '"Calibrated trust" differs from "general trust" because it is…', options: [{ id: 'a', text: 'always higher than general trust' }, { id: 'b', text: 'always lower than general trust' }, { id: 'c', text: 'adjusted to each specific claim' }], correct: 'c', explain: 'Laila describes it as "knowing which of the model\'s claims are well-validated and which aren\'t".' },
-        { kind: 'mcq', id: 'vq3', prompt: 'The "clinician-in-the-loop" model means the professional…', options: [{ id: 'a', text: 'approves every single decision that the AI makes' }, { id: 'b', text: 'is completely replaced by the AI once it is trained' }, { id: 'c', text: 'supervises the AI and can step in when needed' }], correct: 'c', explain: 'Laila contrasts it with "clinician-approves-every-call", which she calls "a pretence".' },
+        { kind: 'mcq', id: 'vq2', prompt: '"Calibrated trust" differs from "general trust" because it is…', options: [{ id: 'a', text: 'always higher than general trust' }, { id: 'b', text: 'always lower than general trust' }, { id: 'c', text: 'adjusted to each specific claim' }], correct: 'c', explain: "It means trusting some claims more than others, depending on the evidence for each one." },
+        { kind: 'mcq', id: 'vq3', prompt: 'The "clinician-in-the-loop" model means the professional…', options: [{ id: 'a', text: 'approves every single decision that the AI makes' }, { id: 'b', text: 'is completely replaced by the AI once it is trained' }, { id: 'c', text: 'supervises the AI and can step in when needed' }], correct: 'c', explain: "The person supervises and can step in, but doesn't have to approve every single action." },
       ],
     },
     {
@@ -91,7 +91,7 @@ export const lessonB2PlusAIDiagnosisDoctor: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the gist', intro: 'One pass, no transcript.',
-      listenFor: ['The "trap either way" argument', 'What Laila says is wrong with "just distrust the AI"', 'Where she thinks liability should land'],
+      listenFor: ["The position Laila says doctors are in", 'What Laila says is wrong with "just distrust the AI"', 'Where she thinks liability should land'],
       allowTranscript: false,
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Laila\'s core claim about current clinician liability is that she is…', options: [{ id: 'a', text: 'in a trap either way — liable for following AND for ignoring the AI' }, { id: 'b', text: 'protected from liability as long as she documents everything' }, { id: 'c', text: 'personally immune because the AI\'s vendor takes the hit' }], correct: 'a', explain: 'Laila says "I\'m in a trap either way": following or ignoring the model can harm a patient.' },

@@ -52,29 +52,29 @@ export const lessonB2PlusDeextinctionMammoth: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🦣',
-      slideIntro: "Is it \"bringing back the mammoth\", or a gene-edited elephant? And is it worth the money? Two scientists disagree, respectfully.",
-      intro: 'Colossal Biosciences is close to producing elephants that express mammoth cold-adaptation genes. The framing matters: is this "bringing back the mammoth", or "a gene-edited Asian elephant that can live in the Arctic"? And if conservation money is finite — which it always is — is this the best place to spend it? Today you\'ll hear two scientists disagree in front of their class, respectfully. Peer-reviewed sources at the bottom of this card.',
+      slideIntro: "A company wants to bring back the woolly mammoth. In front of their students, two scientists disagree about whether it should.",
+      intro: "A company wants to bring back the woolly mammoth. In front of their students, two scientists disagree about whether it should. Dr Petrov is a conservation biologist and Dr Chen is a bioethicist. The company is Colossal Biosciences, and a lot of money is involved. Peer-reviewed sources at the bottom of this card.",
       openQuestions: [
         { id: 'li1', prompt: 'If we could, should we bring back a species we extincted ourselves (dodo, thylacine)? What makes that different from bringing back a species that would have died anyway?' },
-        { id: 'li2', prompt: 'When critics say "opportunity cost", they mean the dollars could do more good elsewhere. What\'s the strongest counter-argument that ISN\'T "but attention is also a resource"?' },
-        { id: 'li3', prompt: 'If a new technology fails at its stated goal but produces useful by-products, is it a failure or a success?', hint: 'The mammoth programme may genuinely produce elephant conservation tech. Does that make it legitimate even if the mammoth never appears?' },
+        { id: 'li2', prompt: "If you had ten million dollars for conservation, how would you decide what to save first?" },
+        { id: 'li3', prompt: 'If a new technology fails at its stated goal but produces useful by-products, is it a failure or a success?', hint: "Think of a space mission or a medicine that didn't work." },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'de-extinction', pos: 'noun', translation: 'Desextinción — restaurar o reconstruir una especie extinta (en sentido estricto o funcional).', example: 'De-extinction protects fewer species per dollar than extant-species conservation.', definition: 'the attempt to restore an extinct species, either literally or as an ecological proxy' },
-        { id: 'v2', word: 'opportunity cost', pos: 'noun', translation: 'Costo de oportunidad — el valor del siguiente mejor uso de un recurso.', example: 'The ethical objection isn\'t just cost — it\'s opportunity cost.', definition: 'the value of what you give up by choosing one option over another' },
-        { id: 'v3', word: 'extant', pos: 'adjective', translation: 'Existente, aún vivo (de especies). Opuesto a "extinct".', example: 'Resources should go to extant-species conservation first.', definition: 'still existing; the opposite of extinct' },
-        { id: 'v4', word: 'a counterfactual', pos: 'noun', translation: 'Un contrafactual — el escenario alternativo que habría ocurrido sin la intervención.', example: 'The counterfactual matters. If you shut Colossal down, the money doesn\'t go to the vaquita.', definition: 'the hypothetical alternative state of the world if a decision had been made differently' },
-        { id: 'v5', word: 'a proxy (species)', pos: 'noun', translation: 'Una especie proxy — un sustituto funcional, no una resurrección literal.', example: 'The honest claim was ecological function restoration via a proxy.', definition: 'a functional substitute for something, used especially when the original is unavailable' },
+        { id: 'v1', word: 'de-extinction', pos: 'noun', translation: 'Desextinción — restaurar o reconstruir una especie extinta (en sentido estricto o funcional).', example: "De-extinction is still more theory than practice.", definition: 'the attempt to restore an extinct species, either literally or as an ecological proxy' },
+        { id: 'v2', word: 'opportunity cost', pos: 'noun', translation: 'Costo de oportunidad — el valor del siguiente mejor uso de un recurso.', example: "The opportunity cost of a year abroad is a year of salary.", definition: 'the value of what you give up by choosing one option over another' },
+        { id: 'v3', word: 'extant', pos: 'adjective', translation: 'Existente, aún vivo (de especies). Opuesto a "extinct".', example: "There are only three extant species of elephant.", definition: 'still existing; the opposite of extinct' },
+        { id: 'v4', word: 'a counterfactual', pos: 'noun', translation: 'Un contrafactual — el escenario alternativo que habría ocurrido sin la intervención.', example: "The counterfactual is simple: what if we had done nothing?", definition: 'the hypothetical alternative state of the world if a decision had been made differently' },
+        { id: 'v5', word: 'a proxy (species)', pos: 'noun', translation: 'Una especie proxy — un sustituto funcional, no una resurrección literal.', example: "They released a proxy species to do the same job.", definition: 'a functional substitute for something, used especially when the original is unavailable' },
         { id: 'v6', word: 'to push back on (sth)', pos: 'phrasal-verb', translation: 'Oponerse o contradecir (educadamente).', example: 'I\'d push back on that assumption.', definition: 'to politely challenge a claim or premise' },
-        { id: 'v7', word: 'granted (on sth)', pos: 'phrase', translation: 'Concedido — concesión educada sobre un punto específico.', example: 'Granted on the headline arithmetic. But the counterfactual…', definition: 'concession phrase that explicitly accepts one point before challenging the rest' },
-        { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que — subordinador C1 que limita el alcance.', example: 'Insofar as the mammoth programme pays for Asian-elephant science, the ethics hold.', definition: 'subordinator marking the scope within which a claim holds' },
+        { id: 'v7', word: 'granted (on sth)', pos: 'phrase', translation: 'Concedido — concesión educada sobre un punto específico.', example: "Granted on the cost. But what about the benefits?", definition: 'concession phrase that explicitly accepts one point before challenging the rest' },
+        { id: 'v8', word: 'insofar as', pos: 'phrase', translation: 'En la medida en que — subordinador C1 que limita el alcance.', example: "Insofar as it creates jobs, the project is popular.", definition: 'subordinator marking the scope within which a claim holds' },
       ],
       quiz: [
-        { kind: 'mcq', id: 'vq1', prompt: 'If a species is "extant", it is…', options: [{ id: 'a', text: 'extinct in the wild but surviving in zoos' }, { id: 'b', text: 'recently discovered and not yet classified' }, { id: 'c', text: 'still alive today — the opposite of extinct' }], correct: 'c', explain: '"Extant" is the opposite of "extinct". Vaquitas and Asian elephants are extant.' },
-        { kind: 'mcq', id: 'vq2', prompt: 'When Anya says "the counterfactual matters", she means we should ask…', options: [{ id: 'a', text: 'where the money would really have gone' }, { id: 'b', text: 'whether the data in the paper was invented' }, { id: 'c', text: 'whether the vaquita porpoise really exists' }], correct: 'a', explain: 'A counterfactual is what would have happened otherwise. Here, that money was never going to the vaquita.' },
+        { kind: 'mcq', id: 'vq1', prompt: 'If a species is "extant", it is…', options: [{ id: 'a', text: 'extinct in the wild but surviving in zoos' }, { id: 'b', text: 'recently discovered and not yet classified' }, { id: 'c', text: 'still alive today — the opposite of extinct' }], correct: 'c', explain: "\"Extant\" is the opposite of \"extinct\"." },
+        { kind: 'mcq', id: 'vq2', prompt: "To ask about \"the counterfactual\" is to ask…", options: [{ id: 'a', text: "what would have happened otherwise" }, { id: 'b', text: "which side has the better evidence" }, { id: 'c', text: "how much the whole thing will cost" }], correct: 'a', explain: "A counterfactual is what would have happened if something had been different." },
         { kind: 'mcq', id: 'vq3', prompt: 'A "proxy species" in conservation is…', options: [{ id: 'a', text: 'a species that votes on behalf of another' }, { id: 'b', text: 'a species that physically resembles another but is completely unrelated' }, { id: 'c', text: 'a functional substitute that restores ecological role without being a literal clone' }], correct: 'c', explain: 'The proxy does the same job in the ecosystem, but it is not the original species.' },
       ],
     },
@@ -89,7 +89,7 @@ export const lessonB2PlusDeextinctionMammoth: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the gist', intro: 'One pass, no transcript.',
-      listenFor: ['The core opportunity-cost argument', 'Anya\'s counterfactual response', 'What Anya predicts the programme will actually produce'],
+      listenFor: ['The core opportunity-cost argument', "How Anya answers that argument", 'What Anya predicts the programme will actually produce'],
       allowTranscript: false,
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'Marcus\'s core opening claim, based on Bennett et al.:', options: [{ id: 'a', text: 'de-extinction is not real science and misleads investors' }, { id: 'b', text: 'the same money saves more species that still exist' }, { id: 'c', text: 'mammoths would damage the ecosystems of today' }], correct: 'b', explain: 'Marcus says "Per dollar spent, de-extinction protects fewer species than extant-species conservation."' },

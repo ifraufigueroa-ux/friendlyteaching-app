@@ -1,7 +1,7 @@
 // Friendlistenings® — B1+ · The song that defines my generation
 //
-// A ~2:15 conversation between Teo (23) and his uncle Paz (54) in his
-// uncle's old record shop. Each argues for one song. Neither wins.
+// A ~2:15 conversation between Teo (23) and his aunt Paz (54) in his
+// aunt's old record shop. Each argues for one song. Neither wins.
 // B1+ — used to / would + reported speech + 3rd conditional + hedging.
 
 import type { FLLesson } from '@/types/friendlistenings';
@@ -9,10 +9,10 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1PlusSongDefinesGeneration: FLLesson = {
   id:           'b1plus-song-defines-generation',
   title:        'The song that defines my generation',
-  subtitle:     'A nephew and an uncle in a record shop, trying to agree',
+  subtitle:     'A nephew and an aunt in a record shop, trying to agree',
   level:        'B1+',
   topic:        'Music · generations · cultural memory',
-  scenario:     'Teo tells his uncle Paz which 2020s song he thinks will one day "mean his generation". Paz counters with a 1990s song. They disagree, but something real happens by the end — one of them lets a little of the other\'s world in.',
+  scenario:     'Teo tells his aunt Paz which 2020s song he thinks will one day "mean his generation". Paz counters with a 1990s song. They disagree, but something real happens by the end — one of them lets a little of the other\'s world in.',
   estimatedMin: 40,
   tags:         ['music', 'generations', 'reflection', 'used-to', 'hedging'],
   createdAt:    '2026-12-19',
@@ -25,7 +25,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
       { id: 'teo', displayName: 'Teo', accent: 'US', gender: 'm',
         suggestedVoice: { voiceId: 'iP95p4xoKVk53GoZ742B', name: 'Chris', note: 'ElevenLabs · casual US male — 23-year-old thinking out loud.' } },
       { id: 'paz', displayName: 'Paz', accent: 'US', gender: 'f',
-        suggestedVoice: { voiceId: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', note: 'ElevenLabs · calm reflective US female — uncle in her mid-fifties with a record shop\'s patience.' } },
+        suggestedVoice: { voiceId: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', note: 'ElevenLabs · calm reflective US female — aunt in her mid-fifties with a record shop\'s patience.' } },
     ],
     script: [
       { speakerId: 'teo', approxStartSec:   0, text: 'Tía Paz, I want to ask you something and I want you to actually listen before you laugh at me. Okay?' },
@@ -46,24 +46,24 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🎵',
-      slideIntro: "Every generation has a song that \"defines\" it, and it's often not the famous one. Teo tries to name his. Paz pushes back.",
-      intro: 'Every generation thinks a certain song "defines" them — but in hindsight, it\'s often not the famous one. Today Teo tries to name the 2020s one for his generation, and his uncle Paz pushes back, then listens. Something small shifts.',
+      slideIntro: "Teo thinks he has found the song that defines his generation. He tells his aunt Paz, and asks her not to laugh.",
+      intro: "Teo thinks he has found the song that defines his generation. He tells his aunt Paz, and asks her not to laugh. She grew up in the 1990s, with her own songs and her own opinion.",
       openQuestions: [
         { id: 'li1', prompt: 'If you had to name the song that defines YOUR generation, which would it be — and why?' },
-        { id: 'li2', prompt: 'Paz says: "we didn\'t pick it, it picked us". Do you agree that generational songs can only be named in hindsight?' },
-        { id: 'li3', prompt: 'Teo\'s test: "the song people stream when they can\'t sleep." Is that a better filter than radio airplay or chart position?' },
+        { id: 'li2', prompt: "What song did your parents love at your age? Do you like it?" },
+        { id: 'li3', prompt: "Why do some songs stay famous for years?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
         { id: 'v1', word: 'a generation',             pos: 'noun',        translation: 'Una generación.',             example: 'My generation will remember…',             definition: 'all the people born around the same time' },
-        { id: 'v2', word: 'in hindsight',             pos: 'phrase',      translation: 'En retrospectiva.',           example: 'We only realised in hindsight.',           definition: 'B1+ phrase: looking back on something now, with the knowledge we have now' },
-        { id: 'v3', word: 'a (generational) shift',   pos: 'noun',        translation: 'Un cambio (generacional).',    example: 'That\'s a generational shift in itself.',  definition: 'a meaningful change in habits or values between generations' },
-        { id: 'v4', word: 'to stream (a song)',       pos: 'verb',        translation: 'Reproducir en streaming.',    example: 'The song people stream when they can\'t sleep.', definition: 'to listen online, without downloading' },
-        { id: 'v5', word: 'the chorus',               pos: 'noun',        translation: 'El estribillo.',              example: 'The whole chorus is just her repeating…', definition: 'the part of a song that repeats, usually the most memorable' },
-        { id: 'v7', word: 'mind you',                 pos: 'phrase',      translation: 'Eso sí / dicho esto.',         example: 'Mind you, the Gen X one wasn\'t "Smells Like Teen Spirit" either.', definition: 'B1+ mid-paragraph qualifier' },
-        { id: 'v8', word: 'a small artist / a huge artist', pos: 'phrase', translation: 'Un/a artista pequeño/a / enorme.', example: 'Small artist, maybe twelve million plays.', definition: 'descriptors of commercial scale, not quality' },
+        { id: 'v2', word: 'in hindsight',             pos: 'phrase',      translation: 'En retrospectiva.',           example: "In hindsight, we should have left earlier.",           definition: 'B1+ phrase: looking back on something now, with the knowledge we have now' },
+        { id: 'v3', word: 'a (generational) shift',   pos: 'noun',        translation: 'Un cambio (generacional).',    example: "Working from home was a big shift.",  definition: 'a meaningful change in habits or values between generations' },
+        { id: 'v4', word: 'to stream (a song)',       pos: 'verb',        translation: 'Reproducir en streaming.',    example: "I stream music on the bus.", definition: 'to listen online, without downloading' },
+        { id: 'v5', word: 'the chorus',               pos: 'noun',        translation: 'El estribillo.',              example: "Everybody sang the chorus.", definition: 'the part of a song that repeats, usually the most memorable' },
+        { id: 'v7', word: 'mind you',                 pos: 'phrase',      translation: 'Eso sí / dicho esto.',         example: "She's still a small artist, but her concerts sell out.", definition: 'B1+ mid-paragraph qualifier' },
+        { id: 'v8', word: 'a small artist / a huge artist', pos: 'phrase', translation: 'Un/a artista pequeño/a / enorme.', example: "I love this band. Mind you, the new album is bad.", definition: 'descriptors of commercial scale, not quality' },
         { id: 'v10', word: 'you might be right',      pos: 'phrase',      translation: 'Puede que tengas razón.',     example: 'You might be right.',                     definition: 'B1+ hedged concession — admits possibility without full agreement' },
       ],
       quiz: [
@@ -73,25 +73,25 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
             { id: 'b', text: 'standing behind another person' },
             { id: 'c', text: 'in the back part of a house' }
           ],
-          correct: 'a', explain: 'Paz says "We only realised in hindsight", which means years later.' },
+          correct: 'a', explain: "You understand it only when you look back." },
         { kind: 'mcq', id: 'vq2', prompt: '"To play something to death" means to…',
           options: [
             { id: 'a', text: 'listen to it endlessly' },
             { id: 'b', text: 'break the speaker' },
             { id: 'c', text: 'ignore it' }
           ],
-          correct: 'a', explain: '"To death" means "too much" here. Paz would play the song again and again.' },
+          correct: 'a', explain: "\"To death\" means \"too much\" here: you play it again and again." },
         { kind: 'mcq', id: 'vq3', prompt: '"You might be right" signals…',
           options: [
             { id: 'a', text: 'that you reject the idea' },
             { id: 'b', text: 'that you agree completely' },
             { id: 'c', text: 'that you may agree' }
           ],
-          correct: 'c', explain: '"Might" shows possibility. Paz is open to Teo\'s idea, but she wants to hear the song first.' },
+          correct: 'c', explain: "\"Might\" shows possibility, not full agreement." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Teo is going to tell Paz about a song. Guess what she thinks.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What will Paz probably say about choosing a generational song?',
           options: [
@@ -111,7 +111,7 @@ export const lessonB1PlusSongDefinesGeneration: FLLesson = {
     },
     {
       kind: 'gist', title: 'Listen for the big picture', intro: 'First listen.',
-      listenFor: ['Paz\'s hindsight claim', 'Teo\'s "can\'t sleep" filter', 'Paz\'s last admission'],
+      listenFor: ["What Paz says about choosing a song", "The test Teo suggests", 'Paz\'s last admission'],
       questions: [
         { kind: 'mcq', id: 'g1', prompt: 'What is Paz\'s main point about generational songs?',
           options: [

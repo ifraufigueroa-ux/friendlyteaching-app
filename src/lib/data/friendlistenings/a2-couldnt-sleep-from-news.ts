@@ -9,7 +9,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA2CouldntSleepFromNews: FLLesson = {
   id:           'a2-couldnt-sleep-from-news',
   title:        'The night I couldn\'t sleep from the news',
-  subtitle:     'One photo, one night, one person three thousand miles away',
+  subtitle:     "Daniel looked at the news before bed",
   level:        'A2',
   topic:        'Media · empathy · distance',
   scenario:     'Daniel saw one photo on his phone at 10 p.m. He didn\'t sleep until morning. He tells us why one image from far away took the whole night.',
@@ -40,34 +40,34 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🌙',
-      slideIntro: "You open your phone for one minute before bed, and then you can't sleep. Today Daniel tells us about one photo.",
-      intro: 'A lot of people say the same thing: "I open the phone for one minute before I sleep, and then I can\'t sleep." Today Daniel tells us about one photo that stayed with him all night.',
+      slideIntro: "It's late, and Daniel is tired. He opens his phone for just one minute, and then he can't sleep.",
+      intro: "It's late, and Daniel is tired. He opens his phone for just one minute, and then he can't sleep. He tells us what he saw, and what he thought about all night.",
       openQuestions: [
         { id: 'li1', prompt: 'Do you look at the news on your phone before you sleep? How do you feel after?' },
-        { id: 'li2', prompt: 'Has a photo or a news story stayed with you for days? Which one?' },
-        { id: 'li3', prompt: 'Is it good to feel sad for people we don\'t know, far from us? Why?' },
+        { id: 'li2', prompt: "Has a story in the news stayed with you for days? Which one?" },
+        { id: 'li3', prompt: "What helps you when you can't sleep?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight words and phrases from the story. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'to turn off (the light)', pos: 'phrasal-verb', translation: 'Apagar (la luz).', example: 'I turned off the light.', definition: 'to stop the light' },
-        { id: 'v2', word: 'a headline', pos: 'noun', translation: 'Un titular.', example: 'Just the headlines.', definition: 'the big words at the top of a news story' },
-        { id: 'v3', word: 'dust', pos: 'noun', translation: 'Polvo.', example: 'There was a lot of dust.', definition: 'small grey pieces that come from dry earth' },
-        { id: 'v4', word: 'to be awake', pos: 'phrase', translation: 'Estar despierto/a.', example: 'I was still awake at four.', definition: 'not sleeping' },
-        { id: 'v6', word: 'to be in your head', pos: 'phrase', translation: 'Estar en la cabeza.', example: 'The photo was in my head.', definition: 'to be a thought you cannot stop' },
-        { id: 'v7', word: 'far away', pos: 'phrase', translation: 'Lejos.', example: 'He was far away.', definition: 'not near you' },
-        { id: 'v8', word: 'to have a good answer', pos: 'phrase', translation: 'Tener una buena respuesta.', example: 'I don\'t have a good answer.', definition: 'to know what to say or think about a question' },
-        { id: 'v9', word: 'since then', pos: 'phrase', translation: 'Desde entonces.', example: 'Since then, no phone after ten.', definition: 'from that moment to now' },
+        { id: 'v1', word: 'to turn off (the light)', pos: 'phrasal-verb', translation: 'Apagar (la luz).', example: "Please turn off the light.", definition: 'to stop the light' },
+        { id: 'v2', word: 'a headline', pos: 'noun', translation: 'Un titular.', example: "I only read the headline.", definition: 'the big words at the top of a news story' },
+        { id: 'v3', word: 'dust', pos: 'noun', translation: 'Polvo.', example: "There is dust on the books.", definition: 'small grey pieces that come from dry earth' },
+        { id: 'v4', word: "tired", pos: 'adjective', translation: "Cansado/a.", example: "I'm always tired after work.", definition: "needing to rest or sleep" },
+        { id: 'v6', word: 'to be in your head', pos: 'phrase', translation: 'Estar en la cabeza.', example: "That song is in my head all day.", definition: 'to be a thought you cannot stop' },
+        { id: 'v7', word: 'far away', pos: 'phrase', translation: 'Lejos.', example: "My school is far away.", definition: 'not near you' },
+        { id: 'v8', word: 'to have a good answer', pos: 'phrase', translation: 'Tener una buena respuesta.', example: "She had a good answer for every question.", definition: 'to know what to say or think about a question' },
+        { id: 'v9', word: 'since then', pos: 'phrase', translation: 'Desde entonces.', example: "We moved in May. Since then, I walk to work.", definition: 'from that moment to now' },
       ],
       quiz: [
-        { kind: 'mcq', id: 'vq1', prompt: 'If you are "awake", you are…',
-          options: [{ id: 'a', text: 'in bed, sleeping' },
-{ id: 'b', text: 'walking very fast' },
-{ id: 'c', text: 'not sleeping' }
+        { kind: 'mcq', id: 'vq1', prompt: "If you are \"tired\", you…",
+          options: [{ id: 'a', text: "want to eat" },
+{ id: 'b', text: "want to run" },
+{ id: 'c', text: "want to rest" }
           ],
-          correct: 'c', explain: 'At four in the morning Daniel "was still awake". He couldn\'t sleep.' },
-        { kind: 'mcq', id: 'vq2', prompt: 'If a photo "is in your head", it…',
+          correct: 'c', explain: "You feel tired after a long day or a lot of exercise." },
+        { kind: 'mcq', id: 'vq2', prompt: "If a song \"is in your head\", it…",
           options: [{ id: 'a', text: 'stays in your thoughts' },
 { id: 'b', text: 'is saved on your phone' },
 { id: 'c', text: 'is a drawing of you' }
@@ -82,7 +82,7 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Daniel looks at his phone before bed, and then he can't sleep. Why? Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What does Daniel see that keeps him awake?',
           options: [{ id: 'a', text: 'a photo of a child far away' },
@@ -146,8 +146,7 @@ export const lessonA2CouldntSleepFromNews: FLLesson = {
             { id: 'c', text: 'at eight' }
           ],
           correct: 'a', explain: '"Last Tuesday, I went to bed at ten."' },
-        { kind: 'gap-fill', id: 'd6', sentence: 'At four in the morning, Daniel was still ___.',
-          answers: ['awake'], hint: 'Not sleeping.' },
+        { kind: "gap-fill", id: "d6", sentence: "Daniel said he would look at his phone for just one ___.", answers: ["minute"], hint: "A short time."},
       ],
     },
     {

@@ -11,7 +11,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1ProtestOutsideOffice: FLLesson = {
   id:           'b1-protest-outside-office',
   title:        'The protest outside my office',
-  subtitle:     'Two co-workers over lunch — and a march neither of them joined',
+  subtitle:     "Two co-workers talk about a march over lunch",
   level:        'B1',
   topic:        'Civic life · protest · urban work culture',
   scenario:     'A protest for public-transport workers passed under Nico\'s office window at 11 a.m. He watched from the third floor. At lunch, he tells Pau about it — and they both try to explain, honestly, why neither of them went down.',
@@ -50,8 +50,8 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🪧',
-      slideIntro: "A protest passes under your window. Should you be down there? Today Nico and Pau try to answer honestly over lunch.",
-      intro: 'A lot of us have watched a protest pass under our window and asked ourselves the uncomfortable question: "should I be down there?" Today Nico and Pau try to answer it honestly over lunch.',
+      slideIntro: "At eleven this morning, a protest went right past Nico and Pau's office. At lunch, they talk about what they did, and why.",
+      intro: "At eleven this morning, a protest went right past Nico and Pau's office. At lunch, they talk about what they did, and why. They both have an opinion about the march, and a question they find hard to answer.",
       openQuestions: [
         { id: 'li1', prompt: 'When you see a march in your city, do you usually join it, watch from a distance, or keep walking?' },
         { id: 'li2', prompt: 'Is going to a protest a useful thing to do, or just a way to feel good about yourself? Be honest.' },
@@ -61,13 +61,13 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'a march / a protest', pos: 'noun', translation: 'Una marcha / una protesta.', example: 'The march at eleven.', definition: 'a group of people walking together to make a public demand' },
-        { id: 'v2', word: 'a deadline', pos: 'noun', translation: 'Una fecha límite.', example: 'I had that two-o\'clock deadline.', definition: 'the latest time something must be done by' },
-        { id: 'v3', word: 'chill (casual)', pos: 'adjective', translation: 'Tranquilo/a, relajado/a.', example: 'The police were chill about it.', definition: 'calm, not tense' },
-        { id: 'v4', word: 'to show up', pos: 'phrasal-verb', translation: 'Aparecer / presentarse.', example: 'Somebody has to show up.', definition: 'to arrive at a place, often when you are expected' },
-        { id: 'v6', word: 'to feel guilty', pos: 'phrase', translation: 'Sentirse culpable.', example: 'I feel guilty.', definition: 'to feel bad because you think you did something wrong' },
-        { id: 'v8', word: 'stuck (on something)', pos: 'adjective', translation: 'Atascado/a (en algo), sin saber qué hacer.', example: 'That\'s where I get stuck too.', definition: 'unable to decide or move forward' },
-        { id: 'v9', word: 'to back out (of)', pos: 'phrasal-verb', translation: 'Echarse para atrás (de un plan).', example: 'If we back out, we buy each other the ugly coffee.', definition: 'to decide not to do something you promised' },
+        { id: 'v1', word: 'a march / a protest', pos: 'noun', translation: 'Una marcha / una protesta.', example: "There was a march for the environment.", definition: 'a group of people walking together to make a public demand' },
+        { id: 'v2', word: 'a deadline', pos: 'noun', translation: 'Una fecha límite.', example: "The deadline is Friday.", definition: 'the latest time something must be done by' },
+        { id: 'v3', word: 'chill (casual)', pos: 'adjective', translation: 'Tranquilo/a, relajado/a.', example: "My boss is chill about lunch breaks.", definition: 'calm, not tense' },
+        { id: 'v4', word: 'to show up', pos: 'phrasal-verb', translation: 'Aparecer / presentarse.', example: "Only three people showed up.", definition: 'to arrive at a place, often when you are expected' },
+        { id: 'v6', word: 'to feel guilty', pos: 'phrase', translation: 'Sentirse culpable.', example: "He felt guilty about the broken window.", definition: 'to feel bad because you think you did something wrong' },
+        { id: 'v8', word: 'stuck (on something)', pos: 'adjective', translation: 'Atascado/a (en algo), sin saber qué hacer.', example: "I'm stuck on question five.", definition: 'unable to decide or move forward' },
+        { id: 'v9', word: 'to back out (of)', pos: 'phrasal-verb', translation: 'Echarse para atrás (de un plan).', example: "She promised to help, and then she backed out.", definition: 'to decide not to do something you promised' },
         { id: 'v10', word: 'Deal.', pos: 'phrase', translation: 'Trato. / Hecho.', example: 'Deal.', definition: 'spoken agreement to a short promise' },
       ],
       quiz: [
@@ -88,7 +88,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
 { id: 'b', text: 'know the answer very well' },
 { id: 'c', text: 'love the question' }
           ],
-          correct: 'a', explain: 'Pau is stuck because they don\'t know if a march "would change the decision".' },
+          correct: 'a', explain: "Stuck = you can't go forward, like a car in the mud." },
         { kind: 'mcq', id: 'vq4', prompt: '"To back out" means…',
           options: [{ id: 'a', text: 'to walk behind someone in a march' },
 { id: 'b', text: 'to decide not to do what you promised' },
@@ -98,7 +98,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "A march went past the office this morning. Guess what Nico and Pau say about it at lunch.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Did Nico join the march?',
           options: [{ id: 'a', text: 'yes, the end only' },
@@ -165,8 +165,7 @@ export const lessonB1ProtestOutsideOffice: FLLesson = {
 { id: 'c', text: 'lunch for the whole team, for a month' }
           ],
           correct: 'a', explain: 'The small, funny penalty they set.' },
-        { kind: 'gap-fill', id: 'd6', sentence: 'They are eating lunch when the ___ starts outside the office.',
-          answers: ['march'], alts: [['protest']], hint: 'What the people are doing on the street.' },
+        { kind: "gap-fill", id: "d6", sentence: "Nico has already used two ___ this year for other marches.", answers: ["Fridays"], alts: [["friday","fridays"]], hint: "A day of the week."},
       ],
     },
     {

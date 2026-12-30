@@ -129,7 +129,7 @@ export interface FLStepGist {
   slideIntro?: string;
   listenFor:         string[];        // 2-3 ES pointers shown next to the player
   questions:         (FLMCQ | FLTrueFalse)[];
-  allowTranscript?:  boolean;         // usually false on gist
+  allowTranscript?:  boolean;         // no longer read: both listening steps show the button
 }
 
 /** Step 5 — Listen for detail (second pass, specifics). */
@@ -139,7 +139,7 @@ export interface FLStepDetail {
   intro:            string;
   slideIntro?: string;
   questions:        (FLMCQ | FLGapFill | FLTrueFalse)[];
-  allowTranscript?: boolean;          // usually true on detail
+  allowTranscript?: boolean;          // no longer read: both listening steps show the button
 }
 
 /** Step 6 — Language awareness. Notice-the-gap on chunks pulled from the

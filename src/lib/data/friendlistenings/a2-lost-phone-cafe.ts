@@ -73,8 +73,8 @@ export const lessonA2LostPhoneCafe: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Think about the last time you lost something important. Today Nora goes back to a café to ask about her phone.",
-      intro:     'Think about the last time you lost something important. Maybe your phone, your keys, your wallet. Today you\'ll hear Nora go back to a café to ask if anyone found her phone.',
+      slideIntro: "Yesterday Nora was at the Palm Café. Today she can't find her phone, so she goes back and talks to Milo, the barista.",
+      intro:     "Yesterday Nora was at the Palm Café. Today she can't find her phone, so she goes back and talks to Milo, the barista. Is her phone still there?",
       hookEmoji: '📱',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever lost your phone or your keys? Did you find them again?' },
@@ -89,14 +89,14 @@ export const lessonA2LostPhoneCafe: FLLesson = {
       title: 'Key words & phrases',
       intro: 'These are the exact chunks you need for any "I lost something" conversation.',
       items: [
-        { id: 'v1', word: 'Excuse me',                translation: 'Fórmula para llamar la atención educadamente antes de pedir algo.',       example: 'Excuse me, I think I left my phone here.',          soundsLike: 'ex-KYOOZ me',    definition: 'polite way to get someone\'s attention', pos: 'phrase' },
+        { id: 'v1', word: 'Excuse me',                translation: 'Fórmula para llamar la atención educadamente antes de pedir algo.',       example: "Excuse me, is this seat free?",          soundsLike: 'ex-KYOOZ me',    definition: 'polite way to get someone\'s attention', pos: 'phrase' },
         { id: 'v2', word: 'to leave (left)',          translation: 'Olvidar / dejar algo en algún lugar. Verbo irregular: leave → left.',    example: 'I left my phone on the table.',                     definition: 'to forget something in a place', pos: 'verb' },
-        { id: 'v3', word: 'lost-and-found',           translation: 'La caja / sección de objetos perdidos.',                                  example: 'Let me check our lost-and-found box.',              soundsLike: 'LOST and FOWND', definition: 'where lost items are kept', pos: 'noun' },
-        { id: 'v4', word: 'to look like',             translation: 'Verse / parecer. Para describir cómo es algo físicamente.',                example: 'What does your phone look like?',                   definition: 'to have the appearance of', pos: 'phrase' },
+        { id: 'v3', word: 'lost-and-found',           translation: 'La caja / sección de objetos perdidos.',                                  example: "Every big station has a lost-and-found office.",              soundsLike: 'LOST and FOWND', definition: 'where lost items are kept', pos: 'noun' },
+        { id: 'v4', word: 'to look like',             translation: 'Verse / parecer. Para describir cómo es algo físicamente.',                example: "It looks like a small toy car.",                   definition: 'to have the appearance of', pos: 'phrase' },
         { id: 'v5', word: 'to find (found)',          translation: 'Encontrar. Verbo irregular: find → found.',                                example: 'Did anyone find it?',                               definition: 'to discover something lost', pos: 'verb' },
-        { id: 'v6', word: 'worried',                  translation: 'Preocupado/a. "Was so worried" = estaba muy preocupada.',                  example: 'I was so worried!',                                 definition: 'feeling anxious or concerned', pos: 'adjective' },
-        { id: 'v7', word: 'Here you go / There you go', translation: 'Aquí tienes. Se dice al entregar algo a alguien.',                          example: 'Here. Is this your phone?',                         definition: 'phrase used when handing someone something', pos: 'phrase' },
-        { id: 'v8', word: 'I really appreciate it',    translation: 'Te lo agradezco mucho. Más fuerte que "thank you".',                      example: 'Thank you again. I really appreciate it.',          soundsLike: 'ap-PREE-shee-ate', definition: 'strong, sincere thanks', pos: 'phrase' },
+        { id: 'v6', word: 'worried',                  translation: 'Preocupado/a. "Was so worried" = estaba muy preocupada.',                  example: "My son was two hours late. I was so worried!",                                 definition: 'feeling anxious or concerned', pos: 'adjective' },
+        { id: 'v7', word: 'Here you go / There you go', translation: 'Aquí tienes. Se dice al entregar algo a alguien.',                          example: "Here you go. That's four dollars.",                         definition: 'phrase used when handing someone something', pos: 'phrase' },
+        { id: 'v8', word: 'I really appreciate it',    translation: 'Te lo agradezco mucho. Más fuerte que "thank you".',                      example: "Thank you for your help. I really appreciate it.",          soundsLike: 'ap-PREE-shee-ate', definition: 'strong, sincere thanks', pos: 'phrase' },
       ],
       quiz: [
         {

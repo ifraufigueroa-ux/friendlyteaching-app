@@ -54,8 +54,8 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '👶',
-      slideIntro: "Governments offer cash, bonuses and tax breaks, and births keep falling. Soo-jin Park says they're solving the wrong problem.",
-      intro: 'The "fertility crisis" conversation keeps generating the same policy response — cash transfers, baby bonuses, tax breaks — and the same disappointing outcome. Demographer Soo-jin Park argues that the standard response is solving the wrong problem. Sources at the bottom of this card.',
+      slideIntro: "Governments pay people to have children, and births keep falling. Diego asks Soo-jin Park, who studies the numbers, what they're missing.",
+      intro: "Governments pay people to have children, and births keep falling. Diego asks Soo-jin Park, who studies the numbers, what they're missing. Her research covers East Asia and parts of Latin America, and she doesn't agree with the usual explanations. Sources at the bottom of this card.",
       openQuestions: [
         { id: 'li1', prompt: 'In your country, are people having fewer children than a generation ago? How is the public conversation about it framed — as a crisis, a choice, a problem for the economy?' },
         { id: 'li2', prompt: 'Is a cash subsidy a credible answer to the question "should I have a child?" What would it actually need to cover?' },
@@ -65,14 +65,14 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'fertility rate',        pos: 'noun', translation: 'Tasa de fertilidad.', example: 'Korea\'s fertility rate hit zero-point-six.', definition: 'the average number of children born per woman of reproductive age' },
-        { id: 'v3', word: 'a care-economy decision',pos: 'noun', translation: 'Una decisión sobre la economía del cuidado.', example: 'It\'s a care-economy decision.', definition: 'a decision shaped by how a society organises unpaid care work' },
-        { id: 'v4', word: 'to defer (a decision)', pos: 'verb', translation: 'Posponer (una decisión).', example: 'She defers.', definition: 'to postpone a decision — often repeatedly' },
-        { id: 'v5', word: 'domestic labour',       pos: 'noun', translation: 'Trabajo doméstico.', example: 'How much of the domestic labour will actually be shared?', definition: 'the unpaid household work needed to run a family' },
-        { id: 'v6', word: 'in principle vs in practice', pos: 'phrase', translation: 'En principio vs. en la práctica.', example: 'Shared, in practice, not in principle.', definition: 'a B2+ distinction between stated and actual arrangements' },
-        { id: 'v7', word: 'insofar as / to the extent that', pos: 'phrase', translation: 'En la medida en que.', example: 'Insofar as a cash transfer compensates a family… To the extent that a government is serious…', definition: 'C1-adjacent scope subordinators' },
-        { id: 'v8', word: 'uncomfortable evidence',pos: 'phrase', translation: 'Evidencia incómoda.', example: 'The timing is the uncomfortable evidence most responses skip.', definition: 'evidence that doesn\'t fit the preferred narrative' },
-        { id: 'v9', word: 'theatre (policy theatre)', pos: 'noun', translation: 'Teatro (político / de políticas).', example: 'Everything else is theatre.', definition: 'actions taken for visibility, not for effect' },
+        { id: 'v1', word: 'fertility rate',        pos: 'noun', translation: 'Tasa de fertilidad.', example: "The fertility rate is the average number of children per woman.", definition: 'the average number of children born per woman of reproductive age' },
+        { id: 'v3', word: 'a care-economy decision',pos: 'noun', translation: 'Una decisión sobre la economía del cuidado.', example: "Working part-time to look after a parent is a care-economy decision.", definition: 'a decision shaped by how a society organises unpaid care work' },
+        { id: 'v4', word: 'to defer (a decision)', pos: 'verb', translation: 'Posponer (una decisión).', example: "We deferred the meeting until May.", definition: 'to postpone a decision — often repeatedly' },
+        { id: 'v5', word: 'domestic labour',       pos: 'noun', translation: 'Trabajo doméstico.', example: "Cooking and cleaning are domestic labour.", definition: 'the unpaid household work needed to run a family' },
+        { id: 'v6', word: 'in principle vs in practice', pos: 'phrase', translation: 'En principio vs. en la práctica.', example: "In principle it's free; in practice you pay for everything.", definition: 'a B2+ distinction between stated and actual arrangements' },
+        { id: 'v7', word: 'insofar as / to the extent that', pos: 'phrase', translation: 'En la medida en que.', example: "To the extent that we can afford it, we'll do it.", definition: 'C1-adjacent scope subordinators' },
+        { id: 'v8', word: 'uncomfortable evidence',pos: 'phrase', translation: 'Evidencia incómoda.', example: "The photos were uncomfortable evidence for the minister.", definition: 'evidence that doesn\'t fit the preferred narrative' },
+        { id: 'v9', word: 'theatre (policy theatre)', pos: 'noun', translation: 'Teatro (político / de políticas).', example: "The press conference was pure theatre.", definition: 'actions taken for visibility, not for effect' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Insofar as" signals that…',
@@ -81,25 +81,25 @@ export const lessonB2PlusGenerationFewerKids: FLLesson = {
             { id: 'b', text: 'the speaker is making an exception' },
             { id: 'c', text: 'the speaker is rejecting the question entirely' }
           ],
-          correct: 'a', explain: 'It means "to the degree that". A cash transfer works only for "the direct cost of a child".' },
-        { kind: 'mcq', id: 'vq2', prompt: '"Policy theatre" describes…',
+          correct: 'a', explain: "It means \"to the degree that\". The claim holds inside that limit only." },
+        { kind: 'mcq', id: 'vq2', prompt: "\"Pure theatre\", said about a policy, describes…",
           options: [
             { id: 'a', text: 'actions taken only to be seen' },
             { id: 'b', text: 'cartoons about politicians' },
             { id: 'c', text: 'a play about a government' }
           ],
-          correct: 'a', explain: 'Soo-jin says the signal is whether a government pays for real services. "Everything else is theatre."' },
+          correct: 'a', explain: "In theatre, people act for an audience. The action is for show, not for effect." },
         { kind: 'mcq', id: 'vq3', prompt: 'The distinction "in principle vs in practice" is often used to…',
           options: [
             { id: 'a', text: 'compare two countries that have similar laws' },
             { id: 'b', text: 'compare what is said with what really happens' },
             { id: 'c', text: 'compare two different periods of time' }
           ],
-          correct: 'b', explain: 'Soo-jin asks how much housework "will actually be shared, in practice, not in principle".' },
+          correct: 'b', explain: "\"In principle\" is the rule on paper. \"In practice\" is what people really do." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Governments have tried money, and it hasn't worked. Guess what Soo-jin thinks the real cause is.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Soo-jin will argue that falling birth rates in East Asia are mainly driven by…',
           options: [

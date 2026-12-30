@@ -75,13 +75,13 @@ export const lessonB2JobOfferDilemma: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "A big decision is rarely just about you. Today Elena calls Nico: she has been offered her dream job in Berlin.",
-      intro:     'A big life decision is rarely about just you. Today you\'ll hear Elena call her friend Nico because she\'s been offered her dream job in Berlin — and the decision isn\'t simple.',
+      slideIntro: "Elena has been offered her dream job in Berlin. She should be celebrating, but instead she calls Nico, and she sounds worried.",
+      intro:     "Elena has been offered her dream job in Berlin. She should be celebrating, but instead she calls Nico, and she sounds worried. Nico is a close friend, and he has time to listen.",
       hookEmoji: '📞',
       openQuestions: [
         { id: 'li1', prompt: 'Who do you call when you have a BIG decision to make? Why that person?' },
         { id: 'li2', prompt: 'Have you ever had to choose between a career opportunity and your personal life? What did you decide?' },
-        { id: 'li3', prompt: 'When someone asks you for advice, do you tell them what to do, or do you ask questions until they figure it out themselves?', hint: 'Notice what Nico does here — he mostly asks questions.' },
+        { id: 'li3', prompt: 'When someone asks you for advice, do you tell them what to do, or do you ask questions until they figure it out themselves?', hint: "Think of the last time a friend asked you for advice." },
       ],
     },
 
@@ -93,13 +93,13 @@ export const lessonB2JobOfferDilemma: FLLesson = {
       intro: 'These 8 chunks drive the conversation. They\'re the kind of language B2 speakers need for real adult conversations — work, big decisions, honest talk.',
       items: [
         { id: 'v1', word: 'to sound off',           pos: 'phrase',    translation: 'Sonar raro / mal (en un mensaje o llamada).',                       example: 'You sounded off in your message.',                            definition: 'to seem different / not right' },
-        { id: 'v2', word: 'to come through',        pos: 'phrasal-verb', translation: 'Concretarse (una oferta, un trabajo, una promesa).',              example: 'Did the offer come through?',                                  definition: 'to happen or be delivered as expected' },
-        { id: 'v3', word: 'I\'d kill to + verb',     pos: 'phrase',    translation: 'Mataría por (hacer algo). Hiperbólico, informal, positivo.',         example: 'A product team I\'d kill to work with.',                       definition: 'I really want to — dramatic emphasis' },
-        { id: 'v4', word: 'to pack (sth) up',       pos: 'phrasal-verb', translation: 'Empacar / recoger — literal o figurado (desarmar una vida).',    example: 'I\'m supposed to just pack it up?',                             definition: 'to gather and put away' },
+        { id: 'v2', word: 'to come through',        pos: 'phrasal-verb', translation: 'Concretarse (una oferta, un trabajo, una promesa).',              example: "My visa finally came through.",                                  definition: 'to happen or be delivered as expected' },
+        { id: 'v3', word: 'I\'d kill to + verb',     pos: 'phrase',    translation: 'Mataría por (hacer algo). Hiperbólico, informal, positivo.',         example: "I'd kill to see that band live.",                       definition: 'I really want to — dramatic emphasis' },
+        { id: 'v4', word: 'to pack (sth) up',       pos: 'phrasal-verb', translation: 'Empacar / recoger — literal o figurado (desarmar una vida).',    example: "He packed up his office in two hours.",                             definition: 'to gather and put away' },
         { id: 'v5', word: 'to walk (sb) through',   pos: 'phrasal-verb', translation: 'Explicar paso a paso.',                                            example: 'Walk me through it.',                                          definition: 'to explain in detail, step by step' },
-        { id: 'v6', word: 'doable but stressful',    pos: 'phrase',   translation: 'Hacible pero estresante. Combinación muy natural.',                 example: '…which is doable but stressful.',                              definition: 'possible to do, but difficult emotionally' },
-        { id: 'v7', word: 'to turn (sth) down',     pos: 'phrasal-verb', translation: 'Rechazar — una oferta, una invitación.',                          example: 'And if you turned it down?',                                   definition: 'to refuse / say no to' },
-        { id: 'v8', word: 'your gut',                pos: 'noun',     translation: 'La intuición. "My gut says…" = "me dice la intuición…".',           example: 'You\'ve just told me what your gut thinks.',                   soundsLike: 'GUHT',           definition: 'instinct / intuition' },
+        { id: 'v6', word: 'doable but stressful',    pos: 'phrase',   translation: 'Hacible pero estresante. Combinación muy natural.',                 example: "Two exams in one day is doable but stressful.",                              definition: 'possible to do, but difficult emotionally' },
+        { id: 'v7', word: 'to turn (sth) down',     pos: 'phrasal-verb', translation: 'Rechazar — una oferta, una invitación.',                          example: "She turned the invitation down.",                                   definition: 'to refuse / say no to' },
+        { id: 'v8', word: 'your gut',                pos: 'noun',     translation: 'La intuición. "My gut says…" = "me dice la intuición…".',           example: "Don't think too much. Trust your gut.",                   soundsLike: 'GUHT',           definition: 'instinct / intuition' },
       ],
       quiz: [
         {

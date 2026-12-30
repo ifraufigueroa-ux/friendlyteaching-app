@@ -10,7 +10,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB2RobotBehindBar: FLLesson = {
   id:           'b2-robot-behind-the-bar',
   title:        'The robot behind the bar',
-  subtitle:     'A café owner on what actually changed in eleven months',
+  subtitle:     "A café owner on what actually changed",
   level:        'B2',
   topic:        'Automation · small business · labour',
   scenario:     'Ismael automated his café. Clara pushes him for the honest numbers — did it save money, what was lost, and would he do it again. His answer has three layers he didn\'t expect.',
@@ -45,25 +45,25 @@ export const lessonB2RobotBehindBar: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🤖',
-      slideIntro: "Automation promises lower costs and the same service. Ismael automated his café eleven months ago. Today he tells Clara the truth.",
-      intro: 'Automation is often sold as a simple trade: lower costs, same output. Ismael automated his café eleven months ago and tells Clara what actually happened — including the quiet loss of customers nobody warned him about.',
+      slideIntro: "Ismael has replaced the barista in his café with a robot arm. Clara wants to know if it was worth it, and she wants real numbers.",
+      intro: "Ismael has replaced the barista in his café with a robot arm. Clara wants to know if it was worth it, and she wants real numbers. He was promised three things when he bought it.",
       openQuestions: [
         { id: 'li1', prompt: 'In your daily life, which human service job would you NOT want to be automated? Why?' },
-        { id: 'li2', prompt: 'Ismael says Luis was running a "small-scale identification system". What did that mean for the café, besides coffee?' },
-        { id: 'li3', prompt: 'When a loyal customer stops coming without a complaint, is that different from a bad review? Which hurts a business more in the long run?' },
+        { id: 'li2', prompt: "What does a good barista do, besides make coffee?" },
+        { id: 'li3', prompt: "What would make you stop going to your favourite café?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions the speakers use. Get to know them before you listen.',
       items: [
-        { id: 'v1', word: 'a barista',                        pos: 'noun',    translation: 'Un/a barista.',                  example: 'Replaced the barista.',                              definition: 'a person who makes coffee professionally' },
-        { id: 'v2', word: 'a sales pitch',                    pos: 'noun',    translation: 'Un discurso de venta.',          example: 'Smaller than the sales pitch.',                       definition: 'the prepared speech or claim used to sell something' },
-        { id: 'v4', word: 'a regular (customer)',             pos: 'noun',    translation: 'Un/a cliente habitual.',         example: 'The regulars who stopped.',                           definition: 'a customer who comes back often' },
-        { id: 'v6', word: 'revenue',                           pos: 'noun',   translation: 'Ingresos.',                      example: 'Revenue from repeat customers is down twenty-eight percent.', definition: 'the money a business earns from sales' },
-        { id: 'v7', word: 'traffic (= visits)',                pos: 'noun',   translation: 'Flujo de clientes.',             example: 'Good traffic. Different people.',                     definition: 'the number of customers coming in' },
-        { id: 'v8', word: 'unpaid relationship infrastructure', pos: 'phrase', translation: 'Infraestructura de relaciones no remunerada.', example: 'That\'s unpaid relationship infrastructure.', definition: 'B2 analytical phrase: the human work that holds loyalty, usually uncounted' },
-        { id: 'v9', word: 'to put it (another way)',           pos: 'phrase', translation: 'Decirlo (de otra forma).',      example: 'That\'s exactly how I\'d put it now.',               definition: 'B2 agreement move: accept a rephrasing of your own point' },
-        { id: 'v10', word: 'by my reading',                    pos: 'phrase', translation: 'A mi juicio.',                   example: 'By my reading, that\'s the real lesson.',             definition: 'B2 hedged attribution' },
+        { id: 'v1', word: 'a barista',                        pos: 'noun',    translation: 'Un/a barista.',                  example: "The barista drew a heart on my coffee.",                              definition: 'a person who makes coffee professionally' },
+        { id: 'v2', word: 'a sales pitch',                    pos: 'noun',    translation: 'Un discurso de venta.',          example: "I listened to the sales pitch, but I didn't buy anything.",                       definition: 'the prepared speech or claim used to sell something' },
+        { id: 'v4', word: 'a regular (customer)',             pos: 'noun',    translation: 'Un/a cliente habitual.',         example: "He's a regular at this bar.",                           definition: 'a customer who comes back often' },
+        { id: 'v6', word: 'revenue',                           pos: 'noun',   translation: 'Ingresos.',                      example: "Our revenue doubled in two years.", definition: 'the money a business earns from sales' },
+        { id: 'v7', word: 'traffic (= visits)',                pos: 'noun',   translation: 'Flujo de clientes.',             example: "There isn't much traffic in the shop on Mondays.",                     definition: 'the number of customers coming in' },
+        { id: 'v8', word: 'unpaid relationship infrastructure', pos: 'phrase', translation: 'Infraestructura de relaciones no remunerada.', example: "Chatting with the neighbours is unpaid relationship infrastructure.", definition: 'B2 analytical phrase: the human work that holds loyalty, usually uncounted' },
+        { id: 'v9', word: 'to put it (another way)',           pos: 'phrase', translation: 'Decirlo (de otra forma).',      example: "To put it another way, we're lost.",               definition: 'B2 agreement move: accept a rephrasing of your own point' },
+        { id: 'v10', word: 'by my reading',                    pos: 'phrase', translation: 'A mi juicio.',                   example: "By my reading, the figures are wrong.",             definition: 'B2 hedged attribution' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: '"Unpaid relationship infrastructure" refers to…',
@@ -72,25 +72,25 @@ export const lessonB2RobotBehindBar: FLLesson = {
             { id: 'b', text: 'the free coffee that employees can have' },
             { id: 'c', text: 'human work that builds loyalty, but isn\'t counted' }
           ],
-          correct: 'c', explain: 'Ismael\'s example is "Hey Carmen, usual?" He "didn\'t see it on any spreadsheet".' },
+          correct: 'c', explain: "This work keeps customers coming back, but nobody writes it down as a cost or a benefit." },
         { kind: 'mcq', id: 'vq2', prompt: 'A customer who leaves "quietly" is one who…',
           options: [
             { id: 'a', text: 'speaks in a very low voice' },
             { id: 'b', text: 'leaves a tip on the table' },
             { id: 'c', text: 'stops coming and says nothing' }
           ],
-          correct: 'c', explain: 'Ismael says "Quietly. No complaints. They just stopped."' },
+          correct: 'c', explain: "There is no complaint and no bad review." },
         { kind: 'mcq', id: 'vq3', prompt: '"By my reading" is a B2 way of saying…',
           options: [
             { id: 'a', text: 'as I understand the evidence' },
             { id: 'b', text: 'as I read in a famous book' },
             { id: 'c', text: 'as other people have told me' }
           ],
-          correct: 'a', explain: 'Ismael uses it to present his own conclusion after "eleven months of data".' },
+          correct: 'a', explain: "It presents a conclusion as your own, not as a fact for everybody." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Clara is going to ask Ismael for the honest version. Guess how the robot is doing.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'Of the three promises, how many did Ismael actually get?',
           options: [

@@ -25,7 +25,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonB1SurpriseParty: FLLesson = {
   id:           'b1-surprise-party',
   title:        'Planning a surprise party',
-  subtitle:     'Two friends plotting a 30th birthday',
+  subtitle:     "Two friends planning a birthday",
   level:        'B1',
   topic:        'Planning · suggestions · informal collaboration',
   scenario:     'Mila and Reuben are organizing a surprise 30th birthday party for their friend Amara and divide up the tasks.',
@@ -73,8 +73,8 @@ export const lessonB1SurpriseParty: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Think about the best (or worst) party you've been to. Today Mila and Reuben plan a surprise 30th birthday for Amara.",
-      intro:     'Think about the best (or worst) party you\'ve been to recently. What made it work — or not? Today you\'ll hear Mila and Reuben plan a surprise 30th birthday for their friend Amara.',
+      slideIntro: "Amara's birthday is next Saturday, and she doesn't suspect anything. Mila and Reuben have one week to plan a surprise party.",
+      intro:     "Amara's birthday is next Saturday, and she doesn't suspect anything. Mila and Reuben have one week to plan a surprise party. They need a place, food, a guest list and a way to keep the secret.",
       hookEmoji: '🎉',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever helped plan a surprise party? For whom? Did it work?' },
@@ -89,24 +89,24 @@ export const lessonB1SurpriseParty: FLLesson = {
       title: 'Key vocabulary',
       intro: 'These 8 chunks come up in the conversation. They\'re the ones you\'ll reuse in any real-life planning chat — at work, with friends, anywhere.',
       items: [
-        { id: 'v1', word: 'to turn (thirty)',       pos: 'phrase',    translation: 'Cumplir (30). Se usa con años.',                                    example: 'Amara\'s turning thirty next Saturday.',                   definition: 'to reach a specific age or state' },
-        { id: 'v2', word: 'What if we…?',           pos: 'phrase',    translation: 'Y si nosotros…? — introducir una sugerencia suave.',                 example: 'What if we do something at my place?',                     definition: 'soft way to propose an idea' },
-        { id: 'v3', word: 'to go for (a theme)',    pos: 'phrase',    translation: 'Optar por / elegir una temática.',                                  example: 'Should we go for a theme, or just casual?',                definition: 'to choose a specific option' },
-        { id: 'v4', word: 'to hate fuss',           pos: 'phrase',    translation: 'Odiar el alboroto / las vueltas.',                                   example: 'She hates fuss.',                                          definition: 'to dislike attention or unnecessary complication' },
-        { id: 'v5', word: 'the tricky part',        pos: 'noun',      translation: 'La parte complicada / delicada.',                                   example: 'Now the tricky part — how do we get her here?',            definition: 'the difficult or delicate aspect' },
-        { id: 'v6', word: 'to suspect (sth)',       pos: 'verb',      translation: 'Sospechar algo.',                                                   example: '…without her suspecting anything.',                        soundsLike: 'suh-SPEKT',    definition: 'to think something is secretly happening' },
-        { id: 'v7', word: 'to handle (sth)',        pos: 'verb',      translation: 'Encargarse de algo. Más fuerte que "do".',                           example: 'I\'ll handle the cake and the food.',                      definition: 'to take responsibility for something' },
-        { id: 'v8', word: 'can\'t keep a secret',   pos: 'phrase',    translation: 'No sabe guardar un secreto — ni queriendo.',                         example: 'He can\'t keep a secret to save his life.',                definition: 'to be very bad at not telling secrets' },
+        { id: 'v1', word: 'to turn (an age)',       pos: 'phrase',    translation: 'Cumplir (30). Se usa con años.',                                    example: "My brother is turning twelve in May.",                   definition: 'to reach a specific age or state' },
+        { id: 'v2', word: 'What if we…?',           pos: 'phrase',    translation: 'Y si nosotros…? — introducir una sugerencia suave.',                 example: "What if we go by train?",                     definition: 'soft way to propose an idea' },
+        { id: 'v3', word: 'to go for (a theme)',    pos: 'phrase',    translation: 'Optar por / elegir una temática.',                                  example: "Let's go for something simple.",                definition: 'to choose a specific option' },
+        { id: 'v4', word: 'to hate fuss',           pos: 'phrase',    translation: 'Odiar el alboroto / las vueltas.',                                   example: "The food is easy. The tricky part is the music.",                                          definition: 'to dislike attention or unnecessary complication' },
+        { id: 'v5', word: 'the tricky part',        pos: 'noun',      translation: 'La parte complicada / delicada.',                                   example: "He suspects that someone took his lunch.",            definition: 'the difficult or delicate aspect' },
+        { id: 'v6', word: 'to suspect (sth)',       pos: 'verb',      translation: 'Sospechar algo.',                                                   example: "Can you handle the tickets?",                        soundsLike: 'suh-SPEKT',    definition: 'to think something is secretly happening' },
+        { id: 'v7', word: 'to handle (sth)',        pos: 'verb',      translation: 'Encargarse de algo. Más fuerte que "do".',                           example: "My little sister can't keep a secret.",                      definition: 'to take responsibility for something' },
+        { id: 'v8', word: 'can\'t keep a secret',   pos: 'phrase',    translation: 'No sabe guardar un secreto — ni queriendo.',                         example: "Don't tell my brother. He can't keep a secret.",                definition: 'to be very bad at not telling secrets' },
       ],
       quiz: [
         {
           kind: 'mcq',
           id: 'vq1',
-          prompt: '"She\'s turning thirty" means she…',
+          prompt: "\"She's turning fifty\" means she…",
           options: [
-            { id: 'a', text: 'is going to be 30 years old' },
-            { id: 'b', text: 'has been 30 for a whole year' },
-            { id: 'c', text: 'started a new job at 30' },
+            { id: 'a', text: "is going to be 50 years old" },
+            { id: 'b', text: "has been 50 for a whole year" },
+            { id: 'c', text: "started a new job at 50" },
           ],
           correct: 'a',
           explain: '"Turn + age" = reach that age on your birthday.',
@@ -117,7 +117,7 @@ export const lessonB1SurpriseParty: FLLesson = {
           prompt: 'Which one is a SUGGESTION, not a command?',
           options: [
             { id: 'a', text: 'Go to my place.' },
-            { id: 'b', text: 'What if we go to my place?' },
+            { id: 'b', text: "What if we go to the beach?" },
             { id: 'c', text: 'You must go to my place.' },
           ],
           correct: 'b',
@@ -142,7 +142,7 @@ export const lessonB1SurpriseParty: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'You know Mila and Reuben are planning a surprise 30th. Guess before pressing play.',
+      intro: "You know Mila and Reuben are planning a surprise party. Guess before pressing play.",
       questions: [
         {
           kind: 'mcq',

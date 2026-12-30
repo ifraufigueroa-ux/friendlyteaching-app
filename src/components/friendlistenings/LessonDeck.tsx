@@ -218,26 +218,23 @@ function Deck({ lesson, studentId, assignments, catalogHref, layout, scale }: De
   const inStep = slides.filter(s => s.stepIdx === slide.stepIdx && s.kind !== 'cover');
   const pos = inStep.indexOf(slide) + 1;
   const listening = step?.kind === 'gist' || step?.kind === 'detail';
-  const transcriptAllowed = listening && (!audioUrl || (step.kind === 'detail' && step.allowTranscript));
 
   const audio = listening && (
     <div className={`rounded-2xl bg-white border-2 border-[#E8D8F5] px-3 py-2 ${stage ? 'w-full' : 'flex items-center gap-2'}`}>
       {audioUrl
         ? <LessonAudioBar key="audio" src={audioUrl} stacked={stage} />
         : <p className="flex-1 text-[14px] leading-snug text-[#4A2060]">The audio is not ready yet. Use the transcript for now.</p>}
-      {transcriptAllowed && (
-        <button
-          type="button"
-          onClick={() => setPanel(p => (p === 'transcript' ? null : 'transcript'))}
-          aria-pressed={panel === 'transcript'}
-          aria-label="Transcript"
-          title="Transcript"
-          className={`rounded-full flex items-center justify-center gap-2 shrink-0 border-2 border-[#E8D8F5] text-[14px] font-bold ${
-            stage ? 'w-full h-9 mt-2' : 'w-9 h-9'} ${panel === 'transcript' ? 'bg-[#4A2060] text-white' : 'bg-white text-[#4A2060]'}`}
-        >
-          <BookOpen className="w-[17px] h-[17px]" strokeWidth={2.25} />{stage && 'Transcript'}
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() => setPanel(p => (p === 'transcript' ? null : 'transcript'))}
+        aria-expanded={panel === 'transcript'}
+        aria-label={panel === 'transcript' ? 'Hide transcript' : 'Show transcript'}
+        title={panel === 'transcript' ? 'Hide transcript' : 'Show transcript'}
+        className={`rounded-full flex items-center justify-center gap-2 shrink-0 border-2 border-[#9B72B8] text-[14px] font-bold ${
+          stage ? 'w-full h-10 mt-2' : 'w-11 h-11'} ${panel === 'transcript' ? 'bg-[#4A2060] text-white' : 'bg-white text-[#4A2060]'}`}
+      >
+        <BookOpen className="w-[18px] h-[18px]" strokeWidth={2.25} />{stage && (panel === 'transcript' ? 'Hide transcript' : 'Show transcript')}
+      </button>
     </div>
   );
 

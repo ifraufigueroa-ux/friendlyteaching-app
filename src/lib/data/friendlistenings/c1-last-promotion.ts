@@ -76,13 +76,13 @@ export const lessonC1LastPromotion: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Two people compete for the same job and one of them wins. Today you'll hear the conversation they finally have.",
-      intro:     'When two people compete for the same opportunity and one of them wins, the conversation they eventually have — if they have it at all — is where the real work happens. Today you\'ll hear one of those conversations.',
+      slideIntro: "Dante and Iris wanted the same promotion, and Iris got it. At a company off-site, Dante walks over and asks if he can sit down.",
+      intro:     "Dante and Iris wanted the same promotion, and Iris got it. At a company off-site, Dante walks over and asks if he can sit down. They still work together, and neither of them has mentioned it until now.",
       hookEmoji: '🥃',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever lost a promotion, a role, or an opportunity to someone you work with? How did you handle it?' },
         { id: 'li2', prompt: 'Is it harder to be the person who got the promotion or the person who didn\'t? Why?' },
-        { id: 'li3', prompt: 'How long does it take you to have a hard conversation that you know you need to have?', hint: 'Dante waits six weeks. That\'s on the longer end but not unusual.' },
+        { id: 'li3', prompt: 'How long does it take you to have a hard conversation that you know you need to have?', hint: "Days, weeks, or never?" },
       ],
     },
 
@@ -92,14 +92,14 @@ export const lessonC1LastPromotion: FLLesson = {
       title: 'Key chunks',
       intro: 'These are the eight chunks that make this conversation sound like two real adults talking, not a textbook.',
       items: [
-        { id: 'v1', word: 'to beat around the bush',     pos: 'idiom',    translation: 'Dar vueltas / no ir al grano.',                                           example: 'I\'m not going to beat around the bush.',                       definition: 'to avoid the main point', },
-        { id: 'v2', word: 'cards on the table',           pos: 'idiom',    translation: 'Cartas sobre la mesa — hablar con total honestidad.',                      example: 'Cards on the table — I thought it was going to be me.',          definition: 'full honesty, no concealment' },
-        { id: 'v3', word: 'I\'d be lying if I said…',    pos: 'phrase',    translation: 'Mentiría si dijera… — admitir algo incómodo.',                           example: 'I\'d be lying if I said I didn\'t feel that.',                  definition: 'honest admission of something difficult' },
-        { id: 'v4', word: 'to take (sth) with grace',    pos: 'phrase',    translation: 'Tomar algo con elegancia / sin amargura.',                                example: 'You\'d have taken it with grace. I know you.',                   definition: 'to accept something difficult with dignity' },
-        { id: 'v5', word: 'to come down to',              pos: 'phrasal-verb', translation: 'Reducirse a / depender de (al final).',                                 example: 'The promotion came down to one meeting.',                        definition: 'to ultimately be determined by' },
-        { id: 'v6', word: 'with the benefit of hindsight', pos: 'phrase', translation: 'Con la perspectiva del tiempo / mirando hacia atrás.',                    example: 'With the benefit of hindsight, I keep landing on the same thing.', definition: 'looking back with information you didn\'t have at the time' },
-        { id: 'v7', word: 'to let go of (sth)',           pos: 'phrasal-verb', translation: 'Soltar algo — un rencor, una historia, una expectativa.',             example: 'That\'s the story I have to let go of.',                        definition: 'to stop holding on emotionally' },
-        { id: 'v8', word: 'to put (sb\'s) name forward',  pos: 'phrase',    translation: 'Postular / nominar a alguien.',                                          example: 'I want to be the one who puts your name forward.',               definition: 'to recommend someone for a role or opportunity' },
+        { id: 'v1', word: 'to beat around the bush',     pos: 'idiom',    translation: 'Dar vueltas / no ir al grano.',                                           example: "She never beats around the bush in meetings.",                       definition: 'to avoid the main point', },
+        { id: 'v2', word: 'cards on the table',           pos: 'idiom',    translation: 'Cartas sobre la mesa — hablar con total honestidad.',                      example: "He put his cards on the table and named his price.",          definition: 'full honesty, no concealment' },
+        { id: 'v3', word: 'I\'d be lying if I said…',    pos: 'phrase',    translation: 'Mentiría si dijera… — admitir algo incómodo.',                           example: "I'd be lying if I said I enjoyed the film.",                  definition: 'honest admission of something difficult' },
+        { id: 'v4', word: 'to take (sth) with grace',    pos: 'phrase',    translation: 'Tomar algo con elegancia / sin amargura.',                                example: "She took the criticism with grace.",                   definition: 'to accept something difficult with dignity' },
+        { id: 'v5', word: 'to come down to',              pos: 'phrasal-verb', translation: 'Reducirse a / depender de (al final).',                                 example: "The final came down to one penalty.",                        definition: 'to ultimately be determined by' },
+        { id: 'v6', word: 'with the benefit of hindsight', pos: 'phrase', translation: 'Con la perspectiva del tiempo / mirando hacia atrás.',                    example: "With the benefit of hindsight, I should have studied law.", definition: 'looking back with information you didn\'t have at the time' },
+        { id: 'v7', word: 'to let go of (sth)',           pos: 'phrasal-verb', translation: 'Soltar algo — un rencor, una historia, una expectativa.',             example: "It's time to let go of the past.",                        definition: 'to stop holding on emotionally' },
+        { id: 'v8', word: 'to put (sb\'s) name forward',  pos: 'phrase',    translation: 'Postular / nominar a alguien.',                                          example: "My teacher put my name forward for the prize.",               definition: 'to recommend someone for a role or opportunity' },
       ],
       quiz: [
         {
@@ -117,11 +117,11 @@ export const lessonC1LastPromotion: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"The decision came down to one meeting" means…',
+          prompt: "\"The final came down to one penalty\" means…",
           options: [
-            { id: 'a', text: 'The meeting was moved to a lower floor.' },
-            { id: 'b', text: 'The meeting was called to discuss it.' },
-            { id: 'c', text: 'That one meeting decided the result.' },
+            { id: 'a', text: "The final was moved to another stadium." },
+            { id: 'b', text: "The final was stopped because of a penalty." },
+            { id: 'c', text: "That one penalty decided the result." },
           ],
           correct: 'c',
           explain: '"Come down to X" = X is the ultimate deciding factor. Common in post-mortem discussions.',
@@ -145,7 +145,7 @@ export const lessonC1LastPromotion: FLLesson = {
     {
       kind:  'prediction',
       title: 'What will you hear?',
-      intro: 'Two colleagues sit down after six weeks of avoiding each other. Guess the shape of the conversation.',
+      intro: "Two colleagues, one promotion, and a conversation they have both put off. Guess the shape of it.",
       questions: [
         {
           kind: 'mcq',

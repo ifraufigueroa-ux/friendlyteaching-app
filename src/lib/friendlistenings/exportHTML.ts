@@ -510,6 +510,7 @@ function app() { return document.getElementById('app'); }
 
 function go(i) {
   idx = Math.max(0, Math.min(LESSON.steps.length, i));
+  state.transcript = false;
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -711,21 +712,26 @@ function renderGist(step) {
   return (
     '<p class="prose">' + esc(step.intro) + '</p>' +
     callout +
+    renderTranscriptToggle() +
     renderQuestionList(step.questions)
   );
 }
 
 function renderDetail(step) {
-  const toggle = step.allowTranscript
-    ? '<button type="button" class="transcript-toggle" data-toggle-transcript>' +
-      '📖 ' + (state.transcript ? 'Hide transcript' : 'Show transcript') +
-      '</button>'
-    : '';
-  const transcript = state.transcript ? renderTranscript() : '';
   return (
     '<p class="prose">' + esc(step.intro) + '</p>' +
-    toggle + transcript +
+    renderTranscriptToggle() +
     renderQuestionList(step.questions)
+  );
+}
+
+// Both listening steps (gist and detail) offer the transcript.
+function renderTranscriptToggle() {
+  return (
+    '<button type="button" class="transcript-toggle" data-toggle-transcript>' +
+      '📖 ' + (state.transcript ? 'Hide transcript' : 'Show transcript') +
+    '</button>' +
+    (state.transcript ? renderTranscript() : '')
   );
 }
 

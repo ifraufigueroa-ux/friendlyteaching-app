@@ -9,7 +9,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA2TeacherWhoChangedMe: FLLesson = {
   id:           'a2-teacher-who-changed-me',
   title:        'The teacher who changed me',
-  subtitle:     'A man remembers one small notebook from high school',
+  subtitle:     "A man remembers a teacher from high school",
   level:        'A2',
   topic:        'School · mentors · small gifts',
   scenario:     'Álvaro was a quiet, bored student until Mr. Gálvez, his tenth-grade physics teacher, handed him an empty notebook with one instruction inside. Twenty-five years later, he still uses the method.',
@@ -38,25 +38,25 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '👨‍🏫',
-      slideIntro: "A small thing from a teacher can stay with us for life. For Álvaro, it was a green notebook with one simple rule.",
-      intro: 'Sometimes a small thing from a teacher stays with us for the rest of our life. Today Álvaro tells us about a small green notebook his physics teacher gave him when he was fifteen — and the one simple rule inside.',
+      slideIntro: "Álvaro was a quiet student, and he was bored at school. Then one day, a teacher gave him something small.",
+      intro: "Álvaro was a quiet student, and he was bored at school. Then one day, a teacher gave him something small. He is an adult now, and he still remembers that day.",
       openQuestions: [
         { id: 'li1', prompt: 'Is there a teacher from your school years you still remember? What was special about them?' },
         { id: 'li2', prompt: 'Did any teacher give you advice that you still follow today?' },
-        { id: 'li3', prompt: 'Why do you think "write one question every day" could change a person?' },
+        { id: 'li3', prompt: "Can one small thing change a person's life? Give an example." },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: '8 A2 items.',
       items: [
-        { id: 'v1', word: 'quiet',       pos: 'adjective', translation: 'Callado/a, silencioso/a.', example: 'I was quiet.',                           soundsLike: 'KWY-et', definition: 'with little or no sound; not talking much' },
-        { id: 'v2', word: 'bored',       pos: 'adjective', translation: 'Aburrido/a (la persona).', example: 'I was bored.',                            definition: 'feeling that nothing is interesting right now' },
-        { id: 'v3', word: 'kind',        pos: 'adjective', translation: 'Amable, bondadoso/a.',    example: 'He was kind.',                            definition: 'gentle and friendly with people' },
-        { id: 'v4', word: 'a notebook',  pos: 'noun',      translation: 'Un cuaderno.',             example: 'He gave me a small green notebook.',       definition: 'a book of empty pages for writing' },
-        { id: 'v5', word: 'empty',       pos: 'adjective', translation: 'Vacío/a.',                 example: 'Empty.',                                   definition: 'with nothing inside' },
-        { id: 'v6', word: 'strange',     pos: 'adjective', translation: 'Extraño/a, raro/a.',       example: 'I thought it was strange.',               definition: 'not normal, unusual' },
-        { id: 'v7', word: 'a question',  pos: 'noun',      translation: 'Una pregunta.',           example: 'Write one question every day.',           definition: 'something you ask when you want to know' },
-        { id: 'v8', word: 'a researcher',pos: 'noun',      translation: 'Un investigador / investigadora.', example: 'I am a researcher now.',       definition: 'a person whose job is to study things' },
+        { id: 'v1', word: 'quiet',       pos: 'adjective', translation: 'Callado/a, silencioso/a.', example: "The baby is quiet today.",                           soundsLike: 'KWY-et', definition: 'with little or no sound; not talking much' },
+        { id: 'v2', word: 'bored',       pos: 'adjective', translation: 'Aburrido/a (la persona).', example: "I'm bored. Let's go out.",                            definition: 'feeling that nothing is interesting right now' },
+        { id: 'v3', word: 'kind',        pos: 'adjective', translation: 'Amable, bondadoso/a.',    example: "Our neighbour is very kind.",                            definition: 'gentle and friendly with people' },
+        { id: 'v4', word: "slow",  pos: 'adjective',      translation: "Lento.",             example: "This bus is very slow.",       definition: "not fast" },
+        { id: 'v5', word: 'empty',       pos: 'adjective', translation: 'Vacío/a.',                 example: "The fridge is empty.",                                   definition: 'with nothing inside' },
+        { id: 'v6', word: 'strange',     pos: 'adjective', translation: 'Extraño/a, raro/a.',       example: "I heard a strange noise.",               definition: 'not normal, unusual' },
+        { id: 'v7', word: 'a question',  pos: 'noun',      translation: 'Una pregunta.',           example: "Can I ask you a question?",           definition: 'something you ask when you want to know' },
+        { id: 'v8', word: 'a researcher',pos: 'noun',      translation: 'Un investigador / investigadora.', example: "The researcher works in a laboratory.",       definition: 'a person whose job is to study things' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If a person is "quiet", they…',
@@ -65,25 +65,25 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
             { id: 'b', text: 'sing loudly' },
             { id: 'c', text: 'talk a lot' }
           ],
-          correct: 'a', explain: 'Álvaro says he was quiet and "didn\'t have good friends". He did not talk much.' },
-        { kind: 'mcq', id: 'vq2', prompt: 'An "empty" notebook has…',
+          correct: 'a', explain: "Quiet people don't talk a lot." },
+        { kind: 'mcq', id: 'vq2', prompt: "An \"empty\" box has…",
           options: [
-            { id: 'a', text: 'ten pages' },
+            { id: 'a', text: "ten pencils" },
             { id: 'b', text: 'nothing inside' },
-            { id: 'c', text: 'many drawings' }
+            { id: 'c', text: "many books" }
           ],
-          correct: 'b', explain: 'The notebook was new. Later, after many questions, it is "Full".' },
+          correct: 'b', explain: "Empty is the opposite of \"full\"." },
         { kind: 'mcq', id: 'vq3', prompt: 'A "researcher" is a person who…',
           options: [
             { id: 'a', text: 'studies things to learn' },
             { id: 'b', text: 'sells things in a shop' },
             { id: 'c', text: 'builds houses and roads' }
           ],
-          correct: 'a', explain: 'Álvaro is a researcher now, and he still writes one question every day.' },
+          correct: 'a', explain: "Researchers ask questions and look for answers. It is their job." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Mr. Gálvez gives Álvaro something. What is it, and why is it important? Make a guess.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'What will the teacher give Álvaro?',
           options: [
@@ -154,8 +154,7 @@ export const lessonA2TeacherWhoChangedMe: FLLesson = {
             { id: 'c', text: 'art' }
           ],
           correct: 'b', explain: '"My physics teacher was Mr. Gálvez."' },
-        { kind: 'gap-fill', id: 'd6', sentence: 'Álvaro is a ___ now.',
-          answers: ['researcher'], hint: 'A person who studies and asks questions for a job.' },
+        { kind: "gap-fill", id: "d6", sentence: "One of the questions was: \"How do ___ know where to go?\"", answers: ["birds"], hint: "Animals that fly."},
       ],
     },
     {

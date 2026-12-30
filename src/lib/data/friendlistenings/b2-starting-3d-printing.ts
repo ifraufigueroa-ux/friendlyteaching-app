@@ -80,8 +80,8 @@ export const lessonB2Starting3dPrinting: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Diana wants to start 3D printing but gets lost in the reviews. She asks Max, who has been printing for three years.",
-      intro:     'Diana wants to start 3D printing but keeps getting lost in reviews. She asks her friend Max, who\'s been printing for three years, to walk her through it. Expect a lot of comparing one option to another — and a lot of "if…" sentences.',
+      slideIntro: "Diana wants a 3D printer for Christmas, but every review confuses her more. She calls Max, who has been printing for three years.",
+      intro:     "Diana wants a 3D printer for Christmas, but every review confuses her more. She calls Max, who has been printing for three years. She needs to know which one to buy, what to print with, and what it will really cost her.",
       hookEmoji: '🖨️',
       openQuestions: [
         { id: 'li1', prompt: 'What hobby have you always wanted to start but kept putting off? What stopped you?' },
@@ -97,14 +97,14 @@ export const lessonB2Starting3dPrinting: FLLesson = {
       slideIntro: "Eight casual chunks a friend uses to tell you what's worth it and what isn't.",
       intro: 'Eight chunks you\'ll hear in any hobbyist-to-beginner conversation. The register is casual and advisory — the language of a friend telling you what\'s worth it and what isn\'t.',
       items: [
-        { id: 'v1', word: 'to talk (sb) through (sth)', pos: 'phrasal-verb', translation: 'Explicarle algo paso a paso, con paciencia, a alguien.',              example: 'Can you talk me through it like I\'m five?',                      definition: 'to explain something slowly and in detail to someone' },
-        { id: 'v2', word: 'a rabbit hole',              pos: 'idiom',        translation: 'Un agujero de conejo — tema que, apenas lo tocas, te absorbe por horas.', example: 'Yeah, it\'s a rabbit hole.',                                      definition: 'a topic or activity that pulls you in and keeps you going deeper than you planned' },
-        { id: 'v3', word: 'plug and play',              pos: 'phrase',       translation: 'Lo conectas y funciona — sin configuración complicada.',               example: 'The Bambu is basically plug and play.',                           definition: 'something you can use immediately, with no setup or calibration needed' },
-        { id: 'v4', word: 'to tinker (with sth)',       pos: 'verb',         translation: 'Trastear / juguetear con algo para hacerlo funcionar mejor.',         example: 'If you\'d rather save money and tinker, the Ender is cheaper.',   definition: 'to adjust or fiddle with something in small ways, often for fun' },
-        { id: 'v5', word: 'a learning curve',           pos: 'phrase',       translation: 'Curva de aprendizaje — qué tanto cuesta aprender algo.',               example: 'The learning curve is steeper with the Ender.',                   definition: 'how fast or slow you can master a new skill — "steep" = hard, "gentle" = easy' },
-        { id: 'v6', word: 'bang for your buck',         pos: 'idiom',        translation: 'Lo que vale cada peso que gastas — relación calidad-precio.',         example: 'Pound for pound, it\'s the best bang for your buck right now.',   definition: 'the best value you can get for the money you spend' },
-        { id: 'v7', word: 'to stick to (sth)',          pos: 'phrasal-verb', translation: 'Quedarse con / no desviarse de algo.',                                 example: 'If you stuck to PLA for the first six months, you\'d be fine.',   definition: 'to keep using the same thing without changing to something else' },
-        { id: 'v8', word: 'to budget (an amount) for (sth)', pos: 'verb',   translation: 'Presupuestar / reservar dinero para algo específico.',                 example: 'I would\'ve budgeted another hundred for calibration tools.',     definition: 'to plan to spend a specific amount of money on something' },
+        { id: 'v1', word: 'to talk (sb) through (sth)', pos: 'phrasal-verb', translation: 'Explicarle algo paso a paso, con paciencia, a alguien.',              example: "Can you talk me through the contract?",                      definition: 'to explain something slowly and in detail to someone' },
+        { id: 'v2', word: 'a rabbit hole',              pos: 'idiom',        translation: 'Un agujero de conejo — tema que, apenas lo tocas, te absorbe por horas.', example: "Family history is a real rabbit hole.",                                      definition: 'a topic or activity that pulls you in and keeps you going deeper than you planned' },
+        { id: 'v3', word: 'plug and play',              pos: 'phrase',       translation: 'Lo conectas y funciona — sin configuración complicada.',               example: "The new speaker is plug and play.",                           definition: 'something you can use immediately, with no setup or calibration needed' },
+        { id: 'v4', word: 'to tinker (with sth)',       pos: 'verb',         translation: 'Trastear / juguetear con algo para hacerlo funcionar mejor.',         example: "He loves tinkering with old radios.",   definition: 'to adjust or fiddle with something in small ways, often for fun' },
+        { id: 'v5', word: 'a learning curve',           pos: 'phrase',       translation: 'Curva de aprendizaje — qué tanto cuesta aprender algo.',               example: "Chess has a steep learning curve.",                   definition: 'how fast or slow you can master a new skill — "steep" = hard, "gentle" = easy' },
+        { id: 'v6', word: 'bang for your buck',         pos: 'idiom',        translation: 'Lo que vale cada peso que gastas — relación calidad-precio.',         example: "This restaurant gives you the best bang for your buck.",   definition: 'the best value you can get for the money you spend' },
+        { id: 'v7', word: 'to stick to (sth)',          pos: 'phrasal-verb', translation: 'Quedarse con / no desviarse de algo.',                                 example: "Stick to the main road and you won't get lost.",   definition: 'to keep using the same thing without changing to something else' },
+        { id: 'v8', word: 'to budget (an amount) for (sth)', pos: 'verb',   translation: 'Presupuestar / reservar dinero para algo específico.',                 example: "We budgeted five hundred dollars for the trip.",     definition: 'to plan to spend a specific amount of money on something' },
       ],
       quiz: [
         {
@@ -123,12 +123,12 @@ export const lessonB2Starting3dPrinting: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"The learning curve is steeper with the Ender" means…',
+          prompt: "\"The learning curve is steeper with the violin\" means…",
           options: [
-            { id: 'a', text: 'the Ender is harder to learn than the Bambu' },
-            { id: 'b', text: 'the Ender is easier to learn than the Bambu' },
-            { id: 'c', text: 'both printers take the same time to learn' },
-            { id: 'd', text: 'you can\'t learn to use the Ender' },
+            { id: 'a', text: "the violin is harder to learn than other instruments" },
+            { id: 'b', text: "the violin is easier to learn than other instruments" },
+            { id: 'c', text: "all instruments take the same time to learn" },
+            { id: 'd', text: "you can't learn to play the violin" },
           ],
           correct: 'a',
           explain: 'A "steep" learning curve = hard / slow to master. A "gentle" one = easy. Opposite of what people sometimes assume.',

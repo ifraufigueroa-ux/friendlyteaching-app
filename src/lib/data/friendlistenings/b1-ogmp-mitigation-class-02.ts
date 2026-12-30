@@ -93,12 +93,12 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "Two engineers decide how to handle methane during a maintenance stop. Play it at 0.85× first, then at 1×.",
-      intro:     'Today you join a short O&M meeting where two engineers decide how to handle methane emissions during a scheduled maintenance stop. The vocabulary is heavy — set the player to 0.85× for the first pass, then try 1× once the ideas feel solid. Every concept in the audio is unpacked in the Vocab section below first.',
+      slideIntro: "A compressor station will stop for maintenance next month. Thibault calls Marion to ask what will happen to the gas inside.",
+      intro:     "A compressor station will stop for maintenance next month. Thibault calls Marion to ask what will happen to the gas inside. They have to agree on a plan that keeps methane out of the air. Play the audio at 0.85× the first time, then at 1×. The key words are explained in the Vocab section first.",
       hookEmoji: '🛠️',
       openQuestions: [
         { id: 'li1', prompt: 'In your own words, why do emissions happen during pipeline maintenance stops? What are operators trying to do with that gas?' },
-        { id: 'li2', prompt: 'Have you worked on a project where equipment availability was the real limitation, not the technology? What did the team do?' },
+        { id: 'li2', prompt: "Have you worked on a project where the plan was good but something practical got in the way? What did the team do?" },
         { id: 'li3', prompt: 'When your company reports emissions reductions, what baseline year does it compare against? Why that year?', hint: 'The baseline year is usually the reference point for every "down X %" claim.' },
       ],
     },
@@ -110,14 +110,14 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
       slideIntro: "Read these once before the audio. You will hear every one of them, and the exercises add no new words.",
       intro: 'Read these once before the audio. Each one appears explicitly in the dialogue. This is the complete OGMP mitigation vocabulary set for Class 2 — no new words in the exercises below.',
       items: [
-        { id: 'v1', word: 'vent recovery',                      pos: 'noun', translation: 'Recuperación de venteos — capturar el gas que, de otro modo, se liberaría a la atmósfera.',                                 example: 'Our program focuses on vent recovery, seals, and maintenance stops.',                                definition: 'capturing gas that would otherwise be vented directly to the atmosphere' },
-        { id: 'v2', word: 'seals',                              pos: 'noun', translation: 'Sellos — en compresores, los sellos mecánicos cuya fuga es una fuente clave de metano.',                                   example: 'We cut emissions at the compressor station by focusing on seals.',                                   definition: 'mechanical parts that stop gas leaks around rotating shafts' },
-        { id: 'v3', word: 'purging and venting',                pos: 'noun', translation: 'Purgado y venteo — vaciar un tramo de ducto / equipo antes del mantenimiento; una fuente típica de emisiones.',           example: 'Purging and venting emissions are down about fifty percent.',                                      definition: 'emptying a pipeline section / equipment before maintenance, a common source of methane' },
-        { id: 'v4', word: 'a blowdown',                         pos: 'noun', translation: 'Un blowdown — la liberación controlada del gas de un ducto o equipo antes de intervenirlo.',                                example: 'For blowdowns below that threshold, the mobile flare is more practical.',                          definition: 'the controlled release of gas from a line or vessel before work' },
-        { id: 'v5', word: 'a mobile compressor / recompression unit', pos: 'noun', translation: 'Compresor móvil / unidad de recompresión — equipo que recomprime el gas en sitio para reinyectarlo en vez de ventearlo.', example: 'When we cannot recompress on site, we bring in a mobile unit.',                                   definition: 'portable equipment that recompresses gas on site so it can be returned to the pipeline' },
-        { id: 'v6', word: 'a portable / mobile flare',          pos: 'noun', translation: 'Antorcha portátil — quema el gas en sitio en vez de liberarlo; se usa cuando no se puede recomprimir.',                    example: 'If the mobile compressor is not available, we use a portable flare.',                               definition: 'a movable combustion unit that burns off gas safely instead of venting it' },
-        { id: 'v7', word: 'DRE (destruction and removal efficiency)', pos: 'noun', translation: 'DRE — porcentaje del metano eliminado por la combustión. Un flare de alta eficiencia alcanza 98%.',                    example: 'The high-efficiency flare reaches a ninety-eight percent destruction and removal efficiency.',    definition: 'the percentage of methane that a flare actually destroys (as opposed to letting slip)' },
-        { id: 'v8', word: 'baseline year',                      pos: 'noun', translation: 'Año base — el punto de referencia contra el cual se mide el % de reducción (típicamente 2020 o 2023 en OGMP).',           example: 'Compared to our 2023 baseline, emissions are down about fifty percent.',                            definition: 'the reference year every "down X %" claim compares against' },
+        { id: 'v1', word: 'vent recovery',                      pos: 'noun', translation: 'Recuperación de venteos — capturar el gas que, de otro modo, se liberaría a la atmósfera.',                                 example: "With vent recovery, the gas is captured, not released.",                                definition: 'capturing gas that would otherwise be vented directly to the atmosphere' },
+        { id: 'v2', word: 'seals',                              pos: 'noun', translation: 'Sellos — en compresores, los sellos mecánicos cuya fuga es una fuente clave de metano.',                                   example: "Old seals can leak gas.",                                   definition: 'mechanical parts that stop gas leaks around rotating shafts' },
+        { id: 'v3', word: 'purging and venting',                pos: 'noun', translation: 'Purgado y venteo — vaciar un tramo de ducto / equipo antes del mantenimiento; una fuente típica de emisiones.',           example: "Purging and venting release methane into the air.",                                      definition: 'emptying a pipeline section / equipment before maintenance, a common source of methane' },
+        { id: 'v4', word: 'a blowdown',                         pos: 'noun', translation: 'Un blowdown — la liberación controlada del gas de un ducto o equipo antes de intervenirlo.',                                example: "The team planned a blowdown for Tuesday morning.",                          definition: 'the controlled release of gas from a line or vessel before work' },
+        { id: 'v5', word: 'a mobile compressor / recompression unit', pos: 'noun', translation: 'Compresor móvil / unidad de recompresión — equipo que recomprime el gas en sitio para reinyectarlo en vez de ventearlo.', example: "A mobile compressor arrives on a truck.",                                   definition: 'portable equipment that recompresses gas on site so it can be returned to the pipeline' },
+        { id: 'v6', word: 'a portable / mobile flare',          pos: 'noun', translation: 'Antorcha portátil — quema el gas en sitio en vez de liberarlo; se usa cuando no se puede recomprimir.',                    example: "A portable flare burns gas on site.",                               definition: 'a movable combustion unit that burns off gas safely instead of venting it' },
+        { id: 'v7', word: 'DRE (destruction and removal efficiency)', pos: 'noun', translation: 'DRE — porcentaje del metano eliminado por la combustión. Un flare de alta eficiencia alcanza 98%.',                    example: "A DRE of ninety percent means that ten percent of the methane escapes.",    definition: 'the percentage of methane that a flare actually destroys (as opposed to letting slip)' },
+        { id: 'v8', word: 'baseline year',                      pos: 'noun', translation: 'Año base — el punto de referencia contra el cual se mide el % de reducción (típicamente 2020 o 2023 en OGMP).',           example: "Their baseline year is 2019.",                            definition: 'the reference year every "down X %" claim compares against' },
       ],
       quiz: [
         {
@@ -135,11 +135,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq2',
-          prompt: '"Ninety-eight percent DRE" means the flare…',
+          prompt: "\"Ninety percent DRE\" means the flare…",
           options: [
-            { id: 'a', text: 'runs for 98% of the year' },
-            { id: 'b', text: 'destroys 98% of the methane sent to it' },
-            { id: 'c', text: 'captures 98% of the gas for reinjection' }
+            { id: 'a', text: "runs for 90% of the year" },
+            { id: 'b', text: "destroys 90% of the methane sent to it" },
+            { id: 'c', text: "captures 90% of the gas for reinjection" }
           ],
           correct: 'b',
           explain: 'DRE = destruction and removal efficiency. It is the percentage the flare actually burns off.',
@@ -147,11 +147,11 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
         {
           kind: 'mcq',
           id: 'vq3',
-          prompt: 'If your baseline year is 2023 and 2026 emissions are down 50%, your baseline is…',
+          prompt: "If your baseline year is 2019 and your emissions are down 20%, your baseline is…",
           options: [
             { id: 'a', text: 'the target you want to reach (2030)' },
             { id: 'b', text: 'the year you are reporting on (2026)' },
-            { id: 'c', text: 'the year you compare against (2023)' }
+            { id: 'c', text: "the year you compare against (2019)" }
           ],
           correct: 'c',
           explain: 'The baseline is the reference year, not the current year or the target year.',
@@ -209,7 +209,7 @@ export const lessonB1OgmpMitigationClass02: FLLesson = {
       listenFor: [
         'The rule Marion uses for recompress vs. flare',
         'What she promises Thibault about the DRE number',
-        'Where they stand against the 2023 baseline',
+        "Where they stand against their baseline",
       ],
       allowTranscript: false,
       questions: [

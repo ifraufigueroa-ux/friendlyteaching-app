@@ -16,7 +16,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA2PromiseToMyself: FLLesson = {
   id:           'a2-promise-to-myself',
   title:        'A promise I made to myself',
-  subtitle:     'A woman finds a note she wrote 10 years ago',
+  subtitle:     "A woman finds a note from her younger self",
   level:        'A2',
   topic:        'Memory · personal growth · promises',
   scenario:     'Marta tells us about a promise she made herself when she was eighteen, and what happened ten years later when she found the note again.',
@@ -57,13 +57,13 @@ export const lessonA2PromiseToMyself: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "A promise is something you say you will do. At eighteen, Marta made three promises to herself. What happened ten years later?",
-      intro:     'Think about a promise. A promise is something you say you will do. Sometimes we make promises to other people. Sometimes we make promises to ourselves. Today, Marta tells us a short story about three promises she made when she was eighteen — and what happened ten years later.',
+      slideIntro: "Marta has found an old note. She wrote it to herself many years ago, and there are three promises on it.",
+      intro:     "Marta has found an old note. She wrote it to herself many years ago, and there are three promises on it. She tells us what the promises were, and what happened to them.",
       hookEmoji: '📝',
       openQuestions: [
         { id: 'li1', prompt: 'When you were younger, did you have plans for your future? Can you remember one?' },
         { id: 'li2', prompt: 'Is it easy or difficult to keep a promise to yourself? Why?' },
-        { id: 'li3', prompt: 'What is one small promise you want to make to yourself this month?', hint: 'It can be very small — "I will read ten minutes a day", "I will call my mom every week".' },
+        { id: 'li3', prompt: 'What is one small promise you want to make to yourself this month?', hint: "It can be very small — \"I will read ten minutes a day\", \"I will drink more water\"." },
       ],
     },
 
@@ -74,13 +74,13 @@ export const lessonA2PromiseToMyself: FLLesson = {
       intro: 'These are 8 words from the story. Learn them before you listen.',
       items: [
         { id: 'v1', word: 'a promise',    pos: 'noun',      translation: 'Una promesa — algo que dices que vas a hacer.',       example: 'I made a promise to my friend.',             soundsLike: 'PRO-miss',   definition: 'something you say you will do' },
-        { id: 'v2', word: 'to keep (a promise)', pos: 'verb', translation: 'Cumplir (una promesa).',                             example: 'I kept my promise to call her.',             definition: 'to do the thing you said you would do' },
+        { id: 'v2', word: 'to keep (a promise)', pos: 'verb', translation: 'Cumplir (una promesa).',                             example: "He always keeps his promises.",             definition: 'to do the thing you said you would do' },
         { id: 'v3', word: 'to forget',    pos: 'verb',      translation: 'Olvidar. (Pasado: forgot)',                            example: 'I forgot her birthday last year.',           soundsLike: 'for-GET',    definition: 'to not remember' },
         { id: 'v4', word: 'a note',       pos: 'noun',      translation: 'Una nota — un papel pequeño con un mensaje corto.',   example: 'She wrote me a note.',                        definition: 'a short message on paper' },
-        { id: 'v5', word: 'to feel sure', pos: 'phrase',    translation: 'Sentirse seguro/a.',                                   example: 'I felt sure of my decision.',                 definition: 'to have no doubt about something' },
-        { id: 'v6', word: 'ready',        pos: 'adjective', translation: 'Listo/a, preparado/a.',                                example: 'I was not ready to write a book.',            soundsLike: 'RED-ee',     definition: 'prepared to do something' },
-        { id: 'v7', word: 'strange',      pos: 'adjective', translation: 'Extraño/a, raro/a.',                                   example: 'That was a strange idea.',                    soundsLike: 'STRAYNJ',    definition: 'unusual, not normal' },
-        { id: 'v8', word: 'a message',    pos: 'noun',      translation: 'Un mensaje.',                                          example: 'Her note was a message from the past.',      definition: 'words someone sends or writes to another person' },
+        { id: 'v5', word: 'to feel sure', pos: 'phrase',    translation: 'Sentirse seguro/a.',                                   example: "I feel sure about my answer.",                 definition: 'to have no doubt about something' },
+        { id: 'v6', word: 'ready',        pos: 'adjective', translation: 'Listo/a, preparado/a.',                                example: "Dinner is ready.",            soundsLike: 'RED-ee',     definition: 'prepared to do something' },
+        { id: 'v7', word: 'strange',      pos: 'adjective', translation: 'Extraño/a, raro/a.',                                   example: "I heard a strange noise.",                    soundsLike: 'STRAYNJ',    definition: 'unusual, not normal' },
+        { id: 'v8', word: 'a message',    pos: 'noun',      translation: 'Un mensaje.',                                          example: "I got a message from my sister.",      definition: 'words someone sends or writes to another person' },
       ],
       quiz: [
         {
@@ -114,7 +114,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
             { id: 'c', text: 'very big' }
           ],
           correct: 'b',
-          explain: '"Strange" is the opposite of "normal". Marta uses it for the third promise.',
+          explain: "\"Strange\" is the opposite of \"normal\".",
         },
       ],
     },
@@ -240,17 +240,7 @@ export const lessonA2PromiseToMyself: FLLesson = {
           correct: 'T',
           explain: '"So, I called her last Sunday. She was happy."',
         },
-        {
-          kind: 'mcq', id: 'd6',
-          prompt: 'Why did Marta not finish the book?',
-          options: [
-            { id: 'a', text: 'She lost all the pages.' },
-            { id: 'b', text: 'She was not ready.' },
-            { id: 'c', text: 'Her teacher said no.' }
-          ],
-          correct: 'b',
-          explain: '"I started one, but I never finished it. I think I was not ready."',
-        },
+        { kind: "gap-fill", id: "d6", sentence: "Marta wanted to do the three things before she was ___.", answers: ["thirty"], alts: [["30"]], hint: "An age."},
       ],
     },
 

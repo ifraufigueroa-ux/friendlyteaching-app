@@ -9,7 +9,7 @@ import type { FLLesson } from '@/types/friendlistenings';
 export const lessonA2ExamIFailed: FLLesson = {
   id:           'a2-exam-i-failed',
   title:        'The exam I failed',
-  subtitle:     'A woman remembers her third driving test',
+  subtitle:     "A woman remembers learning to drive",
   level:        'A2',
   topic:        'Failure · learning · driving tests',
   scenario:     'Carola failed her driving test three times. She tells us what she thought on the third failure — and why it was actually a good thing for her.',
@@ -39,8 +39,8 @@ export const lessonA2ExamIFailed: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '📝',
-      slideIntro: "Everyone fails an exam at some point. Today Carola tells us about her three failed driving tests.",
-      intro: 'Everyone fails an exam at some point — a driving test, an English certificate, a university entrance test. Today Carola tells us about her three failed driving tests, and what she says to friends now who fail an exam.',
+      slideIntro: "Carola studied hard for her driving test, and she felt ready. Then she got in the car with the examiner.",
+      intro: "Carola studied hard for her driving test, and she felt ready. Then she got in the car with the examiner. She tells us what happened that day, and what came after.",
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever failed an important exam? Which one?' },
         { id: 'li2', prompt: 'When a friend fails an exam, what do you usually say to them?' },
@@ -50,14 +50,14 @@ export const lessonA2ExamIFailed: FLLesson = {
     {
       kind: 'vocab', title: 'Key vocabulary', intro: '8 A2 items.',
       items: [
-        { id: 'v1', word: 'a driver\'s license',  pos: 'noun',      translation: 'Una licencia de conducir.',             example: 'I wanted my driver\'s license.',     definition: 'the official paper that allows you to drive' },
-        { id: 'v2', word: 'ready',                pos: 'adjective', translation: 'Listo/a, preparado/a.',                 example: 'I was ready.',                        definition: 'prepared to do something' },
-        { id: 'v3', word: 'an examiner',          pos: 'noun',      translation: 'Un examinador.',                        example: 'The examiner said: come back in a month.', definition: 'the person who gives you an exam' },
-        { id: 'v4', word: 'a mirror',             pos: 'noun',      translation: 'Un espejo.',                            example: 'I forgot to look in the mirror.',     definition: 'a piece of glass where you see yourself' },
-        { id: 'v5', word: 'to park',              pos: 'verb',      translation: 'Estacionar.',                           example: 'I parked at the wrong side of the street.', definition: 'to stop a car and leave it in a place' },
-        { id: 'v6', word: 'to cry',               pos: 'verb',      translation: 'Llorar.',                               example: 'I cried a little.',                   definition: 'to have water come out of your eyes' },
-        { id: 'v7', word: 'to pass (an exam)',    pos: 'verb',      translation: 'Aprobar (un examen).',                   example: 'I passed.',                           definition: 'to succeed in an exam' },
-        { id: 'v8', word: 'to survive',           pos: 'verb',      translation: 'Sobrevivir.',                           example: 'Now you know you can survive it.',    definition: 'to continue to exist after something hard' },
+        { id: 'v1', word: 'a driver\'s license',  pos: 'noun',      translation: 'Una licencia de conducir.',             example: "You need a driver's license to rent a car.",     definition: 'the official paper that allows you to drive' },
+        { id: 'v2', word: 'ready',                pos: 'adjective', translation: 'Listo/a, preparado/a.',                 example: "The food is ready.",                        definition: 'prepared to do something' },
+        { id: 'v3', word: 'an examiner',          pos: 'noun',      translation: 'Un examinador.',                        example: "The examiner has a list of questions.", definition: 'the person who gives you an exam' },
+        { id: 'v4', word: 'a mirror',             pos: 'noun',      translation: 'Un espejo.',                            example: "There is a mirror in the bathroom.",     definition: 'a piece of glass where you see yourself' },
+        { id: 'v5', word: 'to park',              pos: 'verb',      translation: 'Estacionar.',                           example: "You can park behind the school.", definition: 'to stop a car and leave it in a place' },
+        { id: 'v6', word: 'to cry',               pos: 'verb',      translation: 'Llorar.',                               example: "I cried at the end of the film.",                   definition: 'to have water come out of your eyes' },
+        { id: 'v7', word: 'to pass (an exam)',    pos: 'verb',      translation: 'Aprobar (un examen).',                   example: "My brother passed his maths exam.",                           definition: 'to succeed in an exam' },
+        { id: 'v8', word: 'to survive',           pos: 'verb',      translation: 'Sobrevivir.',                           example: "The plant survived the winter.",    definition: 'to continue to exist after something hard' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If you are "ready" for a test, you are…',
@@ -66,25 +66,25 @@ export const lessonA2ExamIFailed: FLLesson = {
             { id: 'b', text: 'afraid to start' },
             { id: 'c', text: 'late for it' }
           ],
-          correct: 'a', explain: 'Carola "studied for two months", so she felt ready.' },
+          correct: 'a', explain: "Ready = prepared. You did the work before." },
         { kind: 'mcq', id: 'vq2', prompt: 'To "pass" an exam means to…',
           options: [
             { id: 'a', text: 'succeed in it, with a good score' },
             { id: 'b', text: 'walk around it' },
             { id: 'c', text: 'give it to another student' }
           ],
-          correct: 'a', explain: '"Pass" is the opposite of "fail". Carola passed one year later.' },
+          correct: 'a', explain: "\"Pass\" is the opposite of \"fail\"." },
         { kind: 'mcq', id: 'vq3', prompt: '"To survive" something means to…',
           options: [
             { id: 'a', text: 'avoid it completely' },
             { id: 'b', text: 'continue after it' },
             { id: 'c', text: 'do it a second time' }
           ],
-          correct: 'b', explain: 'Carola failed three times, but she continued. She survived it.' },
+          correct: 'b', explain: "To survive = to continue after something difficult." },
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Carola is in the car with the examiner. Guess how her story goes.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How many times does Carola fail the driving test?',
           options: [

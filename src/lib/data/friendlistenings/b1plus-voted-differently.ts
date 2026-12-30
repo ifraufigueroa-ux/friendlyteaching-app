@@ -54,24 +54,24 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
   steps: [
     {
       kind: 'lead-in', title: 'Before we start', hookEmoji: '🗳',
-      slideIntro: "Years into a relationship, you find out your partner voted for someone you can't stand. Emma and Tomás talk about it honestly.",
-      intro: 'Finding out, years into a relationship, that your partner voted for a candidate you can\'t stand is an uncomfortable discovery — not because of the politics, but because of what the discovery reveals about how much of the other person you don\'t actually know. Today, Emma and Tomás sit with that question honestly.',
+      slideIntro: "Emma and Tomás are married, and they voted for opposite candidates. They haven't really talked about it, and now Emma brings it up.",
+      intro: "Emma and Tomás are married, and they voted for opposite candidates. They haven't really talked about it, and now Emma brings it up. She doesn't want to discuss politics. She wants to talk about the two of them.",
       openQuestions: [
         { id: 'li1', prompt: 'In your family or relationship, do you know how the other people vote? Is it talked about, or avoided?' },
         { id: 'li2', prompt: 'Is political disagreement a sign of real difference, or just a surface difference? Where would you draw the line?' },
-        { id: 'li3', prompt: 'If a partner voted very differently from you, would you rather know or not know? Be honest about the cost of each answer.' },
+        { id: 'li3', prompt: "Can two people with very different political views be happy together? What does it depend on?" },
       ],
     },
     {
       kind: 'vocab', title: 'Key vocabulary', intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'to bring (something) up',  pos: 'phrasal-verb', translation: 'Sacar un tema (en conversación).', example: 'I\'ve been waiting for you to bring it up.', definition: 'to introduce a topic into a conversation' },
-        { id: 'v3', word: 'to find out',              pos: 'phrasal-verb', translation: 'Enterarse, descubrir.', example: 'When I found out, I thought…', definition: 'to learn a piece of information for the first time' },
-        { id: 'v4', word: 'to bother (someone)',      pos: 'verb', translation: 'Molestar a alguien.', example: 'That\'s the part that bothered me.', definition: 'to cause discomfort or worry' },
-        { id: 'v6', word: 'to be on the same team',   pos: 'phrase', translation: 'Estar en el mismo equipo.', example: 'We trust each other to be on the same team about everything.', definition: 'to be aligned, to want the same outcome' },
-        { id: 'v7', word: 'a distinction',            pos: 'noun', translation: 'Una distinción, una diferencia clave.', example: 'That\'s a big distinction.', definition: 'a difference that matters' },
-        { id: 'v8', word: 'uncomfortable',            pos: 'adjective', translation: 'Incómodo/a.', example: 'We\'ve learned something uncomfortable.', definition: 'causing a difficult but not harmful feeling' },
-        { id: 'v9', word: 'mind you',                 pos: 'phrase', translation: 'Eso sí / dicho esto.', example: 'Mind you, I don\'t want us to agree about nothing.', definition: 'adds a small important qualification to what you just said' },
+        { id: 'v1', word: 'to bring (something) up',  pos: 'phrasal-verb', translation: 'Sacar un tema (en conversación).', example: "She brought up the rent at dinner.", definition: 'to introduce a topic into a conversation' },
+        { id: 'v3', word: 'to find out',              pos: 'phrasal-verb', translation: 'Enterarse, descubrir.', example: "We found out the truth last week.", definition: 'to learn a piece of information for the first time' },
+        { id: 'v4', word: 'to bother (someone)',      pos: 'verb', translation: 'Molestar a alguien.', example: "Does the noise bother you?", definition: 'to cause discomfort or worry' },
+        { id: 'v6', word: 'to be on the same team',   pos: 'phrase', translation: 'Estar en el mismo equipo.', example: "Relax, we're on the same team.", definition: 'to be aligned, to want the same outcome' },
+        { id: 'v7', word: 'a distinction',            pos: 'noun', translation: 'Una distinción, una diferencia clave.', example: "There's a distinction between shy and rude.", definition: 'a difference that matters' },
+        { id: 'v8', word: 'uncomfortable',            pos: 'adjective', translation: 'Incómodo/a.', example: "These shoes are uncomfortable.", definition: 'causing a difficult but not harmful feeling' },
+        { id: 'v9', word: 'mind you',                 pos: 'phrase', translation: 'Eso sí / dicho esto.', example: "The hotel was great. Mind you, it wasn't cheap.", definition: 'adds a small important qualification to what you just said' },
         { id: 'v10', word: 'Same here.',              pos: 'phrase', translation: 'Lo mismo (yo también).', example: '"Same here."', definition: 'short agreement — "I feel the same way".' },
       ],
       quiz: [
@@ -80,7 +80,7 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
 { id: 'b', text: 'delay it for later' },
 { id: 'c', text: 'write it down first' }
           ],
-          correct: 'b', explain: 'Emma says "I\'ve been putting it off" because the topic was uncomfortable.' },
+          correct: 'b', explain: "To put off = to delay, often because something is uncomfortable." },
         { kind: 'mcq', id: 'vq2', prompt: '"Mind you" signals that the speaker is…',
           options: [{ id: 'a', text: 'adding a "but" to their last idea' },
 { id: 'b', text: 'warning somebody about a danger' },
@@ -96,7 +96,7 @@ export const lessonB1PlusVotedDifferently: FLLesson = {
       ],
     },
     {
-      kind: 'prediction', title: 'What will you hear?', intro: 'Guess.',
+      kind: 'prediction', title: 'What will you hear?', intro: "Emma has finally asked Tomás to talk. Guess how it goes.",
       questions: [
         { kind: 'mcq', id: 'p1', prompt: 'How will this conversation probably go?',
           options: [

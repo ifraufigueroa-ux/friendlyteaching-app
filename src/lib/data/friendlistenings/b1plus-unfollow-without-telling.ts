@@ -63,8 +63,8 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
     {
       kind:      'lead-in',
       title:     'Before we start',
-      slideIntro: "No conversation, no fight: just \"unfollow\". Luna did this to an old friend. Rafa asks if it was cruel or just honest.",
-      intro:     'Unfollowing someone online — quietly, without telling them — has become one of the most common ways we end relationships in the 21st century. No conversation, no fight, just a quiet subtraction. Today Luna confesses she did this to an old friend, and Rafa pushes her to look at whether the silence was cruel or just honest.',
+      slideIntro: "One night, Luna unfollowed an old college friend and told nobody. A month later it still bothers her, so she confesses to Rafa.",
+      intro:     "One night, Luna unfollowed an old college friend and told nobody. A month later it still bothers her, so she confesses to Rafa. There was no fight and no message. Rafa remembers how close the two friends used to be.",
       hookEmoji: '📱',
       openQuestions: [
         { id: 'li1', prompt: 'Have you ever unfollowed or muted someone you used to be close to? Did you tell them?' },
@@ -78,14 +78,14 @@ export const lessonB1PlusUnfollowWithoutTelling: FLLesson = {
       title: 'Key vocabulary',
       intro: 'Eight expressions from the conversation. Read them before you listen.',
       items: [
-        { id: 'v1', word: 'to unfollow',           pos: 'verb',         translation: 'Dejar de seguir (en redes sociales).',               example: 'I unfollowed Pilar last month.',               definition: 'to stop seeing someone\'s posts in your social media feed' },
+        { id: 'v1', word: 'to unfollow',           pos: 'verb',         translation: 'Dejar de seguir (en redes sociales).',               example: "I unfollowed a shop that posted too much.",               definition: 'to stop seeing someone\'s posts in your social media feed' },
         { id: 'v2', word: 'to confess',            pos: 'verb',         translation: 'Confesar.',                                          example: 'Can I confess something weird?',                definition: 'to admit something privately, often slightly embarrassing' },
-        { id: 'v3', word: 'to drift apart',        pos: 'phrasal-verb', translation: 'Distanciarse (poco a poco, sin pelea).',             example: 'I\'ve been drifting apart from her for years.', definition: 'to slowly lose closeness without a specific reason' },
-        { id: 'v4', word: 'a quiet exit',          pos: 'phrase',       translation: 'Una salida silenciosa (sin anunciarse).',            example: 'The unfollow is just a quiet exit.',            definition: 'ending something without a public announcement' },
+        { id: 'v3', word: 'to drift apart',        pos: 'phrasal-verb', translation: 'Distanciarse (poco a poco, sin pelea).',             example: "We drifted apart after school.", definition: 'to slowly lose closeness without a specific reason' },
+        { id: 'v4', word: 'a quiet exit',          pos: 'phrase',       translation: 'Una salida silenciosa (sin anunciarse).',            example: "He made a quiet exit from the party.",            definition: 'ending something without a public announcement' },
         { id: 'v6', word: 'cruel',                 pos: 'adjective',    translation: 'Cruel.',                                             example: 'Is unfollowing someone cruel?',                 definition: 'causing pain on purpose or without care' },
-        { id: 'v7', word: 'honest about',          pos: 'phrase',       translation: 'Ser honesto respecto a.',                            example: 'Just honest about where we are with people.',    definition: 'telling the truth about a specific thing' },
-        { id: 'v9', word: 'to come up (topic)',    pos: 'phrasal-verb', translation: 'Surgir (un tema en conversación).',                   example: 'The question wouldn\'t even come up.',          definition: 'to be mentioned in a conversation' },
-        { id: 'v10', word: 'by habit',             pos: 'phrase',       translation: 'Por costumbre.',                                     example: 'The people I\'ve kept in my feed by habit.',    definition: 'because you have always done it, not for a specific reason' },
+        { id: 'v7', word: 'honest about',          pos: 'phrase',       translation: 'Ser honesto respecto a.',                            example: "Be honest about how you feel.",    definition: 'telling the truth about a specific thing' },
+        { id: 'v9', word: 'to come up (topic)',    pos: 'phrasal-verb', translation: 'Surgir (un tema en conversación).',                   example: "Money came up during dinner.",          definition: 'to be mentioned in a conversation' },
+        { id: 'v10', word: 'by habit',             pos: 'phrase',       translation: 'Por costumbre.',                                     example: "I take the same bus by habit.",    definition: 'because you have always done it, not for a specific reason' },
       ],
       quiz: [
         { kind: 'mcq', id: 'vq1', prompt: 'If two friends "drift apart", they…',
