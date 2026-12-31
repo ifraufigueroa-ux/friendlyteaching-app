@@ -452,7 +452,7 @@ function ContentSlide({ slide, support, stage, theme, cues, allCues, state, onHe
   if (slide.kind === 'tip') {
     return (
       <div>
-        <h2 className={`font-bold leading-tight ${stage ? 'text-[40px]' : 'text-[28px]'}`} style={FUN}>{support ? 'Ojo con esto' : 'Watch out'}</h2>
+        <h2 className={`font-bold leading-tight ${stage ? 'text-[40px]' : 'text-[28px]'}`} style={FUN}>Attention!</h2>
         <div className={`mt-4 space-y-3 leading-[1.5] ${stage ? 'text-[24px]' : 'text-[19px]'}`} style={FUN}>
           {ideaLines(slide.tip, allCues, 'tip').map(l => <p key={l}>{line(l, 'tip')}</p>)}
         </div>
@@ -509,7 +509,7 @@ function ContentSlide({ slide, support, stage, theme, cues, allCues, state, onHe
 
   return (
     <div>
-      {slide.heading && <h2 className={`font-bold leading-tight ${stage ? 'text-[32px]' : 'text-[23px]'}`} style={{ ...FUN, textWrap: 'balance' }}>{slide.heading}</h2>}
+      <h2 className={`font-bold leading-tight ${stage ? 'text-[32px]' : 'text-[23px]'}`} style={{ ...FUN, textWrap: 'balance' }}>Listen &amp; Repeat</h2>
       <ul className={stage ? 'mt-5 space-y-3.5' : 'mt-3 space-y-2.5'}>
         {slide.items.map((ex, i) => {
           const index = slide.from + i;
